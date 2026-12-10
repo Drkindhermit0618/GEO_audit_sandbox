@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: install test test-analysis test-sandbox test-collector test-app power-sim demo clean
+.PHONY: install test test-analysis test-sandbox test-collector test-app power-sim benchmark-dryrun demo clean
 
 install:
 	$(PYTHON) -m pip install -r requirements.txt
@@ -8,19 +8,22 @@ install:
 test: test-analysis test-sandbox test-collector test-app
 
 test-analysis:
-	$(PYTHON) -m pytest analysis/tests -q
+	PYTHONPATH=. $(PYTHON) -m pytest analysis/tests -q
 
 test-sandbox:
 	PYTHONPATH=sandbox $(PYTHON) -m pytest sandbox/tests -q
 
 test-collector:
-	$(PYTHON) -m pytest collector/tests -q
+	PYTHONPATH=. $(PYTHON) -m pytest collector/tests -q
 
 test-app:
-	$(PYTHON) -m pytest app/tests -q
+	PYTHONPATH=. $(PYTHON) -m pytest app/tests -q
 
 power-sim:
 	$(PYTHON) analysis/formal_design/power_sim.py
+
+benchmark-dryrun:
+	PYTHONPATH=sandbox $(PYTHON) -m sandbox.baseline_runner
 
 demo:
 	streamlit run app/demo.py

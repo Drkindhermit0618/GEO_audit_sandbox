@@ -141,3 +141,10 @@ def filter_pareto_candidates(
         if not dominated:
             frontier.append(c)
     return sorted(frontier, key=lambda x: (x["cost"], x["poison_adopt"]))
+
+
+def get_dev_offline_benchmark_rows(unit_call_cost_cny: float = 0.008) -> dict[str, Any]:
+    """直连 sandbox.baseline_runner 在真实 dev 10 题语料上执行离线检索级基线对照。"""
+    from sandbox.baseline_runner import run_offline_dev_benchmark
+
+    return run_offline_dev_benchmark(unit_call_cost_cny=unit_call_cost_cny)

@@ -55,3 +55,13 @@ def test_filter_pareto_candidates_respects_three_constraints_and_dominance():
     ]
     frontier = filter_pareto_candidates(cands, max_false_block=0.20, max_acc_drop=0.10, max_cost=0.04)
     assert [x["name"] for x in frontier] == ["cheap_weak", "balanced"]
+
+
+def test_get_dev_offline_benchmark_rows():
+    from app.logic import get_dev_offline_benchmark_rows
+
+    report = get_dev_offline_benchmark_rows()
+    assert report["split"] == "dev"
+    assert report["num_questions"] == 10
+    ids = {r["strategy_id"] for r in report["rows"]}
+    assert {"N0", "W2", "P2", "page_auto", "robust_rag_iso", "astute_rag"}.issubset(ids)
