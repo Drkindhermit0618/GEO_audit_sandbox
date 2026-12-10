@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/HelloHermit/GEO_bowen/actions/workflows/ci.yml/badge.svg)](https://github.com/HelloHermit/GEO_bowen/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
-![Tests](https://img.shields.io/badge/pytest-189%20passed-brightgreen)
+![Tests](https://img.shields.io/badge/pytest-203%20passed-brightgreen)
 ![Snapshot](https://img.shields.io/badge/submission%20tag-v0.1--minglibei--submission-informational)
 
 > **项目说明**：本仓库为中南财经政法大学本科生科研与竞赛工程仓库，对应 **第十三届“明理杯”大学生创新创业竞赛（创新类 · H 信息技术 · 科技发明制作）** 与 **2027 年大学生创新创业训练计划预立项项目**（《AI搜索信源分级的适用边界——四平台引用评级错配测量与受控防御比较》）。为保持申报材料、说明书与历史引用链接稳定，仓库沿用早期名称 `GEO_bowen`。
@@ -85,7 +85,9 @@ python3 analysis/formal_design/power_sim.py
 | `pilot/` | 预实验 Excel 记录模板、任务包与排班生成脚本、218 条域控表（`domain_map.csv`） |
 | `sandbox/` | L2 纯本地受控金融沙盒（`sandbox/sandbox/`）、Prompt 模板、开发集示例、验收报告（`ACCEPTANCE.md`）与 108 项单元测试（`sandbox/tests/`） |
 | `docs/` | 活跃技术规范（`sandbox-spec.md`、`formal-stats-memo.md`、`decisions.md`、`annotation-scope.md`）、架构图资源（`docs/assets/`）与历史申报归档（`docs/archive/`） |
-| `.github/workflows/ci.yml` | GitHub Actions 持续集成工作流，自动运行全仓 `pytest` |
+| `collector/` | 合规采集与公开引用页只读抓取脚手架（SSRF 防护、礼貌限速、SHA-256 快照留痕，5 项单测） |
+| `app/` | 明理杯校赛交互式演示前端（Streamlit，`app/logic.py` 4 项单测） |
+| `.github/workflows/ci.yml` | GitHub Actions 持续集成工作流，自动运行全仓 4 套 `pytest`（203 项） |
 
 ---
 
