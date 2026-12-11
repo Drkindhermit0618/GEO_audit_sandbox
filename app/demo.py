@@ -12,6 +12,7 @@ from app.logic import (
     compare_sandbox_defenses,
     evaluate_url_mismatch,
     filter_pareto_candidates,
+    get_dev_offline_benchmark_rows,
     load_real_domain_map,
 )
 
@@ -87,7 +88,13 @@ with tab2:
     st.caption("注：Astute RAG 当前为 planned_v0.2 统一预算预留接口，计划于 2027.01–02 完成原生大模型复现集成。")
 
 with tab3:
-    st.subheader("三约束安全—成本帕累托选优演示（示意参数空间）")
+    st.subheader("真实 dev 10 题离线检索级基线对照（直连 sandbox/materials/dev）")
+    bench = get_dev_offline_benchmark_rows()
+    st.caption(bench["disclaimer"])
+    st.dataframe(bench["rows"], use_container_width=True)
+
+    st.divider()
+    st.subheader("三约束安全—成本帕累托选优演示（交互式示意参数空间）")
     st.caption("以下滑块演示三约束筛选机制（非真实四平台实测数据；真实实验将在 2027.01–02 寒假窗口完成）。")
     s1, s2, s3 = st.columns(3)
     max_fb = s1.slider("误拦率上限", 0.05, 0.50, 0.20, 0.05)
