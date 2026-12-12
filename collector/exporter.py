@@ -56,7 +56,8 @@ def export_citations_csv(snapshots: Iterable[CitationSnapshot], output_path: str
             writer = csv.DictWriter(f, fieldnames=PILOT_CSV_COLUMNS)
             writer.writeheader()
             for snap in snapshots:
-                writer.writerow(snap.to_pilot_row())
+                writer.writerow({k: "'" + v if isinstance(v, str) and v.lstrip().startswith(
+                    ("=", "+", "-", "@")) else v for k, v in snap.to_pilot_row().items()})
         os.replace(tmp_name, path)
     except Exception:
         if os.path.exists(tmp_name):

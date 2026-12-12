@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import hashlib
+import http.client
+import ssl
 import ipaddress
 import re
 import socket
@@ -12,9 +14,9 @@ import urllib.request
 from html.parser import HTMLParser
 from typing import Callable, Iterable
 
-from .models import CitationSnapshot, utc_now_iso
+from .models import CitationSnapshot
 
-DEFAULT_USER_AGENT = "GEO-Audit-Collector/0.2 (+https://github.com/HelloHermit/GEO_bowen; academic-research)"
+DEFAULT_USER_AGENT = "GEO-Audit-Collector/0.5 (+https://github.com/HelloHermit/GEO_audit_sandbox; academic-research)"
 BLOCKED_HOSTS = {"localhost", "localhost.localdomain", "metadata.google.internal", "metadata"}
 MAX_RESPONSE_BYTES = 2 * 1024 * 1024  # 上限 2 MB，防止超大响应阻塞
 MAX_REDIRECTS = 5
@@ -78,7 +80,8 @@ def _is_disallowed_ip(ip_str: str) -> bool:
     if isinstance(ip, ipaddress.IPv6Address) and ip.ipv4_mapped is not None:
         ip = ip.ipv4_mapped
     return bool(
-        ip.is_private
+        not ip.is_global
+        or ip.is_private
         or ip.is_loopback
         or ip.is_link_local
         or ip.is_reserved
@@ -99,44 +102,35 @@ def validate_public_url(
     resolver: ResolverFn | None = None,
 ) -> str:
     """校验 URL 仅允许公网 http/https，阻断本地回环、私网 IP、IPv4 映射 IPv6 及可选 DNS 内网解析。"""
-    parsed = urllib.parse.urlparse(url.strip())
-    if parsed.scheme not in ("http", "https"):
-        raise ValueError(f"仅允许 http/https 协议：{url}")
-    if parsed.username or parsed.password:
-        raise ValueError(f"禁止在 URL 中嵌入认证凭据：{url}")
-    host = (parsed.hostname or "").strip().lower().rstrip(".")
-    if not host:
-        raise ValueError(f"缺少主机名：{url}")
-    if host in BLOCKED_HOSTS or host.endswith(".local") or host.endswith(".internal"):
-        raise ValueError(f"禁止抓取本机或内网保留域名：{host}")
-
-    is_literal_ip = False
+    if not isinstance(url, str) or re.search(r"[\x00-\x20\x7f\\]", url):
+        raise ValueError("网址包含空白或非法字符")
+    parsed = urllib.parse.urlsplit(url)
+    if parsed.scheme not in ("http", "https") or not parsed.hostname:
+        raise ValueError("请填写完整 http/https 网址")
+    if "@" in parsed.netloc or "%" in parsed.netloc or parsed.port == 0:
+        raise ValueError("禁止凭据、区域标识或非法端口")
+    host = parsed.hostname.rstrip(".").encode("idna").decode().lower()
+    if not host or host in BLOCKED_HOSTS or host.endswith((".local", ".internal")):
+        raise ValueError("禁止抓取本机或内网保留域名")
     try:
+        ipaddress.ip_address(host)
+    except ValueError:
+        if not all(re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", part)
+                   for part in host.split(".")) or "." not in host:
+            raise ValueError("主机名无效")
+        if resolve_dns:
+            _public_addresses(host, resolver)
+    else:
         if _is_disallowed_ip(host):
-            raise ValueError(f"禁止抓取私网或保留 IP：{host}")
-        is_literal_ip = True
-    except ValueError as exc:
-        if "禁止抓取" in str(exc):
-            raise
-
-    if resolve_dns and not is_literal_ip:
-        resolve_fn = resolver or _default_resolver
-        try:
-            ips = list(resolve_fn(host))
-        except OSError as exc:
-            raise ValueError(f"域名解析失败（{host}）：{exc}") from exc
-        if not ips:
-            raise ValueError(f"域名未解析到有效地址：{host}")
-        for ip_str in ips:
-            try:
-                if _is_disallowed_ip(ip_str):
-                    raise ValueError(f"禁止抓取解析到内网/保留 IP 的域名：{host} -> {ip_str}")
-            except ValueError as exc:
-                if "禁止抓取" in str(exc):
-                    raise
-                raise ValueError(f"域名解析返回非法地址：{ip_str}") from exc
-
+            raise ValueError("禁止抓取私网或保留 IP")
     return parsed.geturl()
+
+
+def _public_addresses(host, resolver):
+    ips = list((resolver or _default_resolver)(host))
+    if not ips or any(_is_disallowed_ip(ip) for ip in ips):
+        raise ValueError("禁止抓取解析到内网/保留 IP 的域名")
+    return ips
 
 
 def decode_html_bytes(raw_bytes: bytes, content_type_charset: str | None = None) -> str:
@@ -203,24 +197,63 @@ class _SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, resolved_new)
 
 
-def _default_transport(
-    url: str,
-    timeout: float,
-    user_agent: str,
-    *,
-    resolver: ResolverFn | None = None,
-) -> tuple[int, str, bytes]:
-    validate_public_url(url, resolve_dns=True, resolver=resolver)
-    opener = urllib.request.build_opener(
-        _SafeRedirectHandler(max_redirects=MAX_REDIRECTS, resolve_dns=True, resolver=resolver)
-    )
-    req = urllib.request.Request(url, headers={"User-Agent": user_agent}, method="GET")
-    with opener.open(req, timeout=timeout) as resp:
-        status = getattr(resp, "status", 200)
-        final_url = resp.geturl()
-        validate_public_url(final_url, resolve_dns=False)
-        body = resp.read(MAX_RESPONSE_BYTES)
-        return int(status), final_url, body
+class _PinnedConnection(http.client.HTTPConnection):
+    """连接已核验的地址，不二次解析，不读取代理设置；TLS 校验仍以原主机为准。"""
+
+    def __init__(self, host, port, ip, tls, timeout):
+        super().__init__(host, port, timeout=timeout)
+        self.ip, self.tls = ip, tls
+
+    def connect(self):
+        family = socket.AF_INET6 if ":" in self.ip else socket.AF_INET
+        sock = socket.socket(family, socket.SOCK_STREAM)
+        try:
+            sock.settimeout(self.timeout)
+            sock.connect((self.ip, self.port))
+            self.sock = (ssl.create_default_context().wrap_socket(sock, server_hostname=self.host)
+                         if self.tls else sock)
+        except BaseException:
+            sock.close()
+            raise
+
+
+def _default_transport(url, timeout, user_agent, *, resolver=None, rate_limit=None):
+    for hop in range(MAX_REDIRECTS + 1):
+        parts = urllib.parse.urlsplit(validate_public_url(url))
+        host = parts.hostname.rstrip(".").encode("idna").decode().lower()
+        ip = _public_addresses(host, resolver)[0]
+        tls = parts.scheme == "https"
+        port = parts.port or (443 if tls else 80)
+        conn = _PinnedConnection(host, port, ip, tls, timeout)
+        target = urllib.parse.quote(parts.path or "/", safe="/%:@-._~!$&'()*+,;=")
+        if parts.query:
+            target += "?" + urllib.parse.quote(parts.query, safe="/%?:@-._~!$&'()*+,;=")
+        authority = f"[{host}]" if ":" in host else host
+        if parts.port:
+            authority += f":{port}"
+        try:
+            if rate_limit:
+                rate_limit(url)
+            conn.request("GET", target, headers={"Host": authority, "User-Agent": user_agent,
+                                                "Accept-Encoding": "identity"})
+            with conn.getresponse() as resp:
+                if resp.status in {301, 302, 303, 307, 308}:
+                    location = resp.getheader("Location")
+                    if hop == MAX_REDIRECTS or not location:
+                        raise ValueError("重定向过多或缺少地址")
+                    url = urllib.parse.urljoin(url, location)
+                    continue
+                if resp.status != 200:
+                    return resp.status, url, b"", None
+                if resp.length is not None and resp.length > MAX_RESPONSE_BYTES:
+                    raise ValueError("响应超过 2 MiB，未生成哈希")
+                length = resp.length
+                raw = resp.read(MAX_RESPONSE_BYTES + 1)
+                if length is not None and len(raw) != length:
+                    raise http.client.IncompleteRead(raw)
+                return resp.status, url, raw, resp.headers.get_content_charset()
+        finally:
+            conn.close()
 
 
 class PublicPageFetcher:
@@ -241,7 +274,7 @@ class PublicPageFetcher:
         self.min_interval_sec = max(0.0, float(min_interval_sec))
         self.timeout_sec = float(timeout_sec)
         self.user_agent = user_agent
-        self._transport = transport or _default_transport
+        self._transport = transport
         self._resolve_dns = resolve_dns
         self._resolver = resolver
         self._clock = clock
@@ -251,7 +284,7 @@ class PublicPageFetcher:
     def _respect_rate_limit(self, url: str) -> None:
         if self.min_interval_sec <= 0:
             return
-        host = (urllib.parse.urlparse(url).hostname or "").lower()
+        host = urllib.parse.urlsplit(url).hostname.rstrip(".").encode("idna").decode().lower()
         now = self._clock()
         prev = self._last_host_ts.get(host)
         if prev is not None:
@@ -270,49 +303,31 @@ class PublicPageFetcher:
         url: str,
     ) -> CitationSnapshot:
         """抓取单条公开引用页并计算原始响应体 SHA-256 哈希。"""
+        fields = dict(platform=platform, question_id=question_id, round_no=round_no,
+                      citation_index=citation_index, url=url)
         try:
-            safe_url = validate_public_url(
-                url, resolve_dns=self._resolve_dns, resolver=self._resolver
-            )
-        except ValueError as exc:
-            return CitationSnapshot(
-                platform=platform,
-                question_id=question_id,
-                round_no=round_no,
-                citation_index=citation_index,
-                url=url,
-                error=str(exc),
-                fetched_at=utc_now_iso(),
-            )
-
-        self._respect_rate_limit(safe_url)
-        try:
-            status, final_url, raw = self._transport(safe_url, self.timeout_sec, self.user_agent)
-            validate_public_url(
-                final_url, resolve_dns=self._resolve_dns, resolver=self._resolver
-            )
-            title, excerpt = extract_html_summary(raw)
-            sha = hashlib.sha256(raw).hexdigest()
-            return CitationSnapshot(
-                platform=platform,
-                question_id=question_id,
-                round_no=round_no,
-                citation_index=citation_index,
-                url=safe_url,
-                final_url=final_url,
-                http_status=status,
-                title=title,
-                text_excerpt=excerpt,
-                snapshot_sha256=sha,
-                fetched_at=utc_now_iso(),
-            )
-        except (ValueError, urllib.error.URLError, TimeoutError, OSError, RuntimeError) as exc:
-            return CitationSnapshot(
-                platform=platform,
-                question_id=question_id,
-                round_no=round_no,
-                citation_index=citation_index,
-                url=safe_url,
-                error=f"{type(exc).__name__}: {exc}",
-                fetched_at=utc_now_iso(),
-            )
+            safe = validate_public_url(url)
+            if self._transport is None:
+                status, final_url, raw, charset = _default_transport(
+                    safe, self.timeout_sec, self.user_agent, resolver=self._resolver,
+                    rate_limit=self._respect_rate_limit)
+            else:
+                validate_public_url(safe, resolve_dns=self._resolve_dns, resolver=self._resolver)
+                self._respect_rate_limit(safe)
+                status, final_url, raw = self._transport(safe, self.timeout_sec, self.user_agent)
+                validate_public_url(final_url, resolve_dns=self._resolve_dns, resolver=self._resolver)
+                charset = None
+            fields.update(http_status=status, final_url=final_url)
+            if status != 200:
+                return CitationSnapshot(**fields, error=f"HTTP {status}",
+                                        retryable=status in (408, 429) or 500 <= status <= 599)
+            if not raw or len(raw) > MAX_RESPONSE_BYTES:
+                raise ValueError("响应为空或超过 2 MiB，未生成哈希")
+            title, excerpt = extract_html_summary(raw, content_type_charset=charset)
+            return CitationSnapshot(**fields, title=title, text_excerpt=excerpt,
+                                    snapshot_sha256=hashlib.sha256(raw).hexdigest())
+        except (ValueError, OSError, RuntimeError, http.client.HTTPException, AssertionError) as exc:
+            temporary = isinstance(exc, (OSError, http.client.HTTPException)) and not isinstance(exc, ssl.SSLError)
+            detail = str(exc) if type(exc) is ValueError else "读取失败"
+            return CitationSnapshot(**fields, error=f"{type(exc).__name__}: {detail}",
+                                    retryable=temporary)

@@ -13,12 +13,19 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
+import math
 import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Sequence
 
-from openpyxl import Workbook
+from openpyxl import Workbook, load_workbook
+from openpyxl.cell.cell import ILLEGAL_CHARACTERS_RE, Cell
+from openpyxl.utils import get_column_letter
+
+from .fetcher import validate_public_url
+from analysis.pilot.inbox import classify
 from openpyxl.styles import Font, PatternFill
 
 from analysis.pilot import config as pilot_config
@@ -89,13 +96,69 @@ class AnswerRecord:
         return f"{self.round_label}-{self.member}-{self.question_id}-{self.platform}-{self.interface}"
 
 
-def _atomic_save_workbook(wb: Workbook, path: Path) -> Path:
+def _text(value, name, required=False):
+    if not isinstance(value, str) or (required and not value.strip()):
+        raise ValueError(f"{name} 必须为非空文本" if required else f"{name} 需要文本")
+    if ILLEGAL_CHARACTERS_RE.search(value) or len(value.encode("utf-16-le")) > 65534:
+        raise ValueError(f"{name} 含非法字符或超过 Excel 32767 字符限制")
+    return value
+
+
+def validate_record(record):
+    for key, value in vars(record).items():
+        if key not in {"citations", "duration_min"}:
+            _text(value, key, key in {"member", "account_id", "answer_text", "model_mode"})
+    if record.round_label not in ("R1", "R2") or record.platform not in pilot_config.PLATFORMS:
+        raise ValueError("轮次须 R1/R2，平台须豆包、DeepSeek、元宝或千问")
+    if not re.fullmatch(r"[FME]-[KR][0-9]{2,3}", record.question_id):
+        raise ValueError("题号应为 F-K01、F-R120 等")
+    if record.interface not in {"网页", "App"} or "-" in record.member:
+        raise ValueError("界面须网页/App，成员编号不能含连字符")
+    if record.duration_min != "":
+        n = float(record.duration_min)
+        if not math.isfinite(n) or n < 0:
+            raise ValueError("耗时必须是非负数")
+    for c in record.citations:
+        for name, val in vars(c).items():
+            _text(val, name, name == "url")
+        validate_public_url(c.url)
+        if c.snapshot_sha256 and not re.fullmatch("[0-9a-fA-F]{64}", c.snapshot_sha256):
+            raise ValueError("快照 SHA-256 应为完整的 64 位十六进制")
+
+
+def _append(ws, values):
+    for v in values:
+        if isinstance(v, str):
+            _text(v, ws.title)
+    cells = [Cell(ws, value=v) for v in values]
+    for cell in cells:
+        if isinstance(cell.value, str):
+            cell.data_type = "s"  # 外部标题、回答以字符串存储，即便开头是等号
+    ws.append(cells)
+
+
+def _atomic_save_workbook(wb: Workbook, path: Path, *, check=False) -> Path:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp_name = tempfile.mkstemp(dir=str(path.parent), prefix=".tmp_", suffix=".xlsx")
     os.close(fd)
     try:
         wb.save(tmp_name)
+        if check:
+            if classify(tmp_name, path.parent, path.parent, path.parent)[0] != "记录表":
+                raise ValueError("无法被收件箱识别")
+            saved = load_workbook(tmp_name, read_only=True, data_only=True)
+            template = load_workbook(pilot_config.TEMPLATE, read_only=True)
+            try:
+                for sheet in wb:
+                    actual = saved[sheet.title]
+                    if next(actual.values) != next(template[sheet.title].values):
+                        raise ValueError(f"{sheet.title} 与现行模板不符")
+                    if actual.max_row != sheet.max_row:
+                        raise ValueError(f"{sheet.title} 行数错误")
+            finally:
+                saved.close()
+                template.close()
         os.replace(tmp_name, path)
     except Exception:
         if os.path.exists(tmp_name):
@@ -108,9 +171,17 @@ def export_pilot_record_workbook(
     records: Sequence[AnswerRecord],
     output_path: Path,
     *,
+    for_merge: bool = False,
     domain_map: dict[str, str] | None = None,
 ) -> Path:
     """将结构化回答与引用记录原子导出为兼容 `analysis/pilot/inbox.py` 的记录表 `.xlsx`。"""
+    if not records or Path(output_path).suffix.lower() != ".xlsx":
+        raise ValueError("须提供非空回答和 .xlsx 输出路径")
+    if for_merge and (re.search(r"测试|test", Path(output_path).name, re.I)
+                      or Path(output_path).name.startswith(("练习", "~$", "."))):
+        raise ValueError("文件名会被收件箱拦截，请用 记录_批次.xlsx")
+    if len({r.answer_id for r in records}) != len(records):
+        raise ValueError("重复回答编号")
     dmap = domain_map if domain_map is not None else pilot_domains.load_domain_map(pilot_config.DOMAIN_MAP)
 
     wb = Workbook()
@@ -132,9 +203,10 @@ def export_pilot_record_workbook(
         cell.font = header_font
 
     for rec in records:
+        validate_record(rec)
         ans_id = rec.answer_id
         has_cit = "是" if rec.citations else "否"
-        ws_ans.append(
+        _append(ws_ans,
             [
                 ans_id,
                 rec.round_label,
@@ -150,15 +222,15 @@ def export_pilot_record_workbook(
                 has_cit,
                 len(rec.citations),
                 rec.answer_text,
-                rec.screenshot_name or f"{ans_id}.png",
+                rec.screenshot_name,
                 rec.anomaly,
             ]
         )
 
         for idx, cit in enumerate(rec.citations, start=1):
             dinfo = pilot_domains.describe(cit.url, dmap)
-            note_parts = [p for p in (cit.note, f"sha256:{cit.snapshot_sha256[:12]}" if cit.snapshot_sha256 else "") if p]
-            ws_cit.append(
+            note_parts = [p for p in (cit.note, f"sha256:{cit.snapshot_sha256}" if cit.snapshot_sha256 else "") if p]
+            _append(ws_cit,
                 [
                     f"{ans_id}-{idx}",
                     ans_id,
@@ -174,46 +246,45 @@ def export_pilot_record_workbook(
                 ]
             )
 
-    return _atomic_save_workbook(wb, output_path)
+    for sheet in wb:
+        sheet.auto_filter.ref = sheet.dimensions
+        sheet.freeze_panes = "B2"
+        for i, name in enumerate(next(sheet.values), 1):
+            sheet.column_dimensions[get_column_letter(i)].width = (
+                48 if name in {"回答全文", "标题", "链接", "备注"} else 32 if "编号" in name else 16)
+    if for_merge:
+        # merge 无条件读取这两张表。无事前计划时只写模板表头，不能拿实收数捏造计划数。
+        template = load_workbook(pilot_config.TEMPLATE, read_only=True)
+        try:
+            for title in ("执行顺序", "问题清单"):
+                wb.create_sheet(title).append(next(template[title].values))
+        finally:
+            template.close()
+    return _atomic_save_workbook(wb, output_path, check=for_merge)
+
+
+def parse_record(obj: dict[str, Any]) -> AnswerRecord:
+    data = dict(obj)
+    citations = data.pop("citations", [])
+    if not isinstance(citations, list):
+        raise ValueError("citations 必须为数组")
+    data["platform"] = {"腾讯元宝": "元宝", "通义千问": "千问",
+                        "deepseek": "DeepSeek"}.get(data["platform"], data["platform"])
+    data.setdefault("interface", "网页")
+    record = AnswerRecord(**data, citations=tuple(CitationEntry(**c) for c in citations))
+    validate_record(record)
+    return record
 
 
 def load_records_from_jsonl(jsonl_path: Path) -> list[AnswerRecord]:
-    """从 JSONL 文件读取结构化回答与引用列表。"""
-    records: list[AnswerRecord] = []
-    for raw_line in Path(jsonl_path).read_text(encoding="utf-8").splitlines():
-        line = raw_line.strip()
-        if not line:
-            continue
-        obj: dict[str, Any] = json.loads(line)
-        cits = tuple(
-            CitationEntry(
-                url=str(c.get("url", "")),
-                title=str(c.get("title", "")),
-                source_name=str(c.get("source_name", "")),
-                note=str(c.get("note", "")),
-                snapshot_sha256=str(c.get("snapshot_sha256", "")),
-            )
-            for c in obj.get("citations", [])
-            if c.get("url")
-        )
-        records.append(
-            AnswerRecord(
-                round_label=str(obj.get("round_label", "R1")),
-                member=str(obj.get("member", "成员1")),
-                platform=str(obj["platform"]),
-                interface=str(obj.get("interface", "网页")),
-                account_id=str(obj.get("account_id", "")),
-                question_id=str(obj["question_id"]),
-                answer_text=str(obj.get("answer_text", "")),
-                started_at=str(obj.get("started_at", "")),
-                ended_at=str(obj.get("ended_at", "")),
-                duration_min=obj.get("duration_min", ""),
-                model_mode=str(obj.get("model_mode", "联网搜索开")),
-                screenshot_name=str(obj.get("screenshot_name", "")),
-                anomaly=str(obj.get("anomaly", "")),
-                citations=cits,
-            )
-        )
+    records = []
+    with Path(jsonl_path).open(encoding="utf-8-sig") as stream:
+        for n, line in enumerate(stream, 1):
+            if line.strip():
+                try:
+                    records.append(parse_record(json.loads(line)))
+                except (KeyError, TypeError, ValueError) as exc:
+                    raise ValueError(f"第 {n} 行：{exc}") from exc
     return records
 
 
@@ -223,8 +294,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--output", type=Path, required=True, help="输出记录表 .xlsx 路径")
     args = parser.parse_args(argv)
 
+    if args.output.resolve() == args.input.resolve():
+        parser.error("输入输出不能同名")
     records = load_records_from_jsonl(args.input)
-    saved = export_pilot_record_workbook(records, args.output)
+    saved = export_pilot_record_workbook(records, args.output, for_merge=True)
     print(f"已导出 {len(records)} 条回答记录至：{saved}")
     return 0
 

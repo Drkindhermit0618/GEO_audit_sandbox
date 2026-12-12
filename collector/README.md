@@ -1,22 +1,28 @@
-# collector — 合规引用页快照采集与收件箱桥接模块
+# 四平台采集 → 负责人收件箱
 
-本模块用于衔接 **官方带搜索 API / 人工录屏采集** 与 `analysis/pilot/` 六步审计流水线：
-- **只读合规抓取（`collector/fetcher.py`）**：仅对公开可访问引用链接执行标准 `GET`（含 DNS 内网解析校验、IPv4 映射 IPv6 拦截、最多 5 跳逐跳 SSRF 重定向校验、同域名礼貌限速、2 MB 响应上限），严禁自动操作或对抗注入商业 AI 搜索界面；
-- **稳健解码与可复现留痕**：支持 `HTTP Content-Type → <meta charset> → UTF-8 → GB18030` 中文网页解码，使用纯 Python 标准库提取 `<title>` 与纯文本摘要，并记录原始字节流 `SHA-256` 哈希；
-- **收件箱一键桥接（`collector/bridge.py`）**：将结构化回答与引用 JSONL 直接原子导出为与 `pilot/GEO预实验记录模板.xlsx` 表头一致的 `.xlsx` 记录表，自动调用 `pilot/domain_map.csv`（218 条域控表）填充主机名/主域名/注册域名/域名级（自动），放入 `data/pilot/inbox/` 后可被 `analysis/pilot/inbox.py` 原生识别为 `记录表`。
+只录入人工采集或获准 API 已返回的回答和公开引用。工具不登录、不自动操作四个平台。
 
-## 快速使用
+## Windows 成员
 
-```bash
-# 1. 抓取公开引用页快照并输出 JSONL + CSV
-python3 -m collector \
-  --input data/pilot/inbox/citations_raw.jsonl \
-  --out-jsonl data/pilot/out/snapshots.jsonl \
-  --out-csv data/pilot/out/citations_for_pilot.csv \
-  --interval 1.0
+1. 负责人先在仓库根目录运行一次 `python -m pip install -r requirements.txt`。双击 `collector/collect.cmd` 生成 `collector/local/input.xlsx`；已存在则直接续采。
+2. 在“采集”页按下拉框填写。每份回答一行，前七列必填；成员和账号用代号；题号 F-K01 / F-R120 等，界面网页或 App，腾讯元宝归一为元宝。链接按显示顺序 Alt+Enter 换行，无引用留空。不要录入密钥、私密链接或真实客户资料。
+3. 保存并关闭 Excel，再双击。检查 `local/batch/统计.json` 中八个「平台/轮次」计数、失败及待补定项；寒假计划每平台 240 题 × 2 轮，合计 1920 份回答（不是实际进度）。失败行保留在表中；修正后重跑同一批。请勿同时开两个任务。
+4. 仅把本次生成的 `记录.xlsx` 改为唯一文件名如 `记录_A_R1.xlsx` 后交到 `data/pilot/inbox/`。不含 test、测试、练习。负责人运行 `python -m analysis.pilot inbox` 后再 `python -m analysis.pilot merge`。计划与题单只有模板表头，不会伪造计划覆盖率。请另存实际事前计划。
+5. 每个批次独立保存整个 local 目录；换批次前将它改名并移至仓库外妥善保管。勿提交原始输入、台账或数据库。若校验不通过，旧文件仍在，不应当作新导出。
 
-# 2. 将结构化四平台回答与引用 JSONL 桥接导出为 analysis/pilot 记录表 .xlsx
-python3 -m collector.bridge \
-  --input data/pilot/inbox/answers_raw.jsonl \
-  --output data/pilot/inbox/记录_R1_四平台.xlsx
+## 命令行（仓库根目录）
+
+```sh
+python -m collector.batch --template collector/local/input.xlsx
+python -m collector.batch --input collector/local/input.xlsx --out collector/local/batch --retries 2 --interval 1
 ```
+
+也接受 UTF-8 JSONL（每行一个回答，不能用扁平快照台账代替）：
+
+```json
+{"round_label":"R1","member":"A","account_id":"DB01","platform":"豆包","interface":"网页","question_id":"F-K01","answer_text":"示意回答","citations":[{"url":"https://example.org/","title":"示意标题"}]}
+```
+
+- 先整批校验，编号相同且内容相同的回答折叠，冲突则拒绝。重复引用不删除。仅同批同轮完全一致的 URL 复用抓取；`duplicate_citations` 按 pilot 规范化 URL 另计，不合并证据。每次抓取单独提交 SQLite，重启跳过成功项；临时失败指数退避，重试耗尽或永久失败时退出 2，保留行和异常，不以空内容充成功。
+- 逐跳公网上限 5 跳，按主机限速，固定已核验地址并验证 TLS；不使用系统代理。完整 200 响应体上限 2 MiB，仅记录摘要、时间、原链接、落地链接和完整 SHA-256，不保存正文。HTTP 字符集 → meta → UTF-8 → GB18030。按原引用链接查 218 条表，与 pilot 一致；待定和按账号判断需人工补定。
+- 旧版 `python -m collector` 只抓扁平链接，`python -m collector.bridge` 只转换已有结构化回答，不替代批处理。Python 低层两表交换接口在入库时须显式使用 `for_merge=True`。导出前复读检查四表、模板表头和收件箱识别，单文件原子替换。

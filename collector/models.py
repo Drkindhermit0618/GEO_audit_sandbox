@@ -26,6 +26,7 @@ class CitationSnapshot:
     snapshot_sha256: str = ""
     fetched_at: str = field(default_factory=utc_now_iso)
     error: str = ""
+    retryable: bool = False
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
