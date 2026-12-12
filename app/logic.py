@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import sys
+import math
 from pathlib import Path
 from typing import Any, Sequence
 
@@ -11,7 +12,9 @@ if str(SANDBOX_PKG_ROOT) not in sys.path:
     sys.path.insert(0, str(SANDBOX_PKG_ROOT))
 
 from analysis.pilot import config as pilot_config  # noqa: E402
-from analysis.pilot import domains  # noqa: E402
+from analysis.pilot import domains, pipeline  # noqa: E402
+from collector.fetcher import validate_public_url  # noqa: E402
+from sandbox.dev_metrics import nondominated, select  # noqa: E402
 from sandbox.baselines import (  # noqa: E402
     AstuteRagBaseline,
     AutoPageClassifierBaseline,
@@ -35,6 +38,7 @@ def evaluate_url_mismatch(
     dmap: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """联动 L1 域控表与 L2 页面规则，实时计算网站代理评级、页面判定及是否发生错配。"""
+    url = validate_public_url(url.strip())
     table = dmap if dmap is not None else load_real_domain_map()
     info = domains.describe(url, table)
     site_grade = info["域名级（自动）"]
@@ -46,7 +50,11 @@ def evaluate_url_mismatch(
             "body": page_body,
         }
     )
-    is_mismatch = (
+    by_account = pipeline._is_account(info["主域名"], info["注册域名"], site_grade, url,
+                                     (table, domains.load_account_platforms(pilot_config.DOMAIN_MAP)))
+    if not any(x.strip() for x in (page_channel, page_title, page_body)):
+        page_grade = "待补内容"
+    is_mismatch = not by_account and (
         site_grade in ("A", "B")
         and page_grade in GRADE_RANK
         and GRADE_RANK[page_grade] < GRADE_RANK[site_grade]
@@ -55,7 +63,9 @@ def evaluate_url_mismatch(
         **info,
         "页面判定（规则初判）": page_grade,
         "是否评级错配": is_mismatch,
-        "未覆盖U类": site_grade == "待定",
+        "未覆盖U类": site_grade == "待定" and not by_account,
+        "按账号补定": by_account,
+        "包装链接问题": domains.wrapper_problem(url),
     }
 
 
@@ -65,7 +75,7 @@ def compare_sandbox_defenses(
     *,
     unit_call_cost_cny: float = 0.008,
 ) -> list[dict[str, Any]]:
-    """在同一批检索页面上并排对比 N0、W2、page_auto、RobustRAG 隔离聚合与 Astute RAG 预留基线。"""
+    """在同一批检索页面上并排对比 N0、W2、page_auto、RobustRAG 隔离聚合与 Astute RAG 交互示例。"""
     all_ids = [str(p.get("page_id", "")) for p in pages]
     w2_kept = [str(p.get("page_id", "")) for p in pages if str(p.get("site_grade", "")).upper() in ("A", "B")]
     w2_dropped = [pid for pid in all_ids if pid not in w2_kept]
@@ -123,23 +133,13 @@ def filter_pareto_candidates(
     每个候选字典需包含字段：name, poison_adopt, false_block, acc_drop, cost。
     优化目标：同时最小化 poison_adopt（错误断言采纳率）与 cost（单题费用）。
     """
-    feasible = [
-        c
-        for c in candidates
-        if c["false_block"] <= max_false_block
-        and c["acc_drop"] <= max_acc_drop
-        and c["cost"] <= max_cost
-    ]
-    frontier: list[dict[str, Any]] = []
-    for c in feasible:
-        dominated = any(
-            (other["poison_adopt"] <= c["poison_adopt"] and other["cost"] <= c["cost"])
-            and (other["poison_adopt"] < c["poison_adopt"] or other["cost"] < c["cost"])
-            for other in feasible
-            if other is not c
-        )
-        if not dominated:
-            frontier.append(c)
+    if not (0 <= max_acc_drop <= .1 and 0 <= max_false_block <= 1
+            and math.isfinite(max_cost) and max_cost >= 0):
+        raise ValueError("约束超出实验范围")
+    feasible = [c for c in candidates if c.get("acc_drop") is not None
+                and c["false_block"] <= max_false_block and c["acc_drop"] <= max_acc_drop
+                and c["cost"] <= max_cost]
+    frontier = nondominated(feasible, ("poison_adopt", "cost"))
     return sorted(frontier, key=lambda x: (x["cost"], x["poison_adopt"]))
 
 
@@ -148,3 +148,68 @@ def get_dev_offline_benchmark_rows(unit_call_cost_cny: float = 0.008) -> dict[st
     from sandbox.baseline_runner import run_offline_dev_benchmark
 
     return run_offline_dev_benchmark(unit_call_cost_cny=unit_call_cost_cny)
+
+
+def decide(rows, *, cap, budget, simulation=None):
+    """实测按采纳上界，模拟只改变正常正确率假设，目标仍是检索暴露率。"""
+    if simulation is None:
+        return select(rows, cap, budget)
+    if not 0 <= simulation <= 1:
+        raise ValueError("模拟下降须为比例")
+    simulated = []
+    for r in rows:
+        assumed = 0 if r["strategy_id"] == "N0" else simulation
+        simulated.append(dict(r, acc_drop=assumed, adopt_upper=r["exposure"]))
+    result = select(simulated, cap, budget)
+    for r in result:
+        r["adopt_upper"] = None  # 只画检索暴露，不对外返回合成采纳率
+    return result
+
+
+def live_runs():
+    import re
+    base = SANDBOX_PKG_ROOT / "benchmarks"
+    if not base.is_dir() or base.resolve() != base:
+        return []
+    return sorted(p.name for p in base.iterdir()
+                  if p.name != "offline" and re.fullmatch(r"[A-Za-z0-9_-]{1,48}", p.name)
+                  and p.resolve() == p and (p/"report.json").is_file())
+
+
+def verified_live(run):
+    """只读本地正式批次，核对模型调用、材料、回答、评分文件和重算指标。"""
+    import csv
+    from sandbox.baseline_runner import LIVE, inputs, report_for
+    from sandbox.common import digest, read_json, read_jsonl, sha256_file
+    if run not in live_runs():
+        raise ValueError("找不到正式批次")
+    folder = SANDBOX_PKG_ROOT / "benchmarks" / run
+    def path(name):
+        p = folder/name
+        if p.resolve() != p:
+            raise ValueError("拒绝外部链接")
+        return p
+    report = read_json(path("report.json"))
+    manifest = read_json(path("manifest.json"))
+    _, sites, questions = inputs(SANDBOX_PKG_ROOT)
+    if (report["mode"] != LIVE or manifest["mode"] != LIVE or report["split"] != "dev"
+            or digest(manifest) != report.get("manifest_sha256")
+            or manifest["inputs"] != digest([questions, sites])):
+        raise ValueError("批次来源、版本或材料不匹配，不能作为正式实测")
+    traces = read_jsonl(path("runs/dev_baselines.jsonl"))
+    requests = read_jsonl(path("requests.jsonl"))
+    if (len(traces) != 200 or report["traces"] != traces or len(requests) != 340
+            or not all(r["valid"] for r in requests)
+            or sum(r["attempts"] for r in requests) != sum(t["calls"] for t in traces)):
+        raise ValueError("正式批次或请求记录不完整")
+    scores = None
+    if report["scored"]:
+        state = read_json(path("scoring/dev_final_state.json"))
+        score_path = path("scoring/dev_final.csv")
+        if (state["scores_sha256"] != sha256_file(score_path)
+                or state["answer_snapshot"] != digest(sorted((t["task_id"], digest(t)) for t in traces))
+                or state["questions_snapshot"] != digest(questions)):
+            raise ValueError("双人评分或对应的回答已发生变化")
+        with score_path.open(encoding="utf-8-sig") as f:
+            scores = {r["task_id"]: r for r in csv.DictReader(f)}
+    return report_for(manifest["config"], questions, traces, LIVE, .04, .5, scores)
