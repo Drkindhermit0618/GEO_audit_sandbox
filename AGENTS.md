@@ -27,7 +27,7 @@
 | `pilot/` | 预实验 Excel 模板、任务包/排班脚本与 218 条网站代理评级对照表（`domain_map.csv`） |
 | `collector/` | 四平台 Excel / JSONL 采集、断点与收件箱桥接（SSRF 校验、礼貌限速、SHA-256 快照留痕、对接 `analysis/pilot/`） |
 | `sandbox/` | L2 纯本地受控金融沙盒（`sandbox/sandbox/`）、离线与付费 dev 对照（见 `sandbox/DEV_BENCHMARK.md`）、验收记录与 108+ 单元测试 |
-| `app/` | 明理杯校赛答辩交互式演示前端（Streamlit，直连 `domain_map.csv` 与本地沙盒引擎） |
+| `app/` | 明理杯校赛答辩交互式演示前端（本机研究站，直连 `domain_map.csv` 与本地沙盒引擎） |
 | `docs/` | 活跃技术规范（`sandbox-spec.md`、`formal-stats-memo.md`、`decisions.md`）、架构图（`assets/`）、历史归档（`archive/`）与 Codex 审查任务书（`codex-review-pack.md`） |
 | `.github/workflows/ci.yml` | GitHub Actions 持续集成，自动运行全仓 `pytest` |
 

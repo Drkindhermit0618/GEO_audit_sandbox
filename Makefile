@@ -42,7 +42,7 @@ benchmark-score:
 	$(PYTHON) -m sandbox.baseline_runner --score $(BENCH_ARGS)
 
 demo:
-	$(PYTHON) -m streamlit run app/demo.py
+	$(PYTHON) -m app
 
 clean:
 	find . -type d -name "__pycache__" -exec rm -rf {} +

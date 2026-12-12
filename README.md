@@ -52,7 +52,7 @@ make benchmark-dryrun
 make demo
 ```
 
-没有 make 时，依次运行 `python -m pytest analysis/tests sandbox/tests collector/tests app/tests -q`、进入 sandbox/ 运行 `python -m sandbox.baseline_runner --out-json benchmarks/offline/report.json`，返回根目录用 `python -m streamlit run app/demo.py`。演示默认 [仅本机](http://127.0.0.1:8501)。离线命令不需要密钥。
+没有 make 时，依次运行 `python -m pytest analysis/tests sandbox/tests collector/tests app/tests -q`、进入 sandbox/ 运行 `python -m sandbox.baseline_runner --out-json benchmarks/offline/report.json`，返回根目录用 `python -m app --open`。演示默认 [仅本机](http://127.0.0.1:8501)。离线命令不需要密钥。
 
 - Windows 采集：安装依赖后双击 `collector/collect.cmd`，第一次生成空表，再次执行导出。只交回改好唯一名称的记录表，不要把原始数据推送到 Git。
 - 正式 dev：先 `make benchmark-plan`，经负责人确认后再按[实验卡](sandbox/DEV_BENCHMARK.md)执行 **会产生 API 费用** 的 live 命令。输出目录 `sandbox/benchmarks/` 默认不入库。
