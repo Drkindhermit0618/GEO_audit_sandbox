@@ -26,3 +26,5 @@ python -m collector.batch --input collector/local/input.xlsx --out collector/loc
 - 先整批校验，编号相同且内容相同的回答折叠，冲突则拒绝。重复引用不删除。仅同批同轮完全一致的 URL 复用抓取；`duplicate_citations` 按 pilot 规范化 URL 另计，不合并证据。每次抓取单独提交 SQLite，重启跳过成功项；临时失败指数退避，重试耗尽或永久失败时退出 2，保留行和异常，不以空内容充成功。
 - 逐跳公网上限 5 跳，按主机限速，固定已核验地址并验证 TLS；不使用系统代理。完整 200 响应体上限 2 MiB，仅记录摘要、时间、原链接、落地链接和完整 SHA-256，不保存正文。HTTP 字符集 → meta → UTF-8 → GB18030。按原引用链接查 218 条表，与 pilot 一致；待定和按账号判断需人工补定。
 - 旧版 `python -m collector` 只抓扁平链接，`python -m collector.bridge` 只转换已有结构化回答，不替代批处理。Python 低层两表交换接口在入库时须显式使用 `for_merge=True`。导出前复读检查四表、模板表头和收件箱识别，单文件原子替换。
+
+统计文件中 coverage 是回答行数，distinct_questions 是去重题数，repeated_observations 为额外观测数，missing_from_union 以本批题号并集列差异。matched_240 仅表示八格拥有相同的 240 个不同题号，不能证明题号与事前冻结题单相符或证明实采。分成员交表时局部批次不满 240 题是正常的。未提供的模型与模式显示为「未记录」。

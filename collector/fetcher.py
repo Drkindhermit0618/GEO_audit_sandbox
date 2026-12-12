@@ -16,7 +16,7 @@ from typing import Callable, Iterable
 
 from .models import CitationSnapshot
 
-DEFAULT_USER_AGENT = "GEO-Audit-Collector/0.5 (+https://github.com/HelloHermit/GEO_audit_sandbox; academic-research)"
+DEFAULT_USER_AGENT = "GEO-Audit-Collector/0.5 (+https://github.com/Drkindhermit0618/GEO_audit_sandbox; academic-research)"
 BLOCKED_HOSTS = {"localhost", "localhost.localdomain", "metadata.google.internal", "metadata"}
 MAX_RESPONSE_BYTES = 2 * 1024 * 1024  # 上限 2 MB，防止超大响应阻塞
 MAX_REDIRECTS = 5

@@ -103,3 +103,17 @@ def test_http_charset_and_redirect_revalidation(monkeypatch):
     assert ips == ["93.184.216.34"]*2
     reply.status, reply.length = 200, fetcher.MAX_RESPONSE_BYTES + 1
     assert not f.fetch_citation(**args).snapshot_sha256
+
+
+def test_coverage_counts_distinct_paired_questions_not_number_of_rows():
+    from dataclasses import replace
+    from collector.bridge import parse_record
+    example = parse_record(ROW)
+    all_rows = [replace(example, platform=p, round_label=r, question_id=f"F-K{i:03}")
+                for p in batch.config.PLATFORMS for r in ("R1", "R2") for i in range(1, 241)]
+    assert len(all_rows) == 1920 and batch.coverage(all_rows)["matched_240"]
+    all_rows[0] = replace(all_rows[1], member="B")
+    stats = batch.coverage(all_rows)
+    assert not stats["matched_240"] and stats["coverage"]["豆包/R1"] == 240
+    assert stats["repeated_observations"]["豆包/R1"] == 1
+    assert stats["missing_from_union"]["豆包/R1"] == ["F-K001"]

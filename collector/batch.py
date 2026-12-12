@@ -6,7 +6,7 @@ import json
 import math
 import sqlite3
 import time
-from collections import Counter
+from collections import Counter, defaultdict
 from contextlib import closing
 from dataclasses import replace
 from pathlib import Path
@@ -88,6 +88,23 @@ def read_input(path):
         book.close()
 
 
+def coverage(records):
+    """统计题号而非行数。不能用同一题的多位成员记录抵消漏题。"""
+    by_cell = defaultdict(set)
+    counts = Counter()
+    for record in records:
+        key = f"{record.platform}/{record.round_label}"
+        by_cell[key].add(record.question_id)
+        counts[key] += 1
+    keys = [f"{platform}/R{r}" for platform in config.PLATFORMS for r in (1, 2)]
+    union = set().union(*by_cell.values())
+    return dict(coverage={k: counts[k] for k in keys},
+                distinct_questions={k: len(by_cell[k]) for k in keys},
+                repeated_observations={k: counts[k]-len(by_cell[k]) for k in keys},
+                missing_from_union={k: sorted(union-by_cell[k]) for k in keys},
+                matched_240=len(union) == 240 and all(by_cell[k] == union for k in keys))
+
+
 def collect(source, folder, *, retries=2, interval=1.0, fetcher=None, sleep=time.sleep):
     """一个目录为一个冻结批次；同轮次、原始 URL 完全一致才共用一次抓取。"""
     source, folder = Path(source), Path(folder)
@@ -110,13 +127,12 @@ def collect(source, folder, *, retries=2, interval=1.0, fetcher=None, sleep=time
     fetcher = fetcher or PublicPageFetcher(min_interval_sec=interval)
     stats = Counter(answers=len(answers), duplicate_answers=len(records)-len(answers),
                     citations=0, requests=0, resumed=0, retries=0, failed=0, ungraded=0)
-    counts, unique, seen = Counter(), set(), {}
+    unique, seen = set(), {}
     enriched, evidence = [], []
     with closing(sqlite3.connect(folder / "断点.sqlite3")) as db:
         db.execute("CREATE TABLE IF NOT EXISTS log (round TEXT, url TEXT, snapshot TEXT)")
         db.execute("CREATE INDEX IF NOT EXISTS lookup ON log(round,url)")
         for rec in answers.values():
-            counts[f"{rec.platform}/{rec.round_label}"] += 1
             entries = []
             for i, c in enumerate(rec.citations, 1):
                 stats["citations"] += 1
@@ -154,8 +170,7 @@ def collect(source, folder, *, retries=2, interval=1.0, fetcher=None, sleep=time
                 entries.append(replace(c, title=c.title or snap.title, note=note,
                                        snapshot_sha256=snap.snapshot_sha256))
             enriched.append(replace(rec, citations=tuple(entries)))
-    summary = dict(stats, coverage={f"{p}/R{r}": counts[f"{p}/R{r}"]
-                                    for p in config.PLATFORMS for r in (1, 2)},
+    summary = dict(stats, **coverage(answers.values()),
                    unique_pages=len(unique), duplicate_citations=stats["citations"]-len(unique),
                    shared_fetches=stats["citations"]-len(seen))
     _atomic_write_text(folder / "快照.jsonl", "".join(line+"\n" for line in evidence))
@@ -184,6 +199,8 @@ def main(argv=None):
         parser.error(str(exc))
     print(f"回答 {stats['answers']}，引用 {stats['citations']}，去重页 {stats['unique_pages']}，"
           f"断点命中 {stats['resumed']}，失败引用 {stats['failed']}。详见 {args.out}")
+    if not stats["matched_240"]:
+        print("本批未覆盖同一套 240 题 × 四平台 × 两轮（分批交表时正常），请核对统计。")
     if stats["failed"]:
         print("已保留失败行；可原命令重试，交表前请复核。")
         return 2

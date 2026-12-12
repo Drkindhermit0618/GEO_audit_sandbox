@@ -86,7 +86,7 @@ class AnswerRecord:
     started_at: str = ""
     ended_at: str = ""
     duration_min: int | float | str = ""
-    model_mode: str = "联网搜索开"
+    model_mode: str = "未记录"
     screenshot_name: str = ""
     anomaly: str = ""
     citations: tuple[CitationEntry, ...] = field(default_factory=tuple)
@@ -174,7 +174,7 @@ def export_pilot_record_workbook(
     for_merge: bool = False,
     domain_map: dict[str, str] | None = None,
 ) -> Path:
-    """将结构化回答与引用记录原子导出为兼容 `analysis/pilot/inbox.py` 的记录表 `.xlsx`。"""
+    """两表交换 API；进入正式合并请设 for_merge=True。原子导出为兼容 `analysis/pilot/inbox.py` 的记录表 `.xlsx`。"""
     if not records or Path(output_path).suffix.lower() != ".xlsx":
         raise ValueError("须提供非空回答和 .xlsx 输出路径")
     if for_merge and (re.search(r"测试|test", Path(output_path).name, re.I)
