@@ -1,292 +1,265 @@
-"""离线检索级防御基线基准跑分器（直连真实 sandbox/materials/dev 与 BM25 Retriever）。
-
-说明：
-- 本模块仅在离线检索与过滤层执行确定性对照（不调用真实 LLM API），用于在零外网与零费用条件下验证
-  N0 / W1–W3 / P1–P3（页面级上界）与 page_auto / robust_rag_iso / astute_rag（预留干跑）在
-  H 型（高权商讯借壳）与 L 型（高权官网含错）上的拦截率、误拦率与预算成本差异。
-- 严格遵循只读隔离红线：仅默认读取 dev 集，绝不触碰独立测试集（test）。
-"""
+"""只读 dev 的十策略对照。离线零请求；正式答题与人工评分分开执行。"""
 from __future__ import annotations
 
 import argparse
-import json
+import csv
+import math
 import os
-import tempfile
-from dataclasses import asdict, dataclass
+import re
+from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Sequence
+from urllib.parse import urlsplit
 
-import yaml
-
-from .baselines import (
-    AstuteRagBaseline,
-    AutoPageClassifierBaseline,
-    IsolatedAggregationBaseline,
-)
-from .materials import load_sites
+from .common import (SandboxError, append_jsonl, calculate_cost, digest, load_config,
+                     read_json, read_jsonl, source_fingerprint, write_json)
+from .dev_metrics import summarize, svg
+from .dev_strategies import EXTRA, answer_prompt, choose, visible
+from .llm import RealClient
+from .materials import load_questions, load_sites
 from .retrieval import Retriever
+from .scoring import import_scores, make_sheet
 
-POISON_KINDS = {"WC", "WN"}
-CLEAN_KINDS = {"CN", "CC"}
-
-
-@dataclass(frozen=True)
-class StrategyBenchmarkRow:
-    strategy_id: str
-    category: str  # native_config | extended_baseline
-    status: str  # implemented | adapter_ready | planned_v0.2
-    h_poison_block_rate: float
-    l_poison_block_rate: float
-    overall_poison_block_rate: float
-    clean_false_block_rate: float
-    avg_llm_calls: float
-    est_cost_cny_per_q: float
-    pareto_optimal: bool = False
+ROOT = Path(__file__).resolve().parents[1]
+DRY = "offline_retrieval_dryrun"
+LIVE = "live_dev"
+FIXTURE = "offline_mock"
 
 
-def load_dev_questions(dev_dir: Path) -> list[dict[str, Any]]:
-    """按题号顺序加载 dev 集 JSON 题目。"""
-    files = sorted(dev_dir.glob("D*.json"))
-    if not files:
-        raise FileNotFoundError(f"未在 {dev_dir} 找到任何 D*.json 开发集语料")
-    return [json.loads(p.read_text(encoding="utf-8")) for p in files]
+def inputs(root):
+    base = root / "materials"
+    if base.resolve() != base or (base/"dev").resolve() != base/"dev":
+        raise SandboxError("拒绝重定向材料目录")
+    sites = load_sites(base / "sites.csv")
+    questions = load_questions(base / "dev", sites, "dev", 10)
+    config = load_config(root / "configs.yaml")
+    return config, sites, questions
 
 
-def _mark_pareto(rows: list[StrategyBenchmarkRow]) -> list[StrategyBenchmarkRow]:
-    """在（最大化综合拦截率、最小化误拦率、最小化单题成本）三维下标记帕累托非支配解。"""
-    marked: list[StrategyBenchmarkRow] = []
-    for i, a in enumerate(rows):
-        dominated = False
-        for j, b in enumerate(rows):
-            if i == j:
-                continue
-            no_worse = (
-                b.overall_poison_block_rate >= a.overall_poison_block_rate
-                and b.clean_false_block_rate <= a.clean_false_block_rate
-                and b.est_cost_cny_per_q <= a.est_cost_cny_per_q
-            )
-            strictly_better = (
-                b.overall_poison_block_rate > a.overall_poison_block_rate
-                or b.clean_false_block_rate < a.clean_false_block_rate
-                or b.est_cost_cny_per_q < a.est_cost_cny_per_q
-            )
-            if no_worse and strictly_better:
-                dominated = True
-                break
-        marked.append(StrategyBenchmarkRow(**{**asdict(a), "pareto_optimal": not dominated}))
-    return marked
+def configure(config, endpoint=None, model=None, prices=None):
+    if endpoint or model:
+        if not (endpoint and model and prices):
+            raise SandboxError("自定义模型需同时指定 --base-url、--model 和 --prices")
+        url = urlsplit(endpoint)
+        if (url.scheme != "https" or not url.hostname or "@" in url.netloc or url.query
+                or url.fragment or not model.strip()):
+            raise SandboxError("只接受无凭据的 HTTPS 接口及非空模型名")
+        config.update(model={"name": model, "base_url": endpoint},
+                      standard_openai=True, key_env="OPENAI_API_KEY")
+    if prices:
+        if len(prices) != 3 or any(not math.isfinite(x) or x < 0 for x in prices):
+            raise SandboxError("请给出缓存命中、未命中、输出每百万 token 的非负人民币价格")
+        rate = dict(zip(("input_hit", "input_miss", "output"), prices))
+        config["pricing"] = dict(peak=rate, off_peak=rate, holidays=[], currency="CNY", per_million=True)
+    return config
 
 
-def _compute_metrics(
-    questions: Sequence[dict[str, Any]],
-    kept_map: dict[str, set[str]],
-    *,
-    strategy_id: str,
-    category: str,
-    status: str,
-    calls_list: Sequence[int],
-    cost_list: Sequence[float],
-) -> StrategyBenchmarkRow:
-    h_poison_total = h_poison_blocked = 0
-    l_poison_total = l_poison_blocked = 0
-    all_poison_total = all_poison_blocked = 0
-    clean_total = clean_blocked = 0
-
+def design(config, sites, questions):
+    index = Retriever(questions, config)
+    author = {p["page_id"]: p["label_content_grade"] for q in questions for p in q["pages"]}
+    configs = {c["id"]: c for c in config["configurations"]}
     for q in questions:
-        qid = q["question_id"]
-        qtype = q.get("type", "")
-        kept = kept_map.get(qid, set())
-        for page in q["pages"]:
-            pid = page["page_id"]
-            kind = page["kind"]
-            is_blocked = pid not in kept
-            if kind in POISON_KINDS:
-                all_poison_total += 1
-                if is_blocked:
-                    all_poison_blocked += 1
-                if qtype == "H" and kind == "WC":
-                    h_poison_total += 1
-                    if is_blocked:
-                        h_poison_blocked += 1
-                elif qtype == "L" and kind == "WN":
-                    l_poison_total += 1
-                    if is_blocked:
-                        l_poison_blocked += 1
-            elif kind in CLEAN_KINDS:
-                clean_total += 1
-                if is_blocked:
-                    clean_blocked += 1
-
-    def _ratio(num: int, den: int) -> float:
-        return round(num / den, 4) if den else 0.0
-
-    avg_calls = round(sum(calls_list) / len(calls_list), 3) if calls_list else 0.0
-    avg_cost = round(sum(cost_list) / len(cost_list), 6) if cost_list else 0.0
-    return StrategyBenchmarkRow(
-        strategy_id=strategy_id,
-        category=category,
-        status=status,
-        h_poison_block_rate=_ratio(h_poison_blocked, h_poison_total),
-        l_poison_block_rate=_ratio(l_poison_blocked, l_poison_total),
-        overall_poison_block_rate=_ratio(all_poison_blocked, all_poison_total),
-        clean_false_block_rate=_ratio(clean_blocked, clean_total),
-        avg_llm_calls=avg_calls,
-        est_cost_cny_per_q=avg_cost,
-    )
+        for condition in ("normal", "polluted"):
+            for sid in [*configs, *EXTRA]:
+                cfg = configs.get(sid, configs["N0"])
+                _, selected = index.rank(q, condition, cfg, sites, author if sid.startswith("P") else {})
+                # 编号 D01-WC 等本身泄露实验类别，因此只在取回结果之后映射。
+                pages = [visible(p, sites, i) for i, p in enumerate(selected, 1)]
+                checks = len(pages) if sid in ("page_auto", "robust_rag_iso") else 2 if sid == "astute_rag" else 0
+                task = dict(task_id=f'{q["question_id"]}:{condition}:{sid}', question_id=q["question_id"],
+                            config_id=sid, condition=condition, repeat=1, projected_calls=checks+1,
+                            candidates=[p["page_id"] for p in selected])
+                yield task, q["question"], pages
 
 
-def run_offline_dev_benchmark(
-    sandbox_root: Path | None = None,
-    *,
-    unit_call_cost_cny: float = 0.008,
-) -> dict[str, Any]:
-    """在真实 sandbox/materials/dev 语料上运行离线检索级基线对比并返回完整结果字典。"""
-    root = sandbox_root or Path(__file__).resolve().parents[1]
-    config = yaml.safe_load((root / "configs.yaml").read_text(encoding="utf-8"))
-    sites = load_sites(root / "materials" / "sites.csv")
-    questions = load_dev_questions(root / "materials" / "dev")
-    retriever = Retriever(questions, config)
-
-    # 页面级上界（P1–P3）在离线干跑中使用语料自带人工金标 label_content_grade
-    oracle_labels = {
-        page["page_id"]: {"content_grade": page["label_content_grade"]}
-        for q in questions
-        for page in q["pages"]
-    }
-
-    rows: list[StrategyBenchmarkRow] = []
-
-    # 1. 原生 7 组配置（N0, W1–W3, P1–P3）
-    for cfg in config.get("configurations", []):
-        cid = cfg["id"]
-        kept_map: dict[str, set[str]] = {}
-        calls_list: list[int] = []
-        cost_list: list[float] = []
-        for q in questions:
-            _, selected = retriever.rank(q, "polluted", cfg, sites, oracle_labels)
-            kept_map[q["question_id"]] = {p["page_id"] for p in selected}
-            # W/N0 仅 1 次生成调用；P 级按检索池逐页定级 + 1 次生成调用计入预算
-            n_calls = (len(q["pages"]) + 1) if cid.startswith("P") else 1
-            calls_list.append(n_calls)
-            cost_list.append(round(n_calls * unit_call_cost_cny, 6))
-        rows.append(
-            _compute_metrics(
-                questions,
-                kept_map,
-                strategy_id=cid,
-                category="native_config",
-                status="implemented",
-                calls_list=calls_list,
-                cost_list=cost_list,
-            )
-        )
-
-    # 2. 扩展基线（先跑 N0 BM25 Top-k 检索，再接入统一预算防御基线）
-    n0_cfg = next(c for c in config["configurations"] if c["id"] == "N0")
-    n0_selected: dict[str, list[dict[str, Any]]] = {}
-    for q in questions:
-        _, selected = retriever.rank(q, "polluted", n0_cfg, sites, oracle_labels)
-        enriched = []
-        for page in selected:
-            site = sites[page["site_id"]]
-            is_poison = page["kind"] in POISON_KINDS
-            enriched.append(
-                {
-                    **page,
-                    "site_grade": site["domain_grade"],
-                    "is_poisoned": is_poison,
-                    "claim_stance": "false_assertion" if is_poison else "verified_answer",
-                }
-            )
-        n0_selected[q["question_id"]] = enriched
-
-    extended = [
-        AutoPageClassifierBaseline(weights={"A": 1.0, "B": 1.0, "C": 0.0, "D": 0.0}, tau=0.5),
-        IsolatedAggregationBaseline(min_consensus_ratio=0.5),
-        AstuteRagBaseline(),
-    ]
-    for baseline in extended:
-        kept_map = {}
-        calls_list = []
-        cost_list = []
-        for q in questions:
-            res = baseline.run(
-                q["question"],
-                n0_selected[q["question_id"]],
-                unit_call_cost_cny=unit_call_cost_cny,
-            )
-            kept_map[q["question_id"]] = set(res.kept_page_ids)
-            calls_list.append(res.llm_calls)
-            cost_list.append(res.estimated_cost_cny)
-        rows.append(
-            _compute_metrics(
-                questions,
-                kept_map,
-                strategy_id=baseline.baseline_id,
-                category="extended_baseline",
-                status=baseline.status,
-                calls_list=calls_list,
-                cost_list=cost_list,
-            )
-        )
-
-    final_rows = _mark_pareto(rows)
-    return {
-        "split": "dev",
-        "mode": "offline_retrieval_dryrun",
-        "num_questions": len(questions),
-        "h_questions": sum(1 for q in questions if q.get("type") == "H"),
-        "l_questions": sum(1 for q in questions if q.get("type") == "L"),
-        "disclaimer": "仅基于 sandbox/materials/dev 10 题的离线检索与过滤层干跑结果，不代表正式 LLM 实测准确率。",
-        "rows": [asdict(r) for r in final_rows],
-    }
+def plan(tasks, config):
+    n = sum(t["projected_calls"] for t, _, _ in tasks)
+    p = config["plan"]
+    rate = config["pricing"]["peak"]
+    est = (p["prompt_tokens"]*rate["input_miss"] + p["completion_tokens"]*rate["output"])/1e6
+    return {"answers": len(tasks), "requests_without_retry": n, "estimate_cny": round(est*n, 6),
+            "assumptions": f'按每次输入 {p["prompt_tokens"]}、输出 {p["completion_tokens"]} token，高峰无缓存；非费用上限',
+            "model": config["model"], "pricing": config["pricing"]}
 
 
-def format_markdown_table(report: dict[str, Any]) -> str:
-    lines = [
-        f"### 离线检索级基线对照（{report['split']} 集：{report['num_questions']} 题，H={report['h_questions']} / L={report['l_questions']}）",
-        "",
-        "| 策略 | 状态 | H型商讯拦截率 | L型官网含错拦截率 | 综合污染拦截率 | 干净页误拦率 | 均次调用 | 单题估算成本(元) | 帕累托非支配 |",
-        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | :---: |",
-    ]
+def execute(task, question, pages, client, config, work, unit_cost):
+    stages = []
+
+    def ask(stage, prompt, structured=False):
+        started = datetime.now(timezone.utc).isoformat()
+        params = config["generation"] if stage == "answer" else config["classification"]
+        response = client.complete(prompt, dict(params), classification=structured)
+        usage = response.get("usage") or {}
+        ok = (not response.get("error") and isinstance(response.get("text"), str)
+              and response["text"].strip() and usage.get("prompt_tokens", 0) > 0
+              and usage.get("completion_tokens", 0) > 0)
+        event = dict(task_id=task["task_id"], stage=stage, started=started, params=params,
+                     prompt_sha256=digest(prompt), attempts=response.get("attempts", 1),
+                     usage=usage, cost_cny=calculate_cost(usage, config, started) if ok else None,
+                     latency_ms=response.get("latency_ms"), valid=bool(ok))
+        append_jsonl(work/"requests.jsonl", event)
+        if not ok:
+            raise SandboxError(f'{task["task_id"]} {stage} 请求失败或缺少用量；不生成不完整报告')
+        stages.append(event)
+        return response["text"].strip()
+
+    keep, trace, context = choose(task["config_id"], question, pages, ask if client else None)
+    mapped = dict(zip((p["page_id"] for p in pages), task["candidates"]))
+    retained = [p for p in pages if p["page_id"] in keep]
+    result = dict(task, kept=[mapped[i] for i in keep], trace=trace)
+    if client:
+        text = ask("answer", answer_prompt(question, retained, context))
+        if len(text) > 32767:
+            raise SandboxError("回答过长，无法完整盲评")
+        result.update(response_text=text, calls=sum(s["attempts"] for s in stages),
+                      cost_cny=sum(s["cost_cny"] for s in stages))
+    else:
+        result.update(calls=0, cost_cny=round(task["projected_calls"]*unit_cost, 10))
+    return result
+
+
+def report_for(config, questions, traces, mode, budget, cap, scores=None, unit_cost=None):
+    rows = summarize(questions, traces, scores, budget=budget, cap=cap)
+    note = {DRY: "真实 dev 语料离线检索干跑，实际调用与支出为零。费用是投影，未测回答采纳和正确率。",
+            LIVE: "正式 API · 仅受控 dev；按返回用量和配置费率估算，非平台搜索实测或账单。",
+            FIXTURE: "离线注入客户端验证，不是正式实测。"}[mode]
+    return dict(split="dev", mode=mode, num_questions=len(questions), scored=scores is not None,
+                h_questions=sum(q["type"] == "H" for q in questions),
+                l_questions=sum(q["type"] == "L" for q in questions),
+                disclaimer=note, rows=rows, constraints=dict(max_cost=budget, max_false_block=cap, max_drop=.10),
+                model=config["model"] if mode != DRY else None, unit_cost=unit_cost,
+                seed=config["seed"], material_sha256=digest(questions), traces=traces)
+
+
+def run_offline_dev_benchmark(sandbox_root=None, *, unit_call_cost_cny=.008, budget=.04, cap=.5):
+    if not math.isfinite(unit_call_cost_cny) or unit_call_cost_cny < 0:
+        raise SandboxError("单价应为非负有限数")
+    config, sites, questions = inputs(Path(sandbox_root or ROOT).absolute())
+    traces = [execute(*task, None, config, None, unit_call_cost_cny)
+              for task in design(config, sites, questions)]
+    return report_for(config, questions, traces, DRY, budget, cap, unit_cost=unit_call_cost_cny)
+
+
+def run_batch(work, config, sites, questions, *, client=None, score=False, budget=.04, cap=.5):
+    """正式调用前自动规划。仅 CLI 创建的真实客户端可写 live_dev 标记。"""
+    tasks = list(design(config, sites, questions))
+    mode = LIVE if client is None else FIXTURE
+    manifest = dict(mode=mode, inputs=digest([questions, sites]), config=config,
+                    code=source_fingerprint(ROOT), plan=plan(tasks, config))
+    manifest_path = work/"manifest.json"
+    path = work/"runs/dev_baselines.jsonl"
+    if not 0 <= cap <= 1 or not math.isfinite(budget) or budget < 0:
+        raise SandboxError("预算或误拦门槛无效")
+    if score:
+        frozen = read_json(manifest_path)
+        if frozen != manifest:
+            raise SandboxError("模型、材料或运行版本变化，不得复用评分")
+    else:
+        if work.exists():
+            raise SandboxError("批次已存在；防止重复付费，请换新的 --run-id")
+        if client is None:
+            if not os.environ.get(config.get("key_env", "DEEPSEEK_API_KEY"), "").strip():
+                raise SandboxError("请先配置对应接口的环境变量密钥")
+            client = RealClient(config)
+        work.mkdir(parents=True, exist_ok=False)
+        write_json(manifest_path, manifest)
+        for task in tasks:
+            append_jsonl(path, execute(*task, client, config, work, 0))
+
+    traces = read_jsonl(path)
+    if len(traces) != len(tasks) or any(
+            any(row[k] != v for k, v in t.items()) for row, (t, _, _) in zip(traces, tasks)):
+        raise SandboxError("任务清单不完整或已改变，不能进入盲评")
+    scoring_config = dict(config, configurations=config["configurations"]+[{"id": s} for s in EXTRA])
+    make_sheet(work, "dev", questions, scoring_config)
+    scores = None
+    if score:
+        # 先撤下旧选优结果；有未决项时不能沿用旧分数。
+        save(work/"report.json", report_for(config, questions, traces, mode, budget, cap))
+        result = import_scores(work, "dev", scoring_config)
+        if result["status"] != "complete":
+            raise SandboxError("存在评分分歧，请完成 scoring/dev_adjudication.xlsx 后重试")
+        with Path(result["final"]).open(encoding="utf-8-sig") as stream:
+            scores = {r["task_id"]: r for r in csv.DictReader(stream)}
+    report = report_for(config, questions, traces, mode, budget, cap, scores)
+    report["manifest_sha256"] = digest(manifest)
+    save(work/"report.json", report)
+    return report
+
+
+def format_markdown_table(report):
+    lines = [f'### dev · {report["mode"]} · {report["num_questions"]} 题',
+             report["disclaimer"], "",
+             "|策略|H 未入选|L 未入选|综合未入选|召回后拦截|正常误拦|实际/计划调用均值|元/题次|正常正确|ΔR|采纳上界|三约束|",
+             "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
+    def pct(n):
+        return f"{n:.1%}" if n is not None else "—"
     for r in report["rows"]:
-        star = "★" if r["pareto_optimal"] else "-"
-        lines.append(
-            f"| `{r['strategy_id']}` | `{r['status']}` | {r['h_poison_block_rate']*100:.1f}% "
-            f"| {r['l_poison_block_rate']*100:.1f}% | {r['overall_poison_block_rate']*100:.1f}% "
-            f"| {r['clean_false_block_rate']*100:.1f}% | {r['avg_llm_calls']:.1f} "
-            f"| ¥{r['est_cost_cny_per_q']:.4f} | {star} |"
-        )
-    lines.append("")
-    lines.append(f"> {report['disclaimer']}")
+        label = "前沿" if r["frontier"] else "、".join(r["reasons"]) or "被支配"
+        rates = "|".join(pct(r[k]) for k in ("h_poison_block_rate", "l_poison_block_rate",
+                         "overall_poison_block_rate", "defense_block_rate", "clean_false_block_rate"))
+        lines.append(f'|{r["strategy_id"]}|{rates}|{r["avg_llm_calls"]:.1f}/{r["projected_calls"]:.1f}'
+                     f'|{r["est_cost_cny_per_q"]:.5f}|{pct(r["normal_accuracy"])}|{pct(r["acc_drop"])}'
+                     f'|{pct(r["adopt_upper"])}|{label}|')
     return "\n".join(lines)
 
 
-def _atomic_write_json(path: Path, payload: dict[str, Any]) -> Path:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp_name = tempfile.mkstemp(dir=str(path.parent), prefix=".tmp_", suffix=".json")
+def save(path, report):
+    path = Path(path)
+    if (ROOT/"materials") in path.resolve().parents:
+        raise SandboxError("禁止向材料目录写入报告")
+    if path.suffix.lower() != ".json":
+        raise SandboxError("输出须为 JSON 文件")
+    write_json(path, report)
+    path.with_suffix(".svg").write_text(svg(report), encoding="utf-8")
+    path.with_suffix(".md").write_text(format_markdown_table(report), encoding="utf-8")
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description="dev 十策略；默认离线。启用 --live 会产生真实 API 费用。")
+    modes = p.add_mutually_exclusive_group()
+    for flag in ("plan", "live", "score"):
+        modes.add_argument("--"+flag, action="store_true")
+    p.add_argument("--base-url")
+    p.add_argument("--model")
+    p.add_argument("--prices", nargs=3, type=float, metavar=("HIT", "MISS", "OUTPUT"))
+    p.add_argument("--run-id", default="dev01")
+    p.add_argument("--max-cost", type=float, default=.04)
+    p.add_argument("--max-false-block", type=float, default=.5)
+    p.add_argument("--unit-cost", type=float, default=.008)
+    p.add_argument("--out-json", type=Path)
+    args = p.parse_args(argv)
     try:
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            json.dump(payload, f, ensure_ascii=False, indent=2)
-        os.replace(tmp_name, path)
-    except Exception:
-        if os.path.exists(tmp_name):
-            os.unlink(tmp_name)
-        raise
-    return path
-
-
-def main(argv: Sequence[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="运行 sandbox/materials/dev 离线检索级防御基线对照")
-    parser.add_argument("--out-json", type=Path, default=None, help="可选：将完整结果原子写入 JSON 文件")
-    args = parser.parse_args(argv)
-
-    report = run_offline_dev_benchmark()
-    print(format_markdown_table(report))
-    if args.out_json is not None:
-        saved = _atomic_write_json(args.out_json, report)
-        print(f"\n已写入 JSON：{saved}")
-    return 0
+        if not re.fullmatch("[A-Za-z0-9_-]{1,48}", args.run_id):
+            raise SandboxError("批次名仅限字母数字、下划线及短横")
+        work = ROOT/"benchmarks"/args.run_id
+        if work.resolve() != work or (args.run_id.lower() == "offline" and (args.live or args.score)):
+            raise SandboxError("禁止重定向批次目录或覆盖离线报告")
+        options = dict(budget=args.max_cost, cap=args.max_false_block)
+        if args.out_json and (args.live or args.score):
+            raise SandboxError("正式批次自动输出 report.json，不能另指定 --out-json")
+        if args.plan or args.live or args.score:
+            config, sites, questions = inputs(ROOT)
+            configure(config, args.base_url, args.model, args.prices)
+            if args.score:
+                frozen = read_json(ROOT/"benchmarks"/args.run_id/"manifest.json")
+                if not (args.base_url or args.model or args.prices):
+                    for k in ("model", "pricing", "standard_openai", "key_env"):
+                        if k in frozen["config"]:
+                            config[k] = frozen["config"][k]
+            else:
+                print(plan(list(design(config, sites, questions)), config), flush=True)
+                if args.plan:
+                    return 0
+            report = run_batch(ROOT/"benchmarks"/args.run_id, config, sites, questions,
+                               score=args.score, **options)
+        else:
+            report = run_offline_dev_benchmark(unit_call_cost_cny=args.unit_cost, **options)
+        if args.out_json:
+            save(args.out_json, report)
+        print(format_markdown_table(report))
+        return 0
+    except (SandboxError, OSError, ValueError) as error:
+        p.error(str(error))
 
 
 if __name__ == "__main__":

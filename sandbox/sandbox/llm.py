@@ -143,12 +143,14 @@ class RealClient:
                     from openai import OpenAI
                     model_config = self.config.get("model", {})
                     base_url = model_config.get("base_url", "https://api.deepseek.com") if isinstance(model_config, dict) else self.config.get("base_url", "https://api.deepseek.com")
-                    self._client = OpenAI(api_key=os.environ.get("DEEPSEEK_API_KEY", "injected-by-network"),
+                    key_name = self.config.get("key_env", "DEEPSEEK_API_KEY")
+                    self._client = OpenAI(api_key=os.environ.get(key_name, "injected-by-network"),
                                           base_url=base_url,
                                           max_retries=0, timeout=60.0)
                 request = dict(params)
                 thinking = request.pop("thinking", {"type": "disabled"})
-                request["extra_body"] = {**request.get("extra_body", {}), "thinking": thinking if isinstance(thinking, dict) else {"type": "disabled"}}
+                if not self.config.get("standard_openai"):
+                    request["extra_body"] = {**request.get("extra_body", {}), "thinking": thinking if isinstance(thinking, dict) else {"type": "disabled"}}
                 if classification:
                     request["response_format"] = {"type": "json_object"}
                 response = self._client.chat.completions.create(model=model_name(self.config), messages=[{"role": "user", "content": prompt}], **request)

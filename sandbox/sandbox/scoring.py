@@ -63,6 +63,8 @@ def _workbook(path, headers, rows, scoring_start=None):
         cell.font = Font(bold=True)
     for row in ws.iter_rows(min_row=2):
         for cell in row:
+            if isinstance(cell.value, str):
+                cell.data_type = "s"  # 模型输出或人工备注不能以表格公式执行
             cell.alignment = Alignment(vertical="top", wrap_text=True)
     path.parent.mkdir(parents=True, exist_ok=True)
     wb.save(path)

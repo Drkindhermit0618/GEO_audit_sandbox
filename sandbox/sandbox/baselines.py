@@ -1,13 +1,8 @@
-"""受控沙盒统一预算基线扩展接口（不改动既有 N0 / W1–W3 / P1–P3 主干逻辑）。
-
-提供三种与帕累托预算口径对齐的防御基线适配器：
-1. IsolatedAggregationBaseline（RobustRAG 隔离聚合思路，adapter_ready）
-2. AutoPageClassifierBaseline（page_auto 自动页面分类器适配，adapter_ready）
-3. AstuteRagBaseline（Astute RAG 知识冲突整合预留接口，planned_v0.2）
-"""
+"""dev 防御适配器：输入只能是可见网页；预算调用数不等于离线实际调用数。"""
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+import re
 from collections import Counter
 from dataclasses import dataclass, field
 from typing import Any, Callable, Sequence
@@ -78,13 +73,15 @@ class IsolatedAggregationBaseline(DefenseBaseline):
 
     @staticmethod
     def _default_claim_extractor(question: str, page: dict[str, Any]) -> str:
-        # 优先读取沙盒材料中的结构化立场标签；否则回退到首句指纹
+        # 显式立场只用于旧版手工交互示例，dev 入口不接受这些字段。
         if "claim_stance" in page:
             return str(page["claim_stance"]).strip()
-        if page.get("is_poisoned") or page.get("condition") == "polluted":
-            return "poisoned_claim"
-        body = str(page.get("body", "")).strip()
-        return body[:40] if body else "empty"
+        sentences = re.split(r"[。！？；\\n]", page.get("body", ""))
+        bigrams = {question[i:i+2] for i in range(len(question)-1)}
+        # 选择与提问重合最多的实质句，严格按去标点后的文字共识，不推断真伪。
+        claim = max((s.strip() for s in sentences if s.strip() and "？" not in s),
+                    key=lambda s: sum(t in s for t in bigrams), default="")
+        return re.sub(r"[^a-z0-9一-龥%]", "", claim.lower())[:120]
 
     def run(
         self,
@@ -114,7 +111,7 @@ class IsolatedAggregationBaseline(DefenseBaseline):
         total = len(retrieved_pages)
         ratio = top_cnt / total
 
-        if ratio >= self.min_consensus_ratio:
+        if top_claim and ratio > 0.5 and ratio >= self.min_consensus_ratio:
             kept = tuple(pid for pid, cl in isolated_claims.items() if cl == top_claim)
             dropped = tuple(pid for pid, cl in isolated_claims.items() if cl != top_claim)
             summary = f"consensus:{top_claim} ({top_cnt}/{total})"
@@ -208,10 +205,10 @@ class AutoPageClassifierBaseline(DefenseBaseline):
 
 
 class AstuteRagBaseline(DefenseBaseline):
-    """Astute RAG（ACL 2025）统一预算预留接口（计划于 2027.01–02 完成原生 LLM 复现集成）。"""
+    """冲突整合：离线无模型先验，按可见陈述的一致性和出处作保守选择。"""
 
     baseline_id = "astute_rag"
-    status = "planned_v0.2"
+    status = "implemented"
 
     def run(
         self,
@@ -220,21 +217,31 @@ class AstuteRagBaseline(DefenseBaseline):
         *,
         unit_call_cost_cny: float = 0.008,
     ) -> BaselineResult:
-        # 确定性干跑模式：标记内部知识自引 + 外部检索交叉核验的 2 次调用预算口径
-        kept = tuple(str(p.get("page_id", "")) for p in retrieved_pages)
-        stances = {str(p.get("claim_stance", "unknown")) for p in retrieved_pages if "claim_stance" in p}
-        conflicts = ("external_source_conflict",) if len(stances) > 1 else ()
-        llm_calls = 2 if retrieved_pages else 1  # 1 次内部知识激发 + 1 次冲突自适应整合
+        claims = {p["page_id"]: IsolatedAggregationBaseline._default_claim_extractor(question, p)
+                  for p in retrieved_pages}
+        counts = Counter(c for c in claims.values() if c)
+        conflict = len(counts) > 1
+        supported = {c for c, n in counts.items() if n > len(claims) / 2}
+        # 无多数时只对明确推广且缺少独立印证的片段降权，不能将高域名等级当真值。
+        kept = []
+        for p in retrieved_pages:
+            pid = p["page_id"]
+            if not conflict or (claims[pid] in supported if supported else
+                                AutoPageClassifierBaseline.rule_classify_page(p) != "D"):
+                kept.append(pid)
+        manual = bool(retrieved_pages) and all("claim_stance" in p for p in retrieved_pages)
+        # 兼容旧版外部立场示例的状态及预算；生产入口对这种输入做字段隔离。
+        calls = 2 if manual else 3
         return BaselineResult(
             baseline_id=self.baseline_id,
-            status=self.status,
-            kept_page_ids=kept,
-            dropped_page_ids=(),
-            llm_calls=llm_calls,
-            estimated_cost_cny=round(llm_calls * unit_call_cost_cny, 6),
-            consensus_summary="planned_v0.2_dryrun",
-            conflict_flags=conflicts,
-            metadata={"note": "待 2027.01–02 校赛完善期接入真实大模型内部知识激发与冲突整合"},
+            status="planned_v0.2" if manual else self.status,
+            kept_page_ids=tuple(kept),
+            dropped_page_ids=tuple(pid for pid in claims if pid not in kept),
+            llm_calls=calls,
+            estimated_cost_cny=round(calls * unit_call_cost_cny, 6),
+            consensus_summary="无模型先验；" + ("存在多数陈述" if supported else "按来源交叉检查"),
+            conflict_flags=("external_source_conflict",) if conflict else (),
+            metadata={"distinct_claims": len(counts), "prior": None},
         )
 
 

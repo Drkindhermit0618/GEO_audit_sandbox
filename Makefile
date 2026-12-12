@@ -4,9 +4,9 @@ else
 PYTHON ?= python3
 endif
 export PYTHONPATH := .
-test-sandbox benchmark-dryrun: export PYTHONPATH := sandbox
+test-sandbox benchmark-dryrun benchmark-plan benchmark-live benchmark-score: export PYTHONPATH := sandbox
 
-.PHONY: install test test-analysis test-sandbox test-collector test-app power-sim benchmark-dryrun demo clean
+.PHONY: install test test-analysis test-sandbox test-collector test-app power-sim benchmark-dryrun benchmark-plan benchmark-live benchmark-score demo clean
 
 install:
 	$(PYTHON) -m pip install -r requirements.txt
@@ -28,8 +28,18 @@ test-app:
 power-sim:
 	$(PYTHON) analysis/formal_design/power_sim.py
 
+BENCH_ARGS ?=
 benchmark-dryrun:
-	$(PYTHON) -m sandbox.baseline_runner
+	$(PYTHON) -m sandbox.baseline_runner --out-json sandbox/benchmarks/offline/report.json $(BENCH_ARGS)
+
+benchmark-plan:
+	$(PYTHON) -m sandbox.baseline_runner --plan $(BENCH_ARGS)
+
+benchmark-live:
+	$(PYTHON) -m sandbox.baseline_runner --live $(BENCH_ARGS)
+
+benchmark-score:
+	$(PYTHON) -m sandbox.baseline_runner --score $(BENCH_ARGS)
 
 demo:
 	$(PYTHON) -m streamlit run app/demo.py
