@@ -1,11 +1,10 @@
 # AI搜索信源分级错配审计与受控防御评测系统（GEO-Audit & Defense Sandbox）
 
-[![CI](https://github.com/HelloHermit/GEO_bowen/actions/workflows/ci.yml/badge.svg)](https://github.com/HelloHermit/GEO_bowen/actions/workflows/ci.yml)
+[![CI](https://github.com/Drkindhermit0618/GEO_audit_sandbox/actions/workflows/ci.yml/badge.svg)](https://github.com/Drkindhermit0618/GEO_audit_sandbox/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
-![Tests](https://img.shields.io/badge/pytest-203%20passed-brightgreen)
 ![Snapshot](https://img.shields.io/badge/submission%20tag-v0.1--minglibei--submission-informational)
 
-> **项目说明**：本仓库为中南财经政法大学本科生科研与竞赛工程仓库，对应 **第十三届“明理杯”大学生创新创业竞赛（创新类 · H 信息技术 · 科技发明制作）** 与 **2027 年大学生创新创业训练计划预立项项目**（《AI搜索信源分级的适用边界——四平台引用评级错配测量与受控防御比较》）。为保持申报材料、说明书与历史引用链接稳定，仓库沿用早期名称 `GEO_bowen`。
+> **项目说明**：本仓库为中南财经政法大学本科生科研与竞赛工程仓库，对应 **第十三届“明理杯”大学生创新创业竞赛（创新类 · H 信息技术 · 科技发明制作）** 与 **2027 年大学生创新创业训练计划预立项项目**（《AI搜索信源分级的适用边界——四平台引用评级错配测量与受控防御比较》）。本仓库为独立公开的开发副本；保留原始提交和附注标签，不向原仓库回写。
 
 ---
 
@@ -30,64 +29,44 @@
 
 ---
 
-## 二、当前实现状态（三层透明口径）
+## 二、先看什么
 
-本仓库严格区分主干已实现、离线待合入与后续规划三层进度，与竞赛说明书及申报材料保持完全一致：
-
-| 阶段层级 | 模块与产出 | 验证状态 |
+| 模块 | 可复现的内容 | 还需要什么 |
 | --- | --- | --- |
-| **1. `main` 主干已实现** | L1 六步幂等审计流水线（`analysis/pilot/`，81 项单测）+ 218 条网站代理评级对照表（`pilot/domain_map.csv`）+ L2 纯本地受控金融沙盒（`sandbox/`，108 项单测，已实现 `N0` / `W` / `P_human` 干预）+ 集群 DEFF 样本量与功效模拟（`analysis/formal_design/power_sim.py`） | 全仓 **189 项自动化单元测试全部通过**（`0 failed / 0 skipped`）；CN-GEO Citation Dataset v2.0.0（191,989 条离线探索）自动匹配直接定级覆盖率由 **37.1%** 提升至 **68.4%**（+31.3 pp，排除账号类引用，仅衡量覆盖率） |
-| **2. 离线已适配验证、待合入主干** | 隔离聚合防御补丁（RobustRAG 思路）、自动页面分类器（`page_auto`）、10 题 40 页开发集草稿 | 已完成离线单元测试，待核对定稿后通过 PR 合入 `main` |
-| **3. 校赛完善与大创实测规划（2027.01–02）** | 四平台真实预实验采样采集脚手架、Astute RAG 原生基线复现集成、轻量级交互式演示前端 | 计划于寒假完善窗口推进并随主干开源发布（独立测试集封存除外） |
+| [四平台采集](collector/README.md) | Excel / JSONL 预检、公开页摘要与 SHA-256、断点、重试、去重、218 条域控规则、收件与合并 | 豆包、DeepSeek、腾讯元宝、千问，计划每平台 240 题 × 2 轮；不自动操作商业搜索平台，未发布实采结果 |
+| [受控 dev 对照](sandbox/DEV_BENCHMARK.md) | 10 题 / 40 页，H 与 L 各 5 题，正常与污染配对，七组原生策略 + page_auto、RobustRAG 隔离聚合、Astute RAG 冲突整合 | API 入口与双人盲评流程已接通；真实模型、价格、预算和材料须在正式运行前确认 |
+| [答辩演示](app/README.md) | 本地实时查级、逐题追踪、成本图和三约束选优 | 没有正式评分则没有正式前沿。交互模拟单独标示，不代表平台实测 |
 
----
+页面商业性、事实错误与恶意意图分开处理。代理评级 A/B 且页面等级更低才是本研究的向下错配；U 类待定不能当一致。引用或上下文入选不等于采纳，L 型可能需要超越域名或页面评级的冲突核查。
 
 ## 三、快速复现
 
-### 1. 环境安装与运行全仓测试
+推荐 Python 3.11 / 3.12，在干净的虚拟环境中运行：
 
-```bash
-git clone https://github.com/HelloHermit/GEO_bowen.git
-cd GEO_bowen
-python3 -m pip install -r requirements.txt
-
-# 方式 A：使用 Makefile 一键运行
+```sh
+git clone https://github.com/Drkindhermit0618/GEO_audit_sandbox.git
+cd GEO_audit_sandbox
+python -m pip install -r requirements.txt
 make test
-
-# 方式 B：直接运行 pytest
-pytest analysis/tests -q
-PYTHONPATH=sandbox pytest sandbox/tests -q
+make benchmark-dryrun
+make demo
 ```
 
-### 2. 复现明理杯 / 大创申报提交快照（`d21bf4b`）
+没有 make 时，依次运行 `python -m pytest analysis/tests sandbox/tests collector/tests app/tests -q`、进入 sandbox/ 运行 `python -m sandbox.baseline_runner --out-json benchmarks/offline/report.json`，返回根目录用 `python -m streamlit run app/demo.py`。演示默认 [仅本机](http://127.0.0.1:8501)。离线命令不需要密钥。
 
-```bash
-git checkout v0.1-minglibei-submission
-pytest analysis/tests -q
-PYTHONPATH=sandbox pytest sandbox/tests -q
-```
+- Windows 采集：安装依赖后双击 `collector/collect.cmd`，第一次生成空表，再次执行导出。只交回改好唯一名称的记录表，不要把原始数据推送到 Git。
+- 正式 dev：先 `make benchmark-plan`，经负责人确认后再按[实验卡](sandbox/DEV_BENCHMARK.md)执行 **会产生 API 费用** 的 live 命令。输出目录 `sandbox/benchmarks/` 默认不入库。
+- 规则与复核：[v0.4 问题表](docs/review-v04.md) · [历史审查任务书](docs/codex-review-pack.md) · [协作约定](AGENTS.md)。CI 徽章指向本仓库，不以静态数字替代测试结果。
+- 历史复现：另克隆 `git clone -b v0.1-minglibei-submission https://github.com/Drkindhermit0618/GEO_audit_sandbox.git submission`。该标签指向 `d21bf4b`，当时尚无根目录 Makefile，请在提交快照内按当时说明运行。
 
-### 3. 运行正式阶段统计功效模拟
+## 四、指标与目录
 
-```bash
-python3 analysis/formal_design/power_sim.py
-```
+检索报告分列 H 商讯、L 高权含错、综合未入选率与 N0 召回后拦截。正常误拦只用正常条件两页。完成盲评后，先按误拦上限、正常题正确率相对 N0 下降 ≤ 0.10、元/题次预算过滤，再同时最小化错误采纳上界与费用。dev 只作开发对照，不推断四平台内部算法。
 
----
-
-## 四、仓库目录结构
-
-| 目录 / 文件 | 用途说明 |
-| --- | --- |
-| `analysis/pilot/` | L1 六步幂等审计流水线（`inbox` → `merge` → `supplement` → `prepare` → `kappa` → `finalize` → `report`），含双口径错配与 U 类上下界计算 |
-| `analysis/formal_design/` | 正式阶段统计设计与集群 DEFF 功效模拟脚本（`power_sim.py`）及输出基线 |
-| `analysis/tests/` | L1/L3 审计与指标单元测试（81 项） |
-| `pilot/` | 预实验 Excel 记录模板、任务包与排班生成脚本、218 条域控表（`domain_map.csv`） |
-| `sandbox/` | L2 纯本地受控金融沙盒（`sandbox/sandbox/`）、Prompt 模板、开发集示例、验收报告（`ACCEPTANCE.md`）与 108 项单元测试（`sandbox/tests/`） |
-| `docs/` | 活跃技术规范（`sandbox-spec.md`、`formal-stats-memo.md`、`decisions.md`、`annotation-scope.md`）、架构图资源（`docs/assets/`）与历史申报归档（`docs/archive/`） |
-| `collector/` | 合规采集与公开引用页只读抓取脚手架（SSRF 防护、礼貌限速、SHA-256 快照留痕，5 项单测） |
-| `app/` | 明理杯校赛交互式演示前端（Streamlit，`app/logic.py` 4 项单测） |
-| `.github/workflows/ci.yml` | GitHub Actions 持续集成工作流，自动运行全仓 4 套 `pytest`（203 项） |
+- `analysis/pilot/`：收件、合并、补定、盲标、κ 与报告。`pilot/`：模板、排班和网站评级表。
+- `analysis/formal_design/`：集群设计与功效模拟（`make power-sim`）。
+- `sandbox/`：冻结核心与 [dev 扩展](sandbox/DEV_BENCHMARK.md)；`collector/` 和 `app/` 为采集和演示入口。
+- [文档索引](docs/README.md) 区分现行操作、历史验收及申报档案。历史快照中的团队与项目名称不替代现行口径。
 
 ---
 

@@ -30,7 +30,7 @@ power-sim:
 
 BENCH_ARGS ?=
 benchmark-dryrun:
-	$(PYTHON) -m sandbox.baseline_runner --out-json sandbox/benchmarks/offline/report.json $(BENCH_ARGS)
+	$(PYTHON) -m sandbox.baseline_runner --dry-run --out-json sandbox/benchmarks/offline/report.json $(BENCH_ARGS)
 
 benchmark-plan:
 	$(PYTHON) -m sandbox.baseline_runner --plan $(BENCH_ARGS)

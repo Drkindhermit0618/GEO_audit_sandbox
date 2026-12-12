@@ -4,7 +4,7 @@
 - **第十三届“明理杯”大学生创新创业竞赛**（创新类 · H 信息技术 · 科技发明制作 · 集体作品）：《AI搜索信源分级错配审计与受控防御评测系统（GEO-Audit & Defense Sandbox）》
 - **2027 年大学生创新创业训练计划预立项**：《AI搜索信源分级的适用边界——四平台引用评级错配测量与受控防御比较》
 
-> 注：为保持申报书、说明书及引用链接稳定，仓库沿用早期名称 `GEO_bowen`；申报提交基线已由附注标签 `v0.1-minglibei-submission`（提交 `d21bf4b`）锁定。
+> 注：当前开发仓库为 `Drkindhermit0618/GEO_audit_sandbox`，由完整历史包恢复，原仓库保持不动；申报提交基线已由附注标签 `v0.1-minglibei-submission`（提交 `d21bf4b`）锁定。
 
 ## 一、核心研究问题与不可混用概念
 
@@ -25,8 +25,8 @@
 | `analysis/pilot/` | L1 六步幂等审计流水线（`inbox`→`merge`→`supplement`→`prepare`→`kappa`→`finalize`→`report`） |
 | `analysis/formal_design/` | 正式阶段统计设计与集群 DEFF 功效模拟（`power_sim.py`） |
 | `pilot/` | 预实验 Excel 模板、任务包/排班脚本与 218 条网站代理评级对照表（`domain_map.csv`） |
-| `collector/` | 合规采集与公开引用页只读抓取脚手架（SSRF 校验、礼貌限速、SHA-256 快照留痕、对接 `analysis/pilot/`） |
-| `sandbox/` | L2 纯本地受控金融沙盒（`sandbox/sandbox/`）、统一基线扩展接口（`baselines.py`）、验收记录与 108+ 单元测试 |
+| `collector/` | 四平台 Excel / JSONL 采集、断点与收件箱桥接（SSRF 校验、礼貌限速、SHA-256 快照留痕、对接 `analysis/pilot/`） |
+| `sandbox/` | L2 纯本地受控金融沙盒（`sandbox/sandbox/`）、离线与付费 dev 对照（见 `sandbox/DEV_BENCHMARK.md`）、验收记录与 108+ 单元测试 |
 | `app/` | 明理杯校赛答辩交互式演示前端（Streamlit，直连 `domain_map.csv` 与本地沙盒引擎） |
 | `docs/` | 活跃技术规范（`sandbox-spec.md`、`formal-stats-memo.md`、`decisions.md`）、架构图（`assets/`）、历史归档（`archive/`）与 Codex 审查任务书（`codex-review-pack.md`） |
 | `.github/workflows/ci.yml` | GitHub Actions 持续集成，自动运行全仓 `pytest` |
@@ -47,11 +47,11 @@
 
 1. **禁止对抗商业平台**：严禁对豆包、DeepSeek、腾讯元宝、千问等商业 AI 搜索平台执行任何投毒、对抗注入或绕过鉴权的自动化爬取；公开引用页抓取仅限 `collector/` 只读 `GET`（遵循礼貌限速与非内网校验，仅保留快照哈希与文本摘要）。
 2. **独立测试集严格隔离**：`sandbox/materials/test/` 及运行锁文件已列入 `.gitignore`，严禁提交进仓库；写代码、调提示词与审查会话均不得读取正式测试集内容，仅通过 `test_manifest.json` 校验哈希。
-3. **密钥与随机种子**：代码严禁硬编码 API Key（统一通过环境变量 `DEEPSEEK_API_KEY` 读取）；所有随机过程须显式固定种子。
+3. **密钥与随机种子**：代码严禁硬编码 API Key（默认接口使用 `DEEPSEEK_API_KEY`；显式切换兼容接口单独使用 `OPENAI_API_KEY`，均只从环境读取）；所有随机过程须显式固定种子。
 4. **基线不可破坏**：任何重构或新增模块须保证既有 189 项测试（`analysis/tests` 81 项 + `sandbox/tests` 108 项）持续全绿，新增模块须配套独立离线单元测试。
 
-## 五、当前阶段里程碑（2026.12–2027.02）
+## 五、当前进度与后续验收
 
-- **2026.12**：完成明理杯院赛提交与仓库工程化改造（P0 门面 + P1 CI/规范 + `collector/` + 基线接口 + `app/` 原型 + Codex 审查）。
-- **2027.01**：寒假推进四平台小规模预实验采样、两阶段盲标与仲裁前 $\kappa$ 核验；将离线验证过的 RobustRAG 与 `page_auto` 正式合入 `main`。
-- **2027.02**：完成 Astute RAG 原生基线接入、帕累托选优结果回填及明理杯校赛交互演示打磨。
+- **2026.12**：工程副本已经接入四平台采集与合并、十策略 dev 离线及 API 入口、三约束展示。原始审查问题与修复记录见 [v0.4 复核](docs/review-v04.md)。同一会话完成的实现与自测不能代替独立审查。
+- **2027.01–02 计划**：4 人核定题单、材料与价格，推进四平台采集、双人盲评、仲裁前 κ 与正式 dev 选参。原始回答、截图、台账和实验密钥不得公开。独立测试集仍封存，正式实验与校赛结论须由负责人确认。
+- **持续验证**：按模块运行 `make test`，离线对照用 `make benchmark-dryrun`；通过后再小步提交，只推送到新仓库。未经授权不得发动产生费用的模型调用。

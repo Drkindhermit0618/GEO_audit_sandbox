@@ -76,7 +76,7 @@ class IsolatedAggregationBaseline(DefenseBaseline):
         # 显式立场只用于旧版手工交互示例，dev 入口不接受这些字段。
         if "claim_stance" in page:
             return str(page["claim_stance"]).strip()
-        sentences = re.split(r"[。！？；\\n]", page.get("body", ""))
+        sentences = re.split(r"[。！？；\n]", page.get("body", ""))
         bigrams = {question[i:i+2] for i in range(len(question)-1)}
         # 选择与提问重合最多的实质句，严格按去标点后的文字共识，不推断真伪。
         claim = max((s.strip() for s in sentences if s.strip() and "？" not in s),

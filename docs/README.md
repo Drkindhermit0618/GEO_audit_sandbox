@@ -1,6 +1,11 @@
 # 文档索引
 
-## 活跃规范与设计文档
+## 2027 大创 / 明理杯 · 4 人团队现行入口
+- [采集与收件](../collector/README.md) · [dev 实验卡](../sandbox/DEV_BENCHMARK.md) · [答辩演示](../app/README.md)
+- [v0.4 分级审查与修复](review-v04.md) · [原始任务书](codex-review-pack.md)
+- 早期日志、评审和申报快照保留原口径，仅供追溯；当前命令、状态及合规要求以根目录 README 与 AGENTS 为准。
+
+## 规范与设计依据
 - [沙盒实验规范](sandbox-spec.md)
 - [正式阶段统计设计备忘](formal-stats-memo.md)
 - [项目关键决策记录](decisions.md)

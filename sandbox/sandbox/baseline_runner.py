@@ -217,7 +217,7 @@ def save(path, report):
 def main(argv=None):
     p = argparse.ArgumentParser(description="dev 十策略；默认离线。启用 --live 会产生真实 API 费用。")
     modes = p.add_mutually_exclusive_group()
-    for flag in ("plan", "live", "score"):
+    for flag in ("dry-run", "plan", "live", "score"):
         modes.add_argument("--"+flag, action="store_true")
     p.add_argument("--base-url")
     p.add_argument("--model")
@@ -235,6 +235,8 @@ def main(argv=None):
         if work.resolve() != work or (args.run_id.lower() == "offline" and (args.live or args.score)):
             raise SandboxError("禁止重定向批次目录或覆盖离线报告")
         options = dict(budget=args.max_cost, cap=args.max_false_block)
+        if args.dry_run and (args.model or args.base_url or args.prices):
+            raise SandboxError("离线模式不接受供应商参数")
         if args.out_json and (args.live or args.score):
             raise SandboxError("正式批次自动输出 report.json，不能另指定 --out-json")
         if args.plan or args.live or args.score:

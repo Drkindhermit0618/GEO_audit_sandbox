@@ -8,7 +8,7 @@
 
 | 命令 | 内容 |
 |---|---|
-| `make benchmark-dryrun` | 零请求，写出 `sandbox/benchmarks/offline/report.json`、SVG、Markdown |
+| `make benchmark-dryrun` | 显式 --dry-run 与 --live 互斥，零请求，写出 `sandbox/benchmarks/offline/report.json`、SVG、Markdown |
 | `make benchmark-plan` | 只估算 10 × 2 条件 × 10 策略，共 200 份回答；不含重试预计 340 次请求。令牌与配置价格是假设，开跑前复核。 |
 | `make benchmark-live BENCH_ARGS="--run-id winter01"` | **产生费用**。自动打印计划，按 configs.yaml 的接口与 DEEPSEEK_API_KEY 生成回答与主副盲评表；不覆盖既有批次。 |
 | `make benchmark-score BENCH_ARGS="--run-id winter01 --max-false-block 0.5 --max-cost 0.04"` | 不调用 API。复核回答、配置和代码版本，导入双人评分；若有分歧，完成裁决表再执行一次。 |

@@ -1,3 +1,5 @@
+> 这是 v0.4 历史任务书。实际发现、位置与修复见 [复核记录](review-v04.md)。当前 API 及演示验收分别见 [实验卡](../sandbox/DEV_BENCHMARK.md) 和 [面板说明](../app/README.md)。
+
 # Codex 独立代码与设计审查任务书（仓库工程化改造 v0.4）
 
 > **用途**：本文件供项目负责人直接交由 **Codex** 执行独立审查（Review）。所有改造均基于提交基线 `v0.1-minglibei-submission`（`d21bf4b`）向上叠加，**未改动**既有 `analysis/pilot/`、`sandbox/sandbox/experiment.py`、`sandbox/configs.yaml`、`sandbox/materials/*` 及任何独立测试集文件。

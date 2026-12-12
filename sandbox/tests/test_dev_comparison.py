@@ -119,3 +119,10 @@ def test_bad_astute_page_and_invalid_grade_fail_closed():
     with pytest.raises(SandboxError):
         choose("page_auto", "?", [dict.fromkeys(
             ("site_name", "site_kind", "body", "title", "byline", "channel", "page_id"), "x")], ask)
+
+
+def test_explicit_dry_run_cannot_start_paid_batch(monkeypatch):
+    monkeypatch.setattr(runner, "RealClient", lambda _: pytest.fail("must not construct client"))
+    with pytest.raises(SystemExit) as error:
+        runner.main(["--dry-run", "--live"])
+    assert error.value.code == 2
