@@ -1,16 +1,18 @@
 [project]
 name = "geo-audit-defense-sandbox"
-version = "0.1.0"
+version = "0.5.0"
 description = "AI搜索信源分级错配审计与受控防御评测系统（GEO-Audit & Defense Sandbox）"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "pandas>=2.0",
+    "pandas>=2.2.3,<3",
     "numpy>=1.24",
     "openpyxl>=3.1",
     "tldextract>=5.1",
     "openai>=2.0",
     "jieba>=0.42.1",
+    "setuptools>=70,<81",
+    "streamlit>=1.45,<2",
     "rank_bm25>=0.2.2",
     "PyYAML>=6.0",
 ]
@@ -22,7 +24,7 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
-addopts = "-q"
+pythonpath = [".", "sandbox"]
 filterwarnings = [
     "ignore::UserWarning:jieba._compat",
 ]

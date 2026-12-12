@@ -12,3 +12,12 @@ sandbox/dryrun/
 # 最终批次的锁：换了容器的旧锁要人工处理，不能随仓库带过去
 sandbox/runs/*.lock
 sandbox/runs/*.guard
+
+# 本地采集、回答、评分和 API 账本不得进入公开仓库
+data/pilot/**
+!data/pilot/inbox/
+!data/pilot/inbox/README.md
+collector/local/
+sandbox/benchmarks/
+.env.*
+*.sqlite3*

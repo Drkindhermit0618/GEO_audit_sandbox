@@ -25,16 +25,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run L1/L3 analysis tests
-        run: pytest analysis/tests -q
-
-      - name: Run L2 sandbox tests (core + baselines)
-        env:
-          PYTHONPATH: sandbox
-        run: pytest sandbox/tests -q
-
-      - name: Run collector tests
-        run: pytest collector/tests -q
-
-      - name: Run demo app logic tests
-        run: pytest app/tests -q
+      - name: Offline regression suite
+        run: make test
+      - name: Verify deterministic dev benchmark
+        run: make benchmark-dryrun
