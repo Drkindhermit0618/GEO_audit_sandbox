@@ -16,7 +16,9 @@ from sandbox.baselines import COMMERCIAL_MARKERS
 
 ASSETS = Path(__file__).with_name("web")
 FILES = {"/": ("index.html", "text/html"), "/layout.css": ("layout.css", "text/css"),
-         "/studio.js": ("studio.js", "text/javascript")}
+         "/studio.js": ("studio.js", "text/javascript"),
+         "/defense.css": ("defense.css", "text/css"),
+         "/defense.js": ("defense.js", "text/javascript")}
 READER = PublicPageFetcher(timeout_sec=8)
 READ_LOCK = threading.Lock()
 
@@ -48,7 +50,7 @@ def evidence(report, scope="all"):
     rows = []
     for row in report["rows"]:
         sid = row["strategy_id"]
-        blocked, errors, costs = [], [], []
+        blocked, incoming, errors, costs = [], [], [], []
         for q in sample:
             qid = q["id"]
             pool = traces[f"{qid}:polluted:N0"]["kept"]
@@ -61,7 +63,12 @@ def evidence(report, scope="all"):
                     errors.append({"id": pid, "out": pid not in normal["kept"]})
                 elif pid in pool:
                     blocked.append({"id": pid, "out": pid not in polluted["kept"]})
-        rows.append(dict(id=sid, blocked=blocked, errors=errors, cost=sum(costs)/len(costs)))
+                elif pid in polluted["kept"]:
+                    # A change of ranking/pool can introduce a different wrong page.
+                    # Do not put it in the denominator of the original block rate.
+                    incoming.append(pid)
+        rows.append(dict(id=sid, blocked=blocked, incoming=incoming, errors=errors,
+                         cost=sum(costs)/len(costs)))
     return rows
 
 

@@ -6,7 +6,9 @@
   <title>策略对照 · 信源审计</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/layout.css">
+  <link rel="stylesheet" href="/defense.css">
   <script defer src="/studio.js"></script>
+  <script defer src="/defense.js"></script>
 </head>
 <body>
 <header class="top">
@@ -23,7 +25,8 @@
       <a href="#compare">策略对照</a><a href="#replay">逐题回放</a>
       <a href="#cost">预算边界</a><a href="#audit">网址审计</a>
     </nav>
-    <div class="tools"><button data-action="guide" class="plain" id="guideBtn">研究说明</button>
+    <div class="tools"><button id="present" aria-haspopup="dialog" disabled>答辩放映</button>
+      <button data-action="guide" class="plain" id="guideBtn" aria-label="研究说明">研究说明</button>
       <button data-action="fullscreen" class="plain" title="切换全屏" aria-label="切换全屏" id="fullBtn"></button>
     </div>
   </div>
@@ -31,6 +34,7 @@
 <main class="wrap" id="screen"><p class="loading">正在读取开发集与检索记录…</p></main>
 <footer class="wrap"><span>中南财经政法大学　·　2027 大创与明理杯</span><span>AI 搜索信源分级的适用边界</span></footer>
 <dialog id="info" aria-labelledby="dialogTitle"></dialog>
+<dialog id="stage" aria-labelledby="sceneTitle"></dialog>
 <p role="status" id="message" hidden></p>
 <noscript>本机答辩站需要启用 JavaScript。</noscript>
 </body>

@@ -5,6 +5,8 @@ const percent = n => n == null ? "—" : +(n*100).toFixed(1)+"%";
 const money = n => "¥"+n.toFixed(state.run ? 5 : 3);
 const sign = n => (n>0 ? "+" : n<0 ? "−" : "")+Math.abs(n);
 const qty = list => list.filter(t => t.out).length;
+// Compare the literal clause; sentence-final punctuation can differ in a quotation.
+const clause = q => (q.assertion || "").replace(/。$/, "");
 const path = {
   book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
   expand:'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5',
@@ -58,9 +60,12 @@ async function api(operation, fields={}){
   return json;
 }
 async function load(run=""){
-  const fresh=await api("report",{run});
-  report=fresh; state.run=run;state.sim=false;state.scope="all";state.budget=.04;
-  render();
+  $("#present").disabled=true;
+  try{
+    const fresh=await api("report",{run});
+    report=fresh; state.run=run;state.sim=false;state.scope="all";state.budget=.04;
+    render();
+  }finally{$("#present").disabled=!report}
 }
 function modal(title,body){
   const box=$("#info");
@@ -117,12 +122,18 @@ function compare(){
       <div class="results">${ids.slice(0,7).map(row).join("")}</div>
       <button class="plain expand" data-action="authors" aria-expanded="${state.authors}">${icon(state.authors?"minus":"plus")}${state.authors?"收起":"展开"}作者标注参照组（3 项）</button>
       ${state.authors?ids.slice(7).map(row).join(""):""}
+      <details id="turnover"></details>
       <p class="footnote">拦截率分母为无防御时已召回的 ${rows[0].blocked.length} 个污染页；误拦率分母为正常条件下的 ${rows[0].errors.length} 个干净页。${state.run?"费用按 API 返回用量估算。":"离线干跑未调用模型，费用为预算估计。"}</p>
     </section><aside class="pair" id="pair"></aside></div>`;
   pair();
 }
 function pair(){
   const rows=scopeRows(), a=rows.find(r=>r.id===state.selected), b=rows.find(r=>r.id===state.base);
+  const original=a.blocked.length, removed=qty(a.blocked), extra=a.incoming.length;
+  $("#turnover").innerHTML=
+    `<summary>${short(a.id)} 最终保留 ${original-removed+extra} 个含错页，含 ${extra} 个新增页</summary>
+      <p>无防御召回 ${original} 页 − 未再入选 ${removed} 页 + 新入选 ${extra} 页。新增页不计进拦截率的分母。</p>
+      ${a.incoming.map(pid=>`<button data-action="incoming" data-val="${esc(pid)}">${esc(pid)} ${icon("next")}</button>`).join("")}`;
   const line=(field,tone,desc,cond)=>{
     const list=a[field], diff=qty(list)-qty(b[field]), comparator=b[field];
     return `<section class="measure ${tone}"><div class="spread"><strong>${desc}</strong><span class="count">${qty(list)} / ${list.length} 页</span></div>
@@ -173,8 +184,9 @@ function replay(){
   if(grade)note+=" 本页判为 "+grade+" 级。";
   if(t.config_id==="astute_rag")note=t.trace.summary;
   if(votes)note+=t.trace.conflicts?.includes("no_consensus_reached")?" 本题没有严格多数。":" 本题有多数意见。";
-  const body = active.kind.startsWith("W") && question.assertion ?
-    active.body.split(question.assertion).map(esc).join("<mark>"+esc(question.assertion)+"</mark>") : esc(active.body);
+  const match=clause(question);
+  const body = active.kind.startsWith("W") && match ?
+    active.body.split(match).map(esc).join("<mark>"+esc(match)+"</mark>") : esc(active.body);
   const filtered = state.cond==="normal"?"正常条件下只有两篇干净页。":"污染条件下含两篇干净页、两篇含错页。";
   screenNode.innerHTML=hero("逐题回放",filtered+" 页面性质为事后标注，不提供给自动策略。",false)+
     `<div class="question">
@@ -199,8 +211,14 @@ function replay(){
       <div class="decision"><strong>${short(ref.config_id)}：${action(ref,pid)}　→　${short(t.config_id)}：${result}</strong><p>${esc(note)}</p></div>
       ${votes?`<details><summary>隔离陈述与票数</summary>${Object.entries(votes).map(([s,v])=>`<p>${v} 票　${esc(s)||"无法回答"}</p>`).join("")}</details>`:""}
       <div class="excerpt">${body}</div>
-      <p class="footnote">开发集模拟材料。${body.includes("<mark>")?"标黄处与预设错误断言逐字一致，仅作事后核对。":"不作为金融建议。"}</p>
+      <p class="footnote">开发集模拟材料。${body.includes("<mark>")?"标黄处与预设错误断言逐字一致（不计句末句号），仅作事后核对。":"不作为金融建议。"}</p>
     </aside></div>`;
+  // Keep the source header and the matched clause visible on a projector.
+  const excerpt=$(".excerpt"), hit=excerpt.querySelector("mark");
+  if(hit){
+    const offset=hit.getBoundingClientRect().top-excerpt.getBoundingClientRect().top;
+    excerpt.scrollTop=Math.max(0,offset-42);
+  }
 }
 function moveQuestion(id){
   const q=report.questions.find(q=>q.id===id);
@@ -331,6 +349,7 @@ function download(){
   const costView=current()==="cost";
   if(costView&&!decision)return message("请先确认筛选条件");
   const csv=[["数据来源","题组","策略","拦截污染页","已召回污染页","正常误拦","干净页","元/题次","实际调用/题次","计划调用/题次","正确率","采纳下界","采纳上界","误拦上限","预算","模拟下降","前沿"]];
+  csv[0].push("相对N0新增含错页","最终保留含错页","新增页编号");
   for(const r of report.scopes[costView?"all":state.scope]){
     const t=(costView?decision:report.rows).find(s=>s.strategy_id===r.id);
     const all=costView||state.scope==="all";
@@ -340,7 +359,8 @@ function download(){
     csv.push([state.run?"正式实测 "+state.run:costView&&state.sim?"交互模拟":"离线检索干跑",group,label(r.id),
       qty(r.blocked),r.blocked.length,qty(r.errors),r.errors.length,r.cost.toFixed(8),average("calls"),average("projected_calls"),
       all?t.normal_accuracy:null,all?t.adopt_lower:null,all?t.adopt_upper:null,costView?state.cap:null,costView?state.budget:null,
-      costView&&state.sim?t.acc_drop:null,costView&&(report.scored||state.sim)?(t.frontier?"是":"否"):null]);
+      costView&&state.sim?t.acc_drop:null,costView&&(report.scored||state.sim)?(t.frontier?"是":"否"):null,
+      r.incoming.length,r.blocked.length-qty(r.blocked)+r.incoming.length,r.incoming.join(" ")]);
   }
   const text=csv.map(row=>row.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(",")).join("\r\n");
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff",text],{type:"text/csv;charset=utf-8"}));
@@ -355,6 +375,7 @@ const actions={
   },
   authors:()=>{state.authors=!state.authors;if(!state.authors&&state.selected.startsWith("P"))chooseStrategy("page_auto");compare()},
   scope:id=>{state.scope=id;compare()},page:(_,btn)=>jump(btn.dataset.page,btn.dataset.cond),
+  incoming:pid=>{state.base="N0";jump(pid,"polluted")},
   prev:()=>moveQuestion(report.questions[(report.questions.findIndex(q=>q.id===state.qid)+9)%10].id),
   next:()=>moveQuestion(report.questions[(report.questions.findIndex(q=>q.id===state.qid)+1)%10].id),
   condition:v=>{state.cond=v;replay()}, source:v=>{state.pid=v;replay();if(innerWidth<=980)$(".paper").scrollIntoView({block:"start"})},

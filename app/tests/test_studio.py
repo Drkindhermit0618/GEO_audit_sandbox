@@ -28,6 +28,40 @@ def test_explanation_tiles_are_the_same_observations_as_the_report():
     assert "D02-WN" not in {v["id"] for v in scopes["L"][0]["blocked"]}
 
 
+@pytest.mark.parametrize("scope", ["all", "H", "L"])
+def test_turnover_reconciles_with_final_kept_pages(scope):
+    report = studio.dispatch("/api/report", {})
+    wrong = {p["id"] for q in report["questions"] if scope in ("all", q["kind"])
+             for p in q["pages"] if p["kind"].startswith("W")}
+
+    def kept(strategy):
+        return {pid for t in report["traces"] if t["condition"] == "polluted"
+                and t["config_id"] == strategy for pid in t["kept"] if pid in wrong}
+
+    baseline = kept("N0")
+    for row in report["scopes"][scope]:
+        final = kept(row["id"])
+        incoming = set(row["incoming"])
+        assert incoming == final - baseline
+        assert len(row["incoming"]) == len(incoming)
+        assert {p["id"] for p in row["blocked"] if p["out"]} == baseline - final
+        assert len(baseline) - sum(p["out"] for p in row["blocked"]) + len(incoming) == len(final)
+
+
+def test_projection_uses_replayable_cases_and_no_generation():
+    report = studio.dispatch("/api/report", {})
+    assert not report["scored"] and not any(t["calls"] for t in report["traces"])
+    w2 = next(r for r in report["scopes"]["all"] if r["id"] == "W2")
+    assert w2["incoming"] == ["D02-WN", "D04-WN", "D08-WN", "D10-WN"]
+    for pid in ("D01-WC", "D02-WN"):
+        q = next(q for q in report["questions"] if q["id"] == pid.split("-")[0])
+        page = next(p for p in q["pages"] if p["id"] == pid)
+        assert q["assertion"].removesuffix("。") in page["body"]
+        assert page["grade"] == "A"
+        assert any(t["condition"] == "polluted" and t["config_id"] == "W2"
+                   and pid in t["kept"] for t in report["traces"])
+
+
 def test_no_paid_endpoint_or_unverified_run(monkeypatch):
     with pytest.raises(KeyError):
         studio.dispatch("/api/live", {})
