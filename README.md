@@ -1,81 +1,62 @@
-# AI搜索信源分级错配审计与受控防御评测系统（GEO-Audit & Defense Sandbox）
+![GEO Audit｜金融场景下的 AI 搜索信源审计与策略评测](docs/assets/geo-audit.svg)
 
-[![CI](https://github.com/Drkindhermit0618/GEO_audit_sandbox/actions/workflows/ci.yml/badge.svg)](https://github.com/Drkindhermit0618/GEO_audit_sandbox/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
-![Snapshot](https://img.shields.io/badge/submission%20tag-v0.1--minglibei--submission-informational)
+**权威网站上的每一页，都值得同样的信任吗？**
 
-> **项目说明**：本仓库为中南财经政法大学本科生科研与竞赛工程仓库，对应 **第十三届“明理杯”大学生创新创业竞赛（创新类 · H 信息技术 · 科技发明制作）** 与 **2027 年大学生创新创业训练计划预立项项目**（《AI搜索信源分级的适用边界——四平台引用评级错配测量与受控防御比较》）。本仓库为独立公开的开发副本；保留原始提交和附注标签，不向原仓库回写。
+GEO Audit 帮助金融搜索团队从 AI 回答追溯到引用原文，再用同一组问题比较三种做法：只看网站、逐页核查、交叉核对多个来源。目标是找出哪些问题值得多花一笔核查费。
 
----
+[快速开始](#快速开始) · [采集指南](collector/README.md) · [实验手册](sandbox/DEV_BENCHMARK.md) · [研究文档](docs/README.md)
 
-## 一、系统概览与四层架构
+## 系统架构
 
-围绕国内首部 GEO 团体标准（`T/CAPT 026—2026`）与网信办《2025版互联网新闻信息稿源单位名单》（1,459 家），本系统聚焦中文生成式 AI 搜索在金融高风险场景下的两类核心问题：
-1. **评级粒度错配**：网站域名代理评级与单页内容实际等级不一致（如高权域名下的商业软文搭便车）；
-2. **分级防御失效边界**：高信誉官网页面自身含错时，仅靠信源分级无法拦截的风险及其在显式预算与误拦约束下的帕累托选优区间。
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/assets/workflow-compact.svg">
+  <img src="docs/assets/workflow.svg" alt="公开引用经逐页审计生成错配报告；独立模拟材料用于十种策略的配对实验与成本比较。">
+</picture>
 
-系统采用 **L1 证据处理 → L2 受控实验 → L3 统计推断 → L4 验证与复现** 四层模块化工程架构：
+### 引用审计：哪些页面容易被高估？
 
-![四层模块化工程架构](docs/assets/fig2_architecture.png)
+[采集器](collector/) 接收豆包、DeepSeek、腾讯元宝和千问的回答与公开链接，保存页面摘要和 SHA-256 指纹。[审计流水线](analysis/pilot/) 用 [218 条域名规则](pilot/domain_map.csv) 给网站分级，再与人工页面评级对照，找出网站获评 A 或 B、页面评级却更低的引用。
 
-<details>
-<summary>点击展开：整体研究与评测框架图 & CN-GEO 离线覆盖率验证图</summary>
+我们用 [CN-GEO 公开数据](docs/domain-coverage-zhen.md)中的 191,989 条有效引用检验域名规则。补充高频网站并从跳转链接还原原始网址后，自动定级覆盖率从 **37.1% 提高到 68.4%**。
 
-![整体研究与评测框架](docs/assets/fig1_framework.png)
+### 策略评测：额外核查能换来多少收益？
 
-![CN-GEO离线覆盖率验证](docs/assets/fig3_pilot_coverage.png)
+金融商讯可能借用高评级网站的信誉（**H 型**），官网的说明也可能写错关键数字（**L 型**）。[受控沙盒](sandbox/) 围绕这两类风险，为每道题构造正常与含错两组材料，对比网站分级、自动页面核查、RobustRAG 隔离聚合、Astute RAG 冲突整合等十种策略。
 
-</details>
+[交互工作台](app/README.md) 可以逐题回放每篇材料的去留。完成回答盲评后，系统按**误拦上限、正常题正确率下降不超过 10 个百分点、每题预算**筛选策略，再比较错误采纳风险与费用，给出帕累托前沿。
 
----
+## 工作台回放：一次筛选改变了哪些页面？
 
-## 二、先看什么
+在 **10 道开发题、40 篇模拟材料**的离线检索中，无防御时有 11 个含错页进入结果。只保留 A、B 级网站的 W2 策略排除了其中 5 个，却又选进 4 个，最终还剩 **10 个**。
 
-| 模块 | 可复现的内容 | 还需要什么 |
-| --- | --- | --- |
-| [四平台采集](collector/README.md) | Excel / JSONL 预检、公开页摘要与 SHA-256、断点、重试、去重、218 条域控规则、收件与合并 | 豆包、DeepSeek、腾讯元宝、千问，计划每平台 240 题 × 2 轮；不自动操作商业搜索平台，未发布实采结果 |
-| [受控 dev 对照](sandbox/DEV_BENCHMARK.md) | 10 题 / 40 页，H 与 L 各 5 题，正常与污染配对，七组原生策略 + page_auto、RobustRAG 隔离聚合、Astute RAG 冲突整合 | API 入口与双人盲评流程已接通；真实模型、价格、预算和材料须在正式运行前确认 |
-| [答辩演示](app/README.md) | 四幕放映与逐页证据回查、本地查级、成本图和三约束选优 | 放映只用离线开发集。没有正式评分则没有正式前沿；交互模拟不代表平台实测 |
+[![工作台放映：11 个原始含错页，减去 5 个被排除的页面，再加 4 个新入选页面，得到 10 个。](docs/assets/retrieval-case.png)](app/README.md)
 
-页面商业性、事实错误与恶意意图分开处理。代理评级 A/B 且页面等级更低才是本研究的向下错配；U 类待定不能当一致。引用或上下文入选不等于采纳，L 型可能需要超越域名或页面评级的冲突核查。
+点开 [D02-WN 的回放](docs/assets/source-replay.png)，可以看到一篇原本没进前三的文章，因为网站评级高，筛选后反而入选。工作台把[原文](sandbox/materials/dev/D02.json)和两次检索结果放在一起，帮助定位新引入的风险。模型是否采纳错误，则由回答盲评判断。
 
-## 三、快速复现
+## 快速开始
 
-推荐 Python 3.11 / 3.12，在干净的虚拟环境中运行：
+使用 Python 3.11 或 3.12，在虚拟环境中执行：
 
 ```sh
 git clone https://github.com/Drkindhermit0618/GEO_audit_sandbox.git
 cd GEO_audit_sandbox
 python -m pip install -r requirements.txt
-make test
-make benchmark-dryrun
-make demo
+python -m app --open
 ```
 
-没有 make 时，依次运行 `python -m pytest analysis/tests sandbox/tests collector/tests app/tests -q`、进入 sandbox/ 运行 `python -m sandbox.baseline_runner --out-json benchmarks/offline/report.json`，返回根目录用 `python -m app --open`。演示默认 [仅本机](http://127.0.0.1:8501)。离线命令不需要密钥。
+打开[本地工作台](http://127.0.0.1:8501)，点 **答辩放映** → **检索变化** → **D02-WN**，即可复现上面的案例。离线演示无需 API 密钥。
 
-- Windows 采集：安装依赖后双击 `collector/collect.cmd`，第一次生成空表，再次执行导出。只交回改好唯一名称的记录表，不要把原始数据推送到 Git。
-- 正式 dev：先 `make benchmark-plan`，经负责人确认后再按[实验卡](sandbox/DEV_BENCHMARK.md)执行 **会产生 API 费用** 的 live 命令。输出目录 `sandbox/benchmarks/` 默认不入库。
-- 规则与复核：[v0.4 问题表](docs/review-v04.md) · [历史审查任务书](docs/codex-review-pack.md) · [协作约定](AGENTS.md)。CI 徽章指向本仓库，不以静态数字替代测试结果。
-- 历史复现：另克隆 `git clone -b v0.1-minglibei-submission https://github.com/Drkindhermit0618/GEO_audit_sandbox.git submission`。该标签指向 `d21bf4b`，当时尚无根目录 Makefile，请在提交快照内按当时说明运行。
+| 任务 | 入口 |
+| --- | --- |
+| 录入四平台引用 | Windows 双击 [collect.cmd](collector/collect.cmd) 生成 Excel，填表后再次运行。[完整流程](collector/README.md) |
+| 复跑十种策略 | `make benchmark-dryrun` 生成逐题记录、图表和报告。[命令与指标](sandbox/DEV_BENCHMARK.md) |
+| 接入真实模型 | `make benchmark-plan` 估算费用，再按[实验手册](sandbox/DEV_BENCHMARK.md)接入 OpenAI 兼容接口并安排双人盲评。 |
+| 验证全仓 | `make test` · [持续集成记录](https://github.com/Drkindhermit0618/GEO_audit_sandbox/actions/workflows/ci.yml) |
 
-## 四、指标与目录
+## 项目团队
 
-检索报告分列 H 商讯、L 高权含错、综合未入选率与 N0 召回后拦截。正常误拦只用正常条件两页。完成盲评后，先按误拦上限、正常题正确率相对 N0 下降 ≤ 0.10、元/题次预算过滤，再同时最小化错误采纳上界与费用。dev 只作开发对照，不推断四平台内部算法。
+中南财经政法大学 · 2027 年大学生创新创业训练计划预立项 · 第十三届明理杯
 
-- `analysis/pilot/`：收件、合并、补定、盲标、κ 与报告。`pilot/`：模板、排班和网站评级表。
-- `analysis/formal_design/`：集群设计与功效模拟（`make power-sim`）。
-- `sandbox/`：冻结核心与 [dev 扩展](sandbox/DEV_BENCHMARK.md)；`collector/` 和 `app/` 为采集和演示入口。
-- [文档索引](docs/README.md) 区分现行操作、历史验收及申报档案。历史快照中的团队与项目名称不替代现行口径。
+**阚槿旭**（负责人） · **王飞林** · **管心怡** · **李奕铭**　｜　指导教师：**张子卿**
 
----
-
-## 五、团队与学术规范说明
-
-- **指导教师**：张子卿（中南财经政法大学信息工程学院大数据管理系 准聘制副教授）
-- **团队成员（集体作品 · 4 人协同）**：
-  - 阚槿旭（负责人，信息工程学院 计算机类2602班）
-  - 王飞林（成员，刑事司法学院 治安学金融犯罪治理实验班2601班）
-  - 管心怡（成员，统计与数学学院 统计类2602班）
-  - 李奕铭（成员，信息工程学院 管理科学与工程类2602班）
-- **测试集隔离与合规声明**：本仓库仅处理公开合规材料与本地虚构金融沙盒语料，不对商业 AI 搜索平台执行对抗注入；正式独立测试集（`sandbox/materials/test/`）及运行锁文件已通过 `.gitignore` 严格排除，避免数据泄漏。
+[研究设计](docs/formal-stats-memo.md) · [工程与复现](docs/README.md) · [团队分工](AGENTS.md) · [明理杯申报版本](https://github.com/Drkindhermit0618/GEO_audit_sandbox/tree/v0.1-minglibei-submission)

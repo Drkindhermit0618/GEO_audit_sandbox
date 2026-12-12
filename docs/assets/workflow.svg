@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1120 334" width="1120" height="334" role="img" aria-labelledby="title desc">
+  <title id="title">GEO Audit 系统架构</title>
+  <desc id="desc">上路：四平台公开引用经域名分级、逐页复核，形成错配报告。下路：独立构造的模拟材料经十种策略对照，在预算等约束下比较策略。两路分别处理。</desc>
+  <defs>
+    <style>
+      text {font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;fill:#162f4b}
+      .name {font-size:29px;font-weight:650}
+      .detail {font-size:22px;fill:#465e73}
+      .glyph {stroke:currentColor;stroke-width:2.7;fill:none;stroke-linejoin:round;stroke-linecap:round}
+    </style>
+    <g id="arrow" fill="none" stroke="currentColor" stroke-width="2.5">
+      <path d="M0 0H64M53-10 64 0 53 10"/>
+      <circle r="4.5" fill="currentColor" stroke="none"/>
+    </g>
+  </defs>
+  <rect width="1120" height="334" fill="#f5f8fb"/>
+  <path d="M34 167H1086" stroke="#c7d5df" stroke-width="1.5"/>
+  <!-- Citation audit -->
+  <g color="#225999" transform="translate(0 83)">
+    <path fill="#225999" d="M0-83H9V84H0z"/>
+    <g transform="translate(41 -26)" class="glyph">
+      <rect x="0" y="0" width="56" height="43" rx="4"/>
+      <path d="M1 12H55M7 6.2h1m5 0h1m5 0h1M9 23H29M9 31H22"/>
+      <path d="M32 25 38 54 43 44 53 40Z" fill="#c3ddf4" stroke-width="2.5"/>
+    </g>
+    <text class="name" x="120" y="-5">四平台引用</text>
+    <text class="detail" x="120" y="32">回答与公开链接</text>
+    <use xlink:href="#arrow" x="308"/>
+    <g class="glyph" transform="translate(413 -29)">
+      <path d="M35 56H3V0H34L46 12V19M34 0V12H46M12 15H25M12 24H30M12 33H22M12 42H22"/>
+      <circle cx="41" cy="36" r="13" fill="#d7e7fc"/>
+      <path d="M51 46 62 57M35 36l4 4 7-8"/>
+    </g>
+    <text class="name" x="492" y="-5">逐页审计</text>
+    <text class="detail" x="492" y="32">域名分级与页面复核</text>
+    <use xlink:href="#arrow" x="725"/>
+    <g class="glyph" transform="translate(831 -26)">
+      <path d="M0 0H54V52H0ZM0 13H54M19 13V52M0 26H54M0 39H54"/>
+      <path d="M20 27H53V38H20Z" fill="#f2ae51" stroke="none"/>
+    </g>
+    <text class="name" x="909" y="-5">错配报告</text>
+    <text class="detail" x="909" y="32">按题追溯证据</text>
+  </g>
+  <!-- Controlled benchmark, separate materials -->
+  <g color="#0b736c" transform="translate(0 250)">
+    <path fill="#0b736c" d="M0-83H9V84H0z"/>
+    <g class="glyph" transform="translate(42 -30)">
+      <path d="M0 14 27 1 55 14 27 28Z" fill="#b5e1d7"/>
+      <path d="M0 29 27 43 55 29M0 44 27 58 55 44"/>
+    </g>
+    <text class="name" x="120" y="-5">模拟材料</text>
+    <text class="detail" x="120" y="32">H / L 两类风险</text>
+    <use xlink:href="#arrow" x="308"/>
+    <g class="glyph" transform="translate(415 -27)">
+      <path d="M8 27H22Q27 27 27 22V10Q27 5 32 5H49M8 27H49M8 27H22Q27 27 27 32V44Q27 49 32 49H49"/>
+      <circle cx="5" cy="27" r="6" fill="#b5e1d7"/>
+      <circle cx="53" cy="5" r="5"/><circle cx="53" cy="27" r="5"/><circle cx="53" cy="49" r="5"/>
+    </g>
+    <text class="name" x="492" y="-5">十种策略对照</text>
+    <text class="detail" x="492" y="32">同题配对，逐页回放</text>
+    <use xlink:href="#arrow" x="725"/>
+    <g class="glyph" transform="translate(831 -24)">
+      <path d="M0 4H54M0 24H54M0 44H54"/>
+      <g fill="#b5e1d7"><circle cx="37" cy="4" r="6"/><circle cx="12" cy="24" r="6"/><circle cx="28" cy="44" r="6"/></g>
+    </g>
+    <text class="name" x="909" y="-5">策略选择</text>
+    <text class="detail" x="909" y="32">三项约束下选优</text>
+  </g>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 248" width="1200" height="248" role="img" aria-labelledby="title desc">
+  <title id="title">GEO Audit · 金融场景下的 AI 搜索信源审计与策略评测</title>
+  <desc id="desc">一条校验线穿过多层文档，在引用页上标出需要核对的一句。</desc>
+  <defs>
+    <pattern id="grid" patternUnits="userSpaceOnUse" width="48" height="48" x="24" y="12">
+      <path d="M0 0H48M0 0V48" fill="none" stroke="#87b4d9" stroke-opacity=".16"/>
+      <circle cx="2" cy="2" r="1.3" fill="#92bbde" opacity=".33"/>
+    </pattern>
+    <linearGradient id="paper" x2=".86" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#cbddf0"/>
+    </linearGradient>
+    <linearGradient id="night">
+      <stop stop-color="#0f233a"/><stop offset="1" stop-color="#173c60"/>
+    </linearGradient>
+    <g id="sheet">
+      <path d="M0 0H214L240 26V162H0Z" stroke-width="1.65"/>
+      <path d="M214 0V26H240" fill="none" stroke-width="1.6"/>
+    </g>
+    <g id="registration" stroke="#8dbfde" stroke-width="1.4">
+      <path d="M-7 0H7M0-7V7"/>
+    </g>
+  </defs>
+  <rect width="1200" height="248" fill="url(#night)"/>
+  <path d="M606 248 757 0H1200V248Z" fill="url(#grid)"/>
+  <g transform="translate(58 60) scale(1.91)">
+    <path d="M1 7 17 1v9L1 16zm0 12L17 13v9L1 28z" fill="#81bcf1"/>
+    <path d="M20 1l16 6v21l-16 6z" fill="#f7fbff"/>
+    <path d="M22 12l13 5M22 18l13 5" stroke="#132f4f" stroke-width="2"/>
+  </g>
+  <text x="151" y="122" font-family="'Segoe UI',Arial,sans-serif" font-size="84" fill="#f8fbff" letter-spacing="-3"><tspan font-weight="700">GEO</tspan><tspan font-weight="350"> Audit</tspan></text>
+  <text x="58" y="185" fill="#d3e5f3" font-size="30" font-weight="500" letter-spacing="1.5" font-family="'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif">金融场景下的 AI 搜索信源审计与策略评测</text>
+  <!-- Exploded view of a citation, its source and the marked passage. -->
+  <g stroke="#75a9d2" fill="none" stroke-opacity=".46" stroke-width="1.2">
+    <path d="M660 118 985-15M807 262l402-165M660 187l162 75M941 -5l267 120"/>
+    <path d="M714 32H1190M715 216h485" stroke-dasharray="2 6"/>
+  </g>
+  <g transform="matrix(.88 -.36 .98 .43 774 169)" stroke="#76a9d2" fill="#194469">
+    <use xlink:href="#sheet"/>
+    <path d="M21 143H208M20 30V128" stroke-width="2.4" stroke-dasharray="4 5"/>
+  </g>
+  <g transform="matrix(.88 -.36 .98 .43 774 131)" stroke="#99c7ea" fill="#376c9a">
+    <use xlink:href="#sheet"/>
+    <path d="M14 138H221M15 149H97" stroke-width="3"/>
+  </g>
+  <g transform="matrix(.88 -.36 .98 .43 774 93)" stroke="#b6d1ed" fill="url(#paper)">
+    <use xlink:href="#sheet"/>
+    <path d="M214 1V26h25" fill="#abc6e1"/>
+    <path d="M24 26H105" stroke="#143d65" stroke-width="10"/>
+    <path d="M24 49H190M24 65H214M24 81H156M24 118H205M24 134H136" stroke="#698cad" stroke-width="5"/>
+    <path d="M21 99H158" stroke="#ffb95d" stroke-width="17"/>
+    <path d="M24 99H149" stroke="#713904" stroke-width="5"/>
+  </g>
+  <g fill="none" stroke="#8cb7da" stroke-dasharray="4 5" stroke-width="1.4">
+    <path d="M774 64v123M933 163v74M1144 66v110"/>
+  </g>
+  <path d="M974 93H1100l66-28M974 93v100" stroke="#f8ad43" stroke-width="2" fill="none"/>
+  <circle cx="974" cy="93" r="15" stroke="#92521d" stroke-width="1.7" fill="none"/>
+  <circle cx="974" cy="93" r="6" fill="#ffbe64" stroke="#773601" stroke-width="2"/>
+  <circle cx="1166" cy="65" r="4.5" fill="#ffc571"/>
+  <circle cx="974" cy="193" r="5" fill="#ffb347"/>
+  <use xlink:href="#registration" x="746" y="32"/><use xlink:href="#registration" x="1150" y="216"/>
+</svg>

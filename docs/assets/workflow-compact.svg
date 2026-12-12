@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 258" width="720" height="516" role="img" aria-labelledby="title">
+  <title id="title">引用审计和策略评测：两条独立的工作流程</title>
+  <style>
+    text { text-anchor:middle; font: 13px 'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif; fill:#465e73 }
+    .heading { font-size:17px; font-weight:650; fill:#162f4b }
+  </style>
+  <rect width="360" height="258" fill="#f5f8fb"/>
+  <path d="M180 18V240" stroke="#ccd8df"/>
+  <g transform="translate(90)">
+    <path d="M-90 0H90V5H-90Z" fill="#225999"/>
+    <text class="heading" y="35">四平台引用</text>
+    <text y="57">回答与公开链接</text>
+    <path d="M0 68V89m-6-6 6 6 6-6M0 153V174m-6-6 6 6 6-6" stroke="#225999" fill="none" stroke-width="1.6"/>
+    <text class="heading" y="120">逐页审计</text>
+    <text y="142">域名分级与页面复核</text>
+    <text class="heading" y="205">错配报告</text>
+    <text y="227">按题追溯证据</text>
+  </g>
+  <g transform="translate(270)">
+    <path d="M-90 0H90V5H-90Z" fill="#0b736c"/>
+    <text class="heading" y="35">模拟材料</text>
+    <text y="57">H / L 两类风险</text>
+    <path d="M0 68V89m-6-6 6 6 6-6M0 153V174m-6-6 6 6 6-6" stroke="#0b736c" fill="none" stroke-width="1.6"/>
+    <text class="heading" y="120">十种策略对照</text>
+    <text y="142">同题配对，逐页回放</text>
+    <text class="heading" y="205">策略选择</text>
+    <text y="227">三项约束下选优</text>
+  </g>
+</svg>
