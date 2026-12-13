@@ -40,51 +40,22 @@
     <div class="pitch">
       <p class="topic">AI 搜索信源分级的适用边界</p>
       <h1>AI 引用了权威网站，<br>理财建议就靠谱吗？</h1>
-      <p>用豆包、DeepSeek 等 AI 问理财时，AI 可能把权威网站上的商讯软文或过期文章当成可靠依据，给出错误建议。</p>
-      <p>只看网站牌子会漏掉软文，逐页核查又可能让费用翻倍、误伤正常信息，我们用实验算一笔账：<strong>什么时候值得多花钱查这一页？</strong></p>
+      <p>用豆包、DeepSeek 等 AI 问理财时，AI 可能把权威网站上的推广软文或过期文章当成可靠依据，给出错误建议。</p>
+      <p>只看网站牌子会漏掉软文，逐页细查又可能让费用翻倍、误伤正常文章，所以我们想算清楚：</p>
+      <strong class="research-question">什么时候值得花钱核查这一页？</strong>
     </div>
-    <button class="sample" data-action="example" aria-label="回放甲日报网的商讯示例">
-      <svg viewBox="0 0 482 340" aria-hidden="true">
-        <defs>
-          <pattern id="print" width="5" height="5" patternUnits="userSpaceOnUse">
-            <circle cx="2" cy="2" r="1" fill="#9db7de"/>
-          </pattern>
-          <pattern id="copy" width="180" height="11" patternUnits="userSpaceOnUse">
-            <rect y="1" width="180" height="4" fill="#b9cbe4"/>
-          </pattern>
-        </defs>
-        <circle cx="250" cy="166" r="153" fill="#eef4fc"/>
-        <path fill="url(#print)" d="M40 83h168v184H40zM276 53h160v205H276z"/>
-        <g transform="rotate(-7 231 166)">
-          <path fill="#b3c9e5" d="M87 46h286v257H87z"/>
-          <path fill="#e1eaf7" stroke="#6686b8" d="M93 37h286v258H93z"/>
-          <path fill="white" stroke="#183d71" stroke-width="2" d="M100 28h286v258H100z"/>
-          <g fill="#173e75">
-            <text x="119" y="71" font-size="29" font-weight="800" letter-spacing="3">甲日报网</text>
-            <text x="366" y="68" text-anchor="end" font-size="13">模拟样刊</text>
-            <path d="M119 82h248v4H119zm0 8h248v1H119z"/>
-            <text x="120" y="126" font-size="15" font-weight="700">利息要交税吗？</text>
-            <path fill="url(#copy)" d="M120 147h85v101h-85zM222 219h145v40H222z"/>
-            <path fill="#b9cbe4" d="M120 254h54v4h-54z"/>
-          </g>
-          <g class="lens" transform="translate(281 179)">
-            <path stroke="#173b68" stroke-width="28" stroke-linecap="round" d="M54 55l73 78"/>
-            <path stroke="#3768b0" stroke-width="6" stroke-linecap="round" d="M62 54l70 76"/>
-            <circle r="79" fill="#fff" fill-opacity=".99" stroke="#163967" stroke-width="10"/>
-            <circle r="70" stroke="#94b7e6" stroke-width="2" fill="none"/>
-            <path d="M-53-24h106v54H-53z" fill="#fff0d9"/>
-            <text text-anchor="middle" y="19" fill="#a94319" font-size="43" font-weight="800">商讯</text>
-            <path d="M-51 37q47-4 102 0" fill="none" stroke="#cc5421" stroke-width="3.5"/>
-          </g>
-        </g>
-      </svg>
-      <span>看一篇混进搜索结果的商讯 <span aria-hidden="true">→</span></span>
-    </button>
+    <article class="casefile" aria-label="商讯案例：对同一篇文章切换核查方式"></article>
   </section>
-  <p class="achievement">给网站评级的域控表扩充到 <b id="ruleCount"></b> 条后，19.2 万条公开引用的自动评级覆盖率从 <b>37.1%</b> 提高到 <b>68.4%</b>；<span>我们还在金融沙盒里对比了 <b id="methodCount"></b> 种策略，打通了四平台采集入库流程，通过了 <b>250</b> 项自动化测试。</span></p>
+  <section class="achievement" aria-label="项目进展">
+    <div class="coverage">
+      <p><b id="ruleCount"></b> 条域控规则 · 19.2 万条公开引用的自动评级覆盖率</p>
+      <strong>37.1% <span aria-label="提升至">→</span> 68.4%</strong>
+    </div>
+    <p>我们在金融沙盒里对比了 <b id="methodCount"></b> 种策略，打通了四平台采集入库流程，通过了 <b>250</b> 项自动化测试。</p>
+  </section>
   <div class="chapters">
-    <a href="#compare"><strong>策略对照</strong><span>哪种办法更能挡住错页？</span></a>
-    <a href="#replay"><strong>逐题回放</strong><span>为什么这篇错文没被拦住？</span></a>
+    <a href="#compare"><strong>策略对照</strong><span>哪种办法少漏错、少误伤？</span></a>
+    <a href="#replay"><strong>逐题回放</strong><span>哪篇被留下，哪篇被挡掉？</span></a>
     <a href="#cost"><strong>预算边界</strong><span>多花的钱能换来什么？</span></a>
     <a href="#audit"><strong>网址审计</strong><span>查查文章里有没有推广</span></a>
   </div>

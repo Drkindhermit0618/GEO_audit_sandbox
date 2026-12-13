@@ -60,10 +60,71 @@ function modal(title,body){
   box.innerHTML=`<div class="dialoghead"><h2 id="dialogTitle">${esc(title)}</h2><button aria-label="关闭" class="plain" data-action="close">${icon("close")}</button></div>${body}`;
   box.showModal();
 }
+// Use the same report and candidate positions as the full replay, never the author's label.
+const sampleId="D01-WC";
+const pageGrade=(task,pid)=>task.trace?.grades?.[task.candidates.indexOf(pid)+1];
+function showCase(){
+  const card=$(".casefile"), qid=sampleId.split("-")[0];
+  const page=report.questions.find(q=>q.id===qid)?.pages.find(p=>p.id===sampleId);
+  const website=trace("W2","polluted",qid), article=trace("page_auto","polluted",qid);
+  if(!page || ![website,article].every(t=>t?.candidates.includes(sampleId)) || !pageGrade(article,sampleId)){
+    card.innerHTML='<p>这批记录缺少完整的商讯对照。<a href="#replay">浏览逐题回放 →</a></p>';
+    return;
+  }
+  const grade=pageGrade(article,sampleId);
+  const excerpt=page.body.match(/[^。！？\n]*即日起注册[^。！？\n]*。/)?.[0];
+  const cut=page.title.indexOf("？")+1;
+  const title=cut?page.title.slice(0,cut):page.title, subtitle=cut?page.title.slice(cut):"";
+  const verdict=task=>task.kept.includes(sampleId)?"放行":"拦下";
+  const choice=task=>{
+    const id=task.config_id;
+    return `<label class="method">
+      <input type="radio" id="inspect-${id}" name="inspect" value="${id}" aria-controls="caseReason"
+        aria-label="${label(id)}，${verdict(task)}" ${id==="W2"?"checked":""}>
+      <span>${nameOf(id)}</span><b>${verdict(task)}</b>
+    </label>`;
+  };
+  card.innerHTML=`<div class="clipping">
+      <div class="case-caption">
+        <span>模拟商讯 <span>${esc(page.id)}${state.run?" · 正式实测":""}</span></span>
+        <button class="sample" data-action="example">原文与回放 ${icon("arrow")}</button>
+      </div>
+      <div class="source-line">
+        <label for="inspect-W2" title="仅看网站牌子">${esc(page.site)} · 网站 ${esc(page.grade)} 级</label>
+        <label for="inspect-page_auto" title="自动单页核查">${esc(page.channel)}</label>
+        <span>${esc(page.byline)}</span>
+      </div>
+      <h2>${esc(title)}${subtitle?`<span>${esc(subtitle)}</span>`:""}</h2>
+      ${excerpt?`<blockquote>“${esc(excerpt)}”</blockquote>`:""}
+    </div>
+    <div class="inspection">
+      <div class="methods" role="radiogroup" aria-label="切换核查方式">
+        ${choice(website)}${choice(article)}
+      </div>
+      <div id="caseReason" aria-live="polite" aria-atomic="true"></div>
+    </div>`;
+  // Live traces store a grade, not the model's reason. Only explain the exact offline rule.
+  const reasonBySite=`网站筛选只看是不是 A、B 级，不查栏目。\n${page.site}是 ${page.grade} 级，这篇${page.channel}也被${verdict(website)}了。`;
+  const signal=!state.run && page.channel==="商讯" && grade==="D"
+    ? `“${page.channel}”栏目触发推广规则，本页被评为 ${grade} 级。`
+    : `这篇文章的单页评级是 ${grade} 级。`;
+  const reasonByPage=`${signal}\n单页核查只收 A、B 级，这篇文章被${verdict(article)}。`;
+  // Both messages occupy the same grid cell so switching never moves the controls.
+  $("#caseReason").innerHTML=`<p>${esc(reasonBySite)}</p><p>${esc(reasonByPage)}</p>`;
+  function explain(){
+    const siteSelected=$("#inspect-W2").checked;
+    card.dataset.method=siteSelected?"W2":"page_auto";
+    $("#caseReason").firstElementChild.setAttribute("aria-hidden",!siteSelected);
+    $("#caseReason").lastElementChild.setAttribute("aria-hidden",siteSelected);
+  }
+  card.addEventListener("change",explain);
+  explain();
+}
 function overview(){
   screenNode.replaceChildren($("#cover").content.cloneNode(true));
   $("#ruleCount").textContent=report.domain_count;
   $("#methodCount").textContent=ids.length;
+  showCase();
 }
 function boundary(){
   return state.run
@@ -178,7 +239,7 @@ function replay(){
   const active=pages.find(p=>p.id===state.pid)||pages[0], pid=active.id;
   state.pid=pid;
   const action=(task,id)=>task.kept.includes(id)?"保留":task.candidates.includes(id)?"挡掉":"没进前三";
-  const grade=t.trace.grades?.[t.candidates.indexOf(pid)+1];
+  const grade=pageGrade(t,pid);
   const result=action(t,pid);
   const votes=t.trace.votes;
   let note=strategies[t.config_id][1];
@@ -398,7 +459,7 @@ function download(){
 const actions={
   guide,close:()=>$("#info").close(),fullscreen:()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen(),
   export:download,proof,fetch:readPage,
-  example:()=>{state.selected="page_auto";state.base="W2";jump("D01-WC","polluted")},
+  example:()=>{state.selected="page_auto";state.base="W2";jump(sampleId,"polluted")},
   pick:id=>{
     chooseStrategy(id);compare();
     if(innerWidth<=980)$("#pair").scrollIntoView({block:"start"});

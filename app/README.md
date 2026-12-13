@@ -2,7 +2,9 @@
 
 **[打开在线演示](https://drkindhermit0618.github.io/GEO_audit_sandbox/)**　·　[策略对照](https://drkindhermit0618.github.io/GEO_audit_sandbox/#compare)　·　[逐题回放](https://drkindhermit0618.github.io/GEO_audit_sandbox/#replay)　·　[预算边界](https://drkindhermit0618.github.io/GEO_audit_sandbox/#cost)　·　[网址审计](https://drkindhermit0618.github.io/GEO_audit_sandbox/#audit)
 
-默认打开**项目概览**，点商讯示例就能看 `D01-WC`：W2 仅看网站牌子，保留了这篇推广文；page_auto 自动单页核查，把它挡掉了。公开引用的覆盖率来自[域名对照表检验](../docs/domain-coverage-zhen.md)，和下面的模拟题分开统计。
+默认打开**项目概览**，在商讯案例 `D01-WC` 中点两种核查方式，或点文章上的「甲日报网」「商讯」切换。键盘可用 Tab 进入选项、左右键切换。「原文与回放」打开同一篇文章的完整记录。
+
+在 dev 离线检索中，**W2 仅看网站牌子**：甲日报网是 A 级，该文被放行。**page_auto 自动单页核查**：「商讯」栏目触发推广规则，文章被评为 D 级，未达到只保留 A、B 级的要求。案例读取每种策略的实际去留和单页评级；企业署名与促销摘句提供阅读背景，不是事实真假的判据。公开引用的覆盖率来自[域名对照表检验](../docs/domain-coverage-zhen.md)，和下面的模拟题分开统计。
 
 在线演示与单文件版共用同一份静态页面。10 道开发题、40 篇模拟材料、200 条策略轨迹和 218 条域名规则随页面加载。输入域名网址并粘贴正文片段即可初判，不向原站请求或上传输入。需要读取原站、复核正式批次或核对最终规范网址时使用本机版。
 
