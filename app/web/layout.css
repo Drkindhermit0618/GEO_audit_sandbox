@@ -40,6 +40,7 @@ h3{font-size:16px}
 p{color:var(--muted);line-height:1.75}
 .heading p{margin-top:9px;font-size:15px}
 .actions{gap:12px}
+.edition{font-size:14px;color:var(--muted);white-space:nowrap;padding:0 6px}
 .outlined,.primary,.select select{display:flex;align-items:center;gap:9px;white-space:nowrap;min-height:40px;border:1px solid #cbd2dc;background:#fff;border-radius:5px;padding:0 15px;font-size:14px;font-weight:500}
 .select{display:inline-flex;position:relative;max-width:100%;min-width:0}
 .select .icon{position:absolute;right:11px;top:50%;transform:translateY(-50%);pointer-events:none;width:16px}

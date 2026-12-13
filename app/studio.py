@@ -16,6 +16,7 @@ from sandbox.baselines import COMMERCIAL_MARKERS
 
 ASSETS = Path(__file__).with_name("web")
 FILES = {"/": ("index.html", "text/html"), "/layout.css": ("layout.css", "text/css"),
+         "/backend.js": ("backend.js", "text/javascript"),
          "/studio.js": ("studio.js", "text/javascript"),
          "/defense.css": ("defense.css", "text/css"),
          "/defense.js": ("defense.js", "text/javascript")}

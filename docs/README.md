@@ -4,7 +4,7 @@
 
 - 大创预立项：《AI搜索信源分级的适用边界——四平台引用评级错配测量与受控防御比较》
 - 第十三届明理杯：《AI搜索信源分级错配审计与受控防御评测系统》（GEO-Audit & Defense Sandbox）
-- [采集与收件](../collector/README.md) · [dev 实验卡](../sandbox/DEV_BENCHMARK.md) · [答辩演示](../app/README.md)
+- [在线演示](https://drkindhermit0618.github.io/GEO_audit_sandbox/) · [采集与收件](../collector/README.md) · [dev 实验卡](../sandbox/DEV_BENCHMARK.md) · [本机运行与静态导出](../app/README.md)
 - [v0.4 分级审查与修复](review-v04.md) · [原始任务书](codex-review-pack.md)
 - [四人分工及数据管理](../AGENTS.md) · [申报快照](https://github.com/Drkindhermit0618/GEO_audit_sandbox/tree/v0.1-minglibei-submission)
 

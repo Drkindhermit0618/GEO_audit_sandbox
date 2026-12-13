@@ -6,7 +6,7 @@ endif
 export PYTHONPATH := .
 test-sandbox benchmark-dryrun benchmark-plan benchmark-live benchmark-score: export PYTHONPATH := sandbox
 
-.PHONY: install test test-analysis test-sandbox test-collector test-app power-sim benchmark-dryrun benchmark-plan benchmark-live benchmark-score demo clean
+.PHONY: install test test-analysis test-sandbox test-collector test-app power-sim benchmark-dryrun benchmark-plan benchmark-live benchmark-score demo pages clean
 
 install:
 	$(PYTHON) -m pip install -r requirements.txt
@@ -43,6 +43,9 @@ benchmark-score:
 
 demo:
 	$(PYTHON) -m app
+
+pages:
+	$(PYTHON) -m app.export_static
 
 clean:
 	find . -type d -name "__pycache__" -exec rm -rf {} +

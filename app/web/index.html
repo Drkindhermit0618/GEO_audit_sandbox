@@ -5,10 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>策略对照 · 信源审计</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="/layout.css">
-  <link rel="stylesheet" href="/defense.css">
-  <script defer src="/studio.js"></script>
-  <script defer src="/defense.js"></script>
+  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="defense.css">
 </head>
 <body>
 <header class="top">
@@ -36,6 +34,9 @@
 <dialog id="info" aria-labelledby="dialogTitle"></dialog>
 <dialog id="stage" aria-labelledby="sceneTitle"></dialog>
 <p role="status" id="message" hidden></p>
-<noscript>本机答辩站需要启用 JavaScript。</noscript>
+<noscript>信源审计演示站需要启用 JavaScript。</noscript>
+<script src="backend.js"></script>
+<script src="studio.js"></script>
+<script src="defense.js"></script>
 </body>
 </html>

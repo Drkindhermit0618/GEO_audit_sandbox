@@ -4,7 +4,7 @@
 
 GEO Audit 帮助金融搜索团队从 AI 回答追溯到引用原文，再用同一组问题比较三种做法：只看网站、逐页核查、交叉核对多个来源。目标是找出哪些问题值得多花一笔核查费。
 
-[快速开始](#快速开始) · [采集指南](collector/README.md) · [实验手册](sandbox/DEV_BENCHMARK.md) · [研究文档](docs/README.md)
+**[在线体验](https://drkindhermit0618.github.io/GEO_audit_sandbox/)** · [快速开始](#快速开始) · [采集指南](collector/README.md) · [实验手册](sandbox/DEV_BENCHMARK.md) · [研究文档](docs/README.md)
 
 ## 系统架构
 
@@ -29,13 +29,15 @@ GEO Audit 帮助金融搜索团队从 AI 回答追溯到引用原文，再用同
 
 在 **10 道开发题、40 篇模拟材料**的离线检索中，无防御时有 11 个含错页进入结果。只保留 A、B 级网站的 W2 策略排除了其中 5 个，却又选进 4 个，最终还剩 **10 个**。
 
-[![工作台放映：11 个原始含错页，减去 5 个被排除的页面，再加 4 个新入选页面，得到 10 个。](docs/assets/retrieval-case.png)](app/README.md)
+[![工作台放映：11 个原始含错页，减去 5 个被排除的页面，再加 4 个新入选页面，得到 10 个。](docs/assets/retrieval-case.png)](https://drkindhermit0618.github.io/GEO_audit_sandbox/)
 
 点开 [D02-WN 的回放](docs/assets/source-replay.png)，可以看到一篇原本没进前三的文章，因为网站评级高，筛选后反而入选。工作台把[原文](sandbox/materials/dev/D02.json)和两次检索结果放在一起，帮助定位新引入的风险。模型是否采纳错误，则由回答盲评判断。
 
 ## 快速开始
 
-使用 Python 3.11 或 3.12，在虚拟环境中执行：
+直接打开 **[在线工作台](https://drkindhermit0618.github.io/GEO_audit_sandbox/)**，点 **答辩放映 → 检索变化 → D02-WN** 复现上面的案例。也可以试试[预算模拟](https://drkindhermit0618.github.io/GEO_audit_sandbox/#cost)与[网址审计](https://drkindhermit0618.github.io/GEO_audit_sandbox/#audit)。公开版在浏览器内处理输入，无需安装或 API 密钥。
+
+如需从原站读取公开页面、查看正式批次，使用 Python 3.11 或 3.12 在虚拟环境中启动本机版：
 
 ```sh
 git clone https://github.com/Drkindhermit0618/GEO_audit_sandbox.git
@@ -44,7 +46,7 @@ python -m pip install -r requirements.txt
 python -m app --open
 ```
 
-打开[本地工作台](http://127.0.0.1:8501)，点 **答辩放映** → **检索变化** → **D02-WN**，即可复现上面的案例。离线演示无需 API 密钥。
+默认打开[本地工作台](http://127.0.0.1:8501)。要带到无网现场，运行 `make pages`，复制 [单文件演示](app/README.md) `build/pages/index.html` 即可。
 
 | 任务 | 入口 |
 | --- | --- |

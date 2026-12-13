@@ -53,12 +53,6 @@ function message(text){
   const node=$("#message");node.hidden=false;node.textContent=text;
   clearTimeout(messageTimer);messageTimer=setTimeout(()=>node.hidden=true,4000);
 }
-async function api(operation, fields={}){
-  const res=await fetch("/api/"+operation,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(fields)});
-  const json=await res.json();
-  if(!res.ok) throw Error(json.error || "数据读取失败");
-  return json;
-}
 async function load(run=""){
   $("#present").disabled=true;
   try{
@@ -83,7 +77,7 @@ function hero(title,subtitle,download=true){
   const runs = option("","离线检索干跑",state.run)+report.runs.map(r=>option(r,"正式实测 · "+r,state.run)).join("")+
     (!report.runs.length ? option("!","正式实测（暂无批次）",state.run):"");
   return `<div class="heading"><div><h1>${esc(title)}</h1><p>${esc(subtitle)}</p></div><div class="actions">
-    ${current()==="audit"?"":select("run","实验来源",runs)}
+    ${current()==="audit"?"":staticEdition?`<span class="edition">${current()==="cost"&&state.sim?"交互模拟":"开发集 · 离线检索"}</span>`:select("run","实验来源",runs)}
     ${download?`<button class="outlined" data-action="export">${icon("download")}导出数据</button>`:""}</div></div>`;
 }
 function render(){
@@ -308,7 +302,8 @@ function audit(){
     `<div class="workspace halves"><section class="entry">
     ${switcher("preset",Object.fromEntries(cases.map((c,i)=>[i,c[0]])),String(state.audit))}
     <label>公开引用网址<input id="url" type="url" value="${url}" placeholder="https://..." maxlength="4096"></label>
-    ${state.audit===3?`<button class="outlined" data-action="fetch" id="readPage">${icon("link")}读取公开页</button><small>仅点击时向原站发送请求。</small><div id="digest"></div>`:
+    ${state.audit===3&&staticEdition?'<p class="footnote">请粘贴栏目、标题或正文片段。仅在浏览器内比对，不访问原站或上传内容。</p>':
+    state.audit===3?`<button class="outlined" data-action="fetch" id="readPage">${icon("link")}读取公开页</button><small>仅点击时向原站发送请求。</small><div id="digest"></div>`:
     '<p class="footnote">示例文字为虚构，不表示对应网站实际发布过这些内容。</p>'}
     <div class="fieldrow"><label>栏目<input id="channel" value="${channel}" maxlength="200"></label>
     <label>页面标题<input id="title" value="${title}" maxlength="500"></label></div>

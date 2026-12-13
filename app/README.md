@@ -1,4 +1,16 @@
-# 信源审计 · 本机答辩站
+# 信源审计 · 在线与本机答辩站
+
+**[打开在线演示](https://drkindhermit0618.github.io/GEO_audit_sandbox/)**　·　[逐题回放](https://drkindhermit0618.github.io/GEO_audit_sandbox/#replay)　·　[预算边界](https://drkindhermit0618.github.io/GEO_audit_sandbox/#cost)　·　[网址审计](https://drkindhermit0618.github.io/GEO_audit_sandbox/#audit)
+
+在线演示与单文件版共用同一份静态页面。10 道开发题、40 篇模拟材料、200 条策略轨迹和 218 条域名规则随页面加载。输入域名网址并粘贴正文片段即可初判，不向原站请求或上传输入。需要读取原站、复核正式批次或核对最终规范网址时使用本机版。
+
+## 无网演示与发布
+
+安装仓库依赖后，在根目录执行 `make pages` 或 `python -m app.export_static`。复制 `build/pages/index.html` 到任意电脑，双击打开。也可用 `--out-dir` 指定空目录。导出器会拒绝混有其他文件的目录，避免打包无关数据。
+
+在本仓库推送到 main 后，[CI](../.github/workflows/ci.yml) 依次执行测试、开发集干跑、导出，再把生成目录交给 GitHub Pages。其他分支和 PR 不部署。公开版只读取开发集和规则表，不枚举本机批次，运行时不依赖 Python、外部资源或数据库。
+
+## 本机完整功能
 
 在仓库根目录安装统一依赖后，执行 `python -m app --open` 自动打开浏览器。也可用 `make demo` 后访问 [127.0.0.1:8501](http://127.0.0.1:8501)。只监听本机；若端口已占用，用 `python -m app --port 8502 --open`。旧版 Streamlit 入口 `python -m streamlit run app/demo.py` 留作兼容，不是新版站点。
 
@@ -26,6 +38,6 @@
 
 ## 维护
 
-`app/studio.py` 只提供白名单内的静态资源及同源 JSON 接口；`app/web/` 是无构建步骤的展示层。组件读取现有 `app.logic` 与 dev 实验结果，不重新定义策略。`app/tests/test_studio.py` 检查逐页分母、分组、去向核对、模拟隔离和只读边界。全仓运行 `make test`。
+`app/studio.py` 提供本机资源与同源 JSON 接口。两版共用展示层，本机版通过 `backend.js` 访问 Python，导出时替换为 `static.js`。静态版的域名解析使用 tldextract 的离线公共后缀表（含私有后缀），仅接受域名网址。策略轨迹由 Python 生成，浏览器只重算约束与非支配筛选。`make test` 检查公开数据边界；安装 Node.js 后还会比对浏览器与 Python 的审计和决策结果。
 
 讲解设计参考 [defense-coach 的答辩排版建议](https://github.com/HelloHermit/Skill/blob/021afae437414e5e7e9b249826a8834fa781067d/defense-coach/references/ppt-rules.md)和 [pitch-coach 的受众分析](https://github.com/HelloHermit/Skill/blob/021afae437414e5e7e9b249826a8834fa781067d/pitch-coach/references/audience-model.md)。运行不依赖这两个技能。
