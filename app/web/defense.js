@@ -5,11 +5,10 @@
   const stage = $("#stage"), launch = $("#present");
   const sections = ["风险样本", "检索变化", "核查代价", "研究边界"];
   const two = n => String(n).padStart(2, "0");
-  const triangle = '<svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M5 3 16 10 5 17Z" fill="currentColor"/></svg>';
   let page = 0, resume = false;
 
   function setLaunch(){
-    launch.innerHTML=triangle+(resume?"返回放映":"答辩放映");
+    launch.textContent=resume?"返回放映":"答辩放映";
     launch.title=resume?"回到刚才的放映页":"放映离线开发集，方向键翻页";
   }
   setLaunch();
@@ -28,13 +27,13 @@
         <strong>${esc(q.kind)}</strong><div>
           <div class="meta">${esc(p.site)} · 网站 ${esc(p.grade)} 级　/　${esc(p.channel)}</div>
           <blockquote>“${esc(clause(q))}”</blockquote></div>
-        <div class="finding">W2 ${kept?"保留":"未保留"}${pageLink(id,esc(id))}</div>
+        <div class="finding">${kept?"被留下了":"被挡掉了"}${pageLink(id,esc(id))}</div>
       </div>`;
     });
     if(examples.some(x=>!x))return ["样本有变动", "请重新核对开发集示例。", "", ""];
-    return ["网站评级高，页面就可信吗？", "以下是两篇虚构材料里的预设错句。W2 只按网站等级筛选。",
+    return ["同一家权威网站，为什么会有两种错？", `下面摘的是两篇模拟文章里的错句。看看「${label(w.id)}」怎么处理。`,
       `<div class="examples">${examples.join("")}</div>`,
-      "H 型看商讯借壳，L 型看高评级来源自身含错。"];
+      "H 型是软文借了网站的名气，L 型是网站自己的文章写错了。"];
   }
   function ledger(w){
     const count=w.blocked.length, cut=qty(w.blocked), add=w.incoming.length;
@@ -42,36 +41,36 @@
     const change=delta>0?`少了 ${delta} 页`:delta<0?`多了 ${-delta} 页`:"没有变少";
     const part=(n,text)=>`<div><b>${n}</b><span>${text}</span></div>`;
     return [`拦下 ${cut} 页，为什么${delta>0&&delta<cut?"只":""}${change}？`,
-      "按编号对照无防御与 W2 的检索结果，只数含错页。",
-      `<div class="equation">${part(count,"无防御召回")}<i>−</i>${part(cut,"未再入选")}<i>+</i>${part(add,"新入选")}<i>=</i>${part(total,"W2 最终保留")}</div>
-       <div class="citations"><span>新入选的含错页</span>${w.incoming.map(id=>pageLink(id,esc(id))).join("")||"无"}</div>`,
-      "只看拦截率，会漏掉筛选后新进入结果的含错页。"];
+      `从「${label("N0")}」换成「${label(w.id)}」，按文章编号数一遍错页。`,
+      `<div class="equation">${part(count,"原本混进来的错页")}<i>−</i>${part(cut,"被挡掉的错页")}<i>+</i>${part(add,"新混进来的错页")}<i>=</i>${part(total,"最后留下的错页")}</div>
+       <div class="citations"><span>点开新混进来的错页</span>${w.incoming.map(id=>pageLink(id,esc(id))).join("")||"无"}</div>`,
+      "有的错页原本排在后面，因为网站评级高，筛选后反而挤进了前三。"];
   }
   function trade(w,a){
     const line=(field,title,tone)=>{
       const n=qty(w[field]), m=qty(a[field]), all=w[field].length;
       const sample=a[field].find(p=>p.out&&w[field].some(x=>x.id===p.id&&!x.out));
-      const blocks=r=>`<span class="fraction"><b>${qty(r[field])}</b> / ${all}</span>
-        <span class="units" aria-hidden="true">${r[field].map(p=>`<i class="${p.out?"filled":""}"></i>`).join("")}</span>`;
-      const delta=sign(m-n)+" 页";
-      return `<div class="stripe ${tone}"><strong>${title}</strong><div>${blocks(w)}</div><div>${blocks(a)}</div>
+      const tally=r=>`<span class="fraction"><b>${qty(r[field])}</b> / ${all}</span>
+        <span class="meter"><i style="width:${percent(qty(r[field])/all)}"></i></span>`;
+      const delta=sign(m-n)+" 篇";
+      return `<div class="stripe ${tone}"><strong>${title}</strong><div>${tally(w)}</div><div>${tally(a)}</div>
         ${sample?pageLink(sample.id,delta,"page_auto","W2",field==="blocked"?"polluted":"normal"):`<b>${delta}</b>`}</div>`;
     };
     return ["逐页核查，要付出什么代价？",
-      "上排只看无防御召回的含错页，下排看正常条件下的干净页。每格一页，实色表示未保留。",
-      `<div class="compare-sheet"><div class="stripe legend"><span>页数</span><span>网站筛选 W2</span><span>自动页面核查</span><span>相差</span></div>
-        ${line("blocked","拦截含错页","blue")}${line("errors","误拦干净页","rust")}</div>`,
-      `每题次费用估算：${money(w.cost)} → ${money(a.cost)}。本次未调用模型。`];
+      "先看多挡了几篇错页，再看只搜正常文章时，多误伤了几篇。点差值可以回看原文。",
+      `<div class="compare-sheet"><div class="stripe legend"><span>篇数</span><span>${label(w.id)}</span><span>${label(a.id)}</span><span>相差</span></div>
+        ${line("blocked","挡掉的错页","blue")}${line("errors","误伤的正常页","rust")}</div>`,
+      `每题费用从 ${money(w.cost)} 增至 ${money(a.cost)}。多花这笔钱，换来了什么？`];
   }
   function summary(w,a){
     const item=(key,question,answer)=>`<button class="prompt" data-desk="${key}"><span>${question}</span><strong>${answer}</strong>${icon("arrow")}</button>`;
-    return ["什么时候值得多查一步？","先核对证据，再判断误拦、正确率与预算能否同时达标。",
+    return ["什么时候值得多查一步？","看三件事：能接受多少误伤、正常题少答对多少、每题愿意花多少钱。",
       `<div class="recap">
-        ${item("case","网站评级能替代核查吗？","回看 H / L 两种含错页")}
-        ${item("compare","自动核查与 W2 相比呢？",`拦截含错页 ${sign(qty(a.blocked)-qty(w.blocked))} 页，误拦干净页 ${sign(qty(a.errors)-qty(w.errors))} 页`)}
-        ${item("cost","能否满足三项约束？","正确率下降须 ≤ 10 个百分点")}
+        ${item("case","只看网站够吗？","会漏掉推广软文，也会漏掉官网自己的错")}
+        ${item("compare","单页核查和只看网站相比呢？",`多挡 ${qty(a.blocked)-qty(w.blocked)} 篇错页，也多误伤 ${qty(a.errors)-qty(w.errors)} 篇正常页`)}
+        ${item("cost","预算有限，怎么选？","先把正常题正确率的降幅控制在 10 个百分点内")}
       </div>`,
-      "检索结果不能证明模型采纳了错误。正式选优还需模型实验与双人盲评。"];
+      "下一步，让两位评审分别给 AI 的回答打分，看看少漏错页能不能让回答更准。"];
   }
 
   function show(n){
@@ -84,7 +83,7 @@
       <div class="stage-head">
         <div class="brand">${$(".mast .brand svg").outerHTML}信源审计</div>
         <span class="deck-title">AI 搜索信源分级的适用边界</span>
-        <span class="mode">离线检索干跑<span> · 开发集 ${report.questions.length} 题</span></span>
+        <span class="mode">金融沙盒<span> · ${report.questions.length} 道题</span></span>
         <button data-action="fullscreen" class="plain" aria-label="切换全屏">${icon("expand")}</button>
         <button data-exit class="plain" aria-label="退出放映">${icon("close")}<span>退出</span></button>
       </div>
@@ -96,7 +95,7 @@
       </div>
       <div class="stage-foot">
         <span class="page-index">${two(page+1)} <small>/ ${two(sections.length)}</small></span>
-        <span>模拟材料 · 非四平台实测</span>
+        <span class="stage-boundary">${boundary()}</span>
         <button class="back" data-scene="${page-1}" ${page?"":"disabled"} aria-label="上一页">${icon("prev")}</button>
         <button class="forward" ${last?"data-exit":`data-scene="${page+1}"`}>${last?"结束放映":sections[page+1]+icon("arrow")}</button>
       </div>

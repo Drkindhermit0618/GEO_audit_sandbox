@@ -27,7 +27,7 @@ GEO Audit 帮助金融搜索团队从 AI 回答追溯到引用原文，再用同
 
 ## 工作台回放：一次筛选改变了哪些页面？
 
-在 **10 道开发题、40 篇模拟材料**的离线检索中，无防御时有 11 个含错页进入结果。只保留 A、B 级网站的 W2 策略排除了其中 5 个，却又选进 4 个，最终还剩 **10 个**。
+在 **10 道开发题、40 篇模拟材料**的离线检索中，N0 不设防时混进了 11 篇错页。换成 W2 仅看网站牌子，挡掉了其中 5 篇，却又选进 4 篇，最后还剩 **10 篇**。
 
 [![工作台放映：11 个原始含错页，减去 5 个被排除的页面，再加 4 个新入选页面，得到 10 个。](docs/assets/retrieval-case.png)](https://drkindhermit0618.github.io/GEO_audit_sandbox/)
 
@@ -35,7 +35,7 @@ GEO Audit 帮助金融搜索团队从 AI 回答追溯到引用原文，再用同
 
 ## 快速开始
 
-直接打开 **[在线工作台](https://drkindhermit0618.github.io/GEO_audit_sandbox/)**，点 **答辩放映 → 检索变化 → D02-WN** 复现上面的案例。也可以试试[预算模拟](https://drkindhermit0618.github.io/GEO_audit_sandbox/#cost)与[网址审计](https://drkindhermit0618.github.io/GEO_audit_sandbox/#audit)。公开版在浏览器内处理输入，无需安装或 API 密钥。
+从 **[项目概览](https://drkindhermit0618.github.io/GEO_audit_sandbox/)** 进入，点 **答辩放映 → 检索变化 → D02-WN** 复现上面的案例。也可以试试[预算模拟](https://drkindhermit0618.github.io/GEO_audit_sandbox/#cost)与[网址审计](https://drkindhermit0618.github.io/GEO_audit_sandbox/#audit)。公开版在浏览器内处理输入，无需安装或 API 密钥。
 
 如需从原站读取公开页面、查看正式批次，使用 Python 3.11 或 3.12 在虚拟环境中启动本机版：
 
