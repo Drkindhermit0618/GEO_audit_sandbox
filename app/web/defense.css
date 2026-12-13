@@ -1,11 +1,11 @@
 html:has(#stage[open]){overflow:hidden}
 #stage{
   margin:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;
-  border-radius:0;box-shadow:none;background:#fcfbf8;color:#142d4c;
+  border-radius:0;box-shadow:none;background:#fff;color:#142d4c;
   --rule:#bdc6cc;--line:#d9dddf;--muted:#53657a;--rust:#a64824;
   --headline:var(--font);
 }
-#stage::backdrop{background:#fcfbf8}
+#stage::backdrop{background:#fff}
 .theater{width:min(91%,1500px);min-height:100%;margin:auto;display:flex;flex-direction:column}
 .stage-head,.stage-foot,.stage-body,.rail button,.specimen,.equation,.citations,.stage-foot button,.prompt{display:flex;align-items:center}
 .stage-head,.stage-foot{gap:clamp(16px,1.75vw,32px);padding:clamp(14px,2.3vh,28px) 0;font-size:clamp(14px,1.15vw,18px)}
@@ -51,7 +51,8 @@ html:has(#stage[open]){overflow:hidden}
 .equation b{font:500 clamp(66px,7.6vw,136px)/1.2 var(--number);letter-spacing:-.04em;display:block;margin-bottom:.12em}
 .equation i{font:300 2.3em var(--number);margin-bottom:.85em;color:#8593a5}
 .equation div:nth-of-type(3){color:var(--rust)}
-.equation div:last-child{color:var(--blue);font-weight:600}
+.equation div:nth-of-type(2){color:var(--blue)}
+.equation div:last-child{color:var(--rust);font-weight:600}
 .citations{border-block:1px solid var(--rule);gap:clamp(20px,2.5vw,48px);padding:.95em 0;font-size:.95em;flex-wrap:wrap}
 .citations span{color:var(--muted)}
 .stripe{display:grid;grid-template-columns:1.12fr 1.4fr 1.5fr .78fr;align-items:center;column-gap:3.4%;padding:.68em 0 1.05em;border-bottom:1px solid var(--rule)}

@@ -112,7 +112,8 @@ def dispatch(path, data):
         sim = number(data, "simulation", None) if data.get("simulation") is not None else None
         return logic.decide(report["rows"], cap=number(data, "cap", .5),
                             budget=number(data, "budget", .04), simulation=sim)
-    return dict(runs=logic.live_runs(), questions=material(), domain_count=len(logic.load_real_domain_map()),
+    return dict(runs=logic.live_runs(), questions=material(),
+                sources=logic.domain_sources(), domain_count=len(logic.load_real_domain_map()),
                 rows=report["rows"], traces=report["traces"], scored=report["scored"],
                 model=report["model"]["name"] if run else None, mode=report["mode"],
                 scopes={k: evidence(report, k) for k in ("all", "H", "L")})

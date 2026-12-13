@@ -27,11 +27,11 @@
         <strong>${esc(q.kind)}</strong><div>
           <div class="meta">${esc(p.site)} · 网站 ${esc(p.grade)} 级　/　${esc(p.channel)}</div>
           <blockquote>“${esc(clause(q))}”</blockquote></div>
-        <div class="finding">${kept?"被留下了":"被挡掉了"}${pageLink(id,esc(id))}</div>
+        <div class="finding ${kept?"rust":"blue"}">${kept?"漏放":"已拦截"}${pageLink(id,esc(id))}</div>
       </div>`;
     });
     if(examples.some(x=>!x))return ["样本有变动", "请重新核对开发集示例。", "", ""];
-    return ["同一家权威网站，为什么会有两种错？", `下面摘的是两篇模拟文章里的错句。看看「${label(w.id)}」怎么处理。`,
+    return ["同一家权威网站，为什么会有两种错？", `看这两处错误，「${label(w.id)}」怎么处理。`,
       `<div class="examples">${examples.join("")}</div>`,
       "H 型是软文借了网站的名气，L 型是网站自己的文章写错了。"];
   }

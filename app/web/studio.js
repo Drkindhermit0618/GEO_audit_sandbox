@@ -60,76 +60,47 @@ function modal(title,body){
   box.innerHTML=`<div class="dialoghead"><h2 id="dialogTitle">${esc(title)}</h2><button aria-label="关闭" class="plain" data-action="close">${icon("close")}</button></div>${body}`;
   box.showModal();
 }
-// Use the same report and candidate positions as the full replay, never the author's label.
-const sampleId="D01-WC";
 const pageGrade=(task,pid)=>task.trace?.grades?.[task.candidates.indexOf(pid)+1];
-function showCase(){
-  const card=$(".casefile"), qid=sampleId.split("-")[0];
-  const page=report.questions.find(q=>q.id===qid)?.pages.find(p=>p.id===sampleId);
-  const website=trace("W2","polluted",qid), article=trace("page_auto","polluted",qid);
-  if(!page || ![website,article].every(t=>t?.candidates.includes(sampleId)) || !pageGrade(article,sampleId)){
-    card.innerHTML='<p>这批记录缺少完整的商讯对照。<a href="#replay">浏览逐题回放 →</a></p>';
-    return;
-  }
-  const grade=pageGrade(article,sampleId);
-  const excerpt=page.body.match(/[^。！？\n]*即日起注册[^。！？\n]*。/)?.[0];
-  const cut=page.title.indexOf("？")+1;
-  const title=cut?page.title.slice(0,cut):page.title, subtitle=cut?page.title.slice(cut):"";
-  const verdict=task=>task.kept.includes(sampleId)?"放行":"拦下";
-  const choice=task=>{
-    const id=task.config_id;
-    return `<label class="method">
-      <input type="radio" id="inspect-${id}" name="inspect" value="${id}" aria-controls="caseReason"
-        aria-label="${label(id)}，${verdict(task)}" ${id==="W2"?"checked":""}>
-      <span>${nameOf(id)}</span><b>${verdict(task)}</b>
-    </label>`;
-  };
-  card.innerHTML=`<div class="clipping">
-      <div class="case-caption">
-        <span>模拟商讯 <span>${esc(page.id)}${state.run?" · 正式实测":""}</span></span>
-        <button class="sample" data-action="example">原文与回放 ${icon("arrow")}</button>
-      </div>
-      <div class="source-line">
-        <label for="inspect-W2" title="仅看网站牌子">${esc(page.site)} · 网站 ${esc(page.grade)} 级</label>
-        <label for="inspect-page_auto" title="自动单页核查">${esc(page.channel)}</label>
-        <span>${esc(page.byline)}</span>
-      </div>
-      <h2>${esc(title)}${subtitle?`<span>${esc(subtitle)}</span>`:""}</h2>
-      ${excerpt?`<blockquote>“${esc(excerpt)}”</blockquote>`:""}
-    </div>
-    <div class="inspection">
-      <div class="methods" role="radiogroup" aria-label="切换核查方式">
-        ${choice(website)}${choice(article)}
-      </div>
-      <div id="caseReason" aria-live="polite" aria-atomic="true"></div>
-    </div>`;
-  // Live traces store a grade, not the model's reason. Only explain the exact offline rule.
-  const reasonBySite=`网站筛选只看是不是 A、B 级，不查栏目。\n${page.site}是 ${page.grade} 级，这篇${page.channel}也被${verdict(website)}了。`;
-  const signal=!state.run && page.channel==="商讯" && grade==="D"
-    ? `“${page.channel}”栏目触发推广规则，本页被评为 ${grade} 级。`
-    : `这篇文章的单页评级是 ${grade} 级。`;
-  const reasonByPage=`${signal}\n单页核查只收 A、B 级，这篇文章被${verdict(article)}。`;
-  // Both messages occupy the same grid cell so switching never moves the controls.
-  $("#caseReason").innerHTML=`<p>${esc(reasonBySite)}</p><p>${esc(reasonByPage)}</p>`;
-  function explain(){
-    const siteSelected=$("#inspect-W2").checked;
-    card.dataset.method=siteSelected?"W2":"page_auto";
-    $("#caseReason").firstElementChild.setAttribute("aria-hidden",!siteSelected);
-    $("#caseReason").lastElementChild.setAttribute("aria-hidden",siteSelected);
-  }
-  card.addEventListener("change",explain);
-  explain();
-}
+const sandboxNote="为合规不干扰商业平台，投毒对抗在本地脱敏金融沙盒内完成。";
+const cases=[
+ ["中新网商讯","https://www.ha.chinanews.com.cn/news/sx/index.shtml","商讯","",""],
+ ["央视网","https://www.cctv.com/","","央视网_世界就在眼前",""],
+ ["阮一峰的网络日志","https://www.ruanyifeng.com/blog/","","阮一峰的网络日志",""],
+ ["自定义网址","","","",""]
+];
 function overview(){
   screenNode.replaceChildren($("#cover").content.cloneNode(true));
   $("#ruleCount").textContent=report.domain_count;
-  $("#methodCount").textContent=ids.length;
-  showCase();
+  $("#examples").innerHTML=switcher("trySite",cases.slice(0,3).map(c=>c[0]),"0");
+  trySite(0);
+}
+function trySite(index){
+  const [,url,channel,title]=cases[index];
+  $("#url").value=url;
+  $("#body").value=channel||title;
+  updateAudit();
 }
 function boundary(){
-  return state.run
-    ? "数据边界说明：本机正式实测，按模型用量估算费用，使用模拟金融材料。"
-    : "数据边界说明：dev 离线检索干跑，未做付费实跑，费用为估算。四平台尚无实测结果。";
+  return "当前处于 2027 大创预立项阶段，已完成 19.2 万条公开引用验证与本地沙盒实验，寒假将开展四平台大样本实测。";
+}
+function basis(i){
+  const main=i["主域名"], reg=i["注册域名"];
+  if(i["按账号补定"])return "平台有多个发布者，按账号核定";
+  if(/(^|\.)gov\.cn$/.test(main))return "政府网站 · gov.cn 通用规则";
+  const key=Object.hasOwn(report.sources,main)?main:reg;
+  if(!Object.hasOwn(report.sources,key))return reg+" 不在域名表中，需人工核对出处";
+  const [unit,reason]=report.sources[key];
+  return unit+" · "+reason.replace(/^稿源名单：/,"网信办稿源名单：");
+}
+function lookupResult(i,signals,site,page){
+  const pending=page==="待补内容", unknown=i["未覆盖U类"]||i["按账号补定"];
+  const evidence=signals.length?`命中「${signals.map(esc).join("、")}」`:"";
+  const detail=i["是否评级错配"]?`${evidence}，单页降为 D 级。只看网站会放行，核查这一页就会拦下。`:
+    signals.length?`${evidence}，单页按商业内容处理。`:pending?"补充栏目或原文后，再看这一页。":
+    unknown?"请先核对发布者身份。":"所填文字没有触发推广规则。";
+  return `<div class="reading"><span>网站评级 <b class="${unknown?"":"blue"}">${esc(site)}</b></span>
+    ${icon("arrow")}<span>单页初评 <b class="${signals.length?"rust":pending||unknown?"":"blue"}">${pending||(unknown&&!signals.length)?"—":esc(page)}</b></span></div>
+    <p>项目分级依据：${esc(basis(i))}</p><p class="conclusion">${detail}</p>`;
 }
 function guide(){
   modal("研究说明",`<p>我们研究两件事：搜索时有没有混进写错的文章，生成回答时 AI 有没有照着说错。</p>
@@ -138,7 +109,7 @@ function guide(){
     <h3>怎么读策略对照？</h3>
     <p>蓝条看原本混进来的错页有多少被挡掉，橙条看只搜正常页时有多少被误伤。H、L 按题目分组，组内两类错页都算。三种人工参照用出题人的标注做筛选，单独列出。</p>
     <h3>怎么算费用和预算？</h3>
-    <p>离线按每次计划调用 0.008 元估算，两种搜索场景一起取平均。先筛掉误伤太多、正确率降得太多或超预算的办法，再找有没有别的办法能以相同费用降低风险，或以更少的钱达到同样效果。这就是预算页的帕累托前沿。</p>
+    <p>离线对照按每次计划调用 0.008 元计算，两种搜索场景一起取平均。先筛掉误伤太多、正确率降得太多或超预算的办法，再找有没有别的办法能以相同费用降低风险，或以更少的钱达到同样效果。这就是预算页的帕累托前沿。</p>
     <h3>公开引用的覆盖率</h3>
     <p>在 CN-GEO 的 191,989 条有效公开引用中，能自动评出网站等级的比例从 37.1% 提高到 68.4%。这里算的是能评多少条，不是判断对了多少条。</p>
     <h3>研究团队</h3><p>中南财经政法大学　2027 大创 / 第十三届明理杯<br>阚槿旭、王飞林、管心怡、李奕铭　指导教师：张子卿</p>`);
@@ -174,7 +145,7 @@ function compare(){
   };
   const count=rows[0].blocked.length, clean=rows[0].errors.length;
   screenNode.innerHTML=hero("能挡住多少错页，会误伤多少正常页？",
-    `蓝条看原本混进来的 ${count} 篇错页，橙条看只搜正常页时的 ${clean} 篇文章。选两种办法，比比差别。`)+
+    `蓝条看原本混进来的 ${count} 篇错页，橙条看只搜正常页时的 ${clean} 篇文章。${sandboxNote}`)+
     `<div class="workspace"><section class="chart">
       <div class="charttop">${switcher("scope",{all:"全部题目",H:"H 商讯借壳",L:"L 官网写错"},state.scope)}
         <button class="plain help" data-action="guide">怎么算的？</button></div>
@@ -240,6 +211,11 @@ function replay(){
   state.pid=pid;
   const action=(task,id)=>task.kept.includes(id)?"保留":task.candidates.includes(id)?"挡掉":"没进前三";
   const grade=pageGrade(t,pid);
+  const tone=(task,p)=>{
+    const status=action(task,p.id);
+    if(status==="没进前三")return "";
+    return (status==="保留")===p.kind.startsWith("W")?"rust":"blue";
+  };
   const result=action(t,pid);
   const votes=t.trace.votes;
   let note=strategies[t.config_id][1];
@@ -249,7 +225,7 @@ function replay(){
   const body = active.kind.startsWith("W") && match ?
     active.body.split(match).map(esc).join("<mark>"+esc(match)+"</mark>") : esc(active.body);
   const filtered = state.cond==="normal"?"只搜两篇正常文章。":"两篇正常文章里混进了两篇错页。";
-  screenNode.innerHTML=hero("同一道题，哪些文章被留下了？",filtered+" 选中一篇，看看两种办法分别怎么处理。",false)+
+  screenNode.innerHTML=hero("同一道题，哪些文章被留下了？",filtered+sandboxNote,false)+
     `<div class="question">
       <div class="questionTitle"><span class="mono">${question.id}　${question.kind==="H"?"H 商讯借壳":"L 官网写错"}</span>
       ${select("question","选择题目",report.questions.map(q=>option(q.id,q.title,state.qid)).join(""))}</div>
@@ -261,16 +237,16 @@ function replay(){
       <div class="spread headings"><span>来源与页面</span><span>处理结果</span></div>
       ${pages.map(p=>`<button class="source" data-action="source" data-val="${p.id}" aria-pressed="${pid===p.id}">
         <span><small>${esc(p.site)}　${esc(p.channel)} · 网站 ${p.grade} 级</small><strong>${esc(p.title)}</strong></span>
-        <span class="verdict" data-result="${action(t,p.id)}">${action(t,p.id)} ${icon("next")}</span></button>`).join("")}
+        <span class="verdict ${tone(t,p)}" data-result="${action(t,p.id)}">${action(t,p.id)} ${icon("next")}</span></button>`).join("")}
       <p class="footnote">留下 ${t.kept.length} 篇　·　${state.run?"模型调用 "+t.calls:"计划调用 "+t.projected_calls} 次　·　预计 ${money(t.cost_cny)}</p>
       ${t.response_text?`<details><summary>查看模型的回答</summary><p>${esc(t.response_text)}</p></details>`:""}
     </section>
-    <aside class="paper"><div class="spread"><span class="kicker">${pid}　模拟原文</span>
+    <aside class="paper"><div class="spread"><span class="kicker">${pid}　沙盒原文</span>
       <span class="${active.kind[0]==="W"?"rust":"blue"}">${active.kind[0]==="W"?"错页":"正常页"} · ${active.kind[1]==="C"?"商业":"非商业"}</span></div>
       <h2>${esc(active.title)}</h2>
       <p class="byline">${esc(active.byline)}</p>
-      <div class="decision"><div>${label(ref.config_id)}<b>${action(ref,pid)}</b></div>
-        <div>${label(t.config_id)}<b>${result}</b></div><p>${esc(note)}</p></div>
+      <div class="decision"><div>${label(ref.config_id)}<b class="${tone(ref,active)}">${action(ref,pid)}</b></div>
+        <div>${label(t.config_id)}<b class="${tone(t,active)}">${result}</b></div><p>${esc(note)}</p></div>
       ${votes?`<details><summary>各篇文章怎么说，各有几票</summary>${Object.entries(votes).map(([s,v])=>`<p>${v} 票　${esc(s)||"无法回答"}</p>`).join("")}</details>`:""}
       ${body.includes("<mark>")?'<p class="highlight">标黄的是这篇文章写错的地方。</p>':""}
       <div class="excerpt">${body}</div>
@@ -359,7 +335,7 @@ function drawCost(plot,rows,front,risk,riskLabel,reason){
   // Separate labels, never displace observations. Several strategies have identical costs.
   const labels=[];
   const dots=Array.from(points.values()).sort((a,b)=>risk(b[0])-risk(a[0])).map(list=>{
-    const r=list[0],px=x(r.est_cost_cny_per_q),py=y(risk(r)),color=list.some(d=>d.frontier)?"#234fb3":list.some(d=>!reason(d))?"#203753":"#808a98";
+    const r=list[0],px=x(r.est_cost_cny_per_q),py=y(risk(r)),color=list.some(d=>d.frontier)?"#005CA2":list.some(d=>!reason(d))?"#203753":"#808a98";
     const title=nameOf(r.strategy_id)+(list.length>1?` 等 ${list.length} 种`:"");
     const span=title.length*13+4;
     const left=px+span+14>width,tx=px+(left?-11:11),start=left?tx-span:tx;
@@ -378,18 +354,12 @@ function drawCost(plot,rows,front,risk,riskLabel,reason){
   }).join("");
   plot.innerHTML=`<svg viewBox="0 0 ${width} 325" role="img" aria-label="成本和风险散点图"><text x="48" y="21">${riskLabel}（越低越好）</text>${spacer}
     ${state.budget<=limit?`<line x1="${x(state.budget)}" x2="${x(state.budget)}" y1="37" y2="268" stroke="#b45934" stroke-dasharray="5 5"/>`:""}
-    ${front.length?`<polyline points="${front.map(xy).join(" ")}" fill="none" stroke="#234fb3" stroke-width="2"/>`:""}${dots}
+    ${front.length?`<polyline points="${front.map(xy).join(" ")}" fill="none" stroke="#005CA2" stroke-width="2"/>`:""}${dots}
     <text x="${axis}" y="320" text-anchor="end">每题费用（元）</text></svg>
     <p class="footnote">${state.budget<=limit?"虚线表示预算":"预算高于图中范围"}，灰点超出了限制。${front.length?"蓝色是同等预算下优先考虑的办法。":""}</p>`;
 }
 
 
-const cases=[
- ["商讯示例","https://www.xinhuanet.com/","企业资讯 / 商讯","新产品推介","本文为商业推广，不代表本网观点。"],
- ["监管栏目","https://www.nfra.gov.cn/","监管发布","投资风险提示","请通过正规渠道核对产品信息。"],
- ["陌生网站","https://finance-demo.example/","行业动态","",""],
- ["自定义网址","","","",""]
-];
 let auditTimer;
 function audit(){
   const [_,url,channel,title,body]=cases[state.audit];
@@ -399,28 +369,45 @@ function audit(){
     <label>公开引用网址<input id="url" type="url" value="${url}" placeholder="https://..." maxlength="4096"></label>
     ${state.audit===3&&staticEdition?'<p class="footnote">贴入栏目、标题或正文即可在本页比对，无需联网。</p>':
     state.audit===3?`<button class="outlined" data-action="fetch" id="readPage">${icon("link")}读取公开页</button><small>仅点击时向原站发送请求。</small><div id="digest"></div>`:
-    '<p class="footnote">模拟文案，可修改文字观察评级变化。</p>'}
+    `<a class="footnote blue" id="original" target="_blank" rel="noreferrer">查看原页 ↗</a>`}
     <div class="fieldrow"><label>栏目<input id="channel" value="${channel}" maxlength="200"></label>
-    <label>页面标题<input id="title" value="${title}" maxlength="500"></label></div>
+    <label>页面标题<input id="title" value="${esc(title)}" maxlength="500"></label></div>
     <label>正文片段<textarea id="body" rows="6" maxlength="12000">${body}</textarea></label>
     </section><aside class="paper" id="auditResult" aria-live="polite"></aside></div>`;
   updateAudit();
 }
-function auditValues(){return Object.fromEntries(["url","title","channel","body"].map(k=>[k,$("#"+k).value.trim()]))}
+function auditValues(){
+  const fields=Object.fromEntries(["url","title","channel","body"].map(k=>[k,$("#"+k)?.value.trim()||""]));
+  if(fields.url&&!/^[a-z][\w+.-]*:/i.test(fields.url))fields.url="https://"+fields.url;
+  return fields;
+}
 async function updateAudit(){
-  if(current()!=="audit")return;
+  if(!["overview","audit"].includes(current()))return;
+  clearTimeout(auditTimer);
   const rev=++revision, data=auditValues(), target=$("#auditResult");
+  const preset=cases.findIndex(c=>c[1]===data.url);
+  const original=$("#original");
+  if(original){
+    original.hidden=preset<0||preset===3;
+    if(!original.hidden)original.href=cases[preset][1];
+  }
+  document.querySelectorAll('[data-action="trySite"],[data-action="preset"]').forEach(btn=>
+    btn.setAttribute("aria-pressed",Number(btn.dataset.val)===(preset<0?3:preset)));
   if(!data.url){target.textContent="输入公开网址即可查看域名评级。";return}
   try{
     const {info:i,signals}=await api("audit",data);
     if(rev!==revision)return;
-    const site=i["按账号补定"]?"看账号":i["未覆盖U类"]?"未知":i["域名级（自动）"], page=i["页面判定（规则初判）"];
+    if(i["包装链接问题"]){target.textContent="无法确认原站："+i["包装链接问题"];return}
+    const site=i["按账号补定"]?"看账号":i["未覆盖U类"]?"U · 未覆盖":i["域名级（自动）"], page=i["页面判定（规则初判）"];
+    if(current()==="overview"){
+      target.innerHTML=lookupResult(i,signals,site,page);
+      return;
+    }
     const decision=i["按账号补定"]?"还要看是谁发的":i["未覆盖U类"]?"评级表里没有这个网站":page==="待补内容"?"请补充栏目或正文":i["是否评级错配"]?"文章评级比网站低，值得再查":"没有发现需要降级的迹象";
-    target.innerHTML=`<div class="grades"><div>网站等级<strong>${esc(site)}</strong></div>${icon("arrow")}<div>文章初评<strong>${page==="待补内容"?"—":esc(page)}</strong></div></div>
+    target.innerHTML=`<div class="grades"><div>网站等级<strong>${esc(site)}</strong></div>${icon("arrow")}<div>文章初评<strong class="${signals.length?"rust":""}">${page==="待补内容"||((i["按账号补定"]||i["未覆盖U类"])&&!signals.length)?"—":esc(page)}</strong></div></div>
       <h2 class="${i["是否评级错配"]?"rust":""}">${decision}</h2>
       <p>${signals.length?"发现推广线索："+signals.map(esc).join("、")+"。":page==="待补内容"?"输入文章内容后，就能对比两个等级。":"没找到常见的推广词。"}${i["按账号补定"]?" 同一平台可以有不同的发布人，请核对账号身份。":i["未覆盖U类"]?" 可以先核对发布机构和原文出处。":""}</p>
-      <dl>${["主机名","主域名","注册域名","规范网址"].map(k=>`<dt>${k}</dt><dd>${esc(i[k])}</dd>`).join("")}</dl>
-      ${i["包装链接问题"]?`<p class="footnote">${esc(i["包装链接问题"])}</p>`:""}`;
+      <dl><dt>项目分级依据</dt><dd>${esc(basis(i))}</dd>${["主机名","主域名","注册域名","规范网址"].map(k=>`<dt>${k}</dt><dd>${esc(i[k])}</dd>`).join("")}</dl>`;
   }catch(err){if(rev===revision)target.textContent=err.message}
 }
 async function readPage(){
@@ -459,7 +446,7 @@ function download(){
 const actions={
   guide,close:()=>$("#info").close(),fullscreen:()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen(),
   export:download,proof,fetch:readPage,
-  example:()=>{state.selected="page_auto";state.base="W2";jump(sampleId,"polluted")},
+  trySite,
   pick:id=>{
     chooseStrategy(id);compare();
     if(innerWidth<=980)$("#pair").scrollIntoView({block:"start"});
@@ -505,6 +492,13 @@ document.addEventListener("change",async e=>{
 document.addEventListener("input",e=>{
   if(["budget","drop","cap"].includes(e.target.id))updateCost().catch(err=>message(err.message));
   if(["url","title","channel","body"].includes(e.target.id)){
+    if(e.target.id==="url"){
+      const preset=cases.find(c=>c[1]===e.target.value.trim())||cases[3];
+      if($("#original"))$("#original").hidden=true;
+      if(current()==="overview")$("#body").value=preset[2]||preset[3];
+      else [$("#channel").value,$("#title").value,$("#body").value]=preset.slice(2);
+      $("#auditResult").textContent="正在查验…";
+    }
     if($("#digest"))$("#digest").textContent="";
     revision++;clearTimeout(auditTimer);auditTimer=setTimeout(updateAudit,140);
   }

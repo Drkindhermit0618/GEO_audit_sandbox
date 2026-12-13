@@ -1,6 +1,7 @@
 """演示前端纯 Python 业务逻辑层（直连真实 domain_map.csv 与 sandbox 基线，可脱离 Streamlit 单测）。"""
 from __future__ import annotations
 
+import csv
 import sys
 import math
 from pathlib import Path
@@ -22,6 +23,13 @@ from sandbox.baselines import (  # noqa: E402
 )
 
 GRADE_RANK = {"A": 4, "B": 3, "C": 2, "D": 1}
+
+
+def domain_sources() -> dict[str, list[str]]:
+    """Public attribution for the audit UI; grades still come from the pilot pipeline."""
+    with open(pilot_config.DOMAIN_MAP, encoding="utf-8-sig", newline="") as source:
+        return {row["主域名"].strip().lower(): [row["单位或网站"], row["依据"]]
+                for row in csv.DictReader(source) if row["主域名"].strip()}
 
 
 def load_real_domain_map() -> dict[str, str]:

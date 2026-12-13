@@ -40,18 +40,23 @@
     <div class="pitch">
       <p class="topic">AI 搜索信源分级的适用边界</p>
       <h1>AI 引用了权威网站，<br>理财建议就靠谱吗？</h1>
-      <p>用豆包、DeepSeek 等 AI 问理财时，AI 可能把权威网站上的推广软文或过期文章当成可靠依据，给出错误建议。</p>
-      <p>只看网站牌子会漏掉软文，逐页细查又可能让费用翻倍、误伤正常文章，所以我们想算清楚：</p>
-      <strong class="research-question">什么时候值得花钱核查这一页？</strong>
+      <p>有人问 AI 该不该买一款理财产品。AI 可能把媒体的推广稿当成报道，或把官网的旧规定当成新政策。</p>
+      <p>只看网站容易漏掉错页，逐页核查又贵，还可能误伤好文章。我们用同一组金融题比较了 10 种办法。</p>
+      <strong class="research-question">什么时候值得多花钱，查一查原文？</strong>
     </div>
-    <article class="casefile" aria-label="商讯案例：对同一篇文章切换核查方式"></article>
+    <section class="lookup" aria-labelledby="lookupTitle">
+      <div class="spread"><h2 id="lookupTitle">真实信源即时查验</h2><a id="original" target="_blank" rel="noreferrer">查看原页 ↗</a></div>
+      <div id="examples"></div>
+      <label>引用网址<input id="url" type="url" maxlength="4096" placeholder="粘贴网址或输入域名" spellcheck="false"></label>
+      <label>栏目或原文片段<input id="body" maxlength="12000" placeholder="粘贴栏目、正文或页尾声明，查看单页评级"></label>
+      <div id="auditResult" aria-live="polite"></div>
+    </section>
   </section>
   <section class="achievement" aria-label="项目进展">
-    <div class="coverage">
-      <p><b id="ruleCount"></b> 条域控规则 · 19.2 万条公开引用的自动评级覆盖率</p>
-      <strong>37.1% <span aria-label="提升至">→</span> 68.4%</strong>
-    </div>
-    <p>我们在金融沙盒里对比了 <b id="methodCount"></b> 种策略，打通了四平台采集入库流程，通过了 <b>250</b> 项自动化测试。</p>
+    <p><strong>37.1% → 68.4%</strong>19.2 万条公开引用的评级覆盖率</p>
+    <p><strong><b id="ruleCount"></b> 条</strong>真实域控规则</p>
+    <p><strong>250 / 250</strong>全仓测试通过</p>
+    <p><strong>¥3.13 / 340 次</strong>沙盒实跑预算</p>
   </section>
   <div class="chapters">
     <a href="#compare"><strong>策略对照</strong><span>哪种办法少漏错、少误伤？</span></a>

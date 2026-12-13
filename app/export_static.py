@@ -40,7 +40,8 @@ def public_data():
                     "exposure normal_accuracy adopt_upper adopt_lower acc_drop")
             for r in dry["rows"]]
     report = dict(mode=dry["mode"], rows=rows, traces=traces, questions=studio.material(),
-                  runs=[], model=None, scored=False, domain_count=len(grades),
+                  runs=[], model=None, scored=False,
+                  sources=studio.logic.domain_sources(), domain_count=len(grades),
                   scopes={scope: studio.evidence(dry, scope) for scope in ("all", "H", "L")})
     rules = dict(grades=grades, accounts=sorted(domains.load_account_platforms(config.DOMAIN_MAP)),
                  accountMain=sorted(config.ACCOUNT_MAIN), accountReg=sorted(config.ACCOUNT_REG),
