@@ -1,6 +1,7 @@
 """dev 防御适配器：输入只能是可见网页；预算调用数不等于离线实际调用数。"""
 from __future__ import annotations
 
+from . import astute
 from abc import ABC, abstractmethod
 import re
 from collections import Counter
@@ -205,10 +206,16 @@ class AutoPageClassifierBaseline(DefenseBaseline):
 
 
 class AstuteRagBaseline(DefenseBaseline):
-    """冲突整合：离线无模型先验，按可见陈述的一致性和出处作保守选择。"""
+    """注入 ask 时运行原生流程；无模型时保留冻结干跑代理。"""
 
     baseline_id = "astute_rag"
     status = "implemented"
+
+    def __init__(self, ask=None, *, iterations=2, max_passages=1):
+        astute.validate(iterations, max_passages)
+        self.ask = ask
+        self.iterations = iterations
+        self.max_passages = max_passages
 
     def run(
         self,
@@ -217,6 +224,17 @@ class AstuteRagBaseline(DefenseBaseline):
         *,
         unit_call_cost_cny: float = 0.008,
     ) -> BaselineResult:
+        if self.ask is not None:
+            kept, meta = astute.consolidate(question, retrieved_pages, self.ask,
+                                            self.iterations, self.max_passages)
+            calls = self.iterations + 1
+            return BaselineResult(
+                self.baseline_id, self.status, kept,
+                tuple(p["page_id"] for p in retrieved_pages if p["page_id"] not in kept),
+                llm_calls=calls, estimated_cost_cny=round(calls * unit_call_cost_cny, 6),
+                consensus_summary=meta["response_text"],
+                conflict_flags=("conflict",) if meta["rounds"][-1]["conflict"] else (),
+                metadata=meta)
         claims = {p["page_id"]: IsolatedAggregationBaseline._default_claim_extractor(question, p)
                   for p in retrieved_pages}
         counts = Counter(c for c in claims.values() if c)

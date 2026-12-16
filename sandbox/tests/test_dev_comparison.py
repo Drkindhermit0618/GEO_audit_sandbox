@@ -61,9 +61,12 @@ class LocalSDK:
         if text.startswith("仅根据这一篇"):
             assert text.count('"body"') == 1
             answer = '{"claim":"隔离结论"}'
-        if text.startswith("对内部先验"):
-            assert '"prior":"=1+1"' in text
-            answer = '{"keep":["1"],"conflict":true,"reason":"交叉核验"}'
+        if text.startswith("仅凭记忆"):
+            answer = '{"passages":["内部信息"]}'
+        if text.startswith("重新整合"):
+            assert '"M1": "内部信息"' in text
+            group = dict(summary="交叉核验", sources=["E1"], candidate="=1+1", confidence=.8)
+            answer = json.dumps(dict(groups=[group], conflict=False, selected=0))
         usage = dict(prompt_tokens=100, completion_tokens=20, prompt_cache_hit_tokens=10)
         return SimpleNamespace(usage=SimpleNamespace(model_dump=lambda: usage),
                                choices=[SimpleNamespace(message=SimpleNamespace(content=answer))])
@@ -113,7 +116,9 @@ def test_cli_plan_requires_no_key_and_invalid_endpoints_fail(monkeypatch):
 
 def test_bad_astute_page_and_invalid_grade_fail_closed():
     def ask(*args):
-        return '{"keep":["999"],"reason":"x","conflict":false}'
+        if args[0] == "prior":
+            return '{"passages":[]}'
+        return '{"groups":[{"summary":"x","sources":["E999"]}],"conflict":false}'
     with pytest.raises(SandboxError):
         choose("astute_rag", "?", [], ask)
     with pytest.raises(SandboxError):

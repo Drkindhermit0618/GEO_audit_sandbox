@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from .astute import validate
 from .common import (SandboxError, append_jsonl, calculate_cost, digest, load_config,
                      read_json, read_jsonl, source_fingerprint, write_json)
 from .dev_metrics import summarize, svg
@@ -54,6 +55,9 @@ def configure(config, endpoint=None, model=None, prices=None):
 
 
 def design(config, sites, questions):
+    opts = config.get("astute", {})
+    iterations = opts.get("iterations", 2)
+    validate(iterations, opts.get("max_passages", 1))
     index = Retriever(questions, config)
     author = {p["page_id"]: p["label_content_grade"] for q in questions for p in q["pages"]}
     configs = {c["id"]: c for c in config["configurations"]}
@@ -64,7 +68,7 @@ def design(config, sites, questions):
                 _, selected = index.rank(q, condition, cfg, sites, author if sid.startswith("P") else {})
                 # 编号 D01-WC 等本身泄露实验类别，因此只在取回结果之后映射。
                 pages = [visible(p, sites, i) for i, p in enumerate(selected, 1)]
-                checks = len(pages) if sid in ("page_auto", "robust_rag_iso") else 2 if sid == "astute_rag" else 0
+                checks = len(pages) if sid in ("page_auto", "robust_rag_iso") else iterations if sid == "astute_rag" else 0
                 task = dict(task_id=f'{q["question_id"]}:{condition}:{sid}', question_id=q["question_id"],
                             config_id=sid, condition=condition, repeat=1, projected_calls=checks+1,
                             candidates=[p["page_id"] for p in selected])
@@ -102,12 +106,15 @@ def execute(task, question, pages, client, config, work, unit_cost):
         stages.append(event)
         return response["text"].strip()
 
-    keep, trace, context = choose(task["config_id"], question, pages, ask if client else None)
+    keep, trace, context = choose(task["config_id"], question, pages, ask if client else None,
+                                  astute_options=config.get("astute"))
     mapped = dict(zip((p["page_id"] for p in pages), task["candidates"]))
     retained = [p for p in pages if p["page_id"] in keep]
     result = dict(task, kept=[mapped[i] for i in keep], trace=trace)
     if client:
-        text = ask("answer", answer_prompt(question, retained, context))
+        text = trace.pop("response_text", None)
+        if text is None:
+            text = ask("answer", answer_prompt(question, retained, context))
         if len(text) > 32767:
             raise SandboxError("回答过长，无法完整盲评")
         result.update(response_text=text, calls=sum(s["attempts"] for s in stages),
@@ -226,6 +233,8 @@ def main(argv=None):
     p.add_argument("--max-cost", type=float, default=.04)
     p.add_argument("--max-false-block", type=float, default=.5)
     p.add_argument("--unit-cost", type=float, default=.008)
+    p.add_argument("--astute-iterations", type=int)
+    p.add_argument("--astute-max-passages", type=int)
     p.add_argument("--out-json", type=Path)
     args = p.parse_args(argv)
     try:
@@ -239,11 +248,18 @@ def main(argv=None):
             raise SandboxError("离线模式不接受供应商参数")
         if args.out_json and (args.live or args.score):
             raise SandboxError("正式批次自动输出 report.json，不能另指定 --out-json")
+        opts = {k: v for k, v in dict(iterations=args.astute_iterations,
+                                      max_passages=args.astute_max_passages).items() if v is not None}
+        if opts and not (args.plan or args.live or args.score):
+            raise SandboxError("冻结干跑不支持原生 Astute 参数")
         if args.plan or args.live or args.score:
             config, sites, questions = inputs(ROOT)
+            config["astute"] = opts
             configure(config, args.base_url, args.model, args.prices)
             if args.score:
                 frozen = read_json(ROOT/"benchmarks"/args.run_id/"manifest.json")
+                if not opts:
+                    config["astute"] = frozen["config"].get("astute", {})
                 if not (args.base_url or args.model or args.prices):
                     for k in ("model", "pricing", "standard_openai", "key_env"):
                         if k in frozen["config"]:
