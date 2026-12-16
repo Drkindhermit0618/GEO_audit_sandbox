@@ -25,3 +25,7 @@ sandbox/benchmarks/
 
 # Local winter dev materials
 sandbox/materials/dev_winter/
+
+# Local review queues (never publish unapproved work)
+/sandbox/materials/dev_winter_drafts/
+/analysis/domain_review_local/
