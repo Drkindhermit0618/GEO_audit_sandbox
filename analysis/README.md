@@ -12,9 +12,7 @@
 pip install -r analysis/requirements.txt
 ```
 
-命令都在仓库根目录运行。队员填好的记录表放在 `data/pilot/`（文件名见 `data/README.md`），输出都写到 `data/pilot/out/`。
-
-10/28 起，项目负责人把组员交回的所有文件拖进 `data/pilot/inbox/`，先运行 `python -m analysis.pilot inbox`：记录表放进 `data/pilot/`，填好的补定表、标注工作簿、裁决表、采纳判定表按说明页的标题认出来，放进 `data/pilot/out/` 替换空白的那份，沙盒评分表放进 `sandbox/scoring/`；认不出的、不是 Excel 的留在收件箱。新来的比已有的填得少（多半是旧版本）、同一份表来了两个版本，都不替换，写在 `data/pilot/out/收件记录.md`。文件名带“测试”或 test 的，沙盒最终批次之前不打开。Claude 每天 12:19、22:19 定时运行一次，步骤见 `docs/daily-run.md`。
+在仓库根目录运行命令。项目负责人通过团队私有渠道接收 Excel，保留原件，把副本放入本机 `data/pilot/inbox/`。先执行 `python -m analysis.pilot inbox`，再核对 `data/pilot/out/收件记录.md`。不要将工作簿上传到 GitHub；本流程不依赖定时任务。详见[收件规则](../data/pilot/inbox/README.md)和[现场操作卡](../docs/resources/field-card.md)。
 
 ## 六个步骤
 

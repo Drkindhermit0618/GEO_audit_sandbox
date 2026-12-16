@@ -1,0 +1,606 @@
+TY  - CONF
+ID  - A01
+TI  - GEO: Generative Engine Optimization
+AU  - Aggarwal, Pranjal
+AU  - Murahari, Vishvak
+AU  - Rajpurohit, Tanmay
+AU  - Kalyan, Ashwin
+AU  - Narasimhan, Karthik
+AU  - Deshpande, Ameet
+PY  - 2024
+T2  - Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining
+SP  - 5
+EP  - 16
+DO  - 10.1145/3637528.3671900
+UR  - https://arxiv.org/abs/2311.09735
+KW  - GEO 与平台引用
+ER  -
+
+TY  - CONF
+ID  - A02
+TI  - What Generative Search Engines Like and How to Optimize Web Content Cooperatively
+AU  - Wu, Yujiang
+AU  - Zhong, Shanshan
+AU  - Kim, Yubin
+AU  - Xiong, Chenyan
+PY  - 2026
+T2  - International Conference on Learning Representations
+UR  - https://proceedings.iclr.cc/paper_files/paper/2026/hash/dd5dfba659a7ec010414de1c1debdeb4-Abstract-Conference.html
+KW  - GEO 与平台引用
+ER  -
+
+TY  - CONF
+ID  - A03
+TI  - C-SEO Bench: Does Conversational SEO Work?
+AU  - Puerto, Haritz
+AU  - Gubri, Martin
+AU  - Green, Tommaso
+AU  - Oh, Seong Joon
+AU  - Yun, Sangdoo
+PY  - 2025
+T2  - Advances in Neural Information Processing Systems 38, Datasets and Benchmarks Track
+SP  - 31145
+EP  - 31169
+DO  - 10.52202/085713-0923
+UR  - https://proceedings.neurips.cc/paper_files/paper/2025/hash/27aa3aeff0f8460a7b43d30fa6c5c032-Abstract-Datasets_and_Benchmarks_Track.html
+KW  - GEO 与平台引用
+ER  -
+
+TY  - CONF
+ID  - A04
+TI  - SAGEO Arena: A Realistic Environment for Evaluating Search-Augmented Generative Engine Optimization
+AU  - Kim, Sunghwan
+AU  - Jeong, Wooseok
+AU  - Kim, Serin
+AU  - Lee, Sangam
+AU  - Lee, Dongha
+PY  - 2026
+T2  - Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2
+DO  - 10.1145/3770855.3818146
+UR  - https://arxiv.org/abs/2602.12187
+KW  - GEO 与平台引用
+ER  -
+
+TY  - RPRT
+ID  - A05
+TI  - What Do Chinese-Language Generative Search Engines Cite and Surface? A Large-Scale Empirical Study
+AU  - Zhen, Tao
+AU  - Liu, Yue
+AU  - Zhang, Gege
+AU  - Niu, Yixuan
+PY  - 2026
+T2  - arXiv:2607.15771
+DO  - 10.48550/arXiv.2607.15771
+UR  - https://arxiv.org/abs/2607.15771
+KW  - GEO 与平台引用
+ER  -
+
+TY  - RPRT
+ID  - A06
+TI  - From Citation Selection to Citation Absorption: A Measurement Framework for Generative Engine Optimization Across AI Search Platforms
+AU  - Zhang, Kai
+AU  - He, Xinyue
+AU  - Yao, Jingang
+PY  - 2026
+T2  - arXiv:2604.25707
+DO  - 10.48550/arXiv.2604.25707
+UR  - https://arxiv.org/abs/2604.25707
+KW  - GEO 与平台引用
+ER  -
+
+TY  - RPRT
+ID  - A07
+TI  - Don't Measure Once: Measuring Visibility in AI Search (GEO)
+AU  - Schulte, Julius
+AU  - Bleeker, Malte
+AU  - Kaufmann, Philipp
+PY  - 2026
+T2  - arXiv:2604.07585
+DO  - 10.48550/arXiv.2604.07585
+UR  - https://arxiv.org/abs/2604.07585
+KW  - GEO 与平台引用
+ER  -
+
+TY  - CONF
+ID  - A08
+TI  - What Gets Cited: Competitive GEO in AI Answer Engines
+AU  - Vishwakarma, Rahul
+AU  - Kumar, Shushant
+AU  - Jamidar, Ratnesh
+PY  - 2026
+T2  - Proceedings of the 49th International ACM SIGIR Conference on Research and Development in Information Retrieval
+SP  - 4950
+EP  - 4954
+DO  - 10.1145/3805712.3808445
+UR  - https://arxiv.org/abs/2605.25517
+KW  - GEO 与平台引用
+ER  -
+
+TY  - JOUR
+ID  - B01
+TI  - 生成式智能搜索结果可信度研究
+AU  - 吴丹
+AU  - 孙国烨
+PY  - 2023
+JO  - 中国图书馆学报
+VL  - 49
+IS  - 6
+SP  - 51
+EP  - 67
+DO  - 10.13530/j.cnki.jlis.2023048
+UR  - https://www.jlis.cn/jtlsc/ch/reader/view_abstract.aspx?file_no=20230605&flag=1
+KW  - 引用质量与可信度
+ER  -
+
+TY  - JOUR
+ID  - B02
+TI  - 知识增强大语言模型与搜索引擎用户的感知信息价值差异比较研究——基于任务复杂性与信息获取场景
+AU  - 孙晓宁
+AU  - 张爽
+AU  - 郭文智
+PY  - 2025
+JO  - 图书情报工作
+VL  - 69
+IS  - 12
+SP  - 90
+EP  - 103
+DO  - 10.13266/j.issn.0252-3116.2025.12.008
+UR  - https://www.lis.ac.cn/CN/10.13266/j.issn.0252-3116.2025.12.008
+KW  - 引用质量与可信度
+ER  -
+
+TY  - CONF
+ID  - B03
+TI  - Evaluating Verifiability in Generative Search Engines
+AU  - Liu, Nelson F.
+AU  - Zhang, Tianyi
+AU  - Liang, Percy
+PY  - 2023
+T2  - Findings of the Association for Computational Linguistics: EMNLP 2023
+SP  - 7001
+EP  - 7025
+DO  - 10.18653/v1/2023.findings-emnlp.467
+UR  - https://aclanthology.org/2023.findings-emnlp.467/
+KW  - 引用质量与可信度
+ER  -
+
+TY  - CONF
+ID  - B04
+TI  - Enabling Large Language Models to Generate Text with Citations
+AU  - Gao, Tianyu
+AU  - Yen, Howard
+AU  - Yu, Jiatong
+AU  - Chen, Danqi
+PY  - 2023
+T2  - Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing
+SP  - 6465
+EP  - 6488
+DO  - 10.18653/v1/2023.emnlp-main.398
+UR  - https://aclanthology.org/2023.emnlp-main.398/
+KW  - 引用质量与可信度
+ER  -
+
+TY  - CONF
+ID  - B05
+TI  - Correctness is not Faithfulness in Retrieval Augmented Generation Attributions
+AU  - Wallat, Jonas
+AU  - Heuss, Maria
+AU  - de Rijke, Maarten
+AU  - Anand, Avishek
+PY  - 2025
+T2  - Proceedings of the 2025 International ACM SIGIR Conference on Innovative Concepts and Theories in Information Retrieval
+SP  - 22
+EP  - 32
+DO  - 10.1145/3731120.3744592
+UR  - https://staff.fnwi.uva.nl/m.derijke/wp-content/papercite-data/pdf/wallat-2025-correctness.pdf
+KW  - 引用质量与可信度
+ER  -
+
+TY  - RPRT
+ID  - B06
+TI  - Human Trust in AI Search: A Large-Scale Experiment
+AU  - Li, Haiwen
+AU  - Aral, Sinan
+PY  - 2025
+T2  - arXiv:2504.06435
+DO  - 10.48550/arXiv.2504.06435
+UR  - https://arxiv.org/abs/2504.06435
+KW  - 引用质量与可信度
+ER  -
+
+TY  - JOUR
+ID  - B07
+TI  - 医疗问答领域大模型幻觉识别与消弭研究
+AU  - 顾英驰
+AU  - 马捷
+AU  - 代云松
+AU  - 冯佳
+PY  - 2025
+JO  - 情报理论与实践
+VL  - 48
+IS  - 12
+SP  - 42
+EP  - 51
+DO  - 10.16353/j.cnki.1000-7490.2025.12.005
+UR  - https://doi.org/10.16353/j.cnki.1000-7490.2025.12.005
+KW  - 引用质量与可信度
+ER  -
+
+TY  - RPRT
+ID  - B08
+TI  - Claim-Gated Source-Risk Auditing for Generative Search
+AU  - Zhou, Kainan
+AU  - Xu, Chuhong
+AU  - Qian, Gangzhen
+AU  - Li, Zhaoyi
+PY  - 2026
+T2  - arXiv:2609.29145
+DO  - 10.48550/arXiv.2609.29145
+UR  - https://arxiv.org/abs/2609.29145
+KW  - 引用质量与可信度
+ER  -
+
+TY  - RPRT
+ID  - C01
+TI  - Evaluating Deep-Search Agents under Hierarchical Web Evidence Poisoning
+AU  - Bi, Zhongan
+AU  - Wang, Qiwen
+AU  - Jiang, Jianrong
+AU  - Ding, Jigang
+AU  - Xiong, Wenwen
+AU  - Meng, Changhua
+AU  - Gao, Xuanang
+AU  - Lin, Kepeng
+AU  - Jiang, Changjiang
+AU  - Chen, Yiang
+AU  - Yao, Huan
+AU  - Wang, Wei
+AU  - Ma, Zhenyu
+AU  - Dong, Wenhui
+PY  - 2026
+T2  - arXiv:2609.06027
+DO  - 10.48550/arXiv.2609.06027
+UR  - https://arxiv.org/abs/2609.06027
+KW  - 错误信息与防御
+ER  -
+
+TY  - RPRT
+ID  - C02
+TI  - Counter-GEO-Bench: Evaluating Defenses Against Information-Distorting Generative Engine Optimization
+AU  - Zheng, Bing
+AU  - Zhao, Zongyao
+AU  - Yang, Wenming
+PY  - 2026
+T2  - arXiv:2609.02316
+DO  - 10.48550/arXiv.2609.02316
+UR  - https://arxiv.org/abs/2609.02316
+KW  - 错误信息与防御
+ER  -
+
+TY  - RPRT
+ID  - C03
+TI  - GEO-Flag: Detecting and Measuring GEO-Optimized Web Content
+AU  - Chu, Junjie
+AU  - Leng, Ye
+AU  - Li, Mingjie
+AU  - Shen, Yun
+AU  - Shen, Xinyue
+AU  - Zhang, Yang
+PY  - 2026
+T2  - arXiv:2608.16824
+DO  - 10.48550/arXiv.2608.16824
+UR  - https://arxiv.org/abs/2608.16824
+KW  - 错误信息与防御
+ER  -
+
+TY  - RPRT
+ID  - C04
+TI  - When Optimization Becomes Manipulation: Defending Generative Search against Malicious Generative Engine Optimization
+AU  - Li, Haozhang
+AU  - Shao, Yangguang
+AU  - Lin, Xinjie
+AU  - Guan, Zhong
+AU  - Zhou, Mi
+AU  - Shi, Junzheng
+PY  - 2026
+T2  - arXiv:2609.02964
+DO  - 10.48550/arXiv.2609.02964
+UR  - https://arxiv.org/abs/2609.02964
+KW  - 错误信息与防御
+ER  -
+
+TY  - CONF
+ID  - C05
+TI  - SafeRAG: Benchmarking Security in Retrieval-Augmented Generation of Large Language Model
+AU  - Liang, Xun
+AU  - Niu, Simin
+AU  - Li, Zhiyu
+AU  - Zhang, Sensen
+AU  - Wang, Hanyu
+AU  - Xiong, Feiyu
+AU  - Fan, Zhaoxin
+AU  - Tang, Bo
+AU  - Zhao, Jihao
+AU  - Yang, Jiawei
+AU  - Song, Shichao
+AU  - Wang, Mengwei
+PY  - 2025
+T2  - Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)
+SP  - 4609
+EP  - 4631
+DO  - 10.18653/v1/2025.acl-long.230
+UR  - https://aclanthology.org/2025.acl-long.230/
+KW  - 错误信息与防御
+ER  -
+
+TY  - CONF
+ID  - C06
+TI  - PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models
+AU  - Zou, Wei
+AU  - Geng, Runpeng
+AU  - Wang, Binghui
+AU  - Jia, Jinyuan
+PY  - 2025
+T2  - 34th USENIX Security Symposium
+SP  - 3827
+EP  - 3844
+UR  - https://www.usenix.org/conference/usenixsecurity25/presentation/zou-poisonedrag
+KW  - 错误信息与防御
+ER  -
+
+TY  - CONF
+ID  - C07
+TI  - Confundo: Learning to Generate Robust Poison for Practical RAG Systems
+AU  - Hu, Haoyang
+AU  - Jiang, Zhejun
+AU  - Lyu, Yueming
+AU  - Zhang, Junyuan
+AU  - Liu, Yi
+AU  - Chow, Ka-Ho
+PY  - 2026
+T2  - 35th USENIX Security Symposium
+SP  - 301
+EP  - 320
+UR  - https://www.usenix.org/conference/usenixsecurity26/presentation/hu-haoyang
+KW  - 错误信息与防御
+ER  -
+
+TY  - JOUR
+ID  - C08
+TI  - Medical large language models are vulnerable to data-poisoning attacks
+AU  - Alber, Daniel Alexander
+AU  - Yang, Zihao
+AU  - Alyakin, Anton
+AU  - Yang, Eunice
+AU  - Rai, Sumedha
+AU  - Valliani, Aly A.
+AU  - Zhang, Jeff
+AU  - Rosenbaum, Gabriel R.
+AU  - Amend-Thomas, Ashley K.
+AU  - Kurland, David B.
+AU  - Kremer, Caroline M.
+AU  - Eremiev, Alexander
+AU  - Negash, Bruck
+AU  - Wiggan, Daniel D.
+AU  - Nakatsuka, Michelle A.
+AU  - Sangwon, Karl L.
+AU  - Neifert, Sean N.
+AU  - Khan, Hammad A.
+AU  - Save, Akshay Vinod
+AU  - Palla, Adhith
+AU  - Grin, Eric A.
+AU  - Hedman, Monika
+AU  - Nasir-Moin, Mustafa
+AU  - Liu, Xujin Chris
+AU  - Jiang, Lavender Yao
+AU  - Mankowski, Michal A.
+AU  - Segev, Dorry L.
+AU  - Aphinyanaphongs, Yindalon
+AU  - Riina, Howard A.
+AU  - Golfinos, John G.
+AU  - Orringer, Daniel A.
+AU  - Kondziolka, Douglas
+AU  - Oermann, Eric Karl
+PY  - 2025
+JO  - Nature Medicine
+VL  - 31
+IS  - 2
+SP  - 618
+EP  - 626
+DO  - 10.1038/s41591-024-03445-1
+UR  - https://www.nature.com/articles/s41591-024-03445-1
+KW  - 错误信息与防御
+ER  -
+
+TY  - JOUR
+ID  - C09
+TI  - AI model GPT-3 (dis)informs us better than humans
+AU  - Spitale, Giovanni
+AU  - Biller-Andorno, Nikola
+AU  - Germani, Federico
+PY  - 2023
+JO  - Science Advances
+VL  - 9
+IS  - 26
+SP  - eadh1850
+DO  - 10.1126/sciadv.adh1850
+UR  - https://www.science.org/doi/10.1126/sciadv.adh1850
+KW  - 错误信息与防御
+ER  -
+
+TY  - JOUR
+ID  - D01
+TI  - The Persuasion Knowledge Model: How People Cope with Persuasion Attempts
+AU  - Friestad, Marian
+AU  - Wright, Peter
+PY  - 1994
+JO  - Journal of Consumer Research
+VL  - 21
+IS  - 1
+SP  - 1
+EP  - 31
+DO  - 10.1086/209380
+UR  - https://doi.org/10.1086/209380
+KW  - 商业披露与原生广告
+ER  -
+
+TY  - JOUR
+ID  - D02
+TI  - Going Native: Effects of Disclosure Position and Language on the Recognition and Evaluation of Online Native Advertising
+AU  - Wojdynski, Bartosz W.
+AU  - Evans, Nathaniel J.
+PY  - 2016
+JO  - Journal of Advertising
+VL  - 45
+IS  - 2
+SP  - 157
+EP  - 168
+DO  - 10.1080/00913367.2015.1115380
+UR  - https://www.tandfonline.com/doi/full/10.1080/00913367.2015.1115380
+KW  - 商业披露与原生广告
+ER  -
+
+TY  - JOUR
+ID  - D03
+TI  - A Meta-Analysis of the Effects of Disclosing Sponsored Content
+AU  - Eisend, Martin
+AU  - van Reijmersdal, Eva A.
+AU  - Boerman, Sophie C.
+AU  - Tarrahi, Farid
+PY  - 2020
+JO  - Journal of Advertising
+VL  - 49
+IS  - 3
+SP  - 344
+EP  - 366
+DO  - 10.1080/00913367.2020.1765909
+UR  - https://www.tandfonline.com/doi/abs/10.1080/00913367.2020.1765909
+KW  - 商业披露与原生广告
+ER  -
+
+TY  - JOUR
+ID  - D04
+TI  - The effects of disclosure format on native advertising recognition and audience perceptions of legacy and online news publishers
+AU  - Amazeen, Michelle A.
+AU  - Wojdynski, Bartosz W.
+PY  - 2020
+JO  - Journalism
+VL  - 21
+IS  - 12
+SP  - 1965
+EP  - 1984
+DO  - 10.1177/1464884918754829
+UR  - https://journals.sagepub.com/doi/10.1177/1464884918754829
+KW  - 商业披露与原生广告
+ER  -
+
+TY  - CONF
+ID  - D05
+TI  - A User Study on the Acceptance of Native Advertising in Generative IR
+AU  - Zelch, Ines
+AU  - Hagen, Matthias
+AU  - Potthast, Martin
+PY  - 2024
+T2  - Proceedings of the 2024 ACM SIGIR Conference on Human Information Interaction and Retrieval
+SP  - 142
+EP  - 152
+DO  - 10.1145/3627508.3638316
+UR  - https://downloads.webis.de/publications/papers/zelch_2024.pdf
+KW  - 商业披露与原生广告
+ER  -
+
+TY  - JOUR
+ID  - D06
+TI  - Native social media posts on Weibo: The effects of sponsorship disclosure, endorser type, and brand credibility on consumer responses
+AU  - Yang, G.
+AU  - Shen, F.
+AU  - Han, J.
+AU  - She, S.
+AU  - Huang, Y.
+PY  - 2026
+JO  - Atlantic Journal of Communication
+VL  - 34
+IS  - 4
+SP  - 628
+EP  - 642
+DO  - 10.1080/15456870.2025.2603251
+UR  - https://www.tandfonline.com/doi/abs/10.1080/15456870.2025.2603251
+KW  - 商业披露与原生广告
+ER  -
+
+TY  - JOUR
+ID  - D07
+TI  - 社交媒体下的原生广告赞助披露：研究综述与展望
+AU  - 贾微微
+AU  - 别永越
+AU  - 李晗
+AU  - 蒋玉石
+PY  - 2024
+JO  - 信息系统学报
+IS  - 1
+SP  - 132
+EP  - 155
+UR  - https://xtib.cbpt.cnki.net/portal/journal/portal/client/paper/7caf59c29bd26c7e5374bd3addb5b18b
+KW  - 商业披露与原生广告
+ER  -
+
+TY  - JOUR
+ID  - M01
+TI  - The Probabilistic Relevance Framework: BM25 and Beyond
+AU  - Robertson, Stephen
+AU  - Zaragoza, Hugo
+PY  - 2009
+JO  - Foundations and Trends in Information Retrieval
+VL  - 3
+IS  - 4
+SP  - 333
+EP  - 389
+DO  - 10.1561/1500000019
+UR  - https://www.staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf
+KW  - 统计与检索方法
+ER  -
+
+TY  - JOUR
+ID  - M02
+TI  - A Coefficient of Agreement for Nominal Scales
+AU  - Cohen, Jacob
+PY  - 1960
+JO  - Educational and Psychological Measurement
+VL  - 20
+IS  - 1
+SP  - 37
+EP  - 46
+DO  - 10.1177/001316446002000104
+UR  - https://journals.sagepub.com/doi/abs/10.1177/001316446002000104
+KW  - 统计与检索方法
+ER  -
+
+TY  - JOUR
+ID  - M03
+TI  - Bootstrapping clustered data
+AU  - Field, C. A.
+AU  - Welsh, A. H.
+PY  - 2007
+JO  - Journal of the Royal Statistical Society: Series B (Statistical Methodology)
+VL  - 69
+IS  - 3
+SP  - 369
+EP  - 390
+DO  - 10.1111/j.1467-9868.2007.00593.x
+UR  - https://rss.onlinelibrary.wiley.com/doi/abs/10.1111/j.1467-9868.2007.00593.x
+KW  - 统计与检索方法
+ER  -
+
+TY  - JOUR
+ID  - M04
+TI  - On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation
+AU  - Cawley, Gavin C.
+AU  - Talbot, Nicola L. C.
+PY  - 2010
+JO  - Journal of Machine Learning Research
+VL  - 11
+SP  - 2079
+EP  - 2107
+UR  - https://jmlr.org/papers/v11/cawley10a.html
+KW  - 统计与检索方法
+ER  -

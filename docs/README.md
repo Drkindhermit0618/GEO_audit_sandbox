@@ -8,6 +8,10 @@
 - [v0.4 分级审查与修复](review-v04.md) · [原始任务书](codex-review-pack.md)
 - [四人分工及数据管理](../AGENTS.md) · [申报快照](https://github.com/Drkindhermit0618/GEO_audit_sandbox/tree/v0.1-minglibei-submission)
 
+## 团队资料
+
+- [资料导航与 36 条文献题录](resources/README.md) · [采集和标注操作卡](resources/field-card.md) · [域名复核清单](resources/domain-review.csv)
+
 ## 工程与复现
 
 架构图按两项研究任务组织。引用审计处理公开链接；策略实验使用独立编写的金融材料。对应的四层工程实现如下：
