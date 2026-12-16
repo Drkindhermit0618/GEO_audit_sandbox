@@ -39,7 +39,7 @@ jobs:
         run: make pages
       - name: Package only the generated site
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: build/pages
 
@@ -59,4 +59,4 @@ jobs:
     steps:
       - name: Publish demo
         id: release
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

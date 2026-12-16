@@ -32,7 +32,7 @@ const ids = Object.keys(strategies);
 const nameOf = id => strategies[id][0];
 const code = id => ({robust_rag_iso:"RobustRAG",astute_rag:"Astute RAG"})[id] || id;
 const label = id => code(id)+" "+nameOf(id);
-const names = {overview:"项目概览",compare:"策略对照",replay:"逐题回放",cost:"预算边界",audit:"网址审计"};
+const names = {overview:"项目概览",compare:"策略对照",replay:"逐题回放",cost:"预算边界",audit:"网址审计",methods:"复现指南"};
 const state = {run:"",scope:"all",selected:"page_auto",base:"W2",authors:false,qid:"D01",
   cond:"polluted",pid:"D01-WC",cap:.5,budget:.04,sim:false,drop:.05,audit:0};
 let report, decision, plotObserver, revision=0, messageTimer;
@@ -68,6 +68,9 @@ const cases=[
  ["阮一峰的网络日志","https://www.ruanyifeng.com/blog/","","阮一峰的网络日志",""],
  ["自定义网址","","","",""]
 ];
+function methods(){
+  screenNode.replaceChildren($("#methods").content.cloneNode(true));
+}
 function overview(){
   screenNode.replaceChildren($("#cover").content.cloneNode(true));
   $("#ruleCount").textContent=report.domain_count;
@@ -81,7 +84,7 @@ function trySite(index){
   updateAudit();
 }
 function boundary(){
-  return "当前处于 2027 大创预立项阶段，已完成 19.2 万条公开引用验证与本地沙盒实验，寒假将开展四平台大样本实测。";
+  return "当前处于 2027 大创预立项阶段，已验证 CN-GEO 域名覆盖与沙盒离线检索，寒假将开展四平台大样本实测。";
 }
 function basis(i){
   const main=i["主域名"], reg=i["注册域名"];
@@ -128,7 +131,7 @@ function render(){
   document.title=names[route]+" · 信源审计";
   document.querySelectorAll("nav a").forEach(a=>a.setAttribute("aria-current",a.hash==="#"+route?"page":"false"));
   $("#boundary").textContent=boundary();
-  ({overview,compare,replay,cost,audit})[route]();
+  ({overview,compare,replay,cost,audit,methods})[route]();
 }
 const scopeRows=()=>report.scopes[state.scope];
 function bar(list,kind){

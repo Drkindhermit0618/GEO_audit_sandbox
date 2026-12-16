@@ -6,9 +6,21 @@
 
 同一家权威媒体，既有记者采写的报道，也有企业供稿的商讯。即便找到官网，页面上的关键数字也可能写错。两种情况都能通过网站级筛选，但需要的核查方式不同。
 
-我们以团体标准 **T/CAPT 026—2026** 为可复现的分级参照，把“按网站等级筛选引用”作为待检验的策略，而不是为标准背书。项目公开[网站代理评级规则](pilot/domain_map.csv)，用真实引用测量网站与页面的评级错配，再用受控实验检验这些风险何时会影响 AI 的回答。
+我们以团体标准 **T/CAPT 026—2026** 为可复现的分级参照，把“按网站等级筛选引用”作为待检验的策略，而不是为标准背书。项目公开[网站代理评级规则](pilot/domain_map.csv)，计划用四平台公开引用测量网站与页面的评级错配，再用受控实验检验这些风险何时会影响 AI 的回答。
 
 **[基准交互展示端](https://drkindhermit0618.github.io/GEO_audit_sandbox/)** · [快速开始](#快速开始) · [采集指南](collector/README.md) · [实验手册](sandbox/DEV_BENCHMARK.md) · [研究文档](docs/README.md)
+
+## 评审导览
+
+**四平台引用审计 → 受控沙盒 10 策略对比 → 带约束帕累托优化**。第一步描述现实引用，第二步用独立虚构材料比较策略，第三步只对完成评分的开发批次选参。三步不是把平台回答直接送进模型重跑。
+
+| 证据状态 | 现在可以核对什么 | 不能据此判断什么 |
+| --- | --- | --- |
+| 已验证的工程与离线基准 | 公开数据的域名覆盖、10 题 × 2 条件 × 10 策略的 200 条检索轨迹 | 四平台错配率、模型错误采纳率 |
+| 合成演示 | Mock 断点续跑与计费流程、合成前沿、网页预算模拟 | 实付费用、最优策略或显著性 |
+| 寒假待完成 | 核定题单与价格、真实采样、模型调用、双人盲标与仲裁 | 未出正式结论；独立测试集仍封存 |
+
+[在线复现导航](https://drkindhermit0618.github.io/GEO_audit_sandbox/#methods) · [核心命令](#核心命令) · [资料索引](docs/README.md)
 
 ## 两种失灵边界，分别怎么测？
 
@@ -29,19 +41,25 @@
   <img src="docs/assets/workflow.svg" alt="公开引用经逐页审计生成错配报告；独立模拟材料用于十种策略的配对实验与成本比较。">
 </picture>
 
-### 引用审计：哪些页面容易被高估？
+### 01 · 四平台引用审计：哪些页面容易被高估？
 
 [采集器](collector/) 接收豆包、DeepSeek、腾讯元宝和千问的回答与公开链接，保存页面摘要和 SHA-256 指纹。[审计流水线](analysis/pilot/) 用 [218 条域名规则](pilot/domain_map.csv) 给网站分级，再与人工页面评级对照，找出网站获评 A 或 B、页面评级却更低的引用。
 
+[任务包](docs/capture-start.md)支持离线浏览器填报、拆分与合并。[采集质控](docs/capture-qc.md)按题库检查缺口，先冻结双人独立标注的 κ，再仲裁。U 类报告最好与最坏上下界。引用不等于采纳，评级错配不等于防御失效，也不推断平台算法或投毒意图。
+
 我们用 [CN-GEO 公开数据](docs/domain-coverage-zhen.md)中的 191,989 条有效引用检验域名规则。补充高频网站并从跳转链接还原原始网址后，自动定级覆盖率从 **37.1% 提高到 68.4%**。
 
-### 策略评测：额外核查能换来多少收益？
+### 02 · 受控沙盒：额外核查能换来多少收益？
 
 金融商讯可能借用高评级网站的信誉（**H 型**），官网的说明也可能写错关键数字（**L 型**）。[受控沙盒](sandbox/) 围绕这两类风险，为每道题构造正常与含错两组材料，对比网站分级、自动页面核查、RobustRAG 隔离聚合、Astute RAG 冲突整合等十种策略。
 
-完成回答盲评后，基准按**误拦上限、正常题正确率下降不超过 10 个百分点、每题预算**筛选策略，再比较错误采纳风险与费用，给出帕累托前沿。
+固定 BM25 召回和生成参数，按题配对：N0 不设防，W1–W3 看网站，P1–P3 用作者页面标签作参考，另有 page_auto、RobustRAG 和 [Astute RAG](sandbox/sandbox/astute.py)。后者在模型模式下整合外部证据与模型记忆、区分冲突；离线干跑只用检索代理。[批次追踪](sandbox/sandbox/tracking.py)按阶段保存断点，记录重复轮次、token、估算费用与核查耗时。
 
-## 已有结果：挡住 5 篇错页，为什么最终只少了 1 篇？
+### 03 · 带约束帕累托优化
+
+[预算扫描](docs/frontier.md)先筛掉正常页误拦率超限、正常题正确率相对 N0 下降超过容忍值（至多 10 个百分点）或每题成本超预算的配置。再同时最小化错误采纳率上界和成本；没有可行解就留空。部署比较排除作者标签参考。重复轮次先在题内平均，独立测试只在锁定配置后验证一次。
+
+## 离线检索案例：挡住 5 篇错页，为什么最终只少了 1 篇？
 
 在 **10 道开发题、40 篇模拟材料**的离线检索中，N0 不设防时混进了 11 篇错页。换成 W2 仅看网站牌子，挡掉了其中 5 篇，却又选进 4 篇，最后还剩 **10 篇**。
 
@@ -74,12 +92,25 @@ python -m app --open
 
 默认打开[本地工作台](http://127.0.0.1:8501)。要带到无网现场，运行 `make pages`，复制 [单文件演示](app/README.md) `build/pages/index.html` 即可。
 
-| 任务 | 入口 |
+## 核心命令
+
+在仓库根目录运行。带 ★ 的命令先设置 `PYTHONPATH`：PowerShell 用 `$env:PYTHONPATH="sandbox"`，Bash 用 `export PYTHONPATH=sandbox`。带输入的步骤先看对应手册，使用新批次名和空输出目录。
+
+| 任务与手册 | 命令 |
 | --- | --- |
-| 录入四平台引用 | Windows 双击 [collect.cmd](collector/collect.cmd) 生成 Excel，填表后再次运行。[完整流程](collector/README.md) |
-| 复跑十种策略 | `make benchmark-dryrun` 生成逐题记录、图表和报告。[命令与指标](sandbox/DEV_BENCHMARK.md) |
-| 接入真实模型 | `make benchmark-plan` 估算费用，再按[实验手册](sandbox/DEV_BENCHMARK.md)接入 OpenAI 兼容接口并安排双人盲评。 |
-| 验证全仓 | `make test` · [持续集成记录](https://github.com/Drkindhermit0618/GEO_audit_sandbox/actions/workflows/ci.yml) |
+| [安装](requirements.txt) / 回归 | `make install` · `make test` 或 `python -m pytest -q` |
+| [本机站 / 单文件导出](app/README.md) | `python -m app --open` · `python -m app.export_static` |
+| [采集模板](collector/README.md) | `python -m collector.batch --template collector/local/input.xlsx` |
+| [任务拆分 / 合并](docs/capture-start.md) | `python -m analysis.collector_pack split --bank collector/local/bank.csv --out collector/local/tasks` · `python -m analysis.collector_pack merge --help` |
+| [覆盖质控 / 双盲](docs/capture-qc.md) | `python -m analysis.capture_qc --help` · `python -m analysis.blind --help`（export → kappa → final） |
+| [审计六步演示](analysis/README.md) / [功效模拟](docs/formal-stats-memo.md) | `python -m analysis.pilot demo` · `make power-sim` |
+| [草稿检查 / 域名复核](docs/draft-pipeline.md) | ★ `python -m sandbox.material_factory --check-only` · `python -m analysis.domain_review check`（先 export，人工核定后才可入库） |
+| [离线基准 / 请求估算](sandbox/DEV_BENCHMARK.md) | `make benchmark-dryrun`（重写离线报告，保留原件时勿用） · `make benchmark-plan` |
+| [Mock 演练](sandbox/DEV_BENCHMARK.md) | ★ `python -m sandbox.baseline_runner --mock --run-id rehearsal --repeats 3 --workers 4` |
+| [授权后付费 / 盲评后评分](sandbox/DEV_BENCHMARK.md) | `make benchmark-live BENCH_ARGS="--run-id winter01"` · `make benchmark-score BENCH_ARGS="--run-id winter01 --max-cost 0.04"`（示例阈值不是付款限额） |
+| [合成前沿 / 已评分 dev](docs/frontier.md) | ★ `python -m analysis.frontier --synthetic --out .venv/frontier-demo` · ★ `python -m analysis.frontier --run-id winter01 --budgets 0.01 0.04 --u 0.5 --delta 0.10 --seed 20261026 --out .venv/frontier-winter01` |
+
+[寒假批次参数](sandbox/DEV_BENCHMARK.md)中的 100 题扩展集须另行核定，不随仓库发布。原始回答、截图、评分映射、未核定草稿和密钥不入库。[CI 与 Pages 记录](https://github.com/Drkindhermit0618/GEO_audit_sandbox/actions/workflows/ci.yml)
 
 ## 项目团队
 

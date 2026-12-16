@@ -23,6 +23,7 @@
       <a href="#overview">项目概览</a>
       <a href="#compare">策略对照</a><a href="#replay">逐题回放</a>
       <a href="#cost">预算边界</a><a href="#audit">网址审计</a>
+      <a href="#methods">复现指南</a>
     </nav>
     <div class="tools">
       <button data-action="guide" class="plain" id="guideBtn">研究说明</button>
@@ -41,11 +42,11 @@
       <p class="topic">AI 搜索信源分级的适用边界</p>
       <h1>AI 引用了权威网站，<br>理财建议就靠谱吗？</h1>
       <p>有人问 AI 该不该买一款理财产品。AI 可能把媒体的推广稿当成报道，或把官网的旧规定当成新政策。</p>
-      <p>只看网站容易漏掉错页，逐页核查又贵，还可能误伤好文章。我们用同一组金融题比较了 10 种办法。</p>
+      <p>只看网站容易漏掉错页，逐页核查又贵，还可能误伤好文章。这里展示 10 种策略在虚构金融题上的离线检索结果，不是模型回答评分。</p>
       <strong class="research-question">什么时候值得多花钱，查一查原文？</strong>
     </div>
     <section class="lookup" aria-labelledby="lookupTitle">
-      <div class="spread"><h2 id="lookupTitle">真实信源即时查验</h2><a id="original" target="_blank" rel="noreferrer">查看原页 ↗</a></div>
+      <div class="spread"><h2 id="lookupTitle">网址与片段试评</h2><a id="original" target="_blank" rel="noreferrer">查看原页 ↗</a></div>
       <div id="examples"></div>
       <label>引用网址<input id="url" type="url" maxlength="4096" placeholder="粘贴网址或输入域名" spellcheck="false"></label>
       <label>栏目或原文片段<input id="body" maxlength="12000" placeholder="粘贴栏目、正文或页尾声明，查看单页评级"></label>
@@ -53,10 +54,18 @@
     </section>
   </section>
   <section class="achievement" aria-label="项目进展">
-    <p><strong>37.1% → 68.4%</strong>19.2 万条公开引用的评级覆盖率</p>
-    <p><strong><b id="ruleCount"></b> 条</strong>真实域控规则</p>
-    <p><strong>250 / 250</strong>全仓测试通过</p>
-    <p><strong>¥3.13 / 340 次</strong>沙盒实跑预算</p>
+    <p><strong>37.1% → 68.4%</strong>CN-GEO 公开引用定级覆盖率</p>
+    <p><strong><b id="ruleCount"></b> 条</strong>网站代理评级规则</p>
+    <p><strong>200 条</strong>离线检索轨迹 · 零模型调用</p>
+    <p><strong>1,920 份</strong>四平台计划采样 · 尚未完成</p>
+  </section>
+  <section class="roadmap" aria-label="研究路线">
+    <article><h2><a href="#audit">01　四平台引用审计</a></h2>
+      <p>豆包、DeepSeek、腾讯元宝、千问：对照网站与页面评级。寒假待采样、双人盲标并冻结仲裁前 κ。引用不等于采纳。</p></article>
+    <article><h2><a href="#compare">02　受控沙盒 · 10 策略</a></h2>
+      <p>用商讯借壳与官网含错两类虚构材料，对照网站、页面筛选和 RobustRAG、Astute RAG。检索到错页不代表回答采纳了错误。</p></article>
+    <article><h2><a href="#cost">03　带约束帕累托优化</a></h2>
+      <p>先限制误拦率、正常题正确率降幅和每题预算，再比较错误采纳率上界与成本。此处仅模拟预算，正式选参待盲评。</p></article>
   </section>
   <div class="chapters">
     <a href="#compare"><strong>策略对照</strong><span>哪种办法少漏错、少误伤？</span></a>
@@ -64,6 +73,29 @@
     <a href="#cost"><strong>预算边界</strong><span>多花的钱能换来什么？</span></a>
     <a href="#audit"><strong>网址审计</strong><span>查查文章里有没有推广</span></a>
   </div>
+</template>
+<template id="methods">
+  <section class="manual">
+    <p class="topic">中期评审 · 复现指南</p>
+    <h1>从引用到策略选择</h1>
+    <p>已验证的是工程流程和离线基准。Mock 与合成前沿只演示流程，不给出平台排名或策略优胜结论。</p>
+    <div class="roadmap">
+      <article><h2>01　核对引用</h2>
+        <p>检查任务包、缺采题与快照配对。U 类单列并报告上下界。商业内容、事实错误与恶意投毒分别判断。</p>
+        <code>python -m analysis.pilot demo</code>
+        <a href="https://github.com/Drkindhermit0618/GEO_audit_sandbox/blob/main/docs/capture-start.md">任务拆分与合并</a> · <a href="https://github.com/Drkindhermit0618/GEO_audit_sandbox/blob/main/docs/capture-qc.md">质控与盲标</a></article>
+      <article><h2>02　复核检索</h2>
+        <p>N0、W1–W3、P1–P3、page_auto、RobustRAG 隔离聚合、Astute RAG 冲突整合。干跑仅用检索代理。</p>
+        <code>make benchmark-plan</code>
+        <a href="https://github.com/Drkindhermit0618/GEO_audit_sandbox/blob/main/sandbox/DEV_BENCHMARK.md">实验卡与追踪</a> · <a href="https://github.com/Drkindhermit0618/GEO_audit_sandbox/blob/main/docs/draft-pipeline.md">草稿核定</a></article>
+      <article><h2>03　演示预算扫描</h2>
+        <p>设置 PYTHONPATH 为 sandbox 后运行合成示例。正式分析只用已评分开发批次，排除作者标签参考后再推荐部署策略。</p>
+        <code>python -m analysis.frontier --synthetic --out .venv/frontier-demo</code>
+        <a href="https://github.com/Drkindhermit0618/GEO_audit_sandbox/blob/main/docs/frontier.md">前沿与区间</a> · <a href="https://github.com/Drkindhermit0618/GEO_audit_sandbox/blob/main/docs/formal-stats-memo.md">统计设计</a></article>
+    </div>
+    <p>寒假待完成：核定材料与价格、四平台实测、授权模型运行和双人盲评。独立测试集封存。</p>
+    <a href="https://github.com/Drkindhermit0618/GEO_audit_sandbox/blob/main/README.md#核心命令">全部 CLI 命令 ↗</a>　<a href="https://github.com/Drkindhermit0618/GEO_audit_sandbox/blob/main/docs/README.md">文档索引 ↗</a>
+  </section>
 </template>
 <dialog id="info" aria-labelledby="dialogTitle"></dialog>
 <dialog id="stage" aria-labelledby="sceneTitle"></dialog>

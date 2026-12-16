@@ -8,6 +8,12 @@
 - [v0.4 分级审查与修复](review-v04.md) · [原始任务书](codex-review-pack.md)
 - [四人分工及数据管理](../AGENTS.md) · [申报快照](https://github.com/Drkindhermit0618/GEO_audit_sandbox/tree/v0.1-minglibei-submission)
 
+## 中期评审路线
+
+1. [拆分与合并任务](capture-start.md) → [采集质控、盲标与仲裁](capture-qc.md) → [标注边界](annotation-scope.md)
+2. [材料与域名人工核定](draft-pipeline.md) → [十策略实验卡](../sandbox/DEV_BENCHMARK.md) · [Astute RAG 实现](../sandbox/sandbox/astute.py) · [tracking 账本与断点](../sandbox/sandbox/tracking.py)
+3. [预算扫描、约束与区间](frontier.md) · [核心命令](../README.md#核心命令)
+
 ## 团队资料
 
 - [资料导航与 36 条文献题录](resources/README.md) · [采集和标注操作卡](resources/field-card.md) · [域名复核清单](resources/domain-review.csv)
