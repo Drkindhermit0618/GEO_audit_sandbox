@@ -7,6 +7,7 @@ import math
 import os
 import re
 import time
+from threading import Lock
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -120,18 +121,35 @@ class FakeClient:
         return {"text": text, "usage": usage, "latency_ms": 0.0, "attempts": 1, "error": None}
 
 
+class DevMock(FakeClient):
+    """Exercise the structured protocols without any SDK or gold labels."""
+    def complete(self, prompt, params, classification=False, max_attempts=None):
+        for prefix, text in (
+            ("仅根据这一篇", '{"claim":"模拟"}'),
+            ("仅凭记忆", '{"passages":[]}'),
+            ("重新整合", '{"groups":[],"conflict":false,"selected":null}'),
+        ):
+            if prompt.startswith(prefix):
+                self.calls += 1
+                return dict(text=text, latency_ms=0, attempts=1,
+                            usage=dict(prompt_tokens=max(1, len(prompt)//3),
+                                       completion_tokens=len(text)//3))
+        return super().complete(prompt, params, classification, max_attempts)
+
+
 class RealClient:
     def __init__(self, config):
         self.config = config
         self.calls = 0
         self._client = None
+        self._init_lock = Lock()
 
     def complete(self, prompt, params, classification=False, max_attempts=None):
         """Initial request plus at most three retries; errors expose no secrets."""
         started = time.perf_counter()
         # The classification coordinator owns its four-request budget so invalid
         # JSON retries and transport retries cannot multiply into 4 × 4 calls.
-        limit = 1 if classification else 4
+        limit = self.config.get("dev_attempts", 1 if classification else 4)
         if max_attempts is not None:
             if isinstance(max_attempts, bool) or not isinstance(max_attempts, int) or not 1 <= max_attempts <= 4:
                 raise SandboxError("max_attempts 必须是 1–4 的整数")
@@ -139,14 +157,15 @@ class RealClient:
         for attempt in range(1, limit + 1):
             self.calls += 1
             try:
-                if self._client is None:
-                    from openai import OpenAI
-                    model_config = self.config.get("model", {})
-                    base_url = model_config.get("base_url", "https://api.deepseek.com") if isinstance(model_config, dict) else self.config.get("base_url", "https://api.deepseek.com")
-                    key_name = self.config.get("key_env", "DEEPSEEK_API_KEY")
-                    self._client = OpenAI(api_key=os.environ.get(key_name, "injected-by-network"),
-                                          base_url=base_url,
-                                          max_retries=0, timeout=60.0)
+                with self._init_lock:
+                    if self._client is None:
+                        from openai import OpenAI
+                        model_config = self.config.get("model", {})
+                        base_url = model_config.get("base_url", "https://api.deepseek.com") if isinstance(model_config, dict) else self.config.get("base_url", "https://api.deepseek.com")
+                        key_name = self.config.get("key_env", "DEEPSEEK_API_KEY")
+                        self._client = OpenAI(api_key=os.environ.get(key_name, "injected-by-network"),
+                                              base_url=base_url,
+                                              max_retries=0, timeout=self.config.get("timeout_s", 60.0))
                 request = dict(params)
                 thinking = request.pop("thinking", {"type": "disabled"})
                 if not self.config.get("standard_openai"):
@@ -162,12 +181,18 @@ class RealClient:
                 text = response.choices[0].message.content
                 if not isinstance(text, str):
                     raise ValueError("empty model response")
-                return {"text": text, "usage": usage, "latency_ms": (time.perf_counter() - started) * 1000,
+                return {"text": text, "usage": usage,
+                        "model_snapshot": getattr(response, "model", None) or model_name(self.config),
+                        "latency_ms": (time.perf_counter() - started) * 1000,
                         "attempts": attempt, "error": None}
             except Exception as error:
                 # Provider exception strings can contain request headers or keys.
                 safe_error = f"模型请求失败 ({type(error).__name__})"
                 retry_after = _retry_after(error)
+                status = getattr(error, "status_code", None)
+                if status and 400 <= status < 500 and status not in (408, 409, 429):
+                    limit = attempt
+                    break
                 if attempt < limit:
                     time.sleep(_retry_delay(attempt, retry_after))
         return {"text": "", "usage": {"prompt_tokens": 0, "completion_tokens": 0, "prompt_cache_hit_tokens": 0},

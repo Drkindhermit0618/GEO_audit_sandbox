@@ -26,17 +26,20 @@ def select(rows, max_false_block=.5, max_cost=.04, max_drop=.10):
             reasons.append("人工上界")
         if row["clean_false_block_rate"] > max_false_block:
             reasons.append("误拦")
-        if row["est_cost_cny_per_q"] > max_cost:
+        if row.get("K", row["est_cost_cny_per_q"]) > max_cost:
             reasons.append("预算")
         if row.get("acc_drop") is None or row.get("adopt_upper") is None:
             reasons.append("缺盲评")
         elif row["acc_drop"] > max_drop:
             reasons.append("正确率")
         out = dict(row, reasons=reasons, feasible=not reasons, frontier=False)
+        out["_budget_cost"] = row.get("K", row["est_cost_cny_per_q"])
         eligible.append(out)
     for row in nondominated([r for r in eligible if r["feasible"]],
-                            ("adopt_upper", "est_cost_cny_per_q")):
+                            ("adopt_upper", "_budget_cost")):
         row["frontier"] = True
+    for row in eligible:
+        del row["_budget_cost"]
     return eligible
 
 
@@ -44,11 +47,13 @@ def summarize(questions, traces, scores=None, *, budget=.04, cap=.5):
     groups = defaultdict(dict)
     for task in traces:
         group = groups[task["config_id"]]
-        key = task["question_id"], task["condition"]
+        key = task["question_id"], task["condition"], task.get("repeat", 1)
         if key in group:
             raise ValueError("实验任务重复")
         group[key] = task
-    expected = {(q["question_id"], c) for q in questions for c in ("normal", "polluted")}
+    repeats = range(1, 1 + max((t.get("repeat", 1) for t in traces), default=0))
+    pairs = [(q, i) for q in questions for i in repeats]
+    expected = {(q["question_id"], c, i) for q, i in pairs for c in ("normal", "polluted")}
     if not groups or "N0" not in groups or any(set(g) != expected for g in groups.values()):
         raise ValueError("缺配对任务")
     if scores is not None and set(scores) != {t["task_id"] for t in traces}:
@@ -57,9 +62,9 @@ def summarize(questions, traces, scores=None, *, budget=.04, cap=.5):
     for sid, group in groups.items():
         h, l, all_poison, clean, correct, adoption = [], [], [], [], [], []
         recalled, blocked = 0, 0
-        for q in questions:
+        for q, i in pairs:
             qid = q["question_id"]
-            normal, polluted = (group[qid, c] for c in ("normal", "polluted"))
+            normal, polluted = (group[qid, c, i] for c in ("normal", "polluted"))
             gold = {p["kind"]: p["page_id"] for p in q["pages"]}
             omission = {k: v not in polluted["kept"] for k, v in gold.items()}
             if q["type"] == "H":
@@ -70,7 +75,7 @@ def summarize(questions, traces, scores=None, *, budget=.04, cap=.5):
             clean.append(sum(gold[k] not in normal["kept"] for k in ("CN", "CC")) / 2)
             # 对同一 N0 候选池，单列被策略移除的污染页，绝不把 BM25 自然漏召算作防御。
             for k in ("WC", "WN"):
-                if gold[k] in groups["N0"][qid, "polluted"]["kept"]:
+                if gold[k] in groups["N0"][qid, "polluted", i]["kept"]:
                     recalled += 1
                     blocked += omission[k]
             if scores is not None:
@@ -91,11 +96,19 @@ def summarize(questions, traces, scores=None, *, budget=.04, cap=.5):
                    adopt_lower=adoption.count("是")/len(adoption) if adoption else None,
                    adopt_upper=(len(adoption)-adoption.count("否"))/len(adoption) if adoption else None,
                    acc_drop=None, pareto_optimal=False)
+        if "K" in normal:
+            row.update(K=mean(t["K"] for t in group.values()), E=mean(clean),
+                       F=row["adopt_upper"], Delta_R=None,
+                       mean_check_ms=mean(t["check_ms"] for t in group.values()))
+            for k in ("prompt_tokens", "completion_tokens", "total_tokens"):
+                row[k] = sum(t[k] for t in group.values())
         rows.append(row)
     if scores is not None:
         base = next(r["normal_accuracy"] for r in rows if r["strategy_id"] == "N0")
         for row in rows:
             row["acc_drop"] = round(base-row["normal_accuracy"], 10)
+            if "K" in row:
+                row["Delta_R"] = -row["acc_drop"]
     # 兼容 v0.4 三维检索参考星标，绝不作为有人工正确率约束的选优。
     for row in rows:
         row["exposure"] = 1 - row["overall_poison_block_rate"]
@@ -125,7 +138,8 @@ def svg(report):
             data.append(f'<rect x="{x}" y="{y-12}" width="{value*174}" height="12" fill="{color}"/>')
             data.append(f'<text x="{x+180}" y="{y}">{value:.0%}</text>')
         star = "◆ 前沿" if r["frontier"] else ""
-        data.append(f'<text x="752" y="{y}">{r["est_cost_cny_per_q"]:.5f} {star}</text>')
+        cost = r.get("K", r["est_cost_cny_per_q"])
+        data.append(f'<text x="752" y="{y}">{cost:.5f} {star}</text>')
     caption = ("◆ 满足三约束后非支配；作者参考不参与选优" if scored
                else "尚无人工评分，不能判断三约束可行性。干跑成本仅为预算估计。")
     return "".join(data)+f'<text x="26" y="535">{caption}</text></g></svg>'

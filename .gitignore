@@ -22,3 +22,6 @@ collector/local/
 sandbox/benchmarks/
 .env.*
 *.sqlite3*
+
+# Local winter dev materials
+sandbox/materials/dev_winter/

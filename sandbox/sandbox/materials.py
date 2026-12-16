@@ -77,7 +77,7 @@ def load_questions(directory, sites, split=None, expected_count=None):
         if not isinstance(question, dict):
             raise SandboxError(f"{path.name}: 顶层必须是对象")
         qid = _required_text(question, "question_id", path.name)
-        if not re.fullmatch(r"[DTE]\d{2}", qid) or qid in question_ids or path.stem != qid:
+        if not re.fullmatch(r"(?:[DTE]\d{2}|D100)", qid) or qid in question_ids or path.stem != qid:
             raise SandboxError(f"{path.name}: 题号重复、格式非法或与文件名不一致")
         number = int(qid[1:])
         if number == 0 or question.get("type") != ("H" if number % 2 else "L"):
