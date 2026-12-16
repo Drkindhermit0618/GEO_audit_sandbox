@@ -101,7 +101,7 @@ python -m app --open
 | [安装](requirements.txt) / 回归 | `make install` · `make test` 或 `python -m pytest -q` |
 | [本机站 / 单文件导出](app/README.md) | `python -m app --open` · `python -m app.export_static` |
 | [采集模板](collector/README.md) | `python -m collector.batch --template collector/local/input.xlsx` |
-| [任务拆分 / 合并](docs/capture-start.md) | `python -m analysis.collector_pack split --bank collector/local/bank.csv --out collector/local/tasks` · `python -m analysis.collector_pack merge --help` |
+| [任务拆分 / 合并](docs/capture-start.md) | `python -m analysis.collector_pack split --bank collector/local/bank.csv --out collector/local/tasks` · `python -m analysis.collector_pack merge --help` · `python -m analysis.collector_pack fetch-snapshots --run collector/local/run1 --dry-run` |
 | [覆盖质控 / 双盲](docs/capture-qc.md) | `python -m analysis.capture_qc --help` · `python -m analysis.blind --help`（export → kappa → final） |
 | [审计六步演示](analysis/README.md) / [功效模拟](docs/formal-stats-memo.md) | `python -m analysis.pilot demo` · `make power-sim` |
 | [草稿检查 / 域名复核](docs/draft-pipeline.md) | ★ `python -m sandbox.material_factory --check-only` · `python -m analysis.domain_review check`（先 export，人工核定后才可入库） |

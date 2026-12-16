@@ -1,6 +1,7 @@
 """离线分发和回收四平台采集表。"""
 import argparse
 import csv
+import math
 import re
 from dataclasses import asdict
 from pathlib import Path
@@ -9,6 +10,9 @@ from zipfile import BadZipFile
 from openpyxl import Workbook, load_workbook
 from openpyxl.worksheet.datavalidation import DataValidation
 
+from collector.batch import read_input
+from collector.fetcher import PublicPageFetcher
+from collector.models import CitationSnapshot
 from collector.bridge import parse_record
 from collector.exporter import _atomic_write_text
 from .capture_qc import SCENES, dump, index, read_rows
@@ -151,6 +155,51 @@ def merge(bank, files, shots, out):
     return 0
 
 
+def fetch_snapshots(folder, interval, dry_run):
+    """按轮次和原始 URL 共享抓取，逐引用保留 QC 主键。"""
+    path = folder / "snapshots.jsonl"
+    rows = index(read_rows(path), lambda s: (s["answer_id"], s["citation_index"]))
+    groups = {}
+    answers = index(read_input(folder / "answers.jsonl"), lambda a: a.answer_id)
+    count = 0
+    for a in answers.values():
+        for i, c in enumerate(a.citations, 1):
+            row = rows.get((a.answer_id, i))
+            if not row or row["url"] != c.url:
+                raise ValueError("快照缺失或与回答不符")
+            groups.setdefault((a.round_label, c.url), []).append((a, row))
+            count += 1
+    if count != len(rows):
+        raise ValueError("存在多余快照")
+
+    pending = {}
+    for key, entries in groups.items():
+        todo = [(a, r) for a, r in entries if r.get("error") or not r.get("http_status")]
+        if todo:
+            pending[key] = todo
+    print(f"{count} 条引用，按窗口去重后 {len(groups)} 组，待补抓 {len(pending)} 组")
+    if dry_run or not pending:
+        return 0
+
+    fetcher = PublicPageFetcher(min_interval_sec=interval)
+    failed = 0
+    for (window, url), entries in pending.items():
+        first, row = entries[0]
+        fields = dict(platform=first.platform, question_id=first.question_id,
+                      round_no=int(window[1:]), citation_index=row["citation_index"], url=url)
+        try:
+            snap = fetcher.fetch_citation(**fields)
+        except Exception as exc:
+            snap = CitationSnapshot(**fields, error=f"{type(exc).__name__}: 抓取失败")
+        failed += bool(snap.error)
+        for a, row in entries:
+            row.update(snap.to_dict(), platform=a.platform, question_id=a.question_id,
+                       citation_index=row["citation_index"])
+        _atomic_write_text(path, "".join(dump(r) + "\n" for r in rows.values()))
+    print(f"抓取失败 {failed} 组，重跑可补抓")
+    return 0
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
@@ -160,7 +209,15 @@ def main(argv=None):
         cmd.add_argument("--out", type=Path, required=True)
     cmd.add_argument("--shots", type=Path, required=True)
     cmd.add_argument("files", type=Path, nargs="+")
+    fetch = sub.add_parser("fetch-snapshots", help="补抓合并目录中的公开引用页")
+    fetch.add_argument("--run", type=Path, required=True)
+    fetch.add_argument("--interval", type=float, default=1, help="同主机最小间隔秒数（至少 1）")
+    fetch.add_argument("--dry-run", action="store_true", help="只检查索引并统计，不联网、不写入")
     args = parser.parse_args(argv)
+    if args.action == "fetch-snapshots":
+        if not math.isfinite(args.interval) or args.interval < 1:
+            parser.error("请求间隔至少 1 秒")
+        return fetch_snapshots(args.run, args.interval, args.dry_run)
     args.out.mkdir(parents=True, exist_ok=False)
     try:
         bank = plan(args.bank)

@@ -27,7 +27,14 @@ python -m analysis.collector_pack merge --bank collector/local/bank.csv --shots 
 失败看 run1/errors.md，改好换 run2 重试。完全相同的记录只记一次；同平台、窗口、题号的不同记录须人工核对。可分批回收，漏题看质控报告。T1/T2 转成 R1/R2，腾讯元宝转成元宝。
 
 ```sh
+python -m analysis.collector_pack fetch-snapshots --run collector/local/run1 --dry-run
+# 负责人批准后才执行下一行
+python -m analysis.collector_pack fetch-snapshots --run collector/local/run1 --interval 2
 python -m analysis.capture_qc --bank collector/local/bank.csv --answers collector/local/run1/answers.jsonl --snapshots collector/local/run1/snapshots.jsonl --rho 0.15 --out collector/local/qc1
 ```
 
-**这里只看覆盖率**，ρ 为示例。离线 snapshots.jsonl 是逐引用「未抓取」索引，质控会计入失败，不是死链证据，不能据此评估有效率或盲标。负责人批准后，按[采集器说明](../collector/README.md)以合并的 answers.jsonl 为输入采集公开页，用同批「快照.jsonl」替换上述快照参数并另选输出目录，再做正式质控。
+**先预检，再补抓，最后质控。** 合并后的 snapshots.jsonl 只是「未抓取」索引，直接做 QC 只能看覆盖率，不能推断死链。预检核对回答编号、引用序号和网址，不联网、不写文件。
+
+补抓仅访问公开引用页，不向平台提问或调用模型。按窗口和原始 URL 去重，保留所有引用位置；同主机默认至少间隔 1 秒。每组完成后原子更新同目录 snapshots.jsonl，不改 answers.jsonl。成功记录状态码、最终网址、正文摘要和哈希；超时或 HTTP 错误记入 error，继续下一组。中断后原命令重跑会跳过成功项，重试失败和未抓取项。不要并发处理同一目录。
+
+确认没有「未抓取」并核对失败项后，再用同批文件按[质控规范](capture-qc.md)计算有效引用率、生成盲标材料。ρ 为示例；重做 QC 请换新输出目录。

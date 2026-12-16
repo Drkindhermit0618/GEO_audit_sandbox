@@ -81,3 +81,56 @@ def test_missing_image_and_header(task, tmp_path):
     assert pack.merge(pack.plan(bank), [path, other], path.parent, tmp_path) == 1
     error = (tmp_path / "errors.md").read_text(encoding="utf8")
     assert "截图" in error and "表头" in error
+
+
+@pytest.fixture
+def merged(task, tmp_path):
+    bank, path, header, row = task
+    row[10] += "https://example.net"
+    save(path, header, row)
+    assert pack.merge(pack.plan(bank), [path], tmp_path, tmp_path) == 0
+    return bank, tmp_path / "snapshots.jsonl", ["fetch-snapshots", "--run", str(tmp_path)]
+
+
+def test_fetch_resume_qc(merged, monkeypatch):
+    bank, path, cmd = merged
+    calls = []
+
+    def transport(url, timeout, agent):
+        calls.append(url)
+        if len(calls) == 1:
+            raise TimeoutError()
+        return 200, url, b"<p>synthetic evidence</p>"
+
+    def factory(min_interval_sec):
+        assert min_interval_sec == 2
+        return original(transport=transport, min_interval_sec=min_interval_sec)
+
+    original = pack.PublicPageFetcher
+    monkeypatch.setattr(pack, "PublicPageFetcher", factory)
+    before = path.read_bytes()
+    assert pack.main(cmd + ["--dry-run"]) == 0
+    assert not calls and path.read_bytes() == before
+    cmd += ["--interval", "2"]
+    assert pack.main(cmd) == 0
+    a, b, c = qc.read_rows(path)
+    assert len(calls) == 2 and "TimeoutError" in a["error"] == b["error"]
+    assert c["http_status"] == 200 and c["text_excerpt"] == "synthetic evidence"
+    assert pack.main(cmd) == pack.main(cmd) == 0
+    assert calls == [a["url"], c["url"], a["url"]]
+    x, y, z = qc.read_rows(path)
+    assert x["snapshot_sha256"] == y["snapshot_sha256"] and z == c
+    batch = qc.capture(bank, path.with_name("answers.jsonl"), path)
+    assert batch["raw"] == 3 and len(batch["refs"]) == 2
+    assert all(r["usable"] for r in batch["refs"])
+
+
+def test_fetch_preflight(merged, monkeypatch):
+    _, path, cmd = merged
+    monkeypatch.setattr(pack, "PublicPageFetcher", lambda **kw: pytest.fail("network"))
+    with pytest.raises(SystemExit):
+        pack.main(cmd + ["--interval", "0"])
+    path.write_text(path.read_text(encoding="utf8").replace("example.net", "example.com"),
+                    encoding="utf8")
+    with pytest.raises(ValueError, match="不符"):
+        pack.main(cmd)
