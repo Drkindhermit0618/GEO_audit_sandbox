@@ -320,4 +320,8 @@ body:has(.opening) footer{margin-top:26px!important}
 .manual{padding:36px 0}
 .manual a,.roadmap a:hover{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
 .manual code{display:block;overflow-wrap:anywhere;padding:10px;background:white;margin:12px 0}
-@media(max-width:480px){nav{overflow-x:auto;gap:14px}}
+@media(min-width:821px) and (max-width:1100px){
+ .mast{height:auto;flex-wrap:wrap;gap:0;justify-content:space-between;padding-top:12px}
+ nav{order:3;width:100%;justify-content:space-between;height:44px}
+}
+@media(max-width:580px){nav{overflow-x:auto;gap:14px;min-width:0}}

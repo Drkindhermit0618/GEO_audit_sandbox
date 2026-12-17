@@ -103,12 +103,15 @@ python -m app --open
 | [采集模板](collector/README.md) | `python -m collector.batch --template collector/local/input.xlsx` |
 | [任务拆分 / 合并](docs/capture-start.md) | `python -m analysis.collector_pack split --bank collector/local/bank.csv --out collector/local/tasks` · `python -m analysis.collector_pack merge --help` · `python -m analysis.collector_pack fetch-snapshots --run collector/local/run1 --dry-run` |
 | [覆盖质控 / 双盲](docs/capture-qc.md) | `python -m analysis.capture_qc --help` · `python -m analysis.blind --help`（export → kappa → final） |
+| [答辩导览](https://drkindhermit0618.github.io/GEO_audit_sandbox/#defense) / 本地证据包 | `python -m analysis.defense_pack --out collector/local/defense01 --minutes 5 --team 4`（示例耗时，请换成每平台每轮每题的实测值） |
 | [审计六步演示](analysis/README.md) / [功效模拟](docs/formal-stats-memo.md) | `python -m analysis.pilot demo` · `make power-sim` |
 | [草稿检查 / 域名复核](docs/draft-pipeline.md) | ★ `python -m sandbox.material_factory --check-only` · `python -m analysis.domain_review check`（先 export，人工核定后才可入库） |
 | [离线基准 / 请求估算](sandbox/DEV_BENCHMARK.md) | `make benchmark-dryrun`（重写离线报告，保留原件时勿用） · `make benchmark-plan` |
 | [Mock 演练](sandbox/DEV_BENCHMARK.md) | ★ `python -m sandbox.baseline_runner --mock --run-id rehearsal --repeats 3 --workers 4` |
 | [授权后付费 / 盲评后评分](sandbox/DEV_BENCHMARK.md) | `make benchmark-live BENCH_ARGS="--run-id winter01"` · `make benchmark-score BENCH_ARGS="--run-id winter01 --max-cost 0.04"`（示例阈值不是付款限额） |
 | [合成前沿 / 已评分 dev](docs/frontier.md) | ★ `python -m analysis.frontier --synthetic --out .venv/frontier-demo` · ★ `python -m analysis.frontier --run-id winter01 --budgets 0.01 0.04 --u 0.5 --delta 0.10 --seed 20261026 --out .venv/frontier-winter01` |
+
+证据包默认读取 `pilot/domain_map.csv`（已核实项）与已有的 `sandbox/benchmarks/offline/report.json`，不会重跑实验。可追加 `--qc 质控目录 --frontier 前沿目录 --report 评测报告.json --stats 核定统计.json`。核定统计只需人工确认的汇总数，如 `{"approved_questions": 12, "reviewed_domains": 30}`（示例，域名数优先于表内统计）。缺项留空或标待补，不把已提问题数当作已核定题量。输出 `defense_summary.md` 和两组 SVG、300 DPI PNG；只在本地使用，导览页不加载这些文件。
 
 [寒假批次参数](sandbox/DEV_BENCHMARK.md)中的 100 题扩展集须另行核定，不随仓库发布。原始回答、截图、评分映射、未核定草稿和密钥不入库。[CI 与 Pages 记录](https://github.com/Drkindhermit0618/GEO_audit_sandbox/actions/workflows/ci.yml)
 

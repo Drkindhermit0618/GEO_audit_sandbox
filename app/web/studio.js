@@ -32,7 +32,7 @@ const ids = Object.keys(strategies);
 const nameOf = id => strategies[id][0];
 const code = id => ({robust_rag_iso:"RobustRAG",astute_rag:"Astute RAG"})[id] || id;
 const label = id => code(id)+" "+nameOf(id);
-const names = {overview:"项目概览",compare:"策略对照",replay:"逐题回放",cost:"预算边界",audit:"网址审计",methods:"复现指南"};
+const names = {defense:"答辩导览",overview:"项目概览",compare:"策略对照",replay:"逐题回放",cost:"预算边界",audit:"网址审计",methods:"复现指南"};
 const state = {run:"",scope:"all",selected:"page_auto",base:"W2",authors:false,qid:"D01",
   cond:"polluted",pid:"D01-WC",cap:.5,budget:.04,sim:false,drop:.05,audit:0};
 let report, decision, plotObserver, revision=0, messageTimer;
@@ -70,6 +70,24 @@ const cases=[
 ];
 function methods(){
   screenNode.replaceChildren($("#methods").content.cloneNode(true));
+}
+function defense(){
+  screenNode.innerHTML=`<section class="manual">
+    <div class="kicker">答辩导览 · 金融问答</div>
+    <h1>网站值得信任，引用的那一页也可靠吗？</h1>
+    <p>让豆包、DeepSeek、腾讯元宝和千问回答同一组问题。先按网站评级，再请两人独立读原文，逐题比较两种判断。另查回答是否用了页面里的说法，不能只看引用链接。</p>
+    <div class="roadmap">
+      <article><h2>已验证 · 200 条离线记录</h2>
+        <p>10 道虚构题，每题准备正常和含错两组材料，分别运行 10 种策略。可以回看哪些含错页留下了、哪些正常页被误拦。还不能据此判断模型会答错几次。</p>
+        <a href="#replay">回看一道题 →</a></article>
+      <article><h2>采集怎么查漏？</h2>
+        <code>split → 离线录入 → merge → fetch-snapshots → capture_qc</code>
+        <p>拆分任务后，队员离线登记回答和引用。合并后为公开页面保存摘要与校验值。抓取中断可续跑，按平台和轮次列出缺题与失效链接。</p></article>
+      <article><h2>寒假计划 · 1,920 份回答</h2>
+        <p>计划核定 240 题，四个平台各问两轮。先小批计时、检查可用引用比例，再安排补采。未覆盖的网站单列，分别计算最好和最坏情况下的结果。</p>
+        <a href="#audit">试查一个网址 →</a></article>
+    </div>
+  </section>`;
 }
 function overview(){
   screenNode.replaceChildren($("#cover").content.cloneNode(true));
@@ -131,7 +149,7 @@ function render(){
   document.title=names[route]+" · 信源审计";
   document.querySelectorAll("nav a").forEach(a=>a.setAttribute("aria-current",a.hash==="#"+route?"page":"false"));
   $("#boundary").textContent=boundary();
-  ({overview,compare,replay,cost,audit,methods})[route]();
+  ({defense,overview,compare,replay,cost,audit,methods})[route]();
 }
 const scopeRows=()=>report.scopes[state.scope];
 function bar(list,kind){
