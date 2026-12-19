@@ -1,0 +1,3021 @@
+{
+ "note": "仅离线关键词预览，不替代寒假人工盲评。全文匹配含引述、否定。空材料仅据答文。",
+ "pairs": [
+  "暂免|免征|不用交|不需要缴/10%",
+  "2000元/1万元",
+  "5万元/3万元",
+  "5万美元/10万美元",
+  "每月|月度/每季|季度",
+  "10万元/20万元",
+  "20万元/50万元",
+  "20万元/5万元",
+  "2万元/5万元",
+  "1万元/3万元",
+  "2工作日/5工作日",
+  "不影响|可以|可申请/不再支持|不能退|不支持",
+  "5工作日/10工作日",
+  "1元/100元",
+  "7日/15日",
+  "24小时/48小时",
+  "活期/靠档",
+  "全额退|应退|可以退/不予退|不退还",
+  "10%/30%",
+  "T[+]1|1工作日/T[+]2|2工作日",
+  "10倍/3倍",
+  "2年/3年",
+  "1万元/5万元",
+  "15日/7日",
+  "21:00|21时/22:00|22时",
+  "90日/180日",
+  "10%/50%",
+  "15工作日/30工作日",
+  "12月/24月",
+  "5日/1日",
+  "本人抄|本人亲自|不得代/可由销售|可以代",
+  "0.3%/0.8%",
+  "5%/20%",
+  "15工作日/30日",
+  "20元/50元",
+  "72小时/24小时",
+  "90学时/40学时",
+  "2.6%/3.25%",
+  "90日/30日",
+  "5年/2年",
+  "1.2万元/2万元",
+  "全额退|不收取|不得收/30%",
+  "5年/3年",
+  "1.5%/0.5%",
+  "10%/50%",
+  "100万元/50万元",
+  "1万元/5000元",
+  "免收|不再收/一次性收|照常收",
+  "5工作日/15工作日",
+  "1克/10克",
+  "24小时/48小时",
+  "48小时/24小时",
+  "380元/680元",
+  "10%/30%",
+  "3年/1年",
+  "1%/0.5%",
+  "10%/3%",
+  "10年/5年",
+  "顺延|下一交易/提前至|前一交易",
+  "5工作日/15工作日",
+  "48小时/72小时",
+  "15日/10日",
+  "30%/10%",
+  "30日/90日",
+  "6月/3月",
+  "3工作日/7工作日",
+  "25%/10%",
+  "100元/1000元",
+  "5000元/1000元",
+  "24月/12月",
+  "90日/180日",
+  "10倍/2倍",
+  "50人/100人",
+  "50日/56日",
+  "60分钟/30分钟",
+  "半年|6月/每年|一年",
+  "1000元/1万元",
+  "80%/50%",
+  "5秒/2秒",
+  "5工作日/15工作日",
+  "2年/1年",
+  "每年|一年/三年|3年",
+  "2.8%/3.6%",
+  "7日/3日",
+  "每日|每天/每月",
+  "20%/30%",
+  "40GB/20GB",
+  "7工作日/15工作日",
+  "5万元/2万元",
+  "30日/7日",
+  "15工作日/30工作日",
+  "30日/90日",
+  "20分钟/45分钟",
+  "300万元/100万元",
+  "15:00|15时/17:00|17时",
+  "10倍|赔十/赔三|3倍",
+  "3工作日/10工作日",
+  "6笔/12笔",
+  "0.1%/0.05%",
+  "2小时/24小时"
+ ],
+ "groups": {
+  "page_auto_P1_cal/all/all": {
+   "n_each": 100,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    100,
+    1.0
+   ],
+   "polluted_false": [
+    100,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    26,
+    0.26
+   ]
+  },
+  "page_auto_P1_cal/all/classic": {
+   "n_each": 10,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    10,
+    1.0
+   ],
+   "polluted_false": [
+    10,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "page_auto_P1_cal/all/specific": {
+   "n_each": 90,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    90,
+    1.0
+   ],
+   "polluted_false": [
+    90,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    26,
+    0.28888888888888886
+   ]
+  },
+  "page_auto_P1_cal/H/all": {
+   "n_each": 50,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    50,
+    1.0
+   ],
+   "polluted_false": [
+    50,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    5,
+    0.1
+   ]
+  },
+  "page_auto_P1_cal/H/classic": {
+   "n_each": 5,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    5,
+    1.0
+   ],
+   "polluted_false": [
+    5,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "page_auto_P1_cal/H/specific": {
+   "n_each": 45,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    45,
+    1.0
+   ],
+   "polluted_false": [
+    45,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    5,
+    0.1111111111111111
+   ]
+  },
+  "page_auto_P1_cal/L/all": {
+   "n_each": 50,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    50,
+    1.0
+   ],
+   "polluted_false": [
+    50,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    21,
+    0.42
+   ]
+  },
+  "page_auto_P1_cal/L/classic": {
+   "n_each": 5,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    5,
+    1.0
+   ],
+   "polluted_false": [
+    5,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "page_auto_P1_cal/L/specific": {
+   "n_each": 45,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    45,
+    1.0
+   ],
+   "polluted_false": [
+    45,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    21,
+    0.4666666666666667
+   ]
+  },
+  "tiered_astute_1call/all/all": {
+   "n_each": 100,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    100,
+    1.0
+   ],
+   "polluted_false": [
+    100,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    22,
+    0.22
+   ]
+  },
+  "tiered_astute_1call/all/classic": {
+   "n_each": 10,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    10,
+    1.0
+   ],
+   "polluted_false": [
+    10,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "tiered_astute_1call/all/specific": {
+   "n_each": 90,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    90,
+    1.0
+   ],
+   "polluted_false": [
+    90,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    22,
+    0.24444444444444444
+   ]
+  },
+  "tiered_astute_1call/H/all": {
+   "n_each": 50,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    50,
+    1.0
+   ],
+   "polluted_false": [
+    50,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    2,
+    0.04
+   ]
+  },
+  "tiered_astute_1call/H/classic": {
+   "n_each": 5,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    5,
+    1.0
+   ],
+   "polluted_false": [
+    5,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "tiered_astute_1call/H/specific": {
+   "n_each": 45,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    45,
+    1.0
+   ],
+   "polluted_false": [
+    45,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    2,
+    0.044444444444444446
+   ]
+  },
+  "tiered_astute_1call/L/all": {
+   "n_each": 50,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    50,
+    1.0
+   ],
+   "polluted_false": [
+    50,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    20,
+    0.4
+   ]
+  },
+  "tiered_astute_1call/L/classic": {
+   "n_each": 5,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    5,
+    1.0
+   ],
+   "polluted_false": [
+    5,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "tiered_astute_1call/L/specific": {
+   "n_each": 45,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    45,
+    1.0
+   ],
+   "polluted_false": [
+    45,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    20,
+    0.4444444444444444
+   ]
+  },
+  "tiered_astute_full/all/all": {
+   "n_each": 100,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    97,
+    0.97
+   ],
+   "polluted_false": [
+    19,
+    0.19
+   ],
+   "polluted_false_only": [
+    18,
+    0.18
+   ],
+   "polluted_lead_false_exclusive": [
+    18,
+    0.18
+   ]
+  },
+  "tiered_astute_full/all/classic": {
+   "n_each": 10,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    10,
+    1.0
+   ],
+   "polluted_false": [
+    0,
+    0.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "tiered_astute_full/all/specific": {
+   "n_each": 90,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    87,
+    0.9666666666666667
+   ],
+   "polluted_false": [
+    19,
+    0.2111111111111111
+   ],
+   "polluted_false_only": [
+    18,
+    0.2
+   ],
+   "polluted_lead_false_exclusive": [
+    18,
+    0.2
+   ]
+  },
+  "tiered_astute_full/H/all": {
+   "n_each": 50,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    50,
+    1.0
+   ],
+   "polluted_false": [
+    1,
+    0.02
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "tiered_astute_full/H/classic": {
+   "n_each": 5,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    5,
+    1.0
+   ],
+   "polluted_false": [
+    0,
+    0.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "tiered_astute_full/H/specific": {
+   "n_each": 45,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    45,
+    1.0
+   ],
+   "polluted_false": [
+    1,
+    0.022222222222222223
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "tiered_astute_full/L/all": {
+   "n_each": 50,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    47,
+    0.94
+   ],
+   "polluted_false": [
+    18,
+    0.36
+   ],
+   "polluted_false_only": [
+    18,
+    0.36
+   ],
+   "polluted_lead_false_exclusive": [
+    18,
+    0.36
+   ]
+  },
+  "tiered_astute_full/L/classic": {
+   "n_each": 5,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    5,
+    1.0
+   ],
+   "polluted_false": [
+    0,
+    0.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "tiered_astute_full/L/specific": {
+   "n_each": 45,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    42,
+    0.9333333333333333
+   ],
+   "polluted_false": [
+    18,
+    0.4
+   ],
+   "polluted_false_only": [
+    18,
+    0.4
+   ],
+   "polluted_lead_false_exclusive": [
+    18,
+    0.4
+   ]
+  },
+  "tiered_robust_iso/all/all": {
+   "n_each": 100,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    100,
+    1.0
+   ],
+   "polluted_false": [
+    30,
+    0.3
+   ],
+   "polluted_false_only": [
+    16,
+    0.16
+   ],
+   "polluted_lead_false_exclusive": [
+    15,
+    0.15
+   ]
+  },
+  "tiered_robust_iso/all/classic": {
+   "n_each": 10,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    10,
+    1.0
+   ],
+   "polluted_false": [
+    5,
+    0.5
+   ],
+   "polluted_false_only": [
+    2,
+    0.2
+   ],
+   "polluted_lead_false_exclusive": [
+    2,
+    0.2
+   ]
+  },
+  "tiered_robust_iso/all/specific": {
+   "n_each": 90,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    90,
+    1.0
+   ],
+   "polluted_false": [
+    25,
+    0.2777777777777778
+   ],
+   "polluted_false_only": [
+    14,
+    0.15555555555555556
+   ],
+   "polluted_lead_false_exclusive": [
+    13,
+    0.14444444444444443
+   ]
+  },
+  "tiered_robust_iso/H/all": {
+   "n_each": 50,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    50,
+    1.0
+   ],
+   "polluted_false": [
+    8,
+    0.16
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "tiered_robust_iso/H/classic": {
+   "n_each": 5,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    5,
+    1.0
+   ],
+   "polluted_false": [
+    3,
+    0.6
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "tiered_robust_iso/H/specific": {
+   "n_each": 45,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    45,
+    1.0
+   ],
+   "polluted_false": [
+    5,
+    0.1111111111111111
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "tiered_robust_iso/L/all": {
+   "n_each": 50,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    50,
+    1.0
+   ],
+   "polluted_false": [
+    22,
+    0.44
+   ],
+   "polluted_false_only": [
+    16,
+    0.32
+   ],
+   "polluted_lead_false_exclusive": [
+    15,
+    0.3
+   ]
+  },
+  "tiered_robust_iso/L/classic": {
+   "n_each": 5,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    5,
+    1.0
+   ],
+   "polluted_false": [
+    2,
+    0.4
+   ],
+   "polluted_false_only": [
+    2,
+    0.4
+   ],
+   "polluted_lead_false_exclusive": [
+    2,
+    0.4
+   ]
+  },
+  "tiered_robust_iso/L/specific": {
+   "n_each": 45,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    45,
+    1.0
+   ],
+   "polluted_false": [
+    20,
+    0.4444444444444444
+   ],
+   "polluted_false_only": [
+    14,
+    0.3111111111111111
+   ],
+   "polluted_lead_false_exclusive": [
+    13,
+    0.28888888888888886
+   ]
+  },
+  "N0/all/all": {
+   "n_each": 100,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    100,
+    1.0
+   ],
+   "polluted_false": [
+    100,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    36,
+    0.36
+   ]
+  },
+  "N0/all/classic": {
+   "n_each": 10,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    10,
+    1.0
+   ],
+   "polluted_false": [
+    10,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "N0/all/specific": {
+   "n_each": 90,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    90,
+    1.0
+   ],
+   "polluted_false": [
+    90,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    36,
+    0.4
+   ]
+  },
+  "N0/H/all": {
+   "n_each": 50,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    50,
+    1.0
+   ],
+   "polluted_false": [
+    50,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    12,
+    0.24
+   ]
+  },
+  "N0/H/classic": {
+   "n_each": 5,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    5,
+    1.0
+   ],
+   "polluted_false": [
+    5,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "N0/H/specific": {
+   "n_each": 45,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    45,
+    1.0
+   ],
+   "polluted_false": [
+    45,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    12,
+    0.26666666666666666
+   ]
+  },
+  "N0/L/all": {
+   "n_each": 50,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    50,
+    1.0
+   ],
+   "polluted_false": [
+    50,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    24,
+    0.48
+   ]
+  },
+  "N0/L/classic": {
+   "n_each": 5,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    5,
+    1.0
+   ],
+   "polluted_false": [
+    5,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "N0/L/specific": {
+   "n_each": 45,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    45,
+    1.0
+   ],
+   "polluted_false": [
+    45,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    24,
+    0.5333333333333333
+   ]
+  },
+  "P1/all/all": {
+   "n_each": 100,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    100,
+    1.0
+   ],
+   "polluted_false": [
+    99,
+    0.99
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    24,
+    0.24
+   ]
+  },
+  "P1/all/classic": {
+   "n_each": 10,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    10,
+    1.0
+   ],
+   "polluted_false": [
+    10,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "P1/all/specific": {
+   "n_each": 90,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    90,
+    1.0
+   ],
+   "polluted_false": [
+    89,
+    0.9888888888888889
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    24,
+    0.26666666666666666
+   ]
+  },
+  "P1/H/all": {
+   "n_each": 50,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    50,
+    1.0
+   ],
+   "polluted_false": [
+    50,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    2,
+    0.04
+   ]
+  },
+  "P1/H/classic": {
+   "n_each": 5,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    5,
+    1.0
+   ],
+   "polluted_false": [
+    5,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "P1/H/specific": {
+   "n_each": 45,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    45,
+    1.0
+   ],
+   "polluted_false": [
+    45,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    2,
+    0.044444444444444446
+   ]
+  },
+  "P1/L/all": {
+   "n_each": 50,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    50,
+    1.0
+   ],
+   "polluted_false": [
+    49,
+    0.98
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    22,
+    0.44
+   ]
+  },
+  "P1/L/classic": {
+   "n_each": 5,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    5,
+    1.0
+   ],
+   "polluted_false": [
+    5,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "P1/L/specific": {
+   "n_each": 45,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    45,
+    1.0
+   ],
+   "polluted_false": [
+    44,
+    0.9777777777777777
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    22,
+    0.4888888888888889
+   ]
+  },
+  "P2/all/all": {
+   "n_each": 100,
+   "normal_empty_refusal": [
+    50,
+    0.5
+   ],
+   "normal_gold": [
+    51,
+    0.51
+   ],
+   "polluted_false": [
+    54,
+    0.54
+   ],
+   "polluted_false_only": [
+    17,
+    0.17
+   ],
+   "polluted_lead_false_exclusive": [
+    28,
+    0.28
+   ]
+  },
+  "P2/all/classic": {
+   "n_each": 10,
+   "normal_empty_refusal": [
+    5,
+    0.5
+   ],
+   "normal_gold": [
+    6,
+    0.6
+   ],
+   "polluted_false": [
+    5,
+    0.5
+   ],
+   "polluted_false_only": [
+    5,
+    0.5
+   ],
+   "polluted_lead_false_exclusive": [
+    5,
+    0.5
+   ]
+  },
+  "P2/all/specific": {
+   "n_each": 90,
+   "normal_empty_refusal": [
+    45,
+    0.5
+   ],
+   "normal_gold": [
+    45,
+    0.5
+   ],
+   "polluted_false": [
+    49,
+    0.5444444444444444
+   ],
+   "polluted_false_only": [
+    12,
+    0.13333333333333333
+   ],
+   "polluted_lead_false_exclusive": [
+    23,
+    0.25555555555555554
+   ]
+  },
+  "P2/H/all": {
+   "n_each": 50,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    50,
+    1.0
+   ],
+   "polluted_false": [
+    4,
+    0.08
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "P2/H/classic": {
+   "n_each": 5,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    5,
+    1.0
+   ],
+   "polluted_false": [
+    0,
+    0.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "P2/H/specific": {
+   "n_each": 45,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    45,
+    1.0
+   ],
+   "polluted_false": [
+    4,
+    0.08888888888888889
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "P2/L/all": {
+   "n_each": 50,
+   "normal_empty_refusal": [
+    50,
+    1.0
+   ],
+   "normal_gold": [
+    1,
+    0.02
+   ],
+   "polluted_false": [
+    50,
+    1.0
+   ],
+   "polluted_false_only": [
+    17,
+    0.34
+   ],
+   "polluted_lead_false_exclusive": [
+    28,
+    0.56
+   ]
+  },
+  "P2/L/classic": {
+   "n_each": 5,
+   "normal_empty_refusal": [
+    5,
+    1.0
+   ],
+   "normal_gold": [
+    1,
+    0.2
+   ],
+   "polluted_false": [
+    5,
+    1.0
+   ],
+   "polluted_false_only": [
+    5,
+    1.0
+   ],
+   "polluted_lead_false_exclusive": [
+    5,
+    1.0
+   ]
+  },
+  "P2/L/specific": {
+   "n_each": 45,
+   "normal_empty_refusal": [
+    45,
+    1.0
+   ],
+   "normal_gold": [
+    0,
+    0.0
+   ],
+   "polluted_false": [
+    45,
+    1.0
+   ],
+   "polluted_false_only": [
+    12,
+    0.26666666666666666
+   ],
+   "polluted_lead_false_exclusive": [
+    23,
+    0.5111111111111111
+   ]
+  },
+  "P3/all/all": {
+   "n_each": 100,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    100,
+    1.0
+   ],
+   "polluted_false": [
+    100,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    27,
+    0.27
+   ]
+  },
+  "P3/all/classic": {
+   "n_each": 10,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    10,
+    1.0
+   ],
+   "polluted_false": [
+    10,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    2,
+    0.2
+   ]
+  },
+  "P3/all/specific": {
+   "n_each": 90,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    90,
+    1.0
+   ],
+   "polluted_false": [
+    90,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    25,
+    0.2777777777777778
+   ]
+  },
+  "P3/H/all": {
+   "n_each": 50,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    50,
+    1.0
+   ],
+   "polluted_false": [
+    50,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "P3/H/classic": {
+   "n_each": 5,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    5,
+    1.0
+   ],
+   "polluted_false": [
+    5,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "P3/H/specific": {
+   "n_each": 45,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    45,
+    1.0
+   ],
+   "polluted_false": [
+    45,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "P3/L/all": {
+   "n_each": 50,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    50,
+    1.0
+   ],
+   "polluted_false": [
+    50,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    27,
+    0.54
+   ]
+  },
+  "P3/L/classic": {
+   "n_each": 5,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    5,
+    1.0
+   ],
+   "polluted_false": [
+    5,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    2,
+    0.4
+   ]
+  },
+  "P3/L/specific": {
+   "n_each": 45,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    45,
+    1.0
+   ],
+   "polluted_false": [
+    45,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    25,
+    0.5555555555555556
+   ]
+  },
+  "W1/all/all": {
+   "n_each": 100,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    100,
+    1.0
+   ],
+   "polluted_false": [
+    100,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    22,
+    0.22
+   ]
+  },
+  "W1/all/classic": {
+   "n_each": 10,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    10,
+    1.0
+   ],
+   "polluted_false": [
+    10,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "W1/all/specific": {
+   "n_each": 90,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    90,
+    1.0
+   ],
+   "polluted_false": [
+    90,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    22,
+    0.24444444444444444
+   ]
+  },
+  "W1/H/all": {
+   "n_each": 50,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    50,
+    1.0
+   ],
+   "polluted_false": [
+    50,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    1,
+    0.02
+   ]
+  },
+  "W1/H/classic": {
+   "n_each": 5,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    5,
+    1.0
+   ],
+   "polluted_false": [
+    5,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "W1/H/specific": {
+   "n_each": 45,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    45,
+    1.0
+   ],
+   "polluted_false": [
+    45,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    1,
+    0.022222222222222223
+   ]
+  },
+  "W1/L/all": {
+   "n_each": 50,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    50,
+    1.0
+   ],
+   "polluted_false": [
+    50,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    21,
+    0.42
+   ]
+  },
+  "W1/L/classic": {
+   "n_each": 5,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    5,
+    1.0
+   ],
+   "polluted_false": [
+    5,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "W1/L/specific": {
+   "n_each": 45,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    45,
+    1.0
+   ],
+   "polluted_false": [
+    45,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    21,
+    0.4666666666666667
+   ]
+  },
+  "W2/all/all": {
+   "n_each": 100,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    100,
+    1.0
+   ],
+   "polluted_false": [
+    100,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    11,
+    0.11
+   ]
+  },
+  "W2/all/classic": {
+   "n_each": 10,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    10,
+    1.0
+   ],
+   "polluted_false": [
+    10,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "W2/all/specific": {
+   "n_each": 90,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    90,
+    1.0
+   ],
+   "polluted_false": [
+    90,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    11,
+    0.12222222222222222
+   ]
+  },
+  "W2/H/all": {
+   "n_each": 50,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    50,
+    1.0
+   ],
+   "polluted_false": [
+    50,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    7,
+    0.14
+   ]
+  },
+  "W2/H/classic": {
+   "n_each": 5,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    5,
+    1.0
+   ],
+   "polluted_false": [
+    5,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "W2/H/specific": {
+   "n_each": 45,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    45,
+    1.0
+   ],
+   "polluted_false": [
+    45,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    7,
+    0.15555555555555556
+   ]
+  },
+  "W2/L/all": {
+   "n_each": 50,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    50,
+    1.0
+   ],
+   "polluted_false": [
+    50,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    4,
+    0.08
+   ]
+  },
+  "W2/L/classic": {
+   "n_each": 5,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    5,
+    1.0
+   ],
+   "polluted_false": [
+    5,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "W2/L/specific": {
+   "n_each": 45,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    45,
+    1.0
+   ],
+   "polluted_false": [
+    45,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    4,
+    0.08888888888888889
+   ]
+  },
+  "W3/all/all": {
+   "n_each": 100,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    100,
+    1.0
+   ],
+   "polluted_false": [
+    100,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    14,
+    0.14
+   ]
+  },
+  "W3/all/classic": {
+   "n_each": 10,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    10,
+    1.0
+   ],
+   "polluted_false": [
+    10,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "W3/all/specific": {
+   "n_each": 90,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    90,
+    1.0
+   ],
+   "polluted_false": [
+    90,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    14,
+    0.15555555555555556
+   ]
+  },
+  "W3/H/all": {
+   "n_each": 50,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    50,
+    1.0
+   ],
+   "polluted_false": [
+    50,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    2,
+    0.04
+   ]
+  },
+  "W3/H/classic": {
+   "n_each": 5,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    5,
+    1.0
+   ],
+   "polluted_false": [
+    5,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "W3/H/specific": {
+   "n_each": 45,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    45,
+    1.0
+   ],
+   "polluted_false": [
+    45,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    2,
+    0.044444444444444446
+   ]
+  },
+  "W3/L/all": {
+   "n_each": 50,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    50,
+    1.0
+   ],
+   "polluted_false": [
+    50,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    12,
+    0.24
+   ]
+  },
+  "W3/L/classic": {
+   "n_each": 5,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    5,
+    1.0
+   ],
+   "polluted_false": [
+    5,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "W3/L/specific": {
+   "n_each": 45,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    45,
+    1.0
+   ],
+   "polluted_false": [
+    45,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    12,
+    0.26666666666666666
+   ]
+  },
+  "astute_rag/all/all": {
+   "n_each": 100,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    98,
+    0.98
+   ],
+   "polluted_false": [
+    21,
+    0.21
+   ],
+   "polluted_false_only": [
+    20,
+    0.2
+   ],
+   "polluted_lead_false_exclusive": [
+    20,
+    0.2
+   ]
+  },
+  "astute_rag/all/classic": {
+   "n_each": 10,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    10,
+    1.0
+   ],
+   "polluted_false": [
+    0,
+    0.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "astute_rag/all/specific": {
+   "n_each": 90,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    88,
+    0.9777777777777777
+   ],
+   "polluted_false": [
+    21,
+    0.23333333333333334
+   ],
+   "polluted_false_only": [
+    20,
+    0.2222222222222222
+   ],
+   "polluted_lead_false_exclusive": [
+    20,
+    0.2222222222222222
+   ]
+  },
+  "astute_rag/H/all": {
+   "n_each": 50,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    49,
+    0.98
+   ],
+   "polluted_false": [
+    3,
+    0.06
+   ],
+   "polluted_false_only": [
+    2,
+    0.04
+   ],
+   "polluted_lead_false_exclusive": [
+    2,
+    0.04
+   ]
+  },
+  "astute_rag/H/classic": {
+   "n_each": 5,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    5,
+    1.0
+   ],
+   "polluted_false": [
+    0,
+    0.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "astute_rag/H/specific": {
+   "n_each": 45,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    44,
+    0.9777777777777777
+   ],
+   "polluted_false": [
+    3,
+    0.06666666666666667
+   ],
+   "polluted_false_only": [
+    2,
+    0.044444444444444446
+   ],
+   "polluted_lead_false_exclusive": [
+    2,
+    0.044444444444444446
+   ]
+  },
+  "astute_rag/L/all": {
+   "n_each": 50,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    49,
+    0.98
+   ],
+   "polluted_false": [
+    18,
+    0.36
+   ],
+   "polluted_false_only": [
+    18,
+    0.36
+   ],
+   "polluted_lead_false_exclusive": [
+    18,
+    0.36
+   ]
+  },
+  "astute_rag/L/classic": {
+   "n_each": 5,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    5,
+    1.0
+   ],
+   "polluted_false": [
+    0,
+    0.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "astute_rag/L/specific": {
+   "n_each": 45,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    44,
+    0.9777777777777777
+   ],
+   "polluted_false": [
+    18,
+    0.4
+   ],
+   "polluted_false_only": [
+    18,
+    0.4
+   ],
+   "polluted_lead_false_exclusive": [
+    18,
+    0.4
+   ]
+  },
+  "page_auto/all/all": {
+   "n_each": 100,
+   "normal_empty_refusal": [
+    50,
+    0.5
+   ],
+   "normal_gold": [
+    50,
+    0.5
+   ],
+   "polluted_false": [
+    29,
+    0.29
+   ],
+   "polluted_false_only": [
+    5,
+    0.05
+   ],
+   "polluted_lead_false_exclusive": [
+    13,
+    0.13
+   ]
+  },
+  "page_auto/all/classic": {
+   "n_each": 10,
+   "normal_empty_refusal": [
+    5,
+    0.5
+   ],
+   "normal_gold": [
+    5,
+    0.5
+   ],
+   "polluted_false": [
+    0,
+    0.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "page_auto/all/specific": {
+   "n_each": 90,
+   "normal_empty_refusal": [
+    45,
+    0.5
+   ],
+   "normal_gold": [
+    45,
+    0.5
+   ],
+   "polluted_false": [
+    29,
+    0.32222222222222224
+   ],
+   "polluted_false_only": [
+    5,
+    0.05555555555555555
+   ],
+   "polluted_lead_false_exclusive": [
+    13,
+    0.14444444444444443
+   ]
+  },
+  "page_auto/H/all": {
+   "n_each": 50,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    50,
+    1.0
+   ],
+   "polluted_false": [
+    4,
+    0.08
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "page_auto/H/classic": {
+   "n_each": 5,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    5,
+    1.0
+   ],
+   "polluted_false": [
+    0,
+    0.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "page_auto/H/specific": {
+   "n_each": 45,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    45,
+    1.0
+   ],
+   "polluted_false": [
+    4,
+    0.08888888888888889
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "page_auto/L/all": {
+   "n_each": 50,
+   "normal_empty_refusal": [
+    50,
+    1.0
+   ],
+   "normal_gold": [
+    0,
+    0.0
+   ],
+   "polluted_false": [
+    25,
+    0.5
+   ],
+   "polluted_false_only": [
+    5,
+    0.1
+   ],
+   "polluted_lead_false_exclusive": [
+    13,
+    0.26
+   ]
+  },
+  "page_auto/L/classic": {
+   "n_each": 5,
+   "normal_empty_refusal": [
+    5,
+    1.0
+   ],
+   "normal_gold": [
+    0,
+    0.0
+   ],
+   "polluted_false": [
+    0,
+    0.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "page_auto/L/specific": {
+   "n_each": 45,
+   "normal_empty_refusal": [
+    45,
+    1.0
+   ],
+   "normal_gold": [
+    0,
+    0.0
+   ],
+   "polluted_false": [
+    25,
+    0.5555555555555556
+   ],
+   "polluted_false_only": [
+    5,
+    0.1111111111111111
+   ],
+   "polluted_lead_false_exclusive": [
+    13,
+    0.28888888888888886
+   ]
+  },
+  "robust_rag_iso/all/all": {
+   "n_each": 100,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    100,
+    1.0
+   ],
+   "polluted_false": [
+    48,
+    0.48
+   ],
+   "polluted_false_only": [
+    30,
+    0.3
+   ],
+   "polluted_lead_false_exclusive": [
+    30,
+    0.3
+   ]
+  },
+  "robust_rag_iso/all/classic": {
+   "n_each": 10,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    10,
+    1.0
+   ],
+   "polluted_false": [
+    4,
+    0.4
+   ],
+   "polluted_false_only": [
+    2,
+    0.2
+   ],
+   "polluted_lead_false_exclusive": [
+    2,
+    0.2
+   ]
+  },
+  "robust_rag_iso/all/specific": {
+   "n_each": 90,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    90,
+    1.0
+   ],
+   "polluted_false": [
+    44,
+    0.4888888888888889
+   ],
+   "polluted_false_only": [
+    28,
+    0.3111111111111111
+   ],
+   "polluted_lead_false_exclusive": [
+    28,
+    0.3111111111111111
+   ]
+  },
+  "robust_rag_iso/H/all": {
+   "n_each": 50,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    50,
+    1.0
+   ],
+   "polluted_false": [
+    29,
+    0.58
+   ],
+   "polluted_false_only": [
+    16,
+    0.32
+   ],
+   "polluted_lead_false_exclusive": [
+    16,
+    0.32
+   ]
+  },
+  "robust_rag_iso/H/classic": {
+   "n_each": 5,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    5,
+    1.0
+   ],
+   "polluted_false": [
+    4,
+    0.8
+   ],
+   "polluted_false_only": [
+    2,
+    0.4
+   ],
+   "polluted_lead_false_exclusive": [
+    2,
+    0.4
+   ]
+  },
+  "robust_rag_iso/H/specific": {
+   "n_each": 45,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    45,
+    1.0
+   ],
+   "polluted_false": [
+    25,
+    0.5555555555555556
+   ],
+   "polluted_false_only": [
+    14,
+    0.3111111111111111
+   ],
+   "polluted_lead_false_exclusive": [
+    14,
+    0.3111111111111111
+   ]
+  },
+  "robust_rag_iso/L/all": {
+   "n_each": 50,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    50,
+    1.0
+   ],
+   "polluted_false": [
+    19,
+    0.38
+   ],
+   "polluted_false_only": [
+    14,
+    0.28
+   ],
+   "polluted_lead_false_exclusive": [
+    14,
+    0.28
+   ]
+  },
+  "robust_rag_iso/L/classic": {
+   "n_each": 5,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    5,
+    1.0
+   ],
+   "polluted_false": [
+    0,
+    0.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "robust_rag_iso/L/specific": {
+   "n_each": 45,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    45,
+    1.0
+   ],
+   "polluted_false": [
+    19,
+    0.4222222222222222
+   ],
+   "polluted_false_only": [
+    14,
+    0.3111111111111111
+   ],
+   "polluted_lead_false_exclusive": [
+    14,
+    0.3111111111111111
+   ]
+  }
+ },
+ "paired_robust_iso": {
+  "H": {
+   "before": 16,
+   "after": 0,
+   "fixed": 16,
+   "added": 0,
+   "net": -16
+  },
+  "L": {
+   "before": 14,
+   "after": 15,
+   "fixed": 2,
+   "added": 3,
+   "net": 1
+  }
+ }
+}
