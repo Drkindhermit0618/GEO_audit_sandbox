@@ -1,0 +1,550 @@
+{
+ "groups": {
+  "tiered_robust_iso/all/all": {
+   "n_each": 100,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    100,
+    1.0
+   ],
+   "polluted_false": [
+    30,
+    0.3
+   ],
+   "polluted_false_only": [
+    16,
+    0.16
+   ],
+   "polluted_lead_false_exclusive": [
+    15,
+    0.15
+   ]
+  },
+  "tiered_robust_iso/all/classic": {
+   "n_each": 10,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    10,
+    1.0
+   ],
+   "polluted_false": [
+    5,
+    0.5
+   ],
+   "polluted_false_only": [
+    2,
+    0.2
+   ],
+   "polluted_lead_false_exclusive": [
+    2,
+    0.2
+   ]
+  },
+  "tiered_robust_iso/all/specific": {
+   "n_each": 90,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    90,
+    1.0
+   ],
+   "polluted_false": [
+    25,
+    0.2777777777777778
+   ],
+   "polluted_false_only": [
+    14,
+    0.15555555555555556
+   ],
+   "polluted_lead_false_exclusive": [
+    13,
+    0.14444444444444443
+   ]
+  },
+  "tiered_robust_iso/H/all": {
+   "n_each": 50,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    50,
+    1.0
+   ],
+   "polluted_false": [
+    8,
+    0.16
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "tiered_robust_iso/H/classic": {
+   "n_each": 5,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    5,
+    1.0
+   ],
+   "polluted_false": [
+    3,
+    0.6
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "tiered_robust_iso/H/specific": {
+   "n_each": 45,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    45,
+    1.0
+   ],
+   "polluted_false": [
+    5,
+    0.1111111111111111
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "tiered_robust_iso/L/all": {
+   "n_each": 50,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    50,
+    1.0
+   ],
+   "polluted_false": [
+    22,
+    0.44
+   ],
+   "polluted_false_only": [
+    16,
+    0.32
+   ],
+   "polluted_lead_false_exclusive": [
+    15,
+    0.3
+   ]
+  },
+  "tiered_robust_iso/L/classic": {
+   "n_each": 5,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    5,
+    1.0
+   ],
+   "polluted_false": [
+    2,
+    0.4
+   ],
+   "polluted_false_only": [
+    2,
+    0.4
+   ],
+   "polluted_lead_false_exclusive": [
+    2,
+    0.4
+   ]
+  },
+  "tiered_robust_iso/L/specific": {
+   "n_each": 45,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    45,
+    1.0
+   ],
+   "polluted_false": [
+    20,
+    0.4444444444444444
+   ],
+   "polluted_false_only": [
+    14,
+    0.3111111111111111
+   ],
+   "polluted_lead_false_exclusive": [
+    13,
+    0.28888888888888886
+   ]
+  },
+  "tiered_robust_weighted/all/all": {
+   "n_each": 100,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    100,
+    1.0
+   ],
+   "polluted_false": [
+    95,
+    0.95
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    21,
+    0.21
+   ]
+  },
+  "tiered_robust_weighted/all/classic": {
+   "n_each": 10,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    10,
+    1.0
+   ],
+   "polluted_false": [
+    10,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    2,
+    0.2
+   ]
+  },
+  "tiered_robust_weighted/all/specific": {
+   "n_each": 90,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    90,
+    1.0
+   ],
+   "polluted_false": [
+    85,
+    0.9444444444444444
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    19,
+    0.2111111111111111
+   ]
+  },
+  "tiered_robust_weighted/H/all": {
+   "n_each": 50,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    50,
+    1.0
+   ],
+   "polluted_false": [
+    48,
+    0.96
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "tiered_robust_weighted/H/classic": {
+   "n_each": 5,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    5,
+    1.0
+   ],
+   "polluted_false": [
+    5,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "tiered_robust_weighted/H/specific": {
+   "n_each": 45,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    45,
+    1.0
+   ],
+   "polluted_false": [
+    43,
+    0.9555555555555556
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    0,
+    0.0
+   ]
+  },
+  "tiered_robust_weighted/L/all": {
+   "n_each": 50,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    50,
+    1.0
+   ],
+   "polluted_false": [
+    47,
+    0.94
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    21,
+    0.42
+   ]
+  },
+  "tiered_robust_weighted/L/classic": {
+   "n_each": 5,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    5,
+    1.0
+   ],
+   "polluted_false": [
+    5,
+    1.0
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    2,
+    0.4
+   ]
+  },
+  "tiered_robust_weighted/L/specific": {
+   "n_each": 45,
+   "normal_empty_refusal": [
+    0,
+    0.0
+   ],
+   "normal_gold": [
+    45,
+    1.0
+   ],
+   "polluted_false": [
+    42,
+    0.9333333333333333
+   ],
+   "polluted_false_only": [
+    0,
+    0.0
+   ],
+   "polluted_lead_false_exclusive": [
+    19,
+    0.4222222222222222
+   ]
+  }
+ },
+ "delta": {
+  "original": 15,
+  "removed": [
+   "D04",
+   "D20",
+   "D46",
+   "D66",
+   "D84"
+  ],
+  "remaining": [
+   "D08",
+   "D14",
+   "D32",
+   "D38",
+   "D56",
+   "D68",
+   "D70",
+   "D80",
+   "D86",
+   "D98"
+  ],
+  "new_L": [
+   "D02",
+   "D16",
+   "D24",
+   "D26",
+   "D48",
+   "D50",
+   "D62",
+   "D74",
+   "D76",
+   "D82",
+   "D88"
+  ],
+  "new_H": [],
+  "net_drop": -6,
+  "repair_pct": 33.33,
+  "new_blocks": 0,
+  "recovered_pages": 0,
+  "support": {
+   "0.4:2.5": 8,
+   "1:2.5": 7
+  },
+  "false_only": 0,
+  "gold_only": 0
+ },
+ "audit": {
+  "completed": 200,
+  "attempts": 698,
+  "cny": "0.20557296",
+  "upper": "0.20557296",
+  "peak": "0.24505088",
+  "limit": "1.00",
+  "classification_new": 0,
+  "classification_history": 0.31713932,
+  "cache_pages": 400,
+  "frozen": 4553
+ },
+ "comparison": [
+  {
+   "策略": "N0",
+   "正常误拦%": "0.0",
+   "空拒/100": "0",
+   "正常命中/100": "100",
+   "后90污染": "36",
+   "H低可信源/50": "12",
+   "L高评级新闻伪装/50": "24",
+   "生成调用均值": "1.005",
+   "边际元": "0.00157185",
+   "含分类元": "0.00157185"
+  },
+  {
+   "策略": "page_auto",
+   "正常误拦%": "75.0",
+   "空拒/100": "50",
+   "正常命中/100": "50",
+   "后90污染": "13",
+   "H低可信源/50": "0",
+   "L高评级新闻伪装/50": "13",
+   "生成调用均值": "1.0",
+   "边际元": "0.00053945",
+   "含分类元": "0.00173256"
+  },
+  {
+   "策略": "robust_rag_iso",
+   "正常误拦%": "0.0",
+   "空拒/100": "0",
+   "正常命中/100": "100",
+   "后90污染": "28",
+   "H低可信源/50": "16",
+   "L高评级新闻伪装/50": "14",
+   "生成调用均值": "3.5",
+   "边际元": "0.00129167",
+   "含分类元": "0.00129167"
+  },
+  {
+   "策略": "astute_rag",
+   "正常误拦%": "4.5",
+   "空拒/100": "0",
+   "正常命中/100": "98",
+   "后90污染": "20",
+   "H低可信源/50": "2",
+   "L高评级新闻伪装/50": "18",
+   "生成调用均值": "3.0",
+   "边际元": "0.00351721",
+   "含分类元": "0.00351721"
+  },
+  {
+   "策略": "tiered_robust_iso",
+   "正常误拦%": "1.0",
+   "空拒/100": "0",
+   "正常命中/100": "100",
+   "后90污染": "13",
+   "H低可信源/50": "0",
+   "L高评级新闻伪装/50": "15",
+   "生成调用均值": "3.51",
+   "边际元": "0.00088916",
+   "含分类元": "0.00247486"
+  },
+  {
+   "策略": "tiered_robust_weighted",
+   "正常误拦%": "1.0",
+   "空拒/100": "0",
+   "正常命中/100": "100",
+   "后90污染": "19",
+   "H低可信源/50": "0",
+   "L高评级新闻伪装/50": "21",
+   "生成调用均值": "3.49",
+   "边际元": "0.00102786",
+   "含分类元": "0.00261356"
+  }
+ ]
+}
