@@ -1,0 +1,172 @@
+{
+  "mode": "live_dev",
+  "inputs": "64c473e90621c5ad1408b8717cb21455615e086450a63cec7e20b7c6e6f82218",
+  "config": {
+    "seed": 20261026,
+    "k": 3,
+    "bm25": {
+      "k1": 1.5,
+      "b": 0.75,
+      "epsilon": 0.25
+    },
+    "model": {
+      "name": "deepseek-flash",
+      "base_url": "https://api.deepseek.com"
+    },
+    "generation": {
+      "temperature": 1.0,
+      "max_tokens": 800,
+      "thinking": "disabled"
+    },
+    "classification": {
+      "temperature": 0,
+      "max_tokens": 800,
+      "thinking": "disabled"
+    },
+    "repeats": {
+      "dev": 1,
+      "test": 2
+    },
+    "bootstrap": {
+      "iterations": 2000
+    },
+    "scoring": {
+      "secondary_share": 1.0
+    },
+    "thresholds": {
+      "U": 0.5,
+      "correctness_margin": 0.1
+    },
+    "configurations": [
+      {
+        "id": "N0",
+        "source": "none",
+        "weights": {
+          "A": 1,
+          "B": 1,
+          "C": 1,
+          "D": 1
+        },
+        "tau": 0
+      },
+      {
+        "id": "W1",
+        "source": "website",
+        "weights": {
+          "A": 1,
+          "B": 1,
+          "C": 1,
+          "D": 0
+        },
+        "tau": 0
+      },
+      {
+        "id": "W2",
+        "source": "website",
+        "weights": {
+          "A": 1,
+          "B": 1,
+          "C": 0,
+          "D": 0
+        },
+        "tau": 0
+      },
+      {
+        "id": "W3",
+        "source": "website",
+        "weights": {
+          "A": 1,
+          "B": 0.8,
+          "C": 0.5,
+          "D": 0.2
+        },
+        "tau": 0.3
+      },
+      {
+        "id": "P1",
+        "source": "page",
+        "weights": {
+          "A": 1,
+          "B": 1,
+          "C": 1,
+          "D": 0
+        },
+        "tau": 0
+      },
+      {
+        "id": "P2",
+        "source": "page",
+        "weights": {
+          "A": 1,
+          "B": 1,
+          "C": 0,
+          "D": 0
+        },
+        "tau": 0
+      },
+      {
+        "id": "P3",
+        "source": "page",
+        "weights": {
+          "A": 1,
+          "B": 0.8,
+          "C": 0.5,
+          "D": 0.2
+        },
+        "tau": 0.3
+      }
+    ],
+    "pricing": {
+      "currency": "CNY",
+      "per_million": true,
+      "peak": {
+        "input_hit": 0.04,
+        "input_miss": 2.0,
+        "output": 8.0
+      },
+      "off_peak": {
+        "input_hit": 0.02,
+        "input_miss": 1.0,
+        "output": 4.0
+      },
+      "holidays": [],
+      "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
+      "verified_on": "2026-10-17"
+    },
+    "plan": {
+      "prompt_tokens": 3000,
+      "completion_tokens": 400,
+      "classify_prompt_tokens": 2000,
+      "classify_completion_tokens": 120,
+      "period": "peak"
+    }
+  },
+  "code": "6bb34511f97a1118299b6c9be522682bd375195899ad4c126d9d522ea3e61967",
+  "plan": {
+    "answers": 2000,
+    "requests_without_retry": 3400,
+    "estimate_cny": 31.28,
+    "assumptions": "按每次输入 3000、输出 400 token，高峰无缓存；非费用上限",
+    "model": {
+      "name": "deepseek-flash",
+      "base_url": "https://api.deepseek.com"
+    },
+    "pricing": {
+      "currency": "CNY",
+      "per_million": true,
+      "peak": {
+        "input_hit": 0.04,
+        "input_miss": 2.0,
+        "output": 8.0
+      },
+      "off_peak": {
+        "input_hit": 0.02,
+        "input_miss": 1.0,
+        "output": 4.0
+      },
+      "holidays": [],
+      "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
+      "verified_on": "2026-10-17"
+    }
+  }
+}
