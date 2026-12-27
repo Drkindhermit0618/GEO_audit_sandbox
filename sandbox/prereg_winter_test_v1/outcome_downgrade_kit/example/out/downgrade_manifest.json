@@ -1,0 +1,23 @@
+{
+  "files": {
+    "downgrade_matrix.tex": {
+      "bytes": 654,
+      "sha256": "05fae23bcdca4bb50076fae268e1f32bed4e2bd998fcddf414171f13d07e84d5"
+    },
+    "downgrade_playbook.md": {
+      "bytes": 4546,
+      "sha256": "e491c1c9e380ce1ae8c5c7e1ffe92b140bbdbaf342b6f6923be37860eba8b8b4"
+    },
+    "downgrade_report.html": {
+      "bytes": 4913,
+      "sha256": "635929a6b7c64a6e12ebb0f64798513564675b3f0f381fb6ff591f1bf2b76721"
+    },
+    "downgrade_scenarios_summary.json": {
+      "bytes": 8885,
+      "sha256": "8eb833857f8c3b4c3b27172cf4f01b91f4e7d4696f242eed867d876f4ee2658c"
+    }
+  },
+  "notice": "寒假开跑前的预注册合成推演，不是已观测到的真实实验结果。A/B/C/D 分级归属行业团体标准 T/CAPT 026—2026。待检验论点：信源分级宜作底线安检门，不宜作高分加权器。",
+  "scope": "SYNTHETIC_REHEARSAL / OUTCOME_DOWNGRADE_SANDBOX",
+  "self_sha256": "16c0ed48d01f658203d4fdff130c221461b9b2a0c3b91aade656095e4df0e8f8"
+}

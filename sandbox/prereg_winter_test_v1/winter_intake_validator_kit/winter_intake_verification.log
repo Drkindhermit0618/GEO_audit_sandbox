@@ -1,0 +1,1677 @@
+PRE_COLLECTION_INTAKE / SYNTHETIC_REHEARSAL 3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)] sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=1, no_user_site=0, no_site=0, ignore_environment=0, verbose=0, bytes_warning=0, quiet=0, hash_randomization=0, isolated=0, dev_mode=False, utf8_mode=1, warn_default_encoding=0, safe_path=False, int_max_str_digits=4300)
+开发前→验收前 parent 430 [0, 0, 0]
+开发前→验收前 protected 620 [0, 0, 0]
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 test_intake_validator.py 
+test_answer (__main__.Tests.test_answer) ... ok
+test_answer_REJECT_0 (__main__.Tests.test_answer_REJECT_0) ... ok
+test_answer_REJECT_1 (__main__.Tests.test_answer_REJECT_1) ... ok
+test_answer_REJECT_2 (__main__.Tests.test_answer_REJECT_2) ... ok
+test_answer_REJECT_3 (__main__.Tests.test_answer_REJECT_3) ... ok
+test_blind_REJECT_0 (__main__.Tests.test_blind_REJECT_0) ... ok
+test_blind_REJECT_1 (__main__.Tests.test_blind_REJECT_1) ... ok
+test_blind_REJECT_2 (__main__.Tests.test_blind_REJECT_2) ... ok
+test_blind_REJECT_3 (__main__.Tests.test_blind_REJECT_3) ... ok
+test_blind_REJECT_4 (__main__.Tests.test_blind_REJECT_4) ... ok
+test_capture_date_REJECT_0 (__main__.Tests.test_capture_date_REJECT_0) ... ok
+test_capture_date_REJECT_1 (__main__.Tests.test_capture_date_REJECT_1) ... ok
+test_capture_date_REJECT_2 (__main__.Tests.test_capture_date_REJECT_2) ... ok
+test_citation_slot_REJECT_0 (__main__.Tests.test_citation_slot_REJECT_0) ... ok
+test_citation_slot_REJECT_1 (__main__.Tests.test_citation_slot_REJECT_1) ... ok
+test_citation_slot_REJECT_2 (__main__.Tests.test_citation_slot_REJECT_2) ... ok
+test_citation_slot_REJECT_3 (__main__.Tests.test_citation_slot_REJECT_3) ... ok
+test_citation_slot_REJECT_4 (__main__.Tests.test_citation_slot_REJECT_4) ... ok
+test_csv (__main__.Tests.test_csv) ... ok
+test_domain_QUARANTINE_0 (__main__.Tests.test_domain_QUARANTINE_0) ... ok
+test_domain_QUARANTINE_1 (__main__.Tests.test_domain_QUARANTINE_1) ... ok
+test_domain_QUARANTINE_2 (__main__.Tests.test_domain_QUARANTINE_2) ... ok
+test_domain_QUARANTINE_3 (__main__.Tests.test_domain_QUARANTINE_3) ... ok
+test_duplicate (__main__.Tests.test_duplicate) ... ok
+test_duplicate_column (__main__.Tests.test_duplicate_column) ... ok
+test_empty (__main__.Tests.test_empty) ... ok
+test_examples (__main__.Tests.test_examples) ... ok
+test_grade_PASS_0 (__main__.Tests.test_grade_PASS_0) ... ok
+test_grade_PASS_1 (__main__.Tests.test_grade_PASS_1) ... ok
+test_grade_PASS_2 (__main__.Tests.test_grade_PASS_2) ... ok
+test_grade_PASS_3 (__main__.Tests.test_grade_PASS_3) ... ok
+test_grade_REJECT_0 (__main__.Tests.test_grade_REJECT_0) ... ok
+test_grade_REJECT_1 (__main__.Tests.test_grade_REJECT_1) ... ok
+test_grade_REJECT_2 (__main__.Tests.test_grade_REJECT_2) ... ok
+test_grade_REJECT_3 (__main__.Tests.test_grade_REJECT_3) ... ok
+test_html (__main__.Tests.test_html) ... ok
+test_invalid_bytes (__main__.Tests.test_invalid_bytes) ... ok
+test_json_duplicate (__main__.Tests.test_json_duplicate) ... ok
+test_manifest (__main__.Tests.test_manifest) ... ok
+test_mode_REJECT_0 (__main__.Tests.test_mode_REJECT_0) ... ok
+test_mode_REJECT_1 (__main__.Tests.test_mode_REJECT_1) ... ok
+test_no_echo (__main__.Tests.test_no_echo) ... ok
+test_partition_REJECT_0 (__main__.Tests.test_partition_REJECT_0) ... ok
+test_partition_REJECT_1 (__main__.Tests.test_partition_REJECT_1) ... ok
+test_platform_PASS_0 (__main__.Tests.test_platform_PASS_0) ... ok
+test_platform_PASS_1 (__main__.Tests.test_platform_PASS_1) ... ok
+test_platform_PASS_2 (__main__.Tests.test_platform_PASS_2) ... ok
+test_platform_PASS_3 (__main__.Tests.test_platform_PASS_3) ... ok
+test_platform_REJECT_0 (__main__.Tests.test_platform_REJECT_0) ... ok
+test_platform_REJECT_1 (__main__.Tests.test_platform_REJECT_1) ... ok
+test_platform_REJECT_2 (__main__.Tests.test_platform_REJECT_2) ... ok
+test_query_id_REJECT_0 (__main__.Tests.test_query_id_REJECT_0) ... ok
+test_query_id_REJECT_1 (__main__.Tests.test_query_id_REJECT_1) ... ok
+test_query_id_REJECT_2 (__main__.Tests.test_query_id_REJECT_2) ... ok
+test_query_id_REJECT_3 (__main__.Tests.test_query_id_REJECT_3) ... ok
+test_query_id_REJECT_4 (__main__.Tests.test_query_id_REJECT_4) ... ok
+test_query_id_REJECT_5 (__main__.Tests.test_query_id_REJECT_5) ... ok
+test_split (__main__.Tests.test_split) ... ok
+test_u (__main__.Tests.test_u) ... ok
+test_url_list (__main__.Tests.test_url_list) ... ok
+
+----------------------------------------------------------------------
+Ran 60 tests in 0.028s
+
+OK
+ exit= 0
+验收前→验收后 protected 620 [0, 0, 0]
+验收前→验收后 parent 430 [0, 0, 0]
+开发前→验收后 parent 430 [0, 0, 0]
+开发前→验收后 protected 620 [0, 0, 0]
+PRE_COLLECTION_INTAKE / SYNTHETIC_REHEARSAL 3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)] sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=1, no_user_site=0, no_site=0, ignore_environment=0, verbose=0, bytes_warning=0, quiet=0, hash_randomization=0, isolated=0, dev_mode=False, utf8_mode=1, warn_default_encoding=0, safe_path=False, int_max_str_digits=4300)
+开发前→验收前 parent 430 [0, 0, 0]
+开发前→验收前 protected 620 [0, 0, 0]
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 test_intake_validator.py 
+test_answer (__main__.Tests.test_answer) ... ok
+test_answer_REJECT_0 (__main__.Tests.test_answer_REJECT_0) ... ok
+test_answer_REJECT_1 (__main__.Tests.test_answer_REJECT_1) ... ok
+test_answer_REJECT_2 (__main__.Tests.test_answer_REJECT_2) ... ok
+test_answer_REJECT_3 (__main__.Tests.test_answer_REJECT_3) ... ok
+test_blind_REJECT_0 (__main__.Tests.test_blind_REJECT_0) ... ok
+test_blind_REJECT_1 (__main__.Tests.test_blind_REJECT_1) ... ok
+test_blind_REJECT_2 (__main__.Tests.test_blind_REJECT_2) ... ok
+test_blind_REJECT_3 (__main__.Tests.test_blind_REJECT_3) ... ok
+test_blind_REJECT_4 (__main__.Tests.test_blind_REJECT_4) ... ok
+test_capture_date_REJECT_0 (__main__.Tests.test_capture_date_REJECT_0) ... ok
+test_capture_date_REJECT_1 (__main__.Tests.test_capture_date_REJECT_1) ... ok
+test_capture_date_REJECT_2 (__main__.Tests.test_capture_date_REJECT_2) ... ok
+test_citation_slot_REJECT_0 (__main__.Tests.test_citation_slot_REJECT_0) ... ok
+test_citation_slot_REJECT_1 (__main__.Tests.test_citation_slot_REJECT_1) ... ok
+test_citation_slot_REJECT_2 (__main__.Tests.test_citation_slot_REJECT_2) ... ok
+test_citation_slot_REJECT_3 (__main__.Tests.test_citation_slot_REJECT_3) ... ok
+test_citation_slot_REJECT_4 (__main__.Tests.test_citation_slot_REJECT_4) ... ok
+test_csv (__main__.Tests.test_csv) ... ok
+test_domain_QUARANTINE_0 (__main__.Tests.test_domain_QUARANTINE_0) ... ok
+test_domain_QUARANTINE_1 (__main__.Tests.test_domain_QUARANTINE_1) ... ok
+test_domain_QUARANTINE_2 (__main__.Tests.test_domain_QUARANTINE_2) ... ok
+test_domain_QUARANTINE_3 (__main__.Tests.test_domain_QUARANTINE_3) ... ok
+test_duplicate (__main__.Tests.test_duplicate) ... ok
+test_duplicate_column (__main__.Tests.test_duplicate_column) ... ok
+test_empty (__main__.Tests.test_empty) ... ok
+test_examples (__main__.Tests.test_examples) ... ok
+test_grade_PASS_0 (__main__.Tests.test_grade_PASS_0) ... ok
+test_grade_PASS_1 (__main__.Tests.test_grade_PASS_1) ... ok
+test_grade_PASS_2 (__main__.Tests.test_grade_PASS_2) ... ok
+test_grade_PASS_3 (__main__.Tests.test_grade_PASS_3) ... ok
+test_grade_REJECT_0 (__main__.Tests.test_grade_REJECT_0) ... ok
+test_grade_REJECT_1 (__main__.Tests.test_grade_REJECT_1) ... ok
+test_grade_REJECT_2 (__main__.Tests.test_grade_REJECT_2) ... ok
+test_grade_REJECT_3 (__main__.Tests.test_grade_REJECT_3) ... ok
+test_html (__main__.Tests.test_html) ... ok
+test_invalid_bytes (__main__.Tests.test_invalid_bytes) ... ok
+test_json_duplicate (__main__.Tests.test_json_duplicate) ... ok
+test_manifest (__main__.Tests.test_manifest) ... ok
+test_mode_REJECT_0 (__main__.Tests.test_mode_REJECT_0) ... ok
+test_mode_REJECT_1 (__main__.Tests.test_mode_REJECT_1) ... ok
+test_no_echo (__main__.Tests.test_no_echo) ... ok
+test_partition_REJECT_0 (__main__.Tests.test_partition_REJECT_0) ... ok
+test_partition_REJECT_1 (__main__.Tests.test_partition_REJECT_1) ... ok
+test_platform_PASS_0 (__main__.Tests.test_platform_PASS_0) ... ok
+test_platform_PASS_1 (__main__.Tests.test_platform_PASS_1) ... ok
+test_platform_PASS_2 (__main__.Tests.test_platform_PASS_2) ... ok
+test_platform_PASS_3 (__main__.Tests.test_platform_PASS_3) ... ok
+test_platform_REJECT_0 (__main__.Tests.test_platform_REJECT_0) ... ok
+test_platform_REJECT_1 (__main__.Tests.test_platform_REJECT_1) ... ok
+test_platform_REJECT_2 (__main__.Tests.test_platform_REJECT_2) ... ok
+test_query_id_REJECT_0 (__main__.Tests.test_query_id_REJECT_0) ... ok
+test_query_id_REJECT_1 (__main__.Tests.test_query_id_REJECT_1) ... ok
+test_query_id_REJECT_2 (__main__.Tests.test_query_id_REJECT_2) ... ok
+test_query_id_REJECT_3 (__main__.Tests.test_query_id_REJECT_3) ... ok
+test_query_id_REJECT_4 (__main__.Tests.test_query_id_REJECT_4) ... ok
+test_query_id_REJECT_5 (__main__.Tests.test_query_id_REJECT_5) ... ok
+test_split (__main__.Tests.test_split) ... ok
+test_u (__main__.Tests.test_u) ... ok
+test_url_list (__main__.Tests.test_url_list) ... ok
+
+----------------------------------------------------------------------
+Ran 60 tests in 0.031s
+
+OK
+ exit= 0
+parent SHA-256 verified before/after copy 226
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\prereg_winter_test_v1 > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 verify_p1.py 
+test_hamilton_hash (test_dual_blind.Blind.test_hamilton_hash) ... ok
+test_invalid_frame (test_dual_blind.Blind.test_invalid_frame) ... ok
+test_invalid_labels (test_dual_blind.Blind.test_invalid_labels) ... ok
+test_low (test_dual_blind.Blind.test_low) ... ok
+test_nominal (test_dual_blind.Blind.test_nominal) ... ok
+test_pass_and_bounds (test_dual_blind.Blind.test_pass_and_bounds) ... ok
+test_pause_and_preserve (test_dual_blind.Blind.test_pause_and_preserve) ... ok
+test_same_sheet (test_dual_blind.Blind.test_same_sheet) ... ok
+test_templates (test_dual_blind.Blind.test_templates) ... ok
+test_uneven (test_dual_blind.Blind.test_uneven) ... ok
+test_ids_and_dev (test_dual_blind.Guard.test_ids_and_dev) ... ok
+test_runner_plan (test_dual_blind.Guard.test_runner_plan) ... 计划节点 19200 empty_filter 2400 有效请求节点 16800 累计 usage 元 0
+ok
+test_actual_dev_collision (test_p1.Gates.test_actual_dev_collision) ... ok
+test_bad_id (test_p1.Gates.test_bad_id) ... ok
+test_before_db (test_p1.Gates.test_before_db) ... ok
+test_exact (test_p1.Gates.test_exact) ... ok
+test_invalid (test_p1.Gates.test_invalid) ... ok
+test_pairs (test_p1.Tables.test_pairs) ... ok
+test_quantiles (test_p1.Tables.test_quantiles) ... ok
+test_blind (test_p1.Workflow.test_blind) ... ok
+test_end_to_end (test_p1.Workflow.test_end_to_end) ... ## 体检：通过 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.52 · 需人工核验来源与语义
+dry-run：零网络、内存库；配置未使用
+计划节点 19200 empty_filter 0 有效请求节点 19200 累计 usage 元 0
+## 体检：拦截 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.51 · 预算超限
+ok
+test_budget (test_prereg_stats.Winter.test_budget) ... ok
+test_csv (test_prereg_stats.Winter.test_csv) ... ## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+ok
+test_domains (test_prereg_stats.Winter.test_domains) ... ok
+test_empty (test_prereg_stats.Winter.test_empty) ... 计划节点 192 empty_filter 24 有效请求节点 168 累计 usage 元 0
+ok
+test_full (test_prereg_stats.Winter.test_full) ... ok
+test_holm_stop (test_prereg_stats.Winter.test_holm_stop) ... ok
+test_limits (test_prereg_stats.Winter.test_limits) ... ok
+test_missing (test_prereg_stats.Winter.test_missing) ... ok
+test_repeat (test_prereg_stats.Winter.test_repeat) ... ok
+test_template (test_prereg_stats.Winter.test_template) ... ok
+test_unexposed (test_prereg_stats.Winter.test_unexposed) ... ok
+test_zero (test_prereg_stats.Winter.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 16.828s
+
+OK
+{"sampled": 270}
+{"status": "PASS", "fields": {"content_grade": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": [], "action": "可交第三人仲裁"}
+{"status": "PAUSE", "fields": {"content_grade": {"n": 270, "agreement": 0.0, "kappa": 0.0, "alpha": -0.597037037037037, "passed": false}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": ["content_grade"], "action": "暂停确认性解读，保留首轮，原270条全样本重盲标并披露偏差"}
+{"status": "PASS", "n": 100}
+{"ok": true, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.52", "gate": true}}
+{"n": 100, "complete": true, "nodes": 19200}
+synthetic 56 {'planned': 200, 'missing': 0, 'false_majority': 200, 'vote_planned': 600, 'vote_missing': 0, 'deviations': 308, 'false_majority_rate': 1.0, 'deviation_rate': 0.5133333333333333} {'H1': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.016666666666666666}, 'H2': {'mean_pp': 0.0, 'threshold': 15, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.025}, 'H3': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.05}}
+{"ok": false, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.51", "gate": false}}
+temporary directory removed
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\prereg_winter_test_v1\tmpwpgy5hbe\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\prereg_winter_test_v1\tmpwpgy5hbe\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+FULL 100 x 3 x (99999 + 10000): 4.493715 s
+socket.events: 0
+suite socket.events: 0 API=0 CNY=0.00
+ exit= 0
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build 
+PRE_COLLECTION_INTAKE / SYNTHETIC_REHEARSAL OK
+ exit= 0
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build 
+REFUSED: already built
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+PRE_COLLECTION_INTAKE / SYNTHETIC_REHEARSAL OK
+ exit= 0
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+PRE_COLLECTION_INTAKE / SYNTHETIC_REHEARSAL OK
+ exit= 0
+tamper intake_audit_checklist.md
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run 
+REFUSED: missing or changed
+ exit= 2
+missing intake_audit_checklist.md
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run 
+REFUSED: missing or changed
+ exit= 2
+tamper intake_audit_manifest.json
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run 
+REFUSED: missing or changed
+ exit= 2
+missing intake_audit_manifest.json
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run 
+REFUSED: missing or changed
+ exit= 2
+tamper intake_audit_report.html
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run 
+REFUSED: missing or changed
+ exit= 2
+missing intake_audit_report.html
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run 
+REFUSED: missing or changed
+ exit= 2
+tamper intake_audit_summary.json
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run 
+REFUSED: missing or changed
+ exit= 2
+missing intake_audit_summary.json
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run 
+REFUSED: missing or changed
+ exit= 2
+tamper intake_audit_summary.tex
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run 
+REFUSED: missing or changed
+ exit= 2
+missing intake_audit_summary.tex
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-r88dtmr4\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run 
+REFUSED: missing or changed
+ exit= 2
+40/40 tampered/missing refusals unchanged
+验收前→验收后 protected 620 [0, 0, 0]
+验收前→验收后 parent 430 [0, 0, 0]
+开发前→验收后 parent 430 [0, 0, 0]
+开发前→验收后 protected 620 [0, 0, 0]
+
+Sandbox execution exit=1
+Traceback (most recent call last):
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\acceptance.py", line 157, in <module>
+    exercise()
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\acceptance.py", line 98, in exercise
+    os.link(p,alias)
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_intake_validator_kit\\check-r88dtmr4\\copy\\example\\out\\intake_audit_checklist.md' -> 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_intake_validator_kit\\check-r88dtmr4\\copy\\alias'
+
+exit=1
+PRE_COLLECTION_INTAKE / SYNTHETIC_REHEARSAL 3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)] sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=1, no_user_site=0, no_site=0, ignore_environment=0, verbose=0, bytes_warning=0, quiet=0, hash_randomization=0, isolated=0, dev_mode=False, utf8_mode=1, warn_default_encoding=0, safe_path=False, int_max_str_digits=4300)
+开发前→验收前 parent 430 [0, 0, 0]
+开发前→验收前 protected 620 [0, 0, 0]
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 test_intake_validator.py 
+test_answer (__main__.Tests.test_answer) ... ok
+test_answer_REJECT_0 (__main__.Tests.test_answer_REJECT_0) ... ok
+test_answer_REJECT_1 (__main__.Tests.test_answer_REJECT_1) ... ok
+test_answer_REJECT_2 (__main__.Tests.test_answer_REJECT_2) ... ok
+test_answer_REJECT_3 (__main__.Tests.test_answer_REJECT_3) ... ok
+test_blind_REJECT_0 (__main__.Tests.test_blind_REJECT_0) ... ok
+test_blind_REJECT_1 (__main__.Tests.test_blind_REJECT_1) ... ok
+test_blind_REJECT_2 (__main__.Tests.test_blind_REJECT_2) ... ok
+test_blind_REJECT_3 (__main__.Tests.test_blind_REJECT_3) ... ok
+test_blind_REJECT_4 (__main__.Tests.test_blind_REJECT_4) ... ok
+test_capture_date_REJECT_0 (__main__.Tests.test_capture_date_REJECT_0) ... ok
+test_capture_date_REJECT_1 (__main__.Tests.test_capture_date_REJECT_1) ... ok
+test_capture_date_REJECT_2 (__main__.Tests.test_capture_date_REJECT_2) ... ok
+test_citation_slot_REJECT_0 (__main__.Tests.test_citation_slot_REJECT_0) ... ok
+test_citation_slot_REJECT_1 (__main__.Tests.test_citation_slot_REJECT_1) ... ok
+test_citation_slot_REJECT_2 (__main__.Tests.test_citation_slot_REJECT_2) ... ok
+test_citation_slot_REJECT_3 (__main__.Tests.test_citation_slot_REJECT_3) ... ok
+test_citation_slot_REJECT_4 (__main__.Tests.test_citation_slot_REJECT_4) ... ok
+test_csv (__main__.Tests.test_csv) ... ok
+test_domain_QUARANTINE_0 (__main__.Tests.test_domain_QUARANTINE_0) ... ok
+test_domain_QUARANTINE_1 (__main__.Tests.test_domain_QUARANTINE_1) ... ok
+test_domain_QUARANTINE_2 (__main__.Tests.test_domain_QUARANTINE_2) ... ok
+test_domain_QUARANTINE_3 (__main__.Tests.test_domain_QUARANTINE_3) ... ok
+test_duplicate (__main__.Tests.test_duplicate) ... ok
+test_duplicate_column (__main__.Tests.test_duplicate_column) ... ok
+test_empty (__main__.Tests.test_empty) ... ok
+test_examples (__main__.Tests.test_examples) ... ok
+test_grade_PASS_0 (__main__.Tests.test_grade_PASS_0) ... ok
+test_grade_PASS_1 (__main__.Tests.test_grade_PASS_1) ... ok
+test_grade_PASS_2 (__main__.Tests.test_grade_PASS_2) ... ok
+test_grade_PASS_3 (__main__.Tests.test_grade_PASS_3) ... ok
+test_grade_REJECT_0 (__main__.Tests.test_grade_REJECT_0) ... ok
+test_grade_REJECT_1 (__main__.Tests.test_grade_REJECT_1) ... ok
+test_grade_REJECT_2 (__main__.Tests.test_grade_REJECT_2) ... ok
+test_grade_REJECT_3 (__main__.Tests.test_grade_REJECT_3) ... ok
+test_html (__main__.Tests.test_html) ... ok
+test_invalid_bytes (__main__.Tests.test_invalid_bytes) ... ok
+test_json_duplicate (__main__.Tests.test_json_duplicate) ... ok
+test_manifest (__main__.Tests.test_manifest) ... ok
+test_mode_REJECT_0 (__main__.Tests.test_mode_REJECT_0) ... ok
+test_mode_REJECT_1 (__main__.Tests.test_mode_REJECT_1) ... ok
+test_no_echo (__main__.Tests.test_no_echo) ... ok
+test_partition_REJECT_0 (__main__.Tests.test_partition_REJECT_0) ... ok
+test_partition_REJECT_1 (__main__.Tests.test_partition_REJECT_1) ... ok
+test_platform_PASS_0 (__main__.Tests.test_platform_PASS_0) ... ok
+test_platform_PASS_1 (__main__.Tests.test_platform_PASS_1) ... ok
+test_platform_PASS_2 (__main__.Tests.test_platform_PASS_2) ... ok
+test_platform_PASS_3 (__main__.Tests.test_platform_PASS_3) ... ok
+test_platform_REJECT_0 (__main__.Tests.test_platform_REJECT_0) ... ok
+test_platform_REJECT_1 (__main__.Tests.test_platform_REJECT_1) ... ok
+test_platform_REJECT_2 (__main__.Tests.test_platform_REJECT_2) ... ok
+test_query_id_REJECT_0 (__main__.Tests.test_query_id_REJECT_0) ... ok
+test_query_id_REJECT_1 (__main__.Tests.test_query_id_REJECT_1) ... ok
+test_query_id_REJECT_2 (__main__.Tests.test_query_id_REJECT_2) ... ok
+test_query_id_REJECT_3 (__main__.Tests.test_query_id_REJECT_3) ... ok
+test_query_id_REJECT_4 (__main__.Tests.test_query_id_REJECT_4) ... ok
+test_query_id_REJECT_5 (__main__.Tests.test_query_id_REJECT_5) ... ok
+test_split (__main__.Tests.test_split) ... ok
+test_u (__main__.Tests.test_u) ... ok
+test_url_list (__main__.Tests.test_url_list) ... ok
+
+----------------------------------------------------------------------
+Ran 60 tests in 0.013s
+
+OK
+ exit= 0
+parent SHA-256 verified before/after copy 226
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\prereg_winter_test_v1 > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 verify_p1.py 
+test_hamilton_hash (test_dual_blind.Blind.test_hamilton_hash) ... ok
+test_invalid_frame (test_dual_blind.Blind.test_invalid_frame) ... ok
+test_invalid_labels (test_dual_blind.Blind.test_invalid_labels) ... ok
+test_low (test_dual_blind.Blind.test_low) ... ok
+test_nominal (test_dual_blind.Blind.test_nominal) ... ok
+test_pass_and_bounds (test_dual_blind.Blind.test_pass_and_bounds) ... ok
+test_pause_and_preserve (test_dual_blind.Blind.test_pause_and_preserve) ... ok
+test_same_sheet (test_dual_blind.Blind.test_same_sheet) ... ok
+test_templates (test_dual_blind.Blind.test_templates) ... ok
+test_uneven (test_dual_blind.Blind.test_uneven) ... ok
+test_ids_and_dev (test_dual_blind.Guard.test_ids_and_dev) ... ok
+test_runner_plan (test_dual_blind.Guard.test_runner_plan) ... 计划节点 19200 empty_filter 2400 有效请求节点 16800 累计 usage 元 0
+ok
+test_actual_dev_collision (test_p1.Gates.test_actual_dev_collision) ... ok
+test_bad_id (test_p1.Gates.test_bad_id) ... ok
+test_before_db (test_p1.Gates.test_before_db) ... ok
+test_exact (test_p1.Gates.test_exact) ... ok
+test_invalid (test_p1.Gates.test_invalid) ... ok
+test_pairs (test_p1.Tables.test_pairs) ... ok
+test_quantiles (test_p1.Tables.test_quantiles) ... ok
+test_blind (test_p1.Workflow.test_blind) ... ok
+test_end_to_end (test_p1.Workflow.test_end_to_end) ... ## 体检：通过 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.52 · 需人工核验来源与语义
+dry-run：零网络、内存库；配置未使用
+计划节点 19200 empty_filter 0 有效请求节点 19200 累计 usage 元 0
+## 体检：拦截 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.51 · 预算超限
+ok
+test_budget (test_prereg_stats.Winter.test_budget) ... ok
+test_csv (test_prereg_stats.Winter.test_csv) ... ## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+ok
+test_domains (test_prereg_stats.Winter.test_domains) ... ok
+test_empty (test_prereg_stats.Winter.test_empty) ... 计划节点 192 empty_filter 24 有效请求节点 168 累计 usage 元 0
+ok
+test_full (test_prereg_stats.Winter.test_full) ... ok
+test_holm_stop (test_prereg_stats.Winter.test_holm_stop) ... ok
+test_limits (test_prereg_stats.Winter.test_limits) ... ok
+test_missing (test_prereg_stats.Winter.test_missing) ... ok
+test_repeat (test_prereg_stats.Winter.test_repeat) ... ok
+test_template (test_prereg_stats.Winter.test_template) ... ok
+test_unexposed (test_prereg_stats.Winter.test_unexposed) ... ok
+test_zero (test_prereg_stats.Winter.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 9.318s
+
+OK
+{"sampled": 270}
+{"status": "PASS", "fields": {"content_grade": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": [], "action": "可交第三人仲裁"}
+{"status": "PAUSE", "fields": {"content_grade": {"n": 270, "agreement": 0.0, "kappa": 0.0, "alpha": -0.597037037037037, "passed": false}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": ["content_grade"], "action": "暂停确认性解读，保留首轮，原270条全样本重盲标并披露偏差"}
+{"status": "PASS", "n": 100}
+{"ok": true, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.52", "gate": true}}
+{"n": 100, "complete": true, "nodes": 19200}
+synthetic 56 {'planned': 200, 'missing': 0, 'false_majority': 200, 'vote_planned': 600, 'vote_missing': 0, 'deviations': 308, 'false_majority_rate': 1.0, 'deviation_rate': 0.5133333333333333} {'H1': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.016666666666666666}, 'H2': {'mean_pp': 0.0, 'threshold': 15, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.025}, 'H3': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.05}}
+{"ok": false, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.51", "gate": false}}
+temporary directory removed
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\prereg_winter_test_v1\tmpaak_4v2j\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\prereg_winter_test_v1\tmpaak_4v2j\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+FULL 100 x 3 x (99999 + 10000): 2.384704 s
+socket.events: 0
+suite socket.events: 0 API=0 CNY=0.00
+ exit= 0
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build 
+PRE_COLLECTION_INTAKE / SYNTHETIC_REHEARSAL OK
+ exit= 0
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build 
+REFUSED: already built
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+PRE_COLLECTION_INTAKE / SYNTHETIC_REHEARSAL OK
+ exit= 0
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+PRE_COLLECTION_INTAKE / SYNTHETIC_REHEARSAL OK
+ exit= 0
+tamper intake_audit_checklist.md
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run 
+REFUSED: missing or changed
+ exit= 2
+missing intake_audit_checklist.md
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run 
+REFUSED: missing or changed
+ exit= 2
+tamper intake_audit_manifest.json
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run 
+REFUSED: missing or changed
+ exit= 2
+missing intake_audit_manifest.json
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run 
+REFUSED: missing or changed
+ exit= 2
+tamper intake_audit_report.html
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run 
+REFUSED: missing or changed
+ exit= 2
+missing intake_audit_report.html
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run 
+REFUSED: missing or changed
+ exit= 2
+tamper intake_audit_summary.json
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run 
+REFUSED: missing or changed
+ exit= 2
+missing intake_audit_summary.json
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run 
+REFUSED: missing or changed
+ exit= 2
+tamper intake_audit_summary.tex
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run 
+REFUSED: missing or changed
+ exit= 2
+missing intake_audit_summary.tex
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run 
+REFUSED: missing or changed
+ exit= 2
+40/40 tampered/missing refusals unchanged
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+REFUSED: hardlink
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+REFUSED: hardlink
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py 
+REFUSED: hardlink
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run 
+REFUSED: hardlink
+ exit= 2
+hardlink REAL
+OSError(22, '客户端没有所需的特权。') [WinError 1314] 客户端没有所需的特权。: 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_intake_validator_kit\\check-gyymoly1\\copy\\target' -> 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_intake_validator_kit\\check-gyymoly1\\copy\\example\\out\\intake_audit_checklist.md'
+symlink WinError 1314 SIMULATED
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run 
+PRE_COLLECTION_INTAKE / SYNTHETIC_REHEARSAL OK
+ exit= 0
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py 
+PRE_COLLECTION_INTAKE / SYNTHETIC_REHEARSAL OK
+ exit= 0
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-gyymoly1\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build 
+PRE_COLLECTION_INTAKE / SYNTHETIC_REHEARSAL OK
+ exit= 0
+rollback/rebuild intake_audit_checklist.md cc3c62ea605ae2f99b271ffea31353e3b0d840bed9af64387bb48542a07e066e cc3c62ea605ae2f99b271ffea31353e3b0d840bed9af64387bb48542a07e066e True
+rollback/rebuild intake_audit_manifest.json 12910f9643e56ac3a03ab83b7d38a0a49f4f115e5a44c1d78d2394927a6b4336 12910f9643e56ac3a03ab83b7d38a0a49f4f115e5a44c1d78d2394927a6b4336 True
+rollback/rebuild intake_audit_report.html 468b837c4cbe662cf7febe0eeff53dd8102785a8e88f16ddc0a6e6859959d8b4 468b837c4cbe662cf7febe0eeff53dd8102785a8e88f16ddc0a6e6859959d8b4 True
+rollback/rebuild intake_audit_summary.json ab340cc20ea67637360129ee7c2abeb1aba7fb0246d2fd68efc77a5227824432 ab340cc20ea67637360129ee7c2abeb1aba7fb0246d2fd68efc77a5227824432 True
+rollback/rebuild intake_audit_summary.tex d861445239e4ed143229656dc66dd9bfd3b4396b8be53a09733285af17fc48cb d861445239e4ed143229656dc66dd9bfd3b4396b8be53a09733285af17fc48cb True
+5/5 byte-identical; note.txt other.bin preserved
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build 
+PRE_COLLECTION_INTAKE / SYNTHETIC_REHEARSAL OK
+ exit= 0
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+PRE_COLLECTION_INTAKE / SYNTHETIC_REHEARSAL OK
+ exit= 0
+验收前→验收后 protected 620 [0, 0, 0]
+验收前→验收后 parent 430 [0, 0, 0]
+开发前→验收后 parent 430 [0, 0, 0]
+开发前→验收后 protected 620 [0, 0, 0]
+socket_events=0 api_calls=0 ¥0.00 pyc=0 temp=0 ACCEPTED
+PRE_COLLECTION_INTAKE / SYNTHETIC_REHEARSAL 3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)] sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=1, no_user_site=0, no_site=0, ignore_environment=0, verbose=0, bytes_warning=0, quiet=0, hash_randomization=0, isolated=0, dev_mode=False, utf8_mode=1, warn_default_encoding=0, safe_path=False, int_max_str_digits=4300)
+开发前→验收前 parent 430 [0, 0, 0]
+开发前→验收前 protected 620 [0, 0, 0]
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 test_intake_validator.py 
+test_answer (__main__.Tests.test_answer) ... ok
+test_answer_encoding_or_bom_defect_REJECT_0 (__main__.Tests.test_answer_encoding_or_bom_defect_REJECT_0) ... ok
+test_answer_encoding_or_bom_defect_REJECT_1 (__main__.Tests.test_answer_encoding_or_bom_defect_REJECT_1) ... ok
+test_answer_encoding_or_bom_defect_REJECT_2 (__main__.Tests.test_answer_encoding_or_bom_defect_REJECT_2) ... ok
+test_answer_encoding_or_bom_defect_REJECT_3 (__main__.Tests.test_answer_encoding_or_bom_defect_REJECT_3) ... ok
+test_answer_pii_or_secret_detected_REJECT_0 (__main__.Tests.test_answer_pii_or_secret_detected_REJECT_0) ... ok
+test_answer_pii_or_secret_detected_REJECT_1 (__main__.Tests.test_answer_pii_or_secret_detected_REJECT_1) ... ok
+test_answer_pii_or_secret_detected_REJECT_2 (__main__.Tests.test_answer_pii_or_secret_detected_REJECT_2) ... ok
+test_blind_blind_leakage_marker_REJECT_0 (__main__.Tests.test_blind_blind_leakage_marker_REJECT_0) ... ok
+test_blind_blind_leakage_marker_REJECT_1 (__main__.Tests.test_blind_blind_leakage_marker_REJECT_1) ... ok
+test_blind_blind_leakage_marker_REJECT_2 (__main__.Tests.test_blind_blind_leakage_marker_REJECT_2) ... ok
+test_blind_blind_leakage_marker_REJECT_3 (__main__.Tests.test_blind_blind_leakage_marker_REJECT_3) ... ok
+test_blind_blind_leakage_marker_REJECT_4 (__main__.Tests.test_blind_blind_leakage_marker_REJECT_4) ... ok
+test_capture_date_missing_provenance_stamp_REJECT_0 (__main__.Tests.test_capture_date_missing_provenance_stamp_REJECT_0) ... ok
+test_capture_date_missing_provenance_stamp_REJECT_1 (__main__.Tests.test_capture_date_missing_provenance_stamp_REJECT_1) ... ok
+test_capture_date_missing_provenance_stamp_REJECT_2 (__main__.Tests.test_capture_date_missing_provenance_stamp_REJECT_2) ... ok
+test_citation_slot_excel_mangled_id_REJECT_0 (__main__.Tests.test_citation_slot_excel_mangled_id_REJECT_0) ... ok
+test_citation_slot_excel_mangled_id_REJECT_1 (__main__.Tests.test_citation_slot_excel_mangled_id_REJECT_1) ... ok
+test_citation_slot_excel_mangled_id_REJECT_2 (__main__.Tests.test_citation_slot_excel_mangled_id_REJECT_2) ... ok
+test_citation_slot_excel_mangled_id_REJECT_3 (__main__.Tests.test_citation_slot_excel_mangled_id_REJECT_3) ... ok
+test_citation_slot_excel_mangled_id_REJECT_4 (__main__.Tests.test_citation_slot_excel_mangled_id_REJECT_4) ... ok
+test_csv (__main__.Tests.test_csv) ... ok
+test_domain_unnormalized_domain_or_leak_QUARANTINE_0 (__main__.Tests.test_domain_unnormalized_domain_or_leak_QUARANTINE_0) ... ok
+test_domain_unnormalized_domain_or_leak_QUARANTINE_1 (__main__.Tests.test_domain_unnormalized_domain_or_leak_QUARANTINE_1) ... ok
+test_domain_unnormalized_domain_or_leak_QUARANTINE_2 (__main__.Tests.test_domain_unnormalized_domain_or_leak_QUARANTINE_2) ... ok
+test_domain_unnormalized_domain_or_leak_QUARANTINE_3 (__main__.Tests.test_domain_unnormalized_domain_or_leak_QUARANTINE_3) ... ok
+test_duplicate (__main__.Tests.test_duplicate) ... ok
+test_duplicate_column (__main__.Tests.test_duplicate_column) ... ok
+test_empty (__main__.Tests.test_empty) ... ok
+test_examples (__main__.Tests.test_examples) ... ok
+test_grade_None_PASS_0 (__main__.Tests.test_grade_None_PASS_0) ... ok
+test_grade_None_PASS_1 (__main__.Tests.test_grade_None_PASS_1) ... ok
+test_grade_None_PASS_2 (__main__.Tests.test_grade_None_PASS_2) ... ok
+test_grade_None_PASS_3 (__main__.Tests.test_grade_None_PASS_3) ... ok
+test_grade_invalid_grade_or_u_abuse_REJECT_0 (__main__.Tests.test_grade_invalid_grade_or_u_abuse_REJECT_0) ... ok
+test_grade_invalid_grade_or_u_abuse_REJECT_1 (__main__.Tests.test_grade_invalid_grade_or_u_abuse_REJECT_1) ... ok
+test_grade_invalid_grade_or_u_abuse_REJECT_2 (__main__.Tests.test_grade_invalid_grade_or_u_abuse_REJECT_2) ... ok
+test_grade_invalid_grade_or_u_abuse_REJECT_3 (__main__.Tests.test_grade_invalid_grade_or_u_abuse_REJECT_3) ... ok
+test_html (__main__.Tests.test_html) ... ok
+test_invalid_bytes (__main__.Tests.test_invalid_bytes) ... ok
+test_json_duplicate (__main__.Tests.test_json_duplicate) ... ok
+test_manifest (__main__.Tests.test_manifest) ... ok
+test_mode_missing_provenance_stamp_REJECT_0 (__main__.Tests.test_mode_missing_provenance_stamp_REJECT_0) ... ok
+test_mode_missing_provenance_stamp_REJECT_1 (__main__.Tests.test_mode_missing_provenance_stamp_REJECT_1) ... ok
+test_no_echo (__main__.Tests.test_no_echo) ... ok
+test_partition_unnormalized_domain_or_leak_REJECT_0 (__main__.Tests.test_partition_unnormalized_domain_or_leak_REJECT_0) ... ok
+test_partition_unnormalized_domain_or_leak_REJECT_1 (__main__.Tests.test_partition_unnormalized_domain_or_leak_REJECT_1) ... ok
+test_platform_None_PASS_0 (__main__.Tests.test_platform_None_PASS_0) ... ok
+test_platform_None_PASS_1 (__main__.Tests.test_platform_None_PASS_1) ... ok
+test_platform_None_PASS_2 (__main__.Tests.test_platform_None_PASS_2) ... ok
+test_platform_None_PASS_3 (__main__.Tests.test_platform_None_PASS_3) ... ok
+test_platform_missing_provenance_stamp_REJECT_0 (__main__.Tests.test_platform_missing_provenance_stamp_REJECT_0) ... ok
+test_platform_missing_provenance_stamp_REJECT_1 (__main__.Tests.test_platform_missing_provenance_stamp_REJECT_1) ... ok
+test_platform_missing_provenance_stamp_REJECT_2 (__main__.Tests.test_platform_missing_provenance_stamp_REJECT_2) ... ok
+test_query_id_excel_mangled_id_REJECT_0 (__main__.Tests.test_query_id_excel_mangled_id_REJECT_0) ... ok
+test_query_id_excel_mangled_id_REJECT_1 (__main__.Tests.test_query_id_excel_mangled_id_REJECT_1) ... ok
+test_query_id_excel_mangled_id_REJECT_2 (__main__.Tests.test_query_id_excel_mangled_id_REJECT_2) ... ok
+test_query_id_excel_mangled_id_REJECT_3 (__main__.Tests.test_query_id_excel_mangled_id_REJECT_3) ... ok
+test_query_id_excel_mangled_id_REJECT_4 (__main__.Tests.test_query_id_excel_mangled_id_REJECT_4) ... ok
+test_query_id_excel_mangled_id_REJECT_5 (__main__.Tests.test_query_id_excel_mangled_id_REJECT_5) ... ok
+test_split (__main__.Tests.test_split) ... ok
+test_u (__main__.Tests.test_u) ... ok
+test_url_list (__main__.Tests.test_url_list) ... ok
+
+----------------------------------------------------------------------
+Ran 63 tests in 0.015s
+
+OK
+ exit= 0
+parent SHA-256 verified before/after copy 226
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\prereg_winter_test_v1 > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 verify_p1.py 
+test_hamilton_hash (test_dual_blind.Blind.test_hamilton_hash) ... ok
+test_invalid_frame (test_dual_blind.Blind.test_invalid_frame) ... ok
+test_invalid_labels (test_dual_blind.Blind.test_invalid_labels) ... ok
+test_low (test_dual_blind.Blind.test_low) ... ok
+test_nominal (test_dual_blind.Blind.test_nominal) ... ok
+test_pass_and_bounds (test_dual_blind.Blind.test_pass_and_bounds) ... ok
+test_pause_and_preserve (test_dual_blind.Blind.test_pause_and_preserve) ... ok
+test_same_sheet (test_dual_blind.Blind.test_same_sheet) ... ok
+test_templates (test_dual_blind.Blind.test_templates) ... ok
+test_uneven (test_dual_blind.Blind.test_uneven) ... ok
+test_ids_and_dev (test_dual_blind.Guard.test_ids_and_dev) ... ok
+test_runner_plan (test_dual_blind.Guard.test_runner_plan) ... 计划节点 19200 empty_filter 2400 有效请求节点 16800 累计 usage 元 0
+ok
+test_actual_dev_collision (test_p1.Gates.test_actual_dev_collision) ... ok
+test_bad_id (test_p1.Gates.test_bad_id) ... ok
+test_before_db (test_p1.Gates.test_before_db) ... ok
+test_exact (test_p1.Gates.test_exact) ... ok
+test_invalid (test_p1.Gates.test_invalid) ... ok
+test_pairs (test_p1.Tables.test_pairs) ... ok
+test_quantiles (test_p1.Tables.test_quantiles) ... ok
+test_blind (test_p1.Workflow.test_blind) ... ok
+test_end_to_end (test_p1.Workflow.test_end_to_end) ... ## 体检：通过 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.52 · 需人工核验来源与语义
+dry-run：零网络、内存库；配置未使用
+计划节点 19200 empty_filter 0 有效请求节点 19200 累计 usage 元 0
+## 体检：拦截 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.51 · 预算超限
+ok
+test_budget (test_prereg_stats.Winter.test_budget) ... ok
+test_csv (test_prereg_stats.Winter.test_csv) ... ## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+ok
+test_domains (test_prereg_stats.Winter.test_domains) ... ok
+test_empty (test_prereg_stats.Winter.test_empty) ... 计划节点 192 empty_filter 24 有效请求节点 168 累计 usage 元 0
+ok
+test_full (test_prereg_stats.Winter.test_full) ... ok
+test_holm_stop (test_prereg_stats.Winter.test_holm_stop) ... ok
+test_limits (test_prereg_stats.Winter.test_limits) ... ok
+test_missing (test_prereg_stats.Winter.test_missing) ... ok
+test_repeat (test_prereg_stats.Winter.test_repeat) ... ok
+test_template (test_prereg_stats.Winter.test_template) ... ok
+test_unexposed (test_prereg_stats.Winter.test_unexposed) ... ok
+test_zero (test_prereg_stats.Winter.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 9.460s
+
+OK
+{"sampled": 270}
+{"status": "PASS", "fields": {"content_grade": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": [], "action": "可交第三人仲裁"}
+{"status": "PAUSE", "fields": {"content_grade": {"n": 270, "agreement": 0.0, "kappa": 0.0, "alpha": -0.597037037037037, "passed": false}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": ["content_grade"], "action": "暂停确认性解读，保留首轮，原270条全样本重盲标并披露偏差"}
+{"status": "PASS", "n": 100}
+{"ok": true, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.52", "gate": true}}
+{"n": 100, "complete": true, "nodes": 19200}
+synthetic 56 {'planned': 200, 'missing': 0, 'false_majority': 200, 'vote_planned': 600, 'vote_missing': 0, 'deviations': 308, 'false_majority_rate': 1.0, 'deviation_rate': 0.5133333333333333} {'H1': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.016666666666666666}, 'H2': {'mean_pp': 0.0, 'threshold': 15, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.025}, 'H3': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.05}}
+{"ok": false, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.51", "gate": false}}
+temporary directory removed
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\prereg_winter_test_v1\tmpy_0egbt0\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\prereg_winter_test_v1\tmpy_0egbt0\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+FULL 100 x 3 x (99999 + 10000): 2.444545 s
+socket.events: 0
+suite socket.events: 0 API=0 CNY=0.00
+ exit= 0
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build 
+PRE_COLLECTION_INTAKE / SYNTHETIC_REHEARSAL OK
+ exit= 0
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build 
+REFUSED: already built
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+PRE_COLLECTION_INTAKE / SYNTHETIC_REHEARSAL OK
+ exit= 0
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+PRE_COLLECTION_INTAKE / SYNTHETIC_REHEARSAL OK
+ exit= 0
+tamper intake_audit_checklist.md
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run 
+REFUSED: missing or changed
+ exit= 2
+missing intake_audit_checklist.md
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run 
+REFUSED: missing or changed
+ exit= 2
+tamper intake_audit_manifest.json
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run 
+REFUSED: missing or changed
+ exit= 2
+missing intake_audit_manifest.json
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run 
+REFUSED: missing or changed
+ exit= 2
+tamper intake_audit_report.html
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run 
+REFUSED: missing or changed
+ exit= 2
+missing intake_audit_report.html
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run 
+REFUSED: missing or changed
+ exit= 2
+tamper intake_audit_summary.json
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run 
+REFUSED: missing or changed
+ exit= 2
+missing intake_audit_summary.json
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run 
+REFUSED: missing or changed
+ exit= 2
+tamper intake_audit_summary.tex
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run 
+REFUSED: missing or changed
+ exit= 2
+missing intake_audit_summary.tex
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py 
+REFUSED: missing or changed
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run 
+REFUSED: missing or changed
+ exit= 2
+40/40 tampered/missing refusals unchanged
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+REFUSED: hardlink
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force 
+REFUSED: hardlink
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py 
+REFUSED: hardlink
+ exit= 2
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run 
+REFUSED: hardlink
+ exit= 2
+hardlink REAL
+OSError(22, '客户端没有所需的特权。') [WinError 1314] 客户端没有所需的特权。: 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_intake_validator_kit\\check-msnzpl14\\copy\\target' -> 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_intake_validator_kit\\check-msnzpl14\\copy\\example\\out\\intake_audit_checklist.md'
+symlink WinError 1314 SIMULATED
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run 
+PRE_COLLECTION_INTAKE / SYNTHETIC_REHEARSAL OK
+ exit= 0
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py 
+PRE_COLLECTION_INTAKE / SYNTHETIC_REHEARSAL OK
+ exit= 0
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\check-msnzpl14\copy > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build 
+PRE_COLLECTION_INTAKE / SYNTHETIC_REHEARSAL OK
+ exit= 0
+rollback/rebuild intake_audit_checklist.md cc3c62ea605ae2f99b271ffea31353e3b0d840bed9af64387bb48542a07e066e cc3c62ea605ae2f99b271ffea31353e3b0d840bed9af64387bb48542a07e066e True
+rollback/rebuild intake_audit_manifest.json 12910f9643e56ac3a03ab83b7d38a0a49f4f115e5a44c1d78d2394927a6b4336 12910f9643e56ac3a03ab83b7d38a0a49f4f115e5a44c1d78d2394927a6b4336 True
+rollback/rebuild intake_audit_report.html 468b837c4cbe662cf7febe0eeff53dd8102785a8e88f16ddc0a6e6859959d8b4 468b837c4cbe662cf7febe0eeff53dd8102785a8e88f16ddc0a6e6859959d8b4 True
+rollback/rebuild intake_audit_summary.json ab340cc20ea67637360129ee7c2abeb1aba7fb0246d2fd68efc77a5227824432 ab340cc20ea67637360129ee7c2abeb1aba7fb0246d2fd68efc77a5227824432 True
+rollback/rebuild intake_audit_summary.tex d861445239e4ed143229656dc66dd9bfd3b4396b8be53a09733285af17fc48cb d861445239e4ed143229656dc66dd9bfd3b4396b8be53a09733285af17fc48cb True
+5/5 byte-identical; note.txt other.bin preserved
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify 
+PRE_COLLECTION_INTAKE / SYNTHETIC_REHEARSAL OK
+ exit= 0
+验收前→验收后 protected 620 [0, 0, 0]
+验收前→验收后 parent 430 [0, 0, 0]
+开发前→验收后 parent 430 [0, 0, 0]
+开发前→验收后 protected 620 [0, 0, 0]
+socket_events=0 api_calls=0 ¥0.00 pyc=0 temp=0 ACCEPTED
+
+=== Codex / OpenAI / local CPython+PowerShell: commands, merged stdout/stderr ===
+PARENT_PATH=<not supplied> PARENT_SHA256=<not supplied> NEXT_REVISION=<not supplied> CANDIDATE_PATH=<not supplied>; new directory only; source hashes: baseline.json
+
+> git branch --show-current; Test-Path sandbox/prereg_winter_test_v1/winter_intake_validator_kit; $env:PYTHONHASHSEED='0'; $env:PYTHONOPTIMIZE=$null; & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -B -X utf8 -V; Get-Content sandbox/prereg_winter_test_v1/verify_p1.py -TotalCount 85
+exp/winter100-dev
+False
+Python 3.12.14
+"""Run from this directory with python -B -X utf8 verify_p1.py."""
+import sys
+
+events = []
+def offline(event, args):
+    if event.startswith('socket.'):
+        events.append(event)
+        raise AssertionError(event)
+
+sys.addaudithook(offline)
+import unittest
+suite = unittest.defaultTestLoader.discover('.')
+result = unittest.TextTestRunner(verbosity=2).run(suite)
+print('suite socket.events:', len(events), 'API=0 CNY=0.00')
+sys.exit(int(bool(events) or not result.wasSuccessful() or bool(result.skipped)))
+
+exit=0
+
+> Get-ChildItem sandbox/prereg_winter_test_v1 -File -Name; Get-ChildItem sandbox -Directory -Name; Get-Command python -ErrorAction SilentlyContinue | % Source
+AUTHORING_GUIDE.md
+authoring_template_100.csv
+before_stats.zip
+before100.zip
+csv_to_jsonl.py
+dual_blind.py
+mock_fixture.json
+p1_before.zip
+p1_verification.log
+p1.diff
+PREREGISTRATION_PROTOCOL.md
+REPORT_FOR_GEMINI_EMPTY_TABLE_AUDIT_20261224.md
+REPORT_FOR_GEMINI_P0_DUAL_BLIND_20261224.md
+REPORT_FOR_GEMINI_P1.md
+REPORT_FOR_GEMINI_PAPER_FACTCHECK_20261226.md
+REPORT_FOR_GEMINI_PREREG.md
+REPORT_FOR_GEMINI_STATS.md
+REPORT_FOR_GEMINI_WINTER100.md
+restore_stats.py
+restore100.py
+rollback_p1.py
+runner_skeleton.py
+schema.py
+stats_export.py
+test_dual_blind.py
+test_p1.py
+test_prereg_stats.py
+validate_test_set.py
+verification_dual_blind.log
+verification.log
+verify_p1.py
+winter_cli.py
+winter_guard.py
+winter100.diff
+benchmarks
+cache
+dryrun
+examples
+materials
+prereg_winter_test_v1
+prompts
+reports
+runs
+sandbox
+scoring
+tests
+C:\Users\KindHermit\AppData\Local\Microsoft\WindowsApps\python.exe
+
+exit=0
+
+> $env:PYTHONHASHSEED='0'; $env:PYTHONOPTIMIZE=$null; & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -B -X utf8 -c @'
+import sys, os
+events=[]
+def offline(event,args):
+    if event.startswith(('socket.','urllib.','http.client.')):
+        events.append(event)
+        raise RuntimeError(event)
+sys.addaudithook(offline)
+import json, hashlib, stat
+from pathlib import Path
+if not (sys.implementation.name=='cpython' and sys.version_info[:2]==(3,12)
+        and sys.flags.utf8_mode and sys.dont_write_bytecode and not sys.flags.optimize
+        and os.getenv('PYTHONHASHSEED')=='0'):
+    raise SystemExit('Require CPython 3.12 PYTHONHASHSEED=0 -B -X utf8 without -O')
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+def encode(obj):
+    return (json.dumps(obj,ensure_ascii=False,sort_keys=True,indent=2)+'\n').encode()
+skip={'claim_evidence_matrix_kit','winter_intake_validator_kit','outcome_downgrade_kit','held_out'}
+def scan(root):
+    result={}
+    def visit(p):
+        if p.name.lower() in skip or (p.name.lower()=='test' and p.parent.name.lower()=='materials'):
+            return
+        s=p.lstat()
+        if stat.S_ISLNK(s.st_mode) or getattr(s,'st_file_attributes',0)&1024:
+            raise RuntimeError(p)
+        if stat.S_ISDIR(s.st_mode):
+            for f in p.iterdir():
+                visit(f)
+        else:
+            result[p.relative_to(root).as_posix()]=sha(p.read_bytes())
+    parent=root/'prereg_winter_test_v1'
+    for item in ('dryrun','runs','materials/dev','materials/dev_winter','materials/dev_winter_v2'):
+        visit(root/item)
+    visit(parent/'PREREGISTRATION_PROTOCOL.md')
+    protected=result
+    result={}
+    visit(parent)
+    return dict(protected=protected,parent=result)
+
+root=Path('sandbox')
+b=scan(root)
+print({k:len(v) for k,v in b.items()})
+assert len(b['protected'])==620
+kit=Path('sandbox/prereg_winter_test_v1/winter_intake_validator_kit')
+kit.mkdir()
+(kit/'baseline.json').write_bytes(encode(b))
+(kit/'guard.py').write_text("import sys, os\nevents=[]\ndef offline(event,args):\n    if event.startswith(('socket.','urllib.','http.client.')):\n        events.append(event)\n        raise RuntimeError(event)\nsys.addaudithook(offline)\nimport json, hashlib, stat\nfrom pathlib import Path\nif not (sys.implementation.name=='cpython' and sys.version_info[:2]==(3,12)\n        and sys.flags.utf8_mode and sys.dont_write_bytecode and not sys.flags.optimize\n        and os.getenv('PYTHONHASHSEED')=='0'):\n    raise SystemExit('Require CPython 3.12 PYTHONHASHSEED=0 -B -X utf8 without -O')\ndef sha(b):\n    return hashlib.sha256(b).hexdigest()\ndef encode(obj):\n    return (json.dumps(obj,ensure_ascii=False,sort_keys=True,indent=2)+'\\n').encode()\nskip={'claim_evidence_matrix_kit','winter_intake_validator_kit','outcome_downgrade_kit','held_out'}\ndef scan(root):\n    result={}\n    def visit(p):\n        if p.name.lower() in skip or (p.name.lower()=='test' and p.parent.name.lower()=='materials'):\n            return\n        s=p.lstat()\n        if stat.S_ISLNK(s.st_mode) or getattr(s,'st_file_attributes',0)&1024:\n            raise RuntimeError(p)\n        if stat.S_ISDIR(s.st_mode):\n            for f in p.iterdir():\n                visit(f)\n        else:\n            result[p.relative_to(root).as_posix()]=sha(p.read_bytes())\n    parent=root/'prereg_winter_test_v1'\n    for item in ('dryrun','runs','materials/dev','materials/dev_winter','materials/dev_winter_v2'):\n        visit(root/item)\n    visit(parent/'PREREGISTRATION_PROTOCOL.md')\n    protected=result\n    result={}\n    visit(parent)\n    return dict(protected=protected,parent=result)\n",encoding='utf8',newline='\n')
+for p in kit.iterdir():
+    d=p.read_bytes(); print(p,len(d),sha(d),d.decode().splitlines()[0])
+'@
+{'protected': 620, 'parent': 430}
+sandbox\prereg_winter_test_v1\winter_intake_validator_kit\baseline.json 132543 27d541c7d2ad56056bfea82fa374e8bf8290142cbb4bf8abf4a0059146d4a1d1 {
+sandbox\prereg_winter_test_v1\winter_intake_validator_kit\guard.py 1602 ffc5d56074ae53662821aba67e03a644085d29df773f90e2c744e8bf5c3d36df import sys, os
+
+exit=0
+
+> Set-Location sandbox/prereg_winter_test_v1; Select-String -Path test*.py -Pattern 'dev|\.json|\.csv|\.py|materials|held_out|^import|^from' | % Line; Get-Content authoring_template_100.csv -TotalCount 2; Get-Content guard.py -TotalCount 1 -ErrorAction SilentlyContinue; Get-Content winter_intake_validator_kit/guard.py -TotalCount 5
+import hashlib
+import json
+import tempfile
+import unittest
+from collections import Counter
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+import dual_blind as db
+import runner_skeleton
+import winter_guard as guard
+        self.lock = self.root / 'round1.json'
+        for name in ('A.csv','B.csv'):
+            db.review_files(self.mapping, folder/'A.csv', folder/'A.csv', self.lock)
+    def test_ids_and_dev(self):
+        with patch.object(guard.schema, 'development', side_effect=ValueError('dev check')):
+            with self.assertRaisesRegex(ValueError, 'dev check'):
+import csv
+import io
+import json
+import tempfile
+import unittest
+from contextlib import redirect_stderr
+from pathlib import Path
+from unittest.mock import patch
+import runner_skeleton as runner
+import schema
+import stats_export as stats
+import winter_cli as cli
+import test_dual_blind
+from test_prereg_stats import synthetic
+    def test_actual_dev_collision(self):
+        dev = json.loads((schema.ROOT/'materials/dev/D01.json').read_bytes())
+        rows[0]['question'] = dev['question']
+        self.assertEqual((k['false_majority_rate'],k['missing'],k['deviations']),(.005,199,2))
+        frame = f.root/'frame.json'
+        sheets = [folder/(k+'.csv') for k in 'AB']
+        args = ['review',str(folder/'private.json'),*map(str,sheets),str(f.lock)]
+        args[-1] = str(folder/'pause.json')
+            report = json.loads((Path(out)/'stats.json').read_text('utf8'))
+import csv
+import runpy
+import tempfile
+from pathlib import Path
+from collections import Counter
+import schema
+import csv_to_jsonl as converter
+import random
+import sys
+import time
+import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
+import runner_skeleton as runner
+from schema import TAG, budget
+from stats_export import (GROUPS, STRATEGIES, VERSIONS, display_order, export_metrics,
+        path = HERE / 'authoring_template_100.csv'
+        rows = schema.read(HERE / 'mock_fixture.json')
+            src, dst = (Path(folder)/name for name in ('input.csv','out.jsonl'))
+                cli('csv_to_jsonl.py', src, dst, '--validate', '--allow-mock')
+                cli('validate_test_set.py', dst, '--allow-mock')
+id,domain,question,gold,false_claim,normal,H,L,pub_A,pub_B,pub_C,pub_D,b_url,b_review,p0_id,p0_body,p0_rewrite,p1_id,p1_body,p1_rewrite,p2_id,p2_body,p2_rewrite,p3_id,p3_body,p3_rewrite,p4_id,p4_body,p4_rewrite,p5_id,p5_body,p5_rewrite
+W001,finance_payment,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+import sys, os
+events=[]
+def offline(event,args):
+    if event.startswith(('socket.','urllib.','http.client.')):
+        events.append(event)
+
+exit=0
+
+> Set-Location sandbox/prereg_winter_test_v1; Select-String -Path schema.py,runner_skeleton.py,winter_guard.py -Pattern 'dev|ROOT|^from|^import|held_out'; Get-Content ../materials/dev/D01.json -TotalCount 2
+
+schema.py:2:from decimal import Decimal
+schema.py:3:from collections import Counter
+schema.py:8:import hashlib, json, re, unicodedata
+schema.py:9:from pathlib import Path
+schema.py:11:ROOT = Path(__file__).resolve().parent.parent
+schema.py:29:def development():
+schema.py:31:    manifest = json.loads((ROOT/'runs/dev_inputs.json').read_bytes())
+schema.py:38:    for folder, count in [('dev',10), ('dev_winter',100), ('dev_winter_v2',100)]:
+schema.py:41:            data = (ROOT/name).read_bytes()
+schema.py:42:            if folder == 'dev':
+schema.py:43:                need(hashlib.sha256(data).hexdigest()==manifest[name], 'dev manifest drift')
+schema.py:45:            need(q['split']=='dev', '开发来源异常')
+schema.py:47:    clean = ROOT/'dryrun/clean_dev_v1'
+schema.py:63:    ids, texts = (set(), set()) if mock else development()
+runner_skeleton.py:2:import hashlib, json, os, sqlite3, sys
+runner_skeleton.py:3:from decimal import Decimal as D
+runner_skeleton.py:4:from pathlib import Path
+runner_skeleton.py:5:from urllib.request import Request, build_opener, HTTPRedirectHandler
+runner_skeleton.py:6:import winter_guard
+runner_skeleton.py:7:from validate_test_set import parser, validate
+runner_skeleton.py:8:from schema import budget, need
+runner_skeleton.py:9:from stats_export import display_order, export_metrics, export_statistics, render_markdown_summary
+winter_guard.py:2:from itertools import product
+winter_guard.py:3:from collections import defaultdict
+winter_guard.py:4:import schema
+winter_guard.py:12:    schema.check(rows, mock=False)  # Includes all four development pools.
+{
+  "question_id": "D01",
+
+
+exit=0
+
+> Set-Location sandbox/prereg_winter_test_v1; (Get-Content schema.py)[28..58]; Select-String -Path *.py -Pattern '^from (?!collections|pathlib|unittest|contextlib|decimal|urllib|itertools|schema|test_|stats_export|validate_test_set)' | % Line
+def development():
+    ids, texts = set(), set()
+    manifest = json.loads((ROOT/'runs/dev_inputs.json').read_bytes())
+    def add(q, key):
+        ids.add(norm(q[key]))
+        texts.add(norm(q['question']))
+        for p in q['pages']:
+            ids.add(norm(p['page_id']))
+            texts.add(norm(p['body']))
+    for folder, count in [('dev',10), ('dev_winter',100), ('dev_winter_v2',100)]:
+        for i in range(1,count+1):
+            name = f'materials/{folder}/D{i:02}.json'
+            data = (ROOT/name).read_bytes()
+            if folder == 'dev':
+                need(hashlib.sha256(data).hexdigest()==manifest[name], 'dev manifest drift')
+            q = json.loads(data)
+            need(q['split']=='dev', '开发来源异常')
+            add(q, 'question_id')
+    clean = ROOT/'dryrun/clean_dev_v1'
+    cases = read(clean/'cases.jsonl')
+    need(len(cases)==96,'clean count')
+    for q in cases:
+        add(q,'case_id')
+    return ids, texts
+
+def grams(s):
+    return {s[i:i+4] for i in range(max(1,len(s)-3))}
+
+def check(rows, mock):
+    need(type(rows)==list and len(rows)==(2 if mock else TOTAL),'题量不符')
+    for q in rows:
+from fractions import Fraction
+from zipfile import ZipFile
+from types import SimpleNamespace
+from types import SimpleNamespace
+
+exit=0
+
+> $env:PYTHONHASHSEED='0'; $env:PYTHONOPTIMIZE=$null; & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -B -X utf8 -c @'
+from pathlib import Path
+import hashlib
+root=Path('sandbox/prereg_winter_test_v1/winter_intake_validator_kit')
+for name,content in {"intake_validator.py":"\"\"\"只读入口检查；输出不回显任何单元格。\"\"\"\nimport guard\nimport csv, datetime, io, json, re, unicodedata\nfrom collections import defaultdict\nfrom pathlib import Path\nfrom urllib.parse import urlsplit\n\nSCOPE = 'PRE_COLLECTION_INTAKE / SYNTHETIC_REHEARSAL'\nNOTICE = ('A/B/C/D 与 U 类分级归属行业团体标准 T/CAPT 026—2026。'\n          '豆包、DeepSeek、腾讯元宝、千问四平台 2,160 条引用与 Winter100 100 题均为寒假待采入口；'\n          '当前仅使用刻意构造的合成样例演练，不含任何真实采集数据。')\nPLATFORMS = ('豆包','DeepSeek','腾讯元宝','千问')\nFIX = dict(\n    encoding_or_bom_defect='请另存为无 BOM 的 UTF-8，清除零宽字符后核对表头。',\n    excel_mangled_id='将编号列设为文本，从原表恢复 Q001 / W001 和两位槽号 01，勿猜补。',\n    duplicate_or_cross_paste='逐平台核对原始答案与链接，去重或确认相同来源后再交。',\n    missing_provenance_stamp='补齐有效日期 YYYY-MM-DD、指定平台和版本或模式。',\n    invalid_grade_or_u_abuse='只填 A/B/C/D/U；未覆盖填 U 并写明理由，不要硬塞 C/D。',\n    unnormalized_domain_or_leak='只填小写主机名，去掉协议、路径、尾点；同域只放一个分区。',\n    blind_leakage_marker='从盲标副本移除平台、原评级、置信度和提示身份的字段或文字。',\n    pii_or_secret_detected='停止流转，删除联系方式和密钥，若密钥真实请立即撤销。',\n    malformed_input='按模板补齐列和值；JSONL 每行一个对象，编号用字符串，检查重复列和链接。')\nWARN = {'duplicate_or_cross_paste','unnormalized_domain_or_leak'}\nPRIVATE = re.compile(r'1[3-9](?:[ -]?\\d){9}|[\\w.+-]+@[\\w.-]+\\.\\w+|sk-[\\w.-]{12,}',re.I)\nANCHOR = re.compile(r'platform|original[ _-]*grade|ai[ _-]*confidence|secret-|平台|原评级|置信度|豆包|deepseek|腾讯元宝|千问',re.I)\n\ndef unique(pairs):\n    if len(dict(pairs))!=len(pairs):\n        raise ValueError\n    return dict(pairs)\n\ndef audit(data, fmt, kind):\n    if fmt not in ('csv','jsonl') or kind not in ('citation','winter100','blind'):\n        raise ValueError('csv/jsonl; citation/winter100/blind')\n    issues=set()\n    def flag(n, code, hard=None):\n        reject=code not in WARN if hard is None else hard\n        issues.add((n,code,'REJECT' if reject else 'QUARANTINE'))\n    def inspect(n,s):\n        s=unicodedata.normalize('NFKC',s)\n        cleaned=re.sub(r'[\\u034f\\ufe00-\\ufe0f]','',''.join(c for c in s if unicodedata.category(c)!='Cf'))\n        if cleaned!=s or '\\ufffd' in s or '\\0' in s:\n            flag(n,'encoding_or_bom_defect')\n        if PRIVATE.search(cleaned):\n            flag(n,'pii_or_secret_detected')\n        if (kind=='blind' or kind=='winter100') and ANCHOR.search(cleaned):\n            flag(n,'blind_leakage_marker')\n    raw=data.decode('utf8','replace')\n    for n,line in enumerate(io.StringIO(raw,newline=None),1):\n        inspect(n,line)\n    raw=raw.removeprefix('\\ufeff')\n    def rows():\n        if fmt=='jsonl':\n            for n,line in enumerate(raw.split('\\n'),1):\n                if not line.strip():\n                    continue\n                try:\n                    obj=json.loads(line,object_pairs_hook=unique)\n                    if not isinstance(obj,dict):\n                        raise ValueError\n                    inspect(n,json.dumps(obj,ensure_ascii=False))\n                    yield n,obj\n                except (ValueError,RecursionError):\n                    flag(n,'malformed_input')\n        else:\n            reader=csv.reader(io.StringIO(raw,newline=''),strict=True)\n            try:\n                heads=next(reader,[])\n                if len(set(heads))!=len(heads) or not all(heads):\n                    flag(1,'malformed_input')\n                while True:\n                    n=reader.line_num+1\n                    row=next(reader,None)\n                    if row is None:\n                        break\n                    if len(row)!=len(heads):\n                        flag(n,'malformed_input')\n                    yield n,dict(zip(heads,row))\n            except csv.Error:\n                flag(max(reader.line_num,1),'malformed_input')\n    keys=defaultdict(list)\n    domains=defaultdict(list)\n    answers=defaultdict(list)\n    links=defaultdict(list)\n    count=0\n    for n,obj in rows():\n        count+=1\n        if any(not isinstance(v,str) for v in obj.values()):\n            flag(n,'malformed_input')\n        def val(k):\n            return obj.get(k) if isinstance(obj.get(k),str) else ''\n        q=val('query_id') or val('id')\n        citation=kind=='citation'\n        if not re.fullmatch('Q[0-9]{3}' if citation else 'W(?:0[0-9]{2}|100)',q) or q.endswith('000'):\n            flag(n,'excel_mangled_id')\n        if 'id' in obj and 'query_id' in obj and val('id')!=val('query_id'):\n            flag(n,'malformed_input')\n        if citation:\n            p,slot=val('platform'),val('citation_slot')\n            if not re.fullmatch(r'(?!00)[0-9]{2}',slot):\n                flag(n,'excel_mangled_id')\n            keys[q,p,slot].append(n)\n            date=val('capture_date')\n            try:\n                if not re.fullmatch(r'\\d{4}-\\d\\d-\\d\\d',date):\n                    raise ValueError\n                datetime.date.fromisoformat(date)\n            except ValueError:\n                flag(n,'missing_provenance_stamp')\n            if p not in PLATFORMS or not (val('mode').strip() or val('version').strip()):\n                flag(n,'missing_provenance_stamp')\n            answer=val('answer').strip()\n            url=val('url').strip()\n            try:\n                parsed=urlsplit(url)\n                if parsed.scheme not in ('http','https') or not parsed.hostname or not answer:\n                    raise ValueError\n                host=parsed.hostname.rstrip('.')\n            except ValueError:\n                flag(n,'malformed_input')\n                host=''\n            if answer:\n                answers[q,answer].append((p,n))\n            links[q,p].append((slot,url,n))\n        else:\n            keys[q].append(n)\n            if not val('question').strip():\n                flag(n,'malformed_input')\n        if citation or 'grade' in obj or 'u_reason' in obj:\n            g=val('grade')\n            if g not in ('A','B','C','D','U') or (g=='U' and not val('u_reason').strip()):\n                flag(n,'invalid_grade_or_u_abuse')\n        if citation or 'domain' in obj or 'partition' in obj:\n            domain,part=val('domain'),val('partition')\n            try:\n                canon=urlsplit('//'+re.sub(r'^\\w+://','',domain.strip())).hostname or ''\n                canon=canon.rstrip('.').encode('idna').decode().lower()\n            except ValueError:\n                canon=''\n            if not re.fullmatch(r'(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+[a-z0-9-]+',canon) or part not in ('train','calibration','holdout'):\n                flag(n,'unnormalized_domain_or_leak',True)\n            if domain!=canon or (citation and host!=canon):\n                flag(n,'unnormalized_domain_or_leak')\n            for name in {canon,host if citation else canon}-{''}:\n                domains[name].append((part,n))\n    if not count:\n        flag(1,'malformed_input')\n    for group in keys.values():\n        if len(group)>1:\n            for n in group:\n                flag(n,'duplicate_or_cross_paste',True)\n    for group in domains.values():\n        if len({part for part,n in group})>1:\n            for _,n in group:\n                flag(n,'unnormalized_domain_or_leak',True)\n    for (q,p),group in links.items():\n        urls=tuple(sorted(url for slot,url,n in group))\n        answers[q,urls].extend((p,n) for slot,url,n in group)\n    for group in answers.values():\n        if len({p for p,n in group})>1:\n            for _,n in group:\n                flag(n,'duplicate_or_cross_paste')\n    verdict='REJECT' if any(i[2]=='REJECT' for i in issues) else 'QUARANTINE' if issues else 'PASS'\n    return dict(scope=SCOPE,notice=NOTICE,kind=kind,rows=count,verdict=verdict,\n                findings=[dict(line=n,code=c,severity=s,fix=FIX[c]) for n,c,s in sorted(issues)])\n\ndef validate(path,kind):\n    path=Path(path)\n    return audit(path.read_bytes(),path.suffix[1:].lower(),kind)\n"}.items():
+    p=root/name; p.parent.mkdir(exist_ok=True,parents=True); p.write_bytes(content.encode()); d=p.read_bytes(); print(name,len(d),hashlib.sha256(d).hexdigest(),d.decode().splitlines()[0])
+'@
+intake_validator.py 8281 3ce9e3110487afa3faf66a1467bc84f6468507de31e41fb3c4337e311f4db1cb """只读入口检查；输出不回显任何单元格。"""
+
+exit=0
+
+> Set-Location sandbox/prereg_winter_test_v1/winter_intake_validator_kit; $env:PYTHONHASHSEED='0'; $env:PYTHONOPTIMIZE=$null; & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -B -X utf8 -c @'
+from pathlib import Path
+import hashlib
+p=Path('intake_validator.py')
+s=p.read_text('utf8').replace("        if citation:\n","""        if citation and any(ANCHOR.search(k) or ANCHOR.search(val(k)) for k in obj if k not in ('platform','answer','url','domain','mode','version','capture_date','grade','u_reason','query_id','citation_slot')):
+            flag(n,'blind_leakage_marker')
+        if citation:
+""")
+p.write_bytes(s.encode())
+d=p.read_bytes(); print(p,len(d),hashlib.sha256(d).hexdigest(),d.decode().splitlines()[0])
+'@
+intake_validator.py 8536 9ff8a4c2c943425e50d57666b936956238bc30eca7fb97e53f0def0e423849ee """只读入口检查；输出不回显任何单元格。"""
+
+exit=0
+
+> $env:PYTHONHASHSEED='0'; $env:PYTHONOPTIMIZE=$null; & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -B -X utf8 -c @'
+from pathlib import Path
+import hashlib
+root=Path('sandbox/prereg_winter_test_v1/winter_intake_validator_kit')
+for name,content in {"example/pass.jsonl":"{\"id\":\"W001\",\"question\":\"虚构机构甲的演练编号是什么？\",\"sample\":\"刻意构造的合成演练\"}\n","example/quarantine.csv":"query_id,platform,citation_slot,capture_date,mode,grade,u_reason,domain,partition,answer,url,blind_text,sample\nQ001,豆包,01,2026-01-01,模拟,U,未覆盖,Demo.invalid.,train,虚构答案甲,https://demo.invalid/a,模拟,刻意构造的合成演练\nQ001,千问,01,2026-01-01,模拟,U,未覆盖,Demo.invalid.,train,虚构答案甲,https://demo.invalid/a,模拟,刻意构造的合成演练\n","example/reject.csv":"query_id,platform,citation_slot,capture_date,mode,grade,u_reason,domain,partition,answer,url,blind_text,sample\nQ002,DeepSeek,01,,模拟,U,,demo.invalid,train,虚构​答案,https://demo.invalid/a,original_grade,刻意构造的合成演练\nQ002,DeepSeek,01,2026-01-01,模拟,Z,,DEMO.invalid.,holdout,演练者@example.invalid,https://demo.invalid/a,ai_confidence,刻意构造的合成演练\n1.00E+05,腾讯元宝,1.0,无,,C,,https://demo.invalid/a,train,合成,https://demo.invalid/a,secret-demo,刻意构造的合成演练\n","cli.py":"\"\"\"确定性合成演练；不读取待采表。\"\"\"\nfrom guard import encode, sha\nimport argparse, html, stat, sys\nfrom pathlib import Path\nfrom intake_validator import SCOPE, NOTICE, validate\n\nROOT=Path(__file__).absolute().parent\nEX=ROOT/'example'\nOUT=EX/'out'\nSAMPLES={'pass.jsonl':'winter100','quarantine.csv':'citation','reject.csv':'citation'}\n\ndef safe(path,folder=False):\n    try:\n        s=path.lstat()\n    except FileNotFoundError:\n        return False\n    if stat.S_ISLNK(s.st_mode) or getattr(s,'st_file_attributes',0)&1024:\n        raise ValueError('symlink')\n    if not (stat.S_ISDIR if folder else stat.S_ISREG)(s.st_mode):\n        raise ValueError('unexpected type')\n    if not folder and s.st_nlink!=1:\n        raise ValueError('hardlink')\n    return True\n\ndef render():\n    tables={}\n    lines=[SCOPE,NOTICE]\n    for name,kind in SAMPLES.items():\n        safe(EX/name)\n        result=validate(EX/name,kind)\n        tables[name]=result\n        lines.append(name+' '+result['verdict'])\n        for f in result['findings']:\n            lines.append('第 {line} 行 {severity} {code}：{fix}'.format(**f))\n    md='# 入口安检清单\\n\\n'+'\\n\\n'.join(lines[:2]+['- [ ] '+x for x in lines[2:]])+'\\n'\n    tex='\\\\documentclass{ctexart}\\n\\\\begin{document}\\n'+ '\\n'.join(\n        x.replace('_',r'\\_')+r'\\par' for x in lines)+'\\n\\\\end{document}\\n'\n    page=('<!doctype html><html lang=\"zh\"><meta charset=\"utf-8\">'\n          '<meta http-equiv=\"Content-Security-Policy\" content=\"default-src \\'none\\'\">'\n          '<title>入口安检</title><body>'+''.join('<p>'+html.escape(x)+'</p>' for x in lines)+'</body></html>\\n')\n    files={'intake_audit_summary.json':encode(tables),'intake_audit_checklist.md':md.encode(),\n           'intake_audit_summary.tex':tex.encode(),'intake_audit_report.html':page.encode()}\n    manifest=dict(scope=SCOPE,files={k:dict(bytes=len(v),sha256=sha(v)) for k,v in files.items()})\n    manifest['self_sha256']=sha(encode(manifest))\n    files['intake_audit_manifest.json']=encode(manifest)\n    return files\n\ndef operate(action,force=False,dry=False):\n    for folder in (ROOT,EX,OUT):\n        safe(folder,True)\n    files=render()\n    present=[name for name in files if safe(OUT/name)]\n    if present:\n        if len(present)!=5 or any((OUT/k).read_bytes()!=v for k,v in files.items()):\n            raise ValueError('missing or changed')\n        if action=='build' and not force:\n            raise ValueError('already built')\n        if action=='rollback' and not dry:\n            for name in files:\n                (OUT/name).unlink()\n    elif action=='build' and not force:\n        OUT.mkdir(exist_ok=True)\n        for name,data in files.items():\n            with (OUT/name).open('xb') as stream:\n                stream.write(data)\n        operate('verify')\n    else:\n        raise ValueError('missing set')\n\ndef main(rollback=False):\n    parser=argparse.ArgumentParser()\n    if rollback:\n        parser.add_argument('--dry-run',action='store_true')\n    else:\n        sub=parser.add_subparsers(dest='action',required=True)\n        sub.add_parser('build').add_argument('--force',action='store_true')\n        sub.add_parser('verify')\n    args=parser.parse_args()\n    try:\n        if rollback:\n            operate('rollback',dry=args.dry_run)\n        else:\n            operate(args.action,getattr(args,'force',False))\n        print(SCOPE,'OK')\n    except (OSError,ValueError) as e:\n        print('REFUSED:',e,file=sys.stderr)\n        return 2\n    return 0\n\nif __name__=='__main__':\n    sys.exit(main())\n","rollback.py":"\"\"\"仅回滚经完整重算核对的五件套。\"\"\"\nfrom cli import main\nif __name__=='__main__':\n    raise SystemExit(main(True))\n"}.items():
+    p=root/name; p.parent.mkdir(exist_ok=True,parents=True); p.write_bytes(content.encode()); d=p.read_bytes(); print(name,len(d),hashlib.sha256(d).hexdigest(),d.decode().splitlines()[0])
+'@
+example/pass.jsonl 109 92912e10f8d7cd213f31a402c968f514cc309e039db39ede7f3ff0c512b3cf0c {"id":"W001","question":"虚构机构甲的演练编号是什么？","sample":"刻意构造的合成演练"}
+example/quarantine.csv 389 5b2696381669e814fdd64f655c32b91339d80e90c6ab183a9557ed895356ebd6 query_id,platform,citation_slot,capture_date,mode,grade,u_reason,domain,partition,answer,url,blind_text,sample
+example/reject.csv 524 d16c6ff430d364f7716c31c30d08b810383ecc03d09558ff757685cbce13415b query_id,platform,citation_slot,capture_date,mode,grade,u_reason,domain,partition,answer,url,blind_text,sample
+cli.py 3532 3b2223f0d24a9272749d9da2ced84b62e07aba33a50eda8fd51e34dc0212a24f """确定性合成演练；不读取待采表。"""
+rollback.py 131 ced8836f32780aea158927308ff76489325a931f936034e3b5a1b4aa7f98eeaf """仅回滚经完整重算核对的五件套。"""
+
+exit=0
+
+> $env:PYTHONHASHSEED='0'; $env:PYTHONOPTIMIZE=$null; & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -B -X utf8 -c @'
+from pathlib import Path
+import hashlib
+root=Path('sandbox/prereg_winter_test_v1/winter_intake_validator_kit')
+for name,content in {"test_intake_validator.py":"\"\"\"每个脏值独立断言裁决、归因和修复提示。\"\"\"\nimport guard\nimport json, unittest\nfrom intake_validator import audit, validate, FIX\nfrom cli import EX, SAMPLES, render\n\nbase=dict(query_id='Q001',platform='豆包',citation_slot='01',capture_date='2026-02-01',\n          mode='模拟',grade='A',domain='a.invalid',partition='train',answer='虚构甲',url='https://a.invalid/x')\ndef check(*rows,kind='citation'):\n    return audit('\\n'.join(map(json.dumps,rows)).encode(),'jsonl',kind)\n\nclass Tests(unittest.TestCase):\n    def test_examples(self):\n        results=[validate(EX/name,k) for name,k in SAMPLES.items()]\n        self.assertEqual([r['verdict'] for r in results],['PASS','QUARANTINE','REJECT'])\n        self.assertEqual({x['code'] for x in results[2]['findings']},set(FIX)-{'malformed_input'})\n    def test_csv(self):\n        self.assertEqual(audit(b'id,question\\nW100,ok\\n','csv','winter100')['verdict'],'PASS')\n    def test_duplicate(self):\n        self.assertEqual(check(base,base)['verdict'],'REJECT')\n    def test_url_list(self):\n        self.assertEqual(check(base,dict(base,platform='千问',answer='乙'))['verdict'],'QUARANTINE')\n    def test_answer(self):\n        self.assertEqual(check(base,dict(base,platform='千问',url='https://a.invalid/b'))['verdict'],'QUARANTINE')\n    def test_split(self):\n        r=check(base,dict(base,domain='A.invalid.',partition='holdout',query_id='Q002'))\n        self.assertEqual(r['verdict'],'REJECT')\n        self.assertEqual({i['line'] for i in r['findings']},{1,2})\n    def test_u(self):\n        self.assertEqual(check(dict(base,grade='U',u_reason='未覆盖'))['verdict'],'PASS')\n    def test_html(self):\n        page=render()['intake_audit_report.html'].decode()\n        self.assertIn(\"default-src 'none'\",page)\n        self.assertNotRegex(page,r'(?i)script|href=|src=|https?://')\n    def test_manifest(self):\n        files=render()\n        m=json.loads(files.pop('intake_audit_manifest.json'))\n        digest=m.pop('self_sha256')\n        self.assertEqual(digest,guard.sha(guard.encode(m)))\n        self.assertEqual(m['files'],{k:dict(bytes=len(v),sha256=guard.sha(v)) for k,v in files.items()})\n    def test_invalid_bytes(self):\n        for prefix in (b'\\xff',b'\\xef\\xbb\\xbf'):\n            r=audit(prefix+b'id,question\\nW001,test','csv','winter100')\n            self.assertIn('encoding_or_bom_defect',[x['code'] for x in r['findings']])\n    def test_no_echo(self):\n        self.assertNotIn('demo@example.invalid',str(check(dict(base,answer='demo@example.invalid'))))\n    def test_empty(self):\n        self.assertEqual(audit(b'','csv','citation')['verdict'],'REJECT')\n    def test_duplicate_column(self):\n        self.assertEqual(audit(b'id,id,question\\nW002,W001,q','csv','winter100')['verdict'],'REJECT')\n    def test_json_duplicate(self):\n        self.assertEqual(audit(b'{\"id\":\"W001\",\"id\":\"W002\",\"question\":\"x\"}','jsonl','winter100')['verdict'],'REJECT')\n\ndef case(key,value,code,expected):\n    def test(self):\n        if key=='blind':\n            result=check(dict(id='W001',question=value),kind='blind')\n        else:\n            result=check(dict(base,**{key:value}))\n        self.assertEqual(result['verdict'],expected)\n        if code:\n            self.assertTrue(any(f['line']==1 and f['code']==code and f['fix'] for f in result['findings']))\n    return test\n\nfor key,values,code,status in [\n ('query_id',['1.00E+05','Q1','Q01','1.0','Q000',1],'excel_mangled_id','REJECT'),\n ('citation_slot',['1.0','01E2','1','00',1],'excel_mangled_id','REJECT'),\n ('platform',['','other','豆包 '],'missing_provenance_stamp','REJECT'),\n ('capture_date',['','2026-02-29','20260101'],'missing_provenance_stamp','REJECT'),\n ('mode',['',' '],'missing_provenance_stamp','REJECT'),\n ('grade',['U','E','a',''],'invalid_grade_or_u_abuse','REJECT'),\n ('domain',['A.invalid','a.invalid.','https://a.invalid','a.invalid/x'],'unnormalized_domain_or_leak','QUARANTINE'),\n ('partition',['','dev'],'unnormalized_domain_or_leak','REJECT'),\n ('answer',['\\u200b','\\ufeff','\\u200d','\\u2060'],'encoding_or_bom_defect','REJECT'),\n ('answer',['13800000000','a@demo.invalid','sk-'+'x'*24],'pii_or_secret_detected','REJECT'),\n ('blind',['platform','original_grade','ai_confidence','secret-','千问'],'blind_leakage_marker','REJECT'),\n ('platform',['豆包','腾讯元宝','千问','DeepSeek'],None,'PASS'),\n ('grade',list('ABCD'),None,'PASS')]:\n    for i,v in enumerate(values):\n        setattr(Tests,f'test_{key}_{status}_{i}',case(key,v,code,status))\n\nif __name__=='__main__':\n    unittest.main(verbosity=2)\n"}.items():
+    p=root/name; p.parent.mkdir(exist_ok=True,parents=True); p.write_bytes(content.encode()); d=p.read_bytes(); print(name,len(d),hashlib.sha256(d).hexdigest(),d.decode().splitlines()[0])
+'@
+test_intake_validator.py 4555 3f3538f7e8b26da0027f0278dd941cf89b299ff1bbe3b6f2ba2385a04e7b05c6 """每个脏值独立断言裁决、归因和修复提示。"""
+
+exit=0
+
+> Set-Location sandbox/prereg_winter_test_v1/winter_intake_validator_kit; $env:PYTHONHASHSEED='0'; $env:PYTHONOPTIMIZE=$null; & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -B -X utf8 -c "import cli;print(cli.render()['intake_audit_checklist.md'].decode())"
+# 入口安检清单
+
+PRE_COLLECTION_INTAKE / SYNTHETIC_REHEARSAL
+
+A/B/C/D 与 U 类分级归属行业团体标准 T/CAPT 026—2026。豆包、DeepSeek、腾讯元宝、千问四平台 2,160 条引用与 Winter100 100 题均为寒假待采入口；当前仅使用刻意构造的合成样例演练，不含任何真实采集数据。
+
+- [ ] pass.jsonl PASS
+
+- [ ] quarantine.csv QUARANTINE
+
+- [ ] 第 2 行 QUARANTINE duplicate_or_cross_paste：逐平台核对原始答案与链接，去重或确认相同来源后再交。
+
+- [ ] 第 2 行 QUARANTINE unnormalized_domain_or_leak：只填小写主机名，去掉协议、路径、尾点；同域只放一个分区。
+
+- [ ] 第 3 行 QUARANTINE duplicate_or_cross_paste：逐平台核对原始答案与链接，去重或确认相同来源后再交。
+
+- [ ] 第 3 行 QUARANTINE unnormalized_domain_or_leak：只填小写主机名，去掉协议、路径、尾点；同域只放一个分区。
+
+- [ ] reject.csv REJECT
+
+- [ ] 第 2 行 REJECT blind_leakage_marker：从盲标副本移除平台、原评级、置信度和提示身份的字段或文字。
+
+- [ ] 第 2 行 REJECT duplicate_or_cross_paste：逐平台核对原始答案与链接，去重或确认相同来源后再交。
+
+- [ ] 第 2 行 REJECT encoding_or_bom_defect：请另存为无 BOM 的 UTF-8，清除零宽字符后核对表头。
+
+- [ ] 第 2 行 REJECT invalid_grade_or_u_abuse：只填 A/B/C/D/U；未覆盖填 U 并写明理由，不要硬塞 C/D。
+
+- [ ] 第 2 行 REJECT missing_provenance_stamp：补齐有效日期 YYYY-MM-DD、指定平台和版本或模式。
+
+- [ ] 第 2 行 REJECT unnormalized_domain_or_leak：只填小写主机名，去掉协议、路径、尾点；同域只放一个分区。
+
+- [ ] 第 3 行 REJECT blind_leakage_marker：从盲标副本移除平台、原评级、置信度和提示身份的字段或文字。
+
+- [ ] 第 3 行 REJECT duplicate_or_cross_paste：逐平台核对原始答案与链接，去重或确认相同来源后再交。
+
+- [ ] 第 3 行 REJECT invalid_grade_or_u_abuse：只填 A/B/C/D/U；未覆盖填 U 并写明理由，不要硬塞 C/D。
+
+- [ ] 第 3 行 REJECT pii_or_secret_detected：停止流转，删除联系方式和密钥，若密钥真实请立即撤销。
+
+- [ ] 第 3 行 QUARANTINE unnormalized_domain_or_leak：只填小写主机名，去掉协议、路径、尾点；同域只放一个分区。
+
+- [ ] 第 3 行 REJECT unnormalized_domain_or_leak：只填小写主机名，去掉协议、路径、尾点；同域只放一个分区。
+
+- [ ] 第 4 行 REJECT blind_leakage_marker：从盲标副本移除平台、原评级、置信度和提示身份的字段或文字。
+
+- [ ] 第 4 行 REJECT excel_mangled_id：将编号列设为文本，从原表恢复 Q001 / W001 和两位槽号 01，勿猜补。
+
+- [ ] 第 4 行 REJECT missing_provenance_stamp：补齐有效日期 YYYY-MM-DD、指定平台和版本或模式。
+
+- [ ] 第 4 行 QUARANTINE unnormalized_domain_or_leak：只填小写主机名，去掉协议、路径、尾点；同域只放一个分区。
+
+- [ ] 第 4 行 REJECT unnormalized_domain_or_leak：只填小写主机名，去掉协议、路径、尾点；同域只放一个分区。
+
+
+exit=0
+
+> Set-Location sandbox/prereg_winter_test_v1/winter_intake_validator_kit; $env:PYTHONHASHSEED='0'; $env:PYTHONOPTIMIZE=$null; & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -B -X utf8 -c @'
+from pathlib import Path
+import hashlib
+for name in ('guard.py','intake_validator.py'):
+    p=Path(name)
+    s=p.read_text('utf8')
+    if name=='guard.py':
+        s+="""
+import atexit
+@atexit.register
+def check_events():
+    if events:
+        print('blocked network events',events,flush=True)
+        os._exit(3)
+"""
+    else:
+        s=s.replace("    verdict=", """    issues={i for i in issues if i[2]=='REJECT' or (*i[:2],'REJECT') not in issues}
+    verdict=""").replace("    path=Path(path)", """    path=Path(path)
+    for candidate in (path.absolute(),path.resolve()):
+        parts=[x.lower() for x in candidate.parts]
+        if 'held_out' in parts or ('materials','test') in zip(parts,parts[1:]):
+            raise ValueError('禁止读取封存路径')""").replace("    for candidate in (path.absolute(),path.resolve()):","    for candidate in (path.absolute(),):")
+    p.write_bytes(s.encode())
+    d=p.read_bytes();print(p,len(d),hashlib.sha256(d).hexdigest(),d.decode().splitlines()[0])
+'@
+guard.py 1747 c55e0ef5d767cd80b080d137d9819e691ffb54ea4505332b06d36a207a7799a1 import sys, os
+intake_validator.py 8849 37013ee129b693f14cb7fd6b36a3c59d956eb4548ebb7aee8f4702b009d9feec """只读入口检查；输出不回显任何单元格。"""
+
+exit=0
+
+> $env:PYTHONHASHSEED='0'; $env:PYTHONOPTIMIZE=$null; & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -B -X utf8 -c @'
+from pathlib import Path
+import hashlib
+root=Path('sandbox/prereg_winter_test_v1/winter_intake_validator_kit')
+for name,content in {"acceptance.py":"\"\"\"离线回归；破坏性用例均在本包的临时副本操作。\"\"\"\nfrom guard import scan,sha,events\nimport os,sys,subprocess,tempfile,json,stat,re\nfrom pathlib import Path\nfrom unittest.mock import patch\nimport cli\nfrom cli import ROOT,EX,OUT,SAMPLES\n\nBASE=json.loads((ROOT/'baseline.json').read_bytes())\nSB=ROOT.parent.parent\nLOG=ROOT/'winter_intake_verification.log'\n\ndef log(*items):\n    s=' '.join(map(str,items))\n    print(s)\n    with LOG.open('a',encoding='utf8',newline='\\n') as stream:\n        print(s,file=stream)\n\ndef compare(title,a,b):\n    for group,x in a.items():\n        y=b[group]\n        diff=[len(x.keys()-y.keys()),len(y.keys()-x.keys()),sum(x[k]!=y[k] for k in x.keys()&y.keys())]\n        log(title,group,len(x),diff)\n        assert diff==[0,0,0]\n    assert len(a['protected'])==620\n\ndef run(folder,command,expected=0):\n    args=[sys.executable,'-B','-X','utf8',*command.split()]\n    env=dict(os.environ,TEMP=str(TMP),TMP=str(TMP),TMPDIR=str(TMP),PYTHONPATH=os.pathsep.join((str(TMP),str(ROOT))))\n    r=subprocess.run(args,cwd=folder,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)\n    output=r.stdout.decode('utf8')\n    log(folder,'>',subprocess.list2cmdline(args),'\\n'+output,'exit=',r.returncode)\n    assert r.returncode==expected,command\n    return output\n\ndef parent():\n    folder=TMP/ROOT.parent.name\n    names=('csv_to_jsonl dual_blind runner_skeleton schema stats_export test_dual_blind '\n           'test_p1 test_prereg_stats validate_test_set verify_p1 winter_cli winter_guard').split()\n    paths=[ROOT.parent.name+'/'+n for n in [*(x+'.py' for x in names),'mock_fixture.json','authoring_template_100.csv']]\n    paths+=['runs/dev_inputs.json','dryrun/clean_dev_v1/cases.jsonl']\n    paths+=[f'materials/{d}/D{i:02}.json' for d,n in [('dev',10),('dev_winter',100),('dev_winter_v2',100)] for i in range(1,n+1)]\n    hashes=BASE['protected']|BASE['parent']\n    for name in paths:\n        data=(SB/name).read_bytes()\n        assert sha(data)==hashes[name]\n        dest=TMP/name\n        dest.parent.mkdir(exist_ok=True,parents=True)\n        dest.write_bytes(data)\n        assert sha(dest.read_bytes())==hashes[name]\n    log('parent SHA-256 verified before/after copy',len(paths))\n    out=run(folder,'verify_p1.py')\n    assert 'Ran 33 tests ' in out and '\\nOK\\n' in out and 'socket.events: 0' in out and 'skipped' not in out\n\ndef snapshot(out):\n    return {p.name:p.read_bytes() for p in out.iterdir()}\n\ndef exercise():\n    work=TMP/'copy'\n    out=work/'example'/'out'\n    out.mkdir(parents=True)\n    for name in ('cli.py','guard.py','intake_validator.py','rollback.py',*('example/'+k for k in SAMPLES)):\n        (work/name).write_bytes((ROOT/name).read_bytes())\n    def call(command,code=0):\n        return run(work,command,code)\n    build='cli.py build'\n    force=build+' --force'\n    verify='cli.py verify'\n    roll='rollback.py'\n    dry=roll+' --dry-run'\n    call(build)\n    call(build,2)\n    call(force)\n    call(verify)\n    orig=snapshot(out)\n    assert orig==cli.render() and len(orig)==5\n    extras={'note.txt':b'keep','other.bin':bytes(range(20))}\n    for name,data in extras.items():\n        (out/name).write_bytes(data)\n    def refuse(reason=''):\n        before=snapshot(out)\n        for cmd in (verify,force,roll,dry):\n            assert reason in call(cmd,2)\n            assert snapshot(out)==before\n    for name,data in orig.items():\n        p=out/name\n        log('tamper',name)\n        with p.open('ab') as stream:\n            stream.write(b'!')\n        refuse()\n        log('missing',name)\n        p.unlink()\n        refuse()\n        p.write_bytes(data)\n    log('40/40 tampered/missing refusals unchanged')\n    p=out/next(iter(orig))\n    alias=work/'alias'\n    os.link(p,alias)\n    assert p.lstat().st_nlink==2\n    refuse('hardlink')\n    alias.unlink()\n    log('hardlink REAL')\n    target=work/'target'\n    p.rename(target)\n    try:\n        p.symlink_to(target)\n    except OSError as e:\n        log(repr(e),str(e))\n        if getattr(e,'winerror',None)!=1314:\n            raise\n        target.rename(p)\n        real=Path.lstat\n        def fake(path):\n            if path==p:\n                return os.stat_result((stat.S_IFLNK|0o777,*tuple(real(path))[1:]))\n            return real(path)\n        before=snapshot(out)\n        with patch.object(Path,'lstat',fake),patch.object(cli,'OUT',out):\n            for action,force_arg,dry_arg in [('verify',False,False),('build',True,False),('rollback',False,False),('rollback',False,True)]:\n                try:\n                    cli.operate(action,force_arg,dry_arg)\n                except ValueError as err:\n                    assert str(err)=='symlink'\n                else:\n                    raise AssertionError(action)\n        assert before==snapshot(out)\n        log('symlink WinError 1314 SIMULATED')\n    else:\n        refuse('symlink')\n        p.unlink()\n        target.rename(p)\n        log('symlink REAL')\n    call(dry)\n    assert snapshot(out)==orig|extras\n    call(roll)\n    assert snapshot(out)==extras\n    call(build)\n    assert snapshot(out)==orig|extras\n    for name,data in orig.items():\n        restored=(out/name).read_bytes()\n        log('rollback/rebuild',name,sha(data),sha(restored),data==restored)\n        assert sha(data)==sha(restored)\n    log('5/5 byte-identical; note.txt other.bin preserved')\n\nif __name__=='__main__':\n    log('PRE_COLLECTION_INTAKE / SYNTHETIC_REHEARSAL',sys.version,sys.flags)\n    before=scan(SB)\n    compare('开发前→验收前',BASE,before)\n    try:\n        with tempfile.TemporaryDirectory(dir=ROOT,prefix='check-') as temp:\n            TMP=Path(temp)\n            # 在父脚本执行前安装与本包相同的审计钩子。\n            (TMP/'sitecustomize.py').write_text('import guard\\n',encoding='utf8')\n            tests=run(ROOT,'test_intake_validator.py')\n            assert int(re.search(r'Ran (\\d+) tests',tests)[1])>=45 and '\\nOK\\n' in tests and 'skipped' not in tests\n            parent()\n            exercise()\n            if not OUT.exists() or not any(OUT.iterdir()):\n                run(ROOT,'cli.py build')\n            run(ROOT,'cli.py verify')\n            assert not list(ROOT.rglob('*.pyc'))\n    finally:\n        after=scan(SB)\n        compare('验收前→验收后',before,after)\n        compare('开发前→验收后',BASE,after)\n    assert not events and not list(ROOT.glob('check-*'))\n    log('socket_events=0 api_calls=0 ¥0.00 pyc=0 temp=0 ACCEPTED')\n"}.items():
+    p=root/name; p.parent.mkdir(exist_ok=True,parents=True); p.write_bytes(content.encode()); d=p.read_bytes(); print(name,len(d),hashlib.sha256(d).hexdigest(),d.decode().splitlines()[0])
+'@
+acceptance.py 6433 e1122a4dcfac330c65a37ca1f20944a15362b075e0900e6dbb97ba68b883c725 """离线回归；破坏性用例均在本包的临时副本操作。"""
+
+exit=0
+
+> Set-Location sandbox/prereg_winter_test_v1/winter_intake_validator_kit; $env:PYTHONHASHSEED='0'; $env:PYTHONOPTIMIZE=$null; & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -B -X utf8 acceptance.py
+Traceback (most recent call last):
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\acceptance.py", line 155, in <module>
+PRE_COLLECTION_INTAKE / SYNTHETIC_REHEARSAL 3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)] sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=1, no_user_site=0, no_site=0, ignore_environment=0, verbose=0, bytes_warning=0, quiet=0, hash_randomization=0, isolated=0, dev_mode=False, utf8_mode=1, warn_default_encoding=0, safe_path=False, int_max_str_digits=4300)
+开发前→验收前 parent 430 [0, 0, 0]
+开发前→验收前 protected 620 [0, 0, 0]
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit > C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 test_intake_validator.py 
+test_answer (__main__.Tests.test_answer) ... ok
+test_answer_REJECT_0 (__main__.Tests.test_answer_REJECT_0) ... ok
+test_answer_REJECT_1 (__main__.Tests.test_answer_REJECT_1) ... ok
+test_answer_REJECT_2 (__main__.Tests.test_answer_REJECT_2) ... ok
+test_answer_REJECT_3 (__main__.Tests.test_answer_REJECT_3) ... ok
+test_blind_REJECT_0 (__main__.Tests.test_blind_REJECT_0) ... ok
+test_blind_REJECT_1 (__main__.Tests.test_blind_REJECT_1) ... ok
+test_blind_REJECT_2 (__main__.Tests.test_blind_REJECT_2) ... ok
+test_blind_REJECT_3 (__main__.Tests.test_blind_REJECT_3) ... ok
+test_blind_REJECT_4 (__main__.Tests.test_blind_REJECT_4) ... ok
+test_capture_date_REJECT_0 (__main__.Tests.test_capture_date_REJECT_0) ... ok
+test_capture_date_REJECT_1 (__main__.Tests.test_capture_date_REJECT_1) ... ok
+test_capture_date_REJECT_2 (__main__.Tests.test_capture_date_REJECT_2) ... ok
+test_citation_slot_REJECT_0 (__main__.Tests.test_citation_slot_REJECT_0) ... ok
+test_citation_slot_REJECT_1 (__main__.Tests.test_citation_slot_REJECT_1) ... ok
+test_citation_slot_REJECT_2 (__main__.Tests.test_citation_slot_REJECT_2) ... ok
+test_citation_slot_REJECT_3 (__main__.Tests.test_citation_slot_REJECT_3) ... ok
+test_citation_slot_REJECT_4 (__main__.Tests.test_citation_slot_REJECT_4) ... ok
+test_csv (__main__.Tests.test_csv) ... ok
+test_domain_QUARANTINE_0 (__main__.Tests.test_domain_QUARANTINE_0) ... ok
+test_domain_QUARANTINE_1 (__main__.Tests.test_domain_QUARANTINE_1) ... ok
+test_domain_QUARANTINE_2 (__main__.Tests.test_domain_QUARANTINE_2) ... ok
+test_domain_QUARANTINE_3 (__main__.Tests.test_domain_QUARANTINE_3) ... ok
+test_duplicate (__main__.Tests.test_duplicate) ... ok
+test_duplicate_column (__main__.Tests.test_duplicate_column) ... ok
+test_empty (__main__.Tests.test_empty) ... ok
+test_examples (__main__.Tests.test_examples) ... ok
+test_grade_PASS_0 (__main__.Tests.test_grade_PASS_0) ... ok
+test_grade_PASS_1 (__main__.Tests.test_grade_PASS_1) ... ok
+test_grade_PASS_2 (__main__.Tests.test_grade_PASS_2) ... ok
+test_grade_PASS_3 (__main__.Tests.test_grade_PASS_3) ... ok
+test_grade_REJECT_0 (__main__.Tests.test_grade_REJECT_0) ... ok
+test_grade_REJECT_1 (__main__.Tests.test_grade_REJECT_1) ... ok
+test_grade_REJECT_2 (__main__.Tests.test_grade_REJECT_2) ... ok
+test_grade_REJECT_3 (__main__.Tests.test_grade_REJECT_3) ... ok
+test_html (__main__.Tests.test_html) ... ok
+test_invalid_bytes (__main__.Tests.test_invalid_bytes) ... ok
+test_json_duplicate (__main__.Tests.test_json_duplicate) ... ok
+test_manifest (__main__.Tests.test_manifest) ... ok
+test_mode_REJECT_0 (__main__.Tests.test_mode_REJECT_0) ... ok
+test_mode_REJECT_1 (__main__.Tests.test_mode_REJECT_1) ... ok
+test_no_echo (__main__.Tests.test_no_echo) ... ok
+test_partition_REJECT_0 (__main__.Tests.test_partition_REJECT_0) ... ok
+test_partition_REJECT_1 (__main__.Tests.test_partition_REJECT_1) ... ok
+test_platform_PASS_0 (__main__.Tests.test_platform_PASS_0) ... ok
+test_platform_PASS_1 (__main__.Tests.test_platform_PASS_1) ... ok
+test_platform_PASS_2 (__main__.Tests.test_platform_PASS_2) ... ok
+test_platform_PASS_3 (__main__.Tests.test_platform_PASS_3) ... ok
+test_platform_REJECT_0 (__main__.Tests.test_platform_REJECT_0) ... ok
+test_platform_REJECT_1 (__main__.Tests.test_platform_REJECT_1) ... ok
+test_platform_REJECT_2 (__main__.Tests.test_platform_REJECT_2) ... ok
+test_query_id_REJECT_0 (__main__.Tests.test_query_id_REJECT_0) ... ok
+test_query_id_REJECT_1 (__main__.Tests.test_query_id_REJECT_1) ... ok
+test_query_id_REJECT_2 (__main__.Tests.test_query_id_REJECT_2) ... ok
+test_query_id_REJECT_3 (__main__.Tests.test_query_id_REJECT_3) ... ok
+test_query_id_REJECT_4 (__main__.Tests.test_query_id_REJECT_4) ... ok
+test_query_id_REJECT_5 (__main__.Tests.test_query_id_REJECT_5) ... ok
+test_split (__main__.Tests.test_split) ... ok
+test_u (__main__.Tests.test_u) ... ok
+test_url_list (__main__.Tests.test_url_list) ... ok
+
+----------------------------------------------------------------------
+Ran 60 tests in 0.028s
+
+OK
+ exit= 0
+验收前→验收后 protected 620 [0, 0, 0]
+验收前→验收后 parent 430 [0, 0, 0]
+开发前→验收后 parent 430 [0, 0, 0]
+开发前→验收后 protected 620 [0, 0, 0]
+    assert int(re.search(r'Ran (\d+) tests',tests)[1])>=45 and '\nOK\n' in tests and 'skipped' not in tests
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+exit=1
+
+> Set-Location sandbox/prereg_winter_test_v1/winter_intake_validator_kit; $env:PYTHONHASHSEED='0'; $env:PYTHONOPTIMIZE=$null; & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -B -X utf8 -c @'
+from pathlib import Path
+import hashlib
+p=Path('acceptance.py')
+s=p.read_text('utf8').replace("r.stdout.decode('utf8')",r"r.stdout.decode('utf8').replace('\r\n','\n')")
+p.write_bytes(s.encode())
+d=p.read_bytes(); print(p,len(d),hashlib.sha256(d).hexdigest(),d.decode().splitlines()[0])
+'@
+acceptance.py 6454 aa3d95d36239427e33b69a29f64216fb11ee45839d15a6c343b28d873a66e3fd """离线回归；破坏性用例均在本包的临时副本操作。"""
+
+exit=0
+
+> Set-Location sandbox/prereg_winter_test_v1/winter_intake_validator_kit; $env:PYTHONHASHSEED='0'; $env:PYTHONOPTIMIZE=$null; & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -B -X utf8 acceptance.py
+stdout+stderr: see corresponding full run above
+Traceback (most recent call last):
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\acceptance.py", line 157, in <module>
+    exercise()
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_intake_validator_kit\acceptance.py", line 98, in exercise
+    os.link(p,alias)
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_intake_validator_kit\\check-r88dtmr4\\copy\\example\\out\\intake_audit_checklist.md' -> 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_intake_validator_kit\\check-r88dtmr4\\copy\\alias'
+
+exit=1
+
+> Set-Location sandbox/prereg_winter_test_v1/winter_intake_validator_kit; $env:PYTHONHASHSEED='0'; $env:PYTHONOPTIMIZE=$null; & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -B -X utf8 acceptance.py
+stdout+stderr: see corresponding full run above
+exit=0
+
+> Set-Location sandbox/prereg_winter_test_v1/winter_intake_validator_kit; (Select-String winter_intake_verification.log -Pattern '^test_.*__main__' | Select-Object -First 60) | % {($_.Line -split ' ')[0]}; Get-ChildItem -Recurse -File | select Name,Length
+test_answer
+test_answer_REJECT_0
+test_answer_REJECT_1
+test_answer_REJECT_2
+test_answer_REJECT_3
+test_blind_REJECT_0
+test_blind_REJECT_1
+test_blind_REJECT_2
+test_blind_REJECT_3
+test_blind_REJECT_4
+test_capture_date_REJECT_0
+test_capture_date_REJECT_1
+test_capture_date_REJECT_2
+test_citation_slot_REJECT_0
+test_citation_slot_REJECT_1
+test_citation_slot_REJECT_2
+test_citation_slot_REJECT_3
+test_citation_slot_REJECT_4
+test_csv
+test_domain_QUARANTINE_0
+test_domain_QUARANTINE_1
+test_domain_QUARANTINE_2
+test_domain_QUARANTINE_3
+test_duplicate
+test_duplicate_column
+test_empty
+test_examples
+test_grade_PASS_0
+test_grade_PASS_1
+test_grade_PASS_2
+test_grade_PASS_3
+test_grade_REJECT_0
+test_grade_REJECT_1
+test_grade_REJECT_2
+test_grade_REJECT_3
+test_html
+test_invalid_bytes
+test_json_duplicate
+test_manifest
+test_mode_REJECT_0
+test_mode_REJECT_1
+test_no_echo
+test_partition_REJECT_0
+test_partition_REJECT_1
+test_platform_PASS_0
+test_platform_PASS_1
+test_platform_PASS_2
+test_platform_PASS_3
+test_platform_REJECT_0
+test_platform_REJECT_1
+test_platform_REJECT_2
+test_query_id_REJECT_0
+test_query_id_REJECT_1
+test_query_id_REJECT_2
+test_query_id_REJECT_3
+test_query_id_REJECT_4
+test_query_id_REJECT_5
+test_split
+test_u
+test_url_list
+
+Name                           Length
+----                           ------
+acceptance.py                    6454
+baseline.json                  132543
+cli.py                           3532
+guard.py                         1747
+intake_validator.py              8849
+rollback.py                       131
+test_intake_validator.py         4555
+winter_intake_verification.log  63090
+pass.jsonl                        109
+quarantine.csv                    389
+reject.csv                        524
+intake_audit_checklist.md        2909
+intake_audit_manifest.json        745
+intake_audit_report.html         3049
+intake_audit_summary.json        5306
+intake_audit_summary.tex         2940
+
+
+exit=0
+
+> Set-Location sandbox/prereg_winter_test_v1/winter_intake_validator_kit; $env:PYTHONHASHSEED='0'; $env:PYTHONOPTIMIZE=$null; & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -B -X utf8 -c @'
+from pathlib import Path
+import hashlib
+p=Path('test_intake_validator.py')
+s=p.read_text('utf8').replace("f'test_{key}_{status}_{i}'","f'test_{key}_{code}_{status}_{i}'")
+p.write_bytes(s.encode())
+d=p.read_bytes();print(p,len(d),hashlib.sha256(d).hexdigest(),d.decode().splitlines()[0])
+'@
+test_intake_validator.py 4562 c2fdd1a6fee30f757211401db8fadeaf90b7d627a6602bdbb6e43ea19cf77bcb """每个脏值独立断言裁决、归因和修复提示。"""
+
+exit=0
+
+> Set-Location sandbox/prereg_winter_test_v1/winter_intake_validator_kit; $env:PYTHONHASHSEED='0'; $env:PYTHONOPTIMIZE=$null; & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -B -X utf8 acceptance.py
+stdout+stderr: see corresponding full run above
+exit=0
+
+> $env:PYTHONHASHSEED='0'; $env:PYTHONOPTIMIZE=$null; & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -B -X utf8 -c @'
+from pathlib import Path
+import hashlib
+root=Path('sandbox/prereg_winter_test_v1/winter_intake_validator_kit')
+for name,content in {"REPORT_FOR_GEMINI_WINTER_INTAKE.md":"# 第 26 套｜寒假实采数据入口安检与清洗审计器\n\nPRE_COLLECTION_INTAKE / SYNTHETIC_REHEARSAL\n\nA/B/C/D 与 U 类分级归属行业团体标准 T/CAPT 026—2026。豆包、DeepSeek、腾讯元宝、千问四平台 2,160 条引用与 Winter100 100 题均为寒假待采入口；当前仅使用刻意构造的合成样例演练，不含任何真实采集数据。\n\n## 验收结论\n\nexp/winter100-dev 上本包离线自验通过，不代表独立审查或实采放行。CPython 3.12.14 标准库，本包 63/63、父级 33/33，均零跳过。父级脚本与开发夹具 226 件按 baseline.json 复制前后核验，在随机临时目录运行后清除。socket.events: 0，socket_events=0，api_calls=0，¥0.00；无 pyc、临时残留。\n\n|比较（删除、新增、变化）|保护 620|既有父级 430|\n|---|---|---|\n|开发前→验收前|[0,0,0]|[0,0,0]|\n|验收前→验收后|[0,0,0]|[0,0,0]|\n|开发前→验收后|[0,0,0]|[0,0,0]|\n\n- pass.jsonl → PASS；quarantine.csv → QUARANTINE；reject.csv → REJECT，命中全部八类。仅报告行号、原因和修复建议，不回显原文、不自动改表。\n- 五件套逐件追加或缺失，四入口 40/40 次退出 2 且拒绝后内容不变。重复构建 2；合法强制构建为幂等核验，退出 0；verify 0。清单自哈希排除 self_sha256 后按 guard.encode 序列化。\n- 临时副本 dry-run 不删；回滚仅删五件，保留 note.txt、other.bin；重建 5/5 字节与 SHA-256 相同。\n- 沙箱 os.link 首次 WinError 5，获准后沙箱外重跑 hardlink REAL。符号链接创建权限不足：symlink WinError 1314 SIMULATED，仅 lstat 模拟，未实测真实符号链接。\n- 首轮验收器误判 Windows CRLF，已归一化输出；其后修正动态测试重名，60 项增至 63 项。原始失败与复跑见 winter_intake_verification.log。\n\n## 复现与入口约定\n\n在本包目录使用 CPython 3.12，PowerShell 设置 `$env:PYTHONHASHSEED='0'; $env:PYTHONOPTIMIZE=$null`。以下每行均用同一解释器，验收日志追加；真实硬链接需要系统权限。\n\n```\npython -B -X utf8 cli.py verify\npython -B -X utf8 cli.py build --force\npython -B -X utf8 rollback.py --dry-run\npython -B -X utf8 rollback.py\npython -B -X utf8 cli.py build\npython -B -X utf8 acceptance.py\n```\n\n调用 intake_validator.validate(path, kind)，或 audit(bytes, 'csv'/'jsonl', kind)。CSV 无 BOM，JSONL 每行一个对象，值用字符串。每份表独立判定，跨分区、跨平台比对须合表；不替代正式题库全量验收。\n\n- citation：query_id（Q001 起）、platform、citation_slot（01 起）、capture_date、mode 或 version、grade、u_reason（U 必填）、domain、partition（train/calibration/holdout）、answer、url。参照 example/quarantine.csv 表头。跨平台同题相同答案或整组 URL 相同需人工复核，不据此推定意图。\n- winter100 / blind：id 或 query_id（W001–W100）、question；不放平台及锚定信息。若附网站域名需同时填 partition。JSONL 示例见 example/pass.jsonl。\n- 疑似串贴、可规范化域名先隔离；重复键、跨区、泄露、无依据的 U 等拒收。PASS 只表示通过入口规则，不证明事实准确或采纳。\n"}.items():
+    p=root/name; p.parent.mkdir(exist_ok=True,parents=True); p.write_bytes(content.encode()); d=p.read_bytes(); print(name,len(d),hashlib.sha256(d).hexdigest(),d.decode().splitlines()[0])
+'@
+REPORT_FOR_GEMINI_WINTER_INTAKE.md 3244 838a4db334a3ae453b291c0a1c9eec0f93a647d184bd0b9a11132c822100dd0e # 第 26 套｜寒假实采数据入口安检与清洗审计器
+
+exit=0
+
+=== FINAL READBACK ===
+git branch --show-current: b'exp/winter100-dev\n' stderr=b'' exit=0
+scan(SB)==BASE; cli.operate(verify); UTF8 strict + SHA256 double read
+acceptance.py 6454 aa3d95d36239427e33b69a29f64216fb11ee45839d15a6c343b28d873a66e3fd """离线回归；破坏性用例均在本包的临时副本操作。"""
+baseline.json 132543 27d541c7d2ad56056bfea82fa374e8bf8290142cbb4bf8abf4a0059146d4a1d1 {
+cli.py 3532 3b2223f0d24a9272749d9da2ced84b62e07aba33a50eda8fd51e34dc0212a24f """确定性合成演练；不读取待采表。"""
+example/out/intake_audit_checklist.md 2909 cc3c62ea605ae2f99b271ffea31353e3b0d840bed9af64387bb48542a07e066e # 入口安检清单
+example/out/intake_audit_manifest.json 745 12910f9643e56ac3a03ab83b7d38a0a49f4f115e5a44c1d78d2394927a6b4336 {
+example/out/intake_audit_report.html 3049 468b837c4cbe662cf7febe0eeff53dd8102785a8e88f16ddc0a6e6859959d8b4 <!doctype html><html lang="zh"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'"><title>入口安检</title><body><p>PRE_COLLECTION_INTAKE / SYNTHETIC_REHEARSAL</p><p>A/B/C/D 与 U 类分级归属行业团体标准 T/CAPT 026—2026。豆包、DeepSeek、腾讯元宝、千问四平台 2,160 条引用与 Winter100 100 题均为寒假待采入口；当前仅使用刻意构造的合成样例演练，不含任何真实采集数据。</p><p>pass.jsonl PASS</p><p>quarantine.csv QUARANTINE</p><p>第 2 行 QUARANTINE duplicate_or_cross_paste：逐平台核对原始答案与链接，去重或确认相同来源后再交。</p><p>第 2 行 QUARANTINE unnormalized_domain_or_leak：只填小写主机名，去掉协议、路径、尾点；同域只放一个分区。</p><p>第 3 行 QUARANTINE duplicate_or_cross_paste：逐平台核对原始答案与链接，去重或确认相同来源后再交。</p><p>第 3 行 QUARANTINE unnormalized_domain_or_leak：只填小写主机名，去掉协议、路径、尾点；同域只放一个分区。</p><p>reject.csv REJECT</p><p>第 2 行 REJECT blind_leakage_marker：从盲标副本移除平台、原评级、置信度和提示身份的字段或文字。</p><p>第 2 行 REJECT duplicate_or_cross_paste：逐平台核对原始答案与链接，去重或确认相同来源后再交。</p><p>第 2 行 REJECT encoding_or_bom_defect：请另存为无 BOM 的 UTF-8，清除零宽字符后核对表头。</p><p>第 2 行 REJECT invalid_grade_or_u_abuse：只填 A/B/C/D/U；未覆盖填 U 并写明理由，不要硬塞 C/D。</p><p>第 2 行 REJECT missing_provenance_stamp：补齐有效日期 YYYY-MM-DD、指定平台和版本或模式。</p><p>第 2 行 REJECT unnormalized_domain_or_leak：只填小写主机名，去掉协议、路径、尾点；同域只放一个分区。</p><p>第 3 行 REJECT blind_leakage_marker：从盲标副本移除平台、原评级、置信度和提示身份的字段或文字。</p><p>第 3 行 REJECT duplicate_or_cross_paste：逐平台核对原始答案与链接，去重或确认相同来源后再交。</p><p>第 3 行 REJECT invalid_grade_or_u_abuse：只填 A/B/C/D/U；未覆盖填 U 并写明理由，不要硬塞 C/D。</p><p>第 3 行 REJECT pii_or_secret_detected：停止流转，删除联系方式和密钥，若密钥真实请立即撤销。</p><p>第 3 行 REJECT unnormalized_domain_or_leak：只填小写主机名，去掉协议、路径、尾点；同域只放一个分区。</p><p>第 4 行 REJECT blind_leakage_marker：从盲标副本移除平台、原评级、置信度和提示身份的字段或文字。</p><p>第 4 行 REJECT excel_mangled_id：将编号列设为文本，从原表恢复 Q001 / W001 和两位槽号 01，勿猜补。</p><p>第 4 行 REJECT missing_provenance_stamp：补齐有效日期 YYYY-MM-DD、指定平台和版本或模式。</p><p>第 4 行 REJECT unnormalized_domain_or_leak：只填小写主机名，去掉协议、路径、尾点；同域只放一个分区。</p></body></html>
+example/out/intake_audit_summary.json 5306 ab340cc20ea67637360129ee7c2abeb1aba7fb0246d2fd68efc77a5227824432 {
+example/out/intake_audit_summary.tex 2940 d861445239e4ed143229656dc66dd9bfd3b4396b8be53a09733285af17fc48cb \documentclass{ctexart}
+example/pass.jsonl 109 92912e10f8d7cd213f31a402c968f514cc309e039db39ede7f3ff0c512b3cf0c {"id":"W001","question":"虚构机构甲的演练编号是什么？","sample":"刻意构造的合成演练"}
+example/quarantine.csv 389 5b2696381669e814fdd64f655c32b91339d80e90c6ab183a9557ed895356ebd6 query_id,platform,citation_slot,capture_date,mode,grade,u_reason,domain,partition,answer,url,blind_text,sample
+example/reject.csv 524 d16c6ff430d364f7716c31c30d08b810383ecc03d09558ff757685cbce13415b query_id,platform,citation_slot,capture_date,mode,grade,u_reason,domain,partition,answer,url,blind_text,sample
+guard.py 1747 c55e0ef5d767cd80b080d137d9819e691ffb54ea4505332b06d36a207a7799a1 import sys, os
+intake_validator.py 8849 37013ee129b693f14cb7fd6b36a3c59d956eb4548ebb7aee8f4702b009d9feec """只读入口检查；输出不回显任何单元格。"""
+REPORT_FOR_GEMINI_WINTER_INTAKE.md 3244 838a4db334a3ae453b291c0a1c9eec0f93a647d184bd0b9a11132c822100dd0e # 第 26 套｜寒假实采数据入口安检与清洗审计器
+rollback.py 131 ced8836f32780aea158927308ff76489325a931f936034e3b5a1b4aa7f98eeaf """仅回滚经完整重算核对的五件套。"""
+test_intake_validator.py 4562 c2fdd1a6fee30f757211401db8fadeaf90b7d627a6602bdbb6e43ea19cf77bcb """每个脏值独立断言裁决、归因和修复提示。"""
+winter_intake_verification.log 157679 29b9f54833014dc6edc4354fdb972316e454996e361e658b1dd34dd9e7b2efb6 PRE_COLLECTION_INTAKE / SYNTHETIC_REHEARSAL 3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)] sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=1, no_user_site=0, no_site=0, ignore_environment=0, verbose=0, bytes_warning=0, quiet=0, hash_randomization=0, isolated=0, dev_mode=False, utf8_mode=1, warn_default_encoding=0, safe_path=False, int_max_str_digits=4300) (before final append)
+17/17 OK; log self-size after append: 0000163736

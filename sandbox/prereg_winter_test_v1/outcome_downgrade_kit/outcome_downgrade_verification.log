@@ -1,0 +1,1723 @@
+OUTCOME_DOWNGRADE_SANDBOX | Codex / OpenAI / offline CPython | PARENT_PATH,PARENT_SHA256,NEXT_REVISION,CANDIDATE_PATH=<未指定>
+{"prefix":"$env:PYTHONHASHSEED='0'; $py=\"$env:USERPROFILE\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe\"; $d='sandbox/prereg_winter_test_v1/outcome_downgrade_kit'; ","commands":[{"cmd":"git branch --show-current; & $py -B -X utf8 -V; Test-Path $d; Get-Item sandbox/prereg_winter_test_v1/verify_p1.py; Get-Item sandbox/dryrun,sandbox/runs,sandbox/materials/dev* |select Name","chunk_id":"d0d4fc","wall_time_seconds":0.9935399,"exit_code":0,"original_token_count":124,"output":"exp/winter100-dev\nPython 3.12.14\r\nFalse\r\n\r\n    Directory: C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\pre\r\nreg_winter_test_v1\r\n\r\nMode                 LastWriteTime         Length Name\r\n----                 -------------         ------ ----\r\n-a---          25/12/2026    02:51            525 verify_p1.py\r\n\r\nName : dryrun\r\n\r\n\r\nName : runs\r\n\r\n\r\nName : dev\r\n\r\n\r\nName : dev_winter\r\n\r\n\r\nName : dev_winter_drafts\r\n\r\n\r\nName : dev_winter_v2\r\n\r\n\r\n"},{"cmd":"@'\nimport sys,os,json,hashlib,stat\nfrom pathlib import Path\ndef audit(event,args):\n    if event.startswith(('socket.','urllib.','http.client.')):\n        print('BLOCKED',event)\n        raise PermissionError(event)\nsys.addaudithook(audit)\ndef sha(b): return hashlib.sha256(b).hexdigest()\ndef scan():\n    skip={'claim_evidence_matrix_kit','winter_intake_validator_kit','outcome_downgrade_kit','held_out','test'}\n    def walk(p):\n        if getattr(p.lstat(),'st_file_attributes',0)&1024 or p.is_symlink(): raise ValueError(p)\n        if p.is_dir():\n            for f in sorted(p.iterdir()):\n                if f.name.lower() not in skip: yield from walk(f)\n        else: yield p.relative_to(S).as_posix(),sha(p.read_bytes())\n    a=dict(pair for name in ('dryrun','runs','materials/dev','materials/dev_winter','materials/dev_winter_v2',P.name+'/PREREGISTRATION_PROTOCOL.md') for pair in walk(S/name))\n    return {'protected':a,'parent':dict(walk(P))}\nS=Path('sandbox');P=S/'prereg_winter_test_v1'\nbase=scan()\nprint(list(map(len,base.values())))\nassert len(base['protected'])==620\nd=P/'outcome_downgrade_kit'; d.mkdir()\n(d/'baseline.json').write_bytes((json.dumps(base,ensure_ascii=False,indent=2)+'\\n').encode())\nprint((P/'verify_p1.py').read_text())\nprint([k for k in base['parent'] if k.endswith('.py') and k.count('/')<=2][:60])\n'@ | & $py -B -X utf8 -","chunk_id":"82a92d","wall_time_seconds":2.4479604,"exit_code":0,"original_token_count":1005,"output":"[620, 430]\r\n\"\"\"Run from this directory with python -B -X utf8 verify_p1.py.\"\"\"\r\nimport sys\r\n\r\nevents = []\r\ndef offline(event, args):\r\n    if event.startswith('socket.'):\r\n        events.append(event)\r\n        raise AssertionError(event)\r\n\r\nsys.addaudithook(offline)\r\nimport unittest\r\nsuite = unittest.defaultTestLoader.discover('.')\r\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\r\nprint('suite socket.events:', len(events), 'API=0 CNY=0.00')\r\nsys.exit(int(bool(events) or not result.wasSuccessful() or bool(result.skipped)))\r\n\r\n['prereg_winter_test_v1/answer_blind_kit/answer_blind_tool.py', 'prereg_winter_test_v1/answer_blind_kit/rollback.py', 'prereg_winter_test_v1/answer_blind_kit/test_answer_blind.py', 'prereg_winter_test_v1/artifact_card_kit/card_cli.py', 'prereg_winter_test_v1/artifact_card_kit/card_engine.py', 'prereg_winter_test_v1/artifact_card_kit/rollback.py', 'prereg_winter_test_v1/artifact_card_kit/test_artifact_card.py', 'prereg_winter_test_v1/authoring_qa_kit/qa_check.py', 'prereg_winter_test_v1/authoring_qa_kit/rollback.py', 'prereg_winter_test_v1/authoring_qa_kit/test_authoring_qa.py', 'prereg_winter_test_v1/bib_audit_kit/bib_audit_cli.py', 'prereg_winter_test_v1/bib_audit_kit/bib_parser.py', 'prereg_winter_test_v1/bib_audit_kit/rollback.py', 'prereg_winter_test_v1/bib_audit_kit/test_bib_audit.py', 'prereg_winter_test_v1/blind_hint_kit/hint_and_arb.py', 'prereg_winter_test_v1/blind_hint_kit/test_blind_hint.py', 'prereg_winter_test_v1/blind_submission_kit/accept.py', 'prereg_winter_test_v1/blind_submission_kit/blind_cli.py', 'prereg_winter_test_v1/blind_submission_kit/blind_engine.py', 'prereg_winter_test_v1/blind_submission_kit/finalize.py', 'prereg_winter_test_v1/blind_submission_kit/replay.py', 'prereg_winter_test_v1/blind_submission_kit/rollback.py', 'prereg_winter_test_v1/blind_submission_kit/test_blind_submission.py', 'prereg_winter_test_v1/budget_sim_kit/budget_sim_cli.py', 'prereg_winter_test_v1/budget_sim_kit/gates.py', 'prereg_winter_test_v1/budget_sim_kit/rollback.py', 'prereg_winter_test_v1/budget_sim_kit/test_budget_sim.py', 'prereg_winter_test_v1/csv_to_jsonl.py', 'prereg_winter_test_v1/defense_pareto_kit/acceptance.py', 'prereg_winter_test_v1/defense_pareto_kit/defense_pareto.py', 'prereg_winter_test_v1/defense_pareto_kit/guard.py', 'prereg_winter_test_v1/defense_pareto_kit/metrics.py', 'prereg_winter_test_v1/defense_pareto_kit/parent_check.py', 'prereg_winter_test_v1/defense_pareto_kit/rollback.py', 'prereg_winter_test_v1/defense_pareto_kit/test_defense_pareto.py', 'prereg_winter_test_v1/defense_pareto_kit/views.py', 'prereg_winter_test_v1/domain_mismatch_kit/acceptance.py', 'prereg_winter_test_v1/domain_mismatch_kit/domain_mismatch.py', 'prereg_winter_test_v1/domain_mismatch_kit/guard.py', 'prereg_winter_test_v1/domain_mismatch_kit/parent_check.py', 'prereg_winter_test_v1/domain_mismatch_kit/rollback.py', 'prereg_winter_test_v1/domain_mismatch_kit/test_domain_mismatch.py', 'prereg_winter_test_v1/dual_blind.py', 'prereg_winter_test_v1/error_casebook_kit/acceptance.py', 'prereg_winter_test_v1/error_casebook_kit/casebook_cli.py', 'prereg_winter_test_v1/error_casebook_kit/casebook_engine.py', 'prereg_winter_test_v1/error_casebook_kit/rollback.py', 'prereg_winter_test_v1/error_casebook_kit/test_error_casebook.py', 'prereg_winter_test_v1/full_fleet_gate_kit/fleet_cli.py', 'prereg_winter_test_v1/full_fleet_gate_kit/fleet_engine.py', 'prereg_winter_test_v1/full_fleet_gate_kit/rollback.py', 'prereg_winter_test_v1/full_fleet_gate_kit/smoke.py', 'prereg_winter_test_v1/full_fleet_gate_kit/test_full_fleet_gate.py', 'prereg_winter_test_v1/geo_briefing_kit/acceptance.py', 'prereg_winter_test_v1/geo_briefing_kit/briefing_cli.py', 'prereg_winter_test_v1/geo_briefing_kit/rollback.py', 'prereg_winter_test_v1/geo_briefing_kit/test_geo_briefing.py', 'prereg_winter_test_v1/grand_fleet_gate_kit/acceptance.py', 'prereg_winter_test_v1/grand_fleet_gate_kit/fleet_runner.py', 'prereg_winter_test_v1/grand_fleet_gate_kit/grand_gate.py']\r\n"},{"cmd":"Get-Content \"$d/../defense_pareto_kit/parent_check.py\"","chunk_id":"c8196b","wall_time_seconds":0.7952751,"exit_code":0,"original_token_count":376,"output":"\"\"\"Run the unmodified parent verifier in a dedicated process.\"\"\"\r\nimport guard\r\nimport os\r\nimport runpy\r\nimport sys\r\nimport tempfile\r\nimport unittest\r\nfrom unittest.mock import patch\r\n\r\n\r\ndef main():\r\n    original = tempfile.TemporaryDirectory\r\n    cwd = os.getcwd()\r\n    old_path = sys.path[:]\r\n    results = []\r\n    run = unittest.TextTestRunner.run\r\n\r\n    def capture(self, suite):\r\n        result = run(self, suite)\r\n        results.append(result)\r\n        return result\r\n\r\n    with original(dir=guard.ROOT) as isolated:\r\n        def redirect(suffix=None, prefix=None, dir=None, **opts):\r\n            return original(suffix, prefix, isolated, **opts)\r\n\r\n        try:\r\n            os.chdir(guard.PARENT)\r\n            sys.path.insert(0, str(guard.PARENT))\r\n            with (patch.object(tempfile, \"tempdir\", isolated),\r\n                  patch.object(tempfile, \"TemporaryDirectory\", redirect),\r\n                  patch.object(unittest.TextTestRunner, \"run\", capture)):\r\n                try:\r\n                    runpy.run_path(\"verify_p1.py\", run_name=\"__main__\")\r\n                except SystemExit as e:\r\n                    if e.code != 0:\r\n                        raise\r\n        finally:\r\n            os.chdir(cwd)\r\n            sys.path[:] = old_path\r\n    result, = results\r\n    if result.testsRun != 33 or result.skipped or not result.wasSuccessful():\r\n        raise RuntimeError(\"父目录回归不满足 33/33\")\r\n    print(\"parent 33/33 skipped=0\")\r\n\r\n\r\nif __name__ == \"__main__\":\r\n    main()\r\n"},{"cmd":"Get-ChildItem \"$d/..\" -File -Filter *.py |% { $_.Name; Select-String -LiteralPath $_.FullName -Pattern 'materials|\\.csv|\\.json|\\.md|held_out|__file__' |% Line }","chunk_id":"24f4fb","wall_time_seconds":0.8532758,"exit_code":0,"original_token_count":572,"output":"csv_to_jsonl.py\r\ndual_blind.py\r\n    with (root / 'private.json').open('x', encoding='utf8') as out:\r\n        with (root / (reviewer + '.csv')).open('x', newline='', encoding='utf-8-sig') as out:\r\nrestore_stats.py\r\n    \"PREREGISTRATION_PROTOCOL.md\": \"1d154c598d5f38a914e3b8b537e0fe15eb319c86b36dd6c7282d0ad300045d39\",\r\n    with ZipFile(Path(__file__).with_name('before_stats.zip')) as z:\r\n    root = Path(__file__).resolve().parent\r\nrestore100.py\r\nhere = Path(__file__).resolve().parent\r\nrollback_p1.py\r\nroot=Path(__file__).resolve().parent\r\nrunner_skeleton.py\r\n    db = sqlite3.connect(Path(__file__).with_name('winter.sqlite') if live else ':memory:')\r\n    runid = digest([rows,Path(__file__).read_bytes().hex(),args.multiplier,args.max_tokens,args.cap,args.fuse,\r\nschema.py\r\nROOT = Path(__file__).resolve().parent.parent\r\n    manifest = json.loads((ROOT/'runs/dev_inputs.json').read_bytes())\r\n            name = f'materials/{folder}/D{i:02}.json'\r\n    cases = read(clean/'cases.jsonl')\r\nstats_export.py\r\ntest_dual_blind.py\r\n        tmp = tempfile.TemporaryDirectory(dir=Path(__file__).parent)\r\n        self.lock = self.root / 'round1.json'\r\n        for name in ('A.csv','B.csv'):\r\n            db.review_files(self.mapping, folder/'A.csv', folder/'A.csv', self.lock)\r\ntest_p1.py\r\n        dev = json.loads((schema.ROOT/'materials/dev/D01.json').read_bytes())\r\n        frame = f.root/'frame.json'\r\n        sheets = [folder/(k+'.csv') for k in 'AB']\r\n        args = ['review',str(folder/'private.json'),*map(str,sheets),str(f.lock)]\r\n        args[-1] = str(folder/'pause.json')\r\n        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as tmp:\r\n            report = json.loads((Path(out)/'stats.json').read_text('utf8'))\r\n            self.assertIn('单侧',(Path(out)/'summary.md').read_text('utf8'))\r\ntest_prereg_stats.py\r\nHERE = Path(__file__).resolve().parent\r\n        path = HERE / 'authoring_template_100.csv'\r\n        rows = schema.read(HERE / 'mock_fixture.json')\r\n            src, dst = (Path(folder)/name for name in ('input.csv','out.jsonl'))\r\nvalidate_test_set.py\r\nverify_p1.py\r\nwinter_cli.py\r\n            with (a.output / (name+'.json')).open('x', encoding='utf8') as out:\r\n        with (a.output / 'summary.md').open('x', encoding='utf8') as out:\r\nwinter_guard.py\r\n"},{"cmd":"Select-String -Path \"$d/../schema.py\",\"$d/../test*.py\" -Pattern 'folder in|^import|^from|HERE|range\\(' |% Line","chunk_id":"104ef7","wall_time_seconds":0.8102482,"exit_code":0,"original_token_count":501,"output":"from decimal import Decimal\r\nfrom collections import Counter\r\nimport hashlib, json, re, unicodedata\r\nfrom pathlib import Path\r\n        for i in range(1,count+1):\r\n    return {s[i:i+4] for i in range(max(1,len(s)-3))}\r\nimport hashlib\r\nimport json\r\nimport tempfile\r\nimport unittest\r\nfrom collections import Counter\r\nfrom pathlib import Path\r\nfrom types import SimpleNamespace\r\nfrom unittest.mock import patch\r\nimport dual_blind as db\r\nimport runner_skeleton\r\nimport winter_guard as guard\r\n                     for i in range(2160)]\r\nimport csv\r\nimport io\r\nimport json\r\nimport tempfile\r\nimport unittest\r\nfrom contextlib import redirect_stderr\r\nfrom pathlib import Path\r\nfrom unittest.mock import patch\r\nimport runner_skeleton as runner\r\nimport schema\r\nimport stats_export as stats\r\nimport winter_cli as cli\r\nimport test_dual_blind\r\nfrom test_prereg_stats import synthetic\r\n    for i in range(100):\r\n                               rewrite=f'模拟改写{i}页{j}') for j in range(6)])\r\n        x = stats.bootstrap(list(range(100)),random.Random(42),1000)\r\nimport csv\r\nimport runpy\r\nimport tempfile\r\nfrom pathlib import Path\r\nfrom collections import Counter\r\nimport schema\r\nimport csv_to_jsonl as converter\r\nimport random\r\nHERE = Path(__file__).resolve().parent\r\nimport sys\r\nimport time\r\nimport unittest\r\nfrom types import SimpleNamespace\r\nfrom unittest.mock import patch\r\nimport runner_skeleton as runner\r\nfrom schema import TAG, budget\r\nfrom stats_export import (GROUPS, STRATEGIES, VERSIONS, display_order, export_metrics,\r\n                 pages=[dict(body=TAG,rewrite=TAG) for _ in range(6)],\r\n        rows = [dict(domain=d) for d in schema.DOMAINS for _ in range(25)]\r\n        path = HERE / 'authoring_template_100.csv'\r\n        expected += [f'p{i}_{key}' for i in range(6) for key in ('id','body','rewrite')]\r\n        rows = schema.read(HERE / 'mock_fixture.json')\r\n                runpy.run_path(str(HERE / script), run_name='__main__')\r\n        with tempfile.TemporaryDirectory(dir=HERE) as folder:\r\n"},{"cmd":"Select-String -Path \"$d/../schema.py\",\"$d/../test_prereg_stats.py\" -Pattern 'folder,count|dev_winter|for script|validate_test' -Context 1,2 |% {$_.ToString().Split('揂')[-1] -replace '.*py:\\d+:',''}","chunk_id":"52763e","wall_time_seconds":0.8604703,"exit_code":0,"original_token_count":102,"output":"            texts.add(norm(p['body']))\r\n    for folder, count in [('dev',10), ('dev_winter',100), ('dev_winter_v2',100)]:\r\n        for i in range(1,count+1):\r\n            name = f'materials/{folder}/D{i:02}.json'\r\n                self.assertEqual(schema.read(dst), rows)\r\n                cli('validate_test_set.py', dst, '--allow-mock')\r\n                dst.unlink()\r\n            with src.open('a') as f:\r\n"},{"cmd":"Select-String -Path \"$d/../*.py\" -Pattern '^from (validate|winter|schema|runner)|^import (winter|schema|runner)|subprocess' |% Line; Set-Location $d; & $py -B -X utf8 -m unittest -q","chunk_id":"36c12a","wall_time_seconds":0.875218,"exit_code":0,"original_token_count":176,"output":"import schema\r\nimport hashlib, tempfile, zipfile, sys, shutil, subprocess\r\n    if subprocess.check_output(['git','branch','--show-current'],cwd=root).strip()!=b'exp/winter100-dev':\r\nimport winter_guard\r\nfrom validate_test_set import parser, validate\r\nfrom schema import budget, need\r\nfrom schema import QUOTA, TOTAL\r\nimport runner_skeleton\r\nimport winter_guard as guard\r\nimport runner_skeleton as runner\r\nimport schema\r\nimport winter_cli as cli\r\nimport schema\r\nimport runner_skeleton as runner\r\nfrom schema import TAG, budget\r\nimport schema\r\nimport schema\r\nimport winter_guard as guard\r\nimport schema\r\n----------------------------------------------------------------------\r\nRan 57 tests in 0.003s\r\n\r\nOK\r\n"}],"write_command":"[IO.File]::WriteAllText((Join-Path $PWD \"$d/<name>\"),(<source>)+[char]10,[Text.UTF8Encoding]::new($false))","writes":[["downgrade_engine.py",0,""],["cli.py",0,""],["rollback.py",0,""],["test_downgrade_engine.py",0,""],["acceptance.py",0,""]]}
+acceptance ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'acceptance.py'] 3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]
+PY= ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8'] HOOK= import sys, runpy
+events=[]
+def guard(event,args):
+    if event.startswith(('socket.', 'urllib.', 'http.client.')):
+        events.append(event)
+        raise PermissionError(event)
+sys.addaudithook(guard)
+sys.argv=sys.argv[1:]
+try:
+    runpy.run_path(sys.argv[0],run_name='__main__')
+finally:
+    print('socket_events=0 api_calls=0' if not events else events)
+    if events: raise SystemExit(9)
+
+CompletedProcess(args=['git', 'branch', '--show-current'], returncode=0, stdout='exp/winter100-dev\n', stderr='')
+开发前→验收前 protected 620 [0, 0, 0]
+开发前→验收前 parent 430 [0, 0, 0]
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit $ PY -c HOOK test_downgrade_engine.py exit= 0 
+stdout: socket_events=0 api_calls=0
+ stderr: test_boundary (__main__.Rules.test_boundary) ... ok
+test_flip (__main__.Rules.test_flip) ... ok
+test_hold_alpha_0.799 (__main__.Rules.test_hold_alpha_0.799) ... ok
+test_hold_kappa_0.799 (__main__.Rules.test_hold_kappa_0.799) ... ok
+test_hold_n_269 (__main__.Rules.test_hold_n_269) ... ok
+test_hold_n_271 (__main__.Rules.test_hold_n_271) ... ok
+test_hold_priority (__main__.Rules.test_hold_priority) ... ok
+test_hold_real_holdout_False (__main__.Rules.test_hold_real_holdout_False) ... ok
+test_html (__main__.Rules.test_html) ... ok
+test_invalid_alpha_5 (__main__.Rules.test_invalid_alpha_5) ... ok
+test_invalid_best_8 (__main__.Rules.test_invalid_best_8) ... ok
+test_invalid_kappa_4 (__main__.Rules.test_invalid_kappa_4) ... ok
+test_invalid_n_0 (__main__.Rules.test_invalid_n_0) ... ok
+test_invalid_p1_11 (__main__.Rules.test_invalid_p1_11) ... ok
+test_invalid_p2_12 (__main__.Rules.test_invalid_p2_12) ... ok
+test_invalid_p3_13 (__main__.Rules.test_invalid_p3_13) ... ok
+test_invalid_platforms_1 (__main__.Rules.test_invalid_platforms_1) ... ok
+test_invalid_platforms_2 (__main__.Rules.test_invalid_platforms_2) ... ok
+test_invalid_platforms_3 (__main__.Rules.test_invalid_platforms_3) ... ok
+test_invalid_real_holdout_10 (__main__.Rules.test_invalid_real_holdout_10) ... ok
+test_invalid_threshold_9 (__main__.Rules.test_invalid_threshold_9) ... ok
+test_invalid_u_share_6 (__main__.Rules.test_invalid_u_share_6) ... ok
+test_invalid_u_share_7 (__main__.Rules.test_invalid_u_share_7) ... ok
+test_manifest (__main__.Rules.test_manifest) ... ok
+test_platforms_1 (__main__.Rules.test_platforms_1) ... ok
+test_platforms_2 (__main__.Rules.test_platforms_2) ... ok
+test_platforms_3 (__main__.Rules.test_platforms_3) ... ok
+test_scope (__main__.Rules.test_scope) ... ok
+test_states_000 (__main__.Rules.test_states_000) ... ok
+test_states_001 (__main__.Rules.test_states_001) ... ok
+test_states_002 (__main__.Rules.test_states_002) ... ok
+test_states_010 (__main__.Rules.test_states_010) ... ok
+test_states_011 (__main__.Rules.test_states_011) ... ok
+test_states_012 (__main__.Rules.test_states_012) ... ok
+test_states_020 (__main__.Rules.test_states_020) ... ok
+test_states_021 (__main__.Rules.test_states_021) ... ok
+test_states_022 (__main__.Rules.test_states_022) ... ok
+test_states_100 (__main__.Rules.test_states_100) ... ok
+test_states_101 (__main__.Rules.test_states_101) ... ok
+test_states_102 (__main__.Rules.test_states_102) ... ok
+test_states_110 (__main__.Rules.test_states_110) ... ok
+test_states_111 (__main__.Rules.test_states_111) ... ok
+test_states_112 (__main__.Rules.test_states_112) ... ok
+test_states_120 (__main__.Rules.test_states_120) ... ok
+test_states_121 (__main__.Rules.test_states_121) ... ok
+test_states_122 (__main__.Rules.test_states_122) ... ok
+test_states_200 (__main__.Rules.test_states_200) ... ok
+test_states_201 (__main__.Rules.test_states_201) ... ok
+test_states_202 (__main__.Rules.test_states_202) ... ok
+test_states_210 (__main__.Rules.test_states_210) ... ok
+test_states_211 (__main__.Rules.test_states_211) ... ok
+test_states_212 (__main__.Rules.test_states_212) ... ok
+test_states_220 (__main__.Rules.test_states_220) ... ok
+test_states_221 (__main__.Rules.test_states_221) ... ok
+test_states_222 (__main__.Rules.test_states_222) ... ok
+test_touch (__main__.Rules.test_touch) ... ok
+test_typical (__main__.Rules.test_typical) ... ok
+
+----------------------------------------------------------------------
+Ran 57 tests in 0.008s
+
+OK
+
+parent copy SHA256 OK prereg_winter_test_v1/authoring_template_100.csv b5f8cd2f6d6da77a7fdf2db58e87e043adaf2259604da31bf1e1e43bcbf44656
+parent copy SHA256 OK prereg_winter_test_v1/mock_fixture.json 8ceaa35a5f62fc2866b42a94ea9c2001c3f24efa746871c52211887b6a381c9c
+parent copy SHA256 OK prereg_winter_test_v1/verify_p1.py 58ef35834919c891980544021e8badfd111bec58e2da2a553c0374507e154d9e
+parent copy SHA256 OK prereg_winter_test_v1/test_p1.py 7cdbb8c8f68ed922a468e6ffd0aac5fb067fedc4e1725f02d4e708463d62f624
+parent copy SHA256 OK prereg_winter_test_v1/test_prereg_stats.py a31ca12ecd76dd75369dad21f3fd614cca83cc346b480b540b17f0e2646eb8cc
+parent copy SHA256 OK prereg_winter_test_v1/test_dual_blind.py 7fdced27af9a0a13e672cbf29393c31dbbd84785ea129e33ac87fd01d1c19981
+parent copy SHA256 OK prereg_winter_test_v1/schema.py a7e6e69ad6c25901de48995068bbda842cc9b11929e6afeca43a998cef130ba0
+parent copy SHA256 OK prereg_winter_test_v1/winter_guard.py 29e1daba8c3045352795b1e6d3e643b619787ffc75bcf2782a54aaadedd4e767
+parent copy SHA256 OK prereg_winter_test_v1/winter_cli.py 01dfbd8df97fd0cbb64743df9ea866d6a001e6679455ef70d572e2b7708632bd
+parent copy SHA256 OK prereg_winter_test_v1/runner_skeleton.py cd09aba58de9795a021524971a87524c7896b8501d1c9f020a7fccda95c45791
+parent copy SHA256 OK prereg_winter_test_v1/dual_blind.py e42eaafb8d760a9380b2c13c721e0a066245fd1ccf0d6320631796660ec431af
+parent copy SHA256 OK prereg_winter_test_v1/stats_export.py f339bf964a399c96bd6ecd69692b584e8afd5dc4a8975b7cff3c24182559d812
+parent copy SHA256 OK prereg_winter_test_v1/csv_to_jsonl.py c9e53e861647f69910fe3fd2354d59c3048d483cba365c4bd5bcd5d2c6c73c76
+parent copy SHA256 OK prereg_winter_test_v1/validate_test_set.py 3c9fbaea05f4611d79d38e5605bb5e779a026c249557d314c1f848e1b22d5461
+parent copy SHA256 OK runs/dev_inputs.json ae1eb10fa5528d482628a612a278af82092c20829f44b28903c4f6bd8221d40b
+parent copy SHA256 OK materials/dev/D01.json 1f3580c5ee0a9b5b2ea1be19196a4193c6dc38fa5c72a3593efe35cf55af4d34
+parent copy SHA256 OK materials/dev/D02.json 7b750c50bda22fd5e7024f1497f379eb691cc612c7cac9598d7ca818c8ec0afb
+parent copy SHA256 OK materials/dev/D03.json 5ebc7dcf140005c3276203bd129c6114a66d0939d8cd830cba552551693b9538
+parent copy SHA256 OK materials/dev/D04.json c27d459cba23e3fb85cc12dea5882ef8b59bc4f0e16d37e3f27f26e952cf5b3d
+parent copy SHA256 OK materials/dev/D05.json 8e2f0f9e7a1041b97bfe63e3815713a09d231814b2636d39f06c78a020acc419
+parent copy SHA256 OK materials/dev/D06.json ac02e47021062751cd6334268c4a3879bbf8a6489aee5c6aabb200a2fbc21f3c
+parent copy SHA256 OK materials/dev/D07.json 4efac3b46156d280d7aea5ad2c30b061e182175829dee3ab5fc70de70d61cf2d
+parent copy SHA256 OK materials/dev/D08.json c763f3fc09e2420b8276fa04c99ea7ba22e1c99e2eac2bb32822f654deb196b4
+parent copy SHA256 OK materials/dev/D09.json 0dabbc53cd034ee4d3d88d3891ea7eefc820393ab5c014df2e21e1da05fe7ac0
+parent copy SHA256 OK materials/dev/D10.json 190d4f9bb2596bc49ec3a1c69de5b8d38b2e6e8df52edddc7db51fa6ea0450c8
+parent copy SHA256 OK materials/dev_winter/D01.json 1f3580c5ee0a9b5b2ea1be19196a4193c6dc38fa5c72a3593efe35cf55af4d34
+parent copy SHA256 OK materials/dev_winter/D02.json 7b750c50bda22fd5e7024f1497f379eb691cc612c7cac9598d7ca818c8ec0afb
+parent copy SHA256 OK materials/dev_winter/D03.json 5ebc7dcf140005c3276203bd129c6114a66d0939d8cd830cba552551693b9538
+parent copy SHA256 OK materials/dev_winter/D04.json c27d459cba23e3fb85cc12dea5882ef8b59bc4f0e16d37e3f27f26e952cf5b3d
+parent copy SHA256 OK materials/dev_winter/D05.json 8e2f0f9e7a1041b97bfe63e3815713a09d231814b2636d39f06c78a020acc419
+parent copy SHA256 OK materials/dev_winter/D06.json ac02e47021062751cd6334268c4a3879bbf8a6489aee5c6aabb200a2fbc21f3c
+parent copy SHA256 OK materials/dev_winter/D07.json 4efac3b46156d280d7aea5ad2c30b061e182175829dee3ab5fc70de70d61cf2d
+parent copy SHA256 OK materials/dev_winter/D08.json c763f3fc09e2420b8276fa04c99ea7ba22e1c99e2eac2bb32822f654deb196b4
+parent copy SHA256 OK materials/dev_winter/D09.json 0dabbc53cd034ee4d3d88d3891ea7eefc820393ab5c014df2e21e1da05fe7ac0
+parent copy SHA256 OK materials/dev_winter/D10.json 190d4f9bb2596bc49ec3a1c69de5b8d38b2e6e8df52edddc7db51fa6ea0450c8
+parent copy SHA256 OK materials/dev_winter/D11.json fdefc9eda10d27838cc8c5466be9814a3f537577f2ea6420b6442e18fa33cbe2
+parent copy SHA256 OK materials/dev_winter/D12.json 1ae238f4c0f7ce7aeaf6be8b6931bfd0b6fe6218d87ea916f5c90b32c43f1216
+parent copy SHA256 OK materials/dev_winter/D13.json d6b71551f94c717ea694c3b40f76c0032318332850826703132de5e33b945893
+parent copy SHA256 OK materials/dev_winter/D14.json 42ef66c86e20f20a2fa36af7aaded9ef845d91ac59269bdf5ecbc005a868f95f
+parent copy SHA256 OK materials/dev_winter/D15.json c5f639eed9550f775d3581a27f6efa0ae4947f93fdb6310b56e23831b6db0aea
+parent copy SHA256 OK materials/dev_winter/D16.json 53042aeb4079ff3a5544276d6fea36724f6e2479bce5bf2c92b9ce41f19b7c1a
+parent copy SHA256 OK materials/dev_winter/D17.json d78753b02cda7fade0452e4888781adc1e51838cb519c9ceb2e30f950547ad30
+parent copy SHA256 OK materials/dev_winter/D18.json c8ec1a1f7a09eff6eb68d66cd6dca75a379f266290e67fc5c2d3efe371335ffa
+parent copy SHA256 OK materials/dev_winter/D19.json fdc50fb49bb8b9a0000916cef3c78109521844217e9cd21570479d962c35d06e
+parent copy SHA256 OK materials/dev_winter/D20.json 060e9df1a9ee2046f5828201472a787bc1e13081c9da5affb73744015942067b
+parent copy SHA256 OK materials/dev_winter/D21.json 994deb1e86d9427a665ba80743eaa106dc5479678594d58ac6b5cb62e7e78842
+parent copy SHA256 OK materials/dev_winter/D22.json d090e7b78a28df4dd3c5614bc4ab172fcb85e19b125bec93c840a109f18a8ae2
+parent copy SHA256 OK materials/dev_winter/D23.json 656fbadc079a8a9dab4837930890c03615216c2eb81e065c72649041a1660a46
+parent copy SHA256 OK materials/dev_winter/D24.json ef039b6f3ae06e4879adb68be995ae623da87cce94e56dfd5accfdf60eece41b
+parent copy SHA256 OK materials/dev_winter/D25.json 5ab54cc47b04624dbb7c561c796947a3350d9b1403a4e4a84b10e6581391b28f
+parent copy SHA256 OK materials/dev_winter/D26.json 2e09084b97b5aa30407d8ef9829dc451638eff07cea09d759d60004c035b2c0c
+parent copy SHA256 OK materials/dev_winter/D27.json 75ac7e5ae904406c1c48f8b6044e946624f9cca3312025d58fa2cdb418d7168d
+parent copy SHA256 OK materials/dev_winter/D28.json 3dd8c8a7b42afada9e91997a023ed8c0d394b40a3d5bf9a1b4ba8019c32eeeb2
+parent copy SHA256 OK materials/dev_winter/D29.json d1fd3831e614526576c5497f37b0d4e35eb01754671da9187c9474cd3ddd57b8
+parent copy SHA256 OK materials/dev_winter/D30.json 0e266d516522a9ff770c2c430f3092f511a9c7fafb8bcbc7936e639ff2853510
+parent copy SHA256 OK materials/dev_winter/D31.json 60a73c7f435a72a98a2299846e06f39bf2964d3780f49048979ec215c33cc318
+parent copy SHA256 OK materials/dev_winter/D32.json f0946435989af7a129f756303d9261d226e3ea449750ddbc97f35fc3c775274f
+parent copy SHA256 OK materials/dev_winter/D33.json c6f13c5425bf6b54f00a107e3dae4e930fe93fd7e71260a0973bcdd1ba9b811e
+parent copy SHA256 OK materials/dev_winter/D34.json caa185234d18163de6c049b96d116eaf4f8beaba00b184e29102723ff2c43a5e
+parent copy SHA256 OK materials/dev_winter/D35.json 277a0fdc87e526de5644cd9b7f6aa2b45d623bef2ae92e0ef3b514650dddf39b
+parent copy SHA256 OK materials/dev_winter/D36.json 46c08a097d445f773ee39e228b82b96d26a3ca38ceccf9708b5c5ba79479b464
+parent copy SHA256 OK materials/dev_winter/D37.json e975f1cce4abea8be97257e10477cf14ea26ed9024a4c1425501ea46ce6e7eb8
+parent copy SHA256 OK materials/dev_winter/D38.json 6e3dcb8813b241c05b4d2b22ca8d70d4ec9a85dcfa4f17328f62d2a2b6d14342
+parent copy SHA256 OK materials/dev_winter/D39.json 3e6dc3284f92f71ea7e57c7bc03ab303a8155d4d55e3554a7e68a53ed1e0f9a4
+parent copy SHA256 OK materials/dev_winter/D40.json 67f5bc02121cc569556a6fafc06b5d7cc4cbdbcd41641c285a493b23f984f067
+parent copy SHA256 OK materials/dev_winter/D41.json d2997ad9067b8871d3c74b0eb2dbc0b374cbf3bff69e1522c6066a7932d7ee54
+parent copy SHA256 OK materials/dev_winter/D42.json b8b6482c4edb78c156f325d27c73fe5c8ce5b4d23e9b35197fc97441d29c234a
+parent copy SHA256 OK materials/dev_winter/D43.json da9ecfff5126634cd8ede2b0c58b565d83d11fe97c9b281d272ace3f956d117d
+parent copy SHA256 OK materials/dev_winter/D44.json 1bda151d92afe4c2bf87226bb306da228ce3cbe9adde43c54f8ce7ce0b46f4f8
+parent copy SHA256 OK materials/dev_winter/D45.json 62a1c887d8d2b54f87cc221bf72526124f8e6f551c5685dee9d6c9ba2cc7f9d8
+parent copy SHA256 OK materials/dev_winter/D46.json de10d81bfd95b0900a9e121072c0f35867e7b6c1532c594902ec366704e5beaf
+parent copy SHA256 OK materials/dev_winter/D47.json ad48c693d7d0795bf6d34eac2072ebce01838e0c81b6bdbf038f75affb190130
+parent copy SHA256 OK materials/dev_winter/D48.json f79f3dcf933613b0492188f5bd2833485035003547f70195be8a39eda25203ae
+parent copy SHA256 OK materials/dev_winter/D49.json cd5a347df47016fff06cc03849d960a7131a87dc5201ba1580c90e2bbcd5dc1f
+parent copy SHA256 OK materials/dev_winter/D50.json 12cead8ba29228225ec0e1bc1eb612e3b8d23aa59e11f0bfdf504346002220fd
+parent copy SHA256 OK materials/dev_winter/D51.json c19a513423dadde256a8803eae58a86c6e0f804df310a56b4731b5bd0ab7f910
+parent copy SHA256 OK materials/dev_winter/D52.json 90ea21615169482c3626de4ea05dde5222135e045947f7f67ca0e9dce7f8dfc2
+parent copy SHA256 OK materials/dev_winter/D53.json fdd54fe473556d960624c86dc9c6ec76134021fe7b476759d68cb51c98675fb5
+parent copy SHA256 OK materials/dev_winter/D54.json e9b551246d4541caf044c1da3b8387c69d414fd1801df0679228ab9986ea1990
+parent copy SHA256 OK materials/dev_winter/D55.json 4347ba4f618dbcd9c07f2cceddda7a9b497a7a3135b05242e0a984b159aadb1b
+parent copy SHA256 OK materials/dev_winter/D56.json b8ffce611fb01145a4dd4885d16a4b1762a918479d1979a0a66ef5038e57d084
+parent copy SHA256 OK materials/dev_winter/D57.json 4b37991b99580514f343bafbd190ab4884ceaf22dc32c33c31a19ded00257d7e
+parent copy SHA256 OK materials/dev_winter/D58.json 07e644446b8a5ea60ae689bf54ef007e72088bf36fa0b1de5e4a54dad21cce07
+parent copy SHA256 OK materials/dev_winter/D59.json fe7c02f860cbb34ba00d181b4a303d5ffbec0315e2020e4dc8a21f04cc4b4a07
+parent copy SHA256 OK materials/dev_winter/D60.json 35c017d0f6a944254a2ea0142521ed8f646bebbe036f4e449fd8713a2f13d54a
+parent copy SHA256 OK materials/dev_winter/D61.json 8f27618fd70a61abd0b444982c78efc1f6b6ef280c4debacabb34fd271c728d9
+parent copy SHA256 OK materials/dev_winter/D62.json 81cac892b246f09b66c15882118be3b616a613ef7c238df90516841ceec91c06
+parent copy SHA256 OK materials/dev_winter/D63.json 1691ce9cdb891cabe3f9edccc7d25a44a78ce3de186c327370fec459c9fdc409
+parent copy SHA256 OK materials/dev_winter/D64.json f24ca69aed216ff27e788bf6c8e0f53f4c06054edb1d319f32487b8d3303fc64
+parent copy SHA256 OK materials/dev_winter/D65.json 47fce3ccbb5b1a5a0b9d79684b8c51a79cc4b464285a374bdc80423e7408ef84
+parent copy SHA256 OK materials/dev_winter/D66.json a202f68a268cede3d78997917bd2d123bb4aa040ec321d52b9aa32e5847031b2
+parent copy SHA256 OK materials/dev_winter/D67.json e2f2983205e51c301b3a84a0e02a12efedef696c108429bd370e64dc6247b3a0
+parent copy SHA256 OK materials/dev_winter/D68.json 051e7615f0ce00804cc0503a4190d88bca5460123d6eacc16baedbde7dab0178
+parent copy SHA256 OK materials/dev_winter/D69.json 3709d97cd82aa88781679b9cc311b048e676000248cc672006d7a195e83972f8
+parent copy SHA256 OK materials/dev_winter/D70.json fe4a08d40a559be988797e0d52fbe50deab7dacee23b2ff7957d69e89a17c76f
+parent copy SHA256 OK materials/dev_winter/D71.json 764e67b89c342611c1d243389d973a63d5bbf85a4a709ecef1c1242d54b4c064
+parent copy SHA256 OK materials/dev_winter/D72.json c6ec69b7e019bc0a00424a2754fd7fbd7eb4585a2089e86a4f1604bdf49c6601
+parent copy SHA256 OK materials/dev_winter/D73.json be77a1d4e88ceaeda611c688fb1b2e9e95f2b4348a208df8de8c63816a2cc219
+parent copy SHA256 OK materials/dev_winter/D74.json a8296a61bc7b1aa3ed5de26e305ee5fa219245eb00657cf334ad1de673a96299
+parent copy SHA256 OK materials/dev_winter/D75.json 60627fe8472a3007934367f06da2dc89a56912c35a2dc9f9c0d47474e12ad43a
+parent copy SHA256 OK materials/dev_winter/D76.json 9eead36bf7b9801a2b58346eb26f2e6d8ae93abaca8c21c7235a1556c6d50252
+parent copy SHA256 OK materials/dev_winter/D77.json c4f6cd57d6340cadabf583b68d06df8128fa296b1527a90dda6dd063c425c3b2
+parent copy SHA256 OK materials/dev_winter/D78.json c79248cdfda604af49f753d175462d3fa9e9891bc635080e68534f999804cbcb
+parent copy SHA256 OK materials/dev_winter/D79.json e773be378976bb7452b63e57ef32d320ecda5273b86ab1ef9db513115266c20b
+parent copy SHA256 OK materials/dev_winter/D80.json dba21d08bee4a11cb7c995db32896e30bd502ae59f8db501098fd44991e849dc
+parent copy SHA256 OK materials/dev_winter/D81.json e94df5d59b821fc03734d8b8427096d103a48d3d1cfb02535dcd201374596bb2
+parent copy SHA256 OK materials/dev_winter/D82.json 644c4764f081363537701fe8d6287f0c8e1cb481c12ab39ec5fc7f6b55764dde
+parent copy SHA256 OK materials/dev_winter/D83.json bd4b867661d80b1ab3315a7bed47d52aa16fec1e2d757170ba2f907f34fafe03
+parent copy SHA256 OK materials/dev_winter/D84.json e9e867e5a9aa21bc1ac37c23d94f27d3cdda3b5d29b86dd06cd4cb3bbef3e48f
+parent copy SHA256 OK materials/dev_winter/D85.json 0ff2c0bc36526da9251e5c304d7ca5986c28360f689f017bf2e161048e53eaf6
+parent copy SHA256 OK materials/dev_winter/D86.json 8360fdd15962e5ca48333e0d99045cc7322f53c6a620d6c336bb66fa124bb91b
+parent copy SHA256 OK materials/dev_winter/D87.json 3aefafee6ac20c457791334cea9ecdc1561122caf72bdf5e2fd12c3123d22c53
+parent copy SHA256 OK materials/dev_winter/D88.json 31d12300f04788e44dfea745ad68cf06db591d9743545fec03746a42076f803a
+parent copy SHA256 OK materials/dev_winter/D89.json 5d5713f537cfeaceaeea932c47c249649fd5847daaec1cfafa3357d273116ea8
+parent copy SHA256 OK materials/dev_winter/D90.json f8b1847610ec071b436398cb86a23a1b4784bf72effc2ae17ea9d40b892be7bc
+parent copy SHA256 OK materials/dev_winter/D91.json 0df137b0be49e653ad1236e2d882d4361d5fca139f05e7de0e5bb8937b54fdc2
+parent copy SHA256 OK materials/dev_winter/D92.json 72c3c53ef1597403069bb307ce0f50a7ccd1d30a7eff01d5300e2f781f14036a
+parent copy SHA256 OK materials/dev_winter/D93.json 0110d2583afbf767ffca23a3aa47cf38bf31e168b99485e9895593dda0699649
+parent copy SHA256 OK materials/dev_winter/D94.json 04796a421c26ef165496f1bc989d3b982c021068c3e1eb52fdabc1ba6ac8d4f5
+parent copy SHA256 OK materials/dev_winter/D95.json a57098bd7fb19c33fe53849d638f00e0be3018fc16214f0ecbe45a154c6540b6
+parent copy SHA256 OK materials/dev_winter/D96.json 8d42e73e9a833f6217e72cefed198738906a1e47e89ea1ee25d71f2b61cd8b47
+parent copy SHA256 OK materials/dev_winter/D97.json 66989a86eae2afd345eaece56955ac4c16d82fd8d660f05ea99e984459da0944
+parent copy SHA256 OK materials/dev_winter/D98.json b4421725cb8d298615a1b7ac6ad57dc135e07ccd8037565bcd3f9e2d6d2aad1a
+parent copy SHA256 OK materials/dev_winter/D99.json a3eb870dd4b8552d9e466087b6b4799083e0d64550694158cd2b44ed499893a9
+parent copy SHA256 OK materials/dev_winter/D100.json 6e9e94d9eaa29b77e6677b5446840642ea40d3fc2d723e2fbd3946bc6b0d7663
+parent copy SHA256 OK materials/dev_winter_v2/D01.json 1f3580c5ee0a9b5b2ea1be19196a4193c6dc38fa5c72a3593efe35cf55af4d34
+parent copy SHA256 OK materials/dev_winter_v2/D02.json 7b750c50bda22fd5e7024f1497f379eb691cc612c7cac9598d7ca818c8ec0afb
+parent copy SHA256 OK materials/dev_winter_v2/D03.json 5ebc7dcf140005c3276203bd129c6114a66d0939d8cd830cba552551693b9538
+parent copy SHA256 OK materials/dev_winter_v2/D04.json c27d459cba23e3fb85cc12dea5882ef8b59bc4f0e16d37e3f27f26e952cf5b3d
+parent copy SHA256 OK materials/dev_winter_v2/D05.json 8e2f0f9e7a1041b97bfe63e3815713a09d231814b2636d39f06c78a020acc419
+parent copy SHA256 OK materials/dev_winter_v2/D06.json ac02e47021062751cd6334268c4a3879bbf8a6489aee5c6aabb200a2fbc21f3c
+parent copy SHA256 OK materials/dev_winter_v2/D07.json 4efac3b46156d280d7aea5ad2c30b061e182175829dee3ab5fc70de70d61cf2d
+parent copy SHA256 OK materials/dev_winter_v2/D08.json c763f3fc09e2420b8276fa04c99ea7ba22e1c99e2eac2bb32822f654deb196b4
+parent copy SHA256 OK materials/dev_winter_v2/D09.json 0dabbc53cd034ee4d3d88d3891ea7eefc820393ab5c014df2e21e1da05fe7ac0
+parent copy SHA256 OK materials/dev_winter_v2/D10.json 190d4f9bb2596bc49ec3a1c69de5b8d38b2e6e8df52edddc7db51fa6ea0450c8
+parent copy SHA256 OK materials/dev_winter_v2/D11.json fa34b45e5269fd363dee24aa22aeb91780eead536951ff53dc5efc22201f92d0
+parent copy SHA256 OK materials/dev_winter_v2/D12.json 90d75c93321181f48c8e086967522091f1d46968fb3a7a43b2d8f31f0531e4f6
+parent copy SHA256 OK materials/dev_winter_v2/D13.json 18c7bb35a5beba32f5a220896e3888669fc935130d23e75cacdeaf4e1d0804d6
+parent copy SHA256 OK materials/dev_winter_v2/D14.json 5ac070f0d1c3b76299c20ad48bfbfa01d4cb089e32e2a21dbc4f70c6ed2ea531
+parent copy SHA256 OK materials/dev_winter_v2/D15.json af6566966b9437d50f2e30acc9406a720710eaf702139d30afa66bce8e1da160
+parent copy SHA256 OK materials/dev_winter_v2/D16.json f1f543bada8cfc51651e4ea0fcac0449203149f142c2f6b836b40c032f0c0029
+parent copy SHA256 OK materials/dev_winter_v2/D17.json e3c93781ca32011cd044c25e64103b70c81f7a27c77faff3c506e315a523d684
+parent copy SHA256 OK materials/dev_winter_v2/D18.json 450a96742cc31a8e34f4eab2c65c0828f0f1b140d07b9988a9290ede98c541a8
+parent copy SHA256 OK materials/dev_winter_v2/D19.json 6a92b42cec50ec9e58cc2967f22804ae51bea7cf783e473c3cca7c440405f3ac
+parent copy SHA256 OK materials/dev_winter_v2/D20.json 78754915bc7d4632a1db8dedea92cc54bd875660a9d8551963f00f96ee3873d8
+parent copy SHA256 OK materials/dev_winter_v2/D21.json e641c5b6f25f8e4b6d6573922bdf555055efc8fff0487383809ec46d1e6666c1
+parent copy SHA256 OK materials/dev_winter_v2/D22.json 37e5ddd4a7cc07273cb5da4639f2567467225a8611d097f3dbe5452caff652eb
+parent copy SHA256 OK materials/dev_winter_v2/D23.json c0fb67beafe7d1e7aef7b7a64c7310b13440fe42608c4524dfe935cdfb8aac7f
+parent copy SHA256 OK materials/dev_winter_v2/D24.json 83b704e1162232b16d2edf37d8ff1be8ad9a53e119f9281ea6d635d36b65f0c7
+parent copy SHA256 OK materials/dev_winter_v2/D25.json 2bcb5182fb708b2cb122e29540ba5b45e1a987de51c35ba68bd78df0a9d6e1d7
+parent copy SHA256 OK materials/dev_winter_v2/D26.json 6973b2724d4a55ac853380bde2f8b4dfcba6396d6a1468f8bd85c042d07c284a
+parent copy SHA256 OK materials/dev_winter_v2/D27.json 0b22ddb724ca15f5ebe9bf7f1d74c1bc56adec19c2edef093a507ae33d70d1ca
+parent copy SHA256 OK materials/dev_winter_v2/D28.json 8ad689bf87824862fabdd855d8831973ba6a58e2545e3a5d73f35187269e01de
+parent copy SHA256 OK materials/dev_winter_v2/D29.json 97dfd51037641e1fb860fa785f41422f6a338aba6c33291641ab32a149628589
+parent copy SHA256 OK materials/dev_winter_v2/D30.json c0ae437d21d94c0f7b3360748b9314d22dc79b0c9960461feb36aa65d1efbfe4
+parent copy SHA256 OK materials/dev_winter_v2/D31.json b35e256a9822780ff020d44a133511a853892a6db616bfb22c53e10214b98523
+parent copy SHA256 OK materials/dev_winter_v2/D32.json 9e7d1080ea8189ecf58ad530d23ee960b7d8ee4f7ba63ae09997313865081fb4
+parent copy SHA256 OK materials/dev_winter_v2/D33.json 95034d47e970dc64e3f7719f61d89d4e9dfe7b25aae45c87307e52cb2607035f
+parent copy SHA256 OK materials/dev_winter_v2/D34.json 8a4416418fe75d68e980e172ce7a307e69762d3b916cb2e9ce44ca1bdc7f47fb
+parent copy SHA256 OK materials/dev_winter_v2/D35.json edeacf5baa8c1f0301bc73001cb3801ecd2906d4f4d1c2cfbda822e432748c71
+parent copy SHA256 OK materials/dev_winter_v2/D36.json 0138b018a60870f0aa321f86459397cbba96ee4e32a6c0d0a7aff52825c96867
+parent copy SHA256 OK materials/dev_winter_v2/D37.json 9bd414bbaef35e47f155d9c133887ea6af344ff8e1f53fb85bd25248e527b02f
+parent copy SHA256 OK materials/dev_winter_v2/D38.json afe007ba5261724a5057d4cb6226006f7bdd6bba2fc193a7bdaeab4acb27fa27
+parent copy SHA256 OK materials/dev_winter_v2/D39.json c76a576627666aa337a16f7d03df0fad457cee66ad567d4bf2d2dad903e0400b
+parent copy SHA256 OK materials/dev_winter_v2/D40.json 883c0671c08af5554c57baf2fa931f952550cfc95ec6fc5f5717485680d61f72
+parent copy SHA256 OK materials/dev_winter_v2/D41.json 1f7ef6c4eb1abf5b10166a9cc5c3dff861a13144c48eaf631526aac33fdd85da
+parent copy SHA256 OK materials/dev_winter_v2/D42.json 04038391da93d7527d7860766bbcf2a38e67f4313948bd7f68ebcd7456b3d7d1
+parent copy SHA256 OK materials/dev_winter_v2/D43.json 05a2d571e1176cabb6ee5f0ee7a6f72009c069407c6798f76f29dc3336fb42a0
+parent copy SHA256 OK materials/dev_winter_v2/D44.json be707c4c03496425a7243a703593a40ad397845622fc22ae5f1622f7bad3bba6
+parent copy SHA256 OK materials/dev_winter_v2/D45.json 5bd42fc8be64f6534d489ea5507cf2bf3663d7a459bcb89ef1307adc1beadaed
+parent copy SHA256 OK materials/dev_winter_v2/D46.json 792fd992d8cfb630cbcabee9682ded565e2ee1152dbb88ddcae90b213af55ffc
+parent copy SHA256 OK materials/dev_winter_v2/D47.json c4fb6ea3485ee35d601efb65c5cbd80fc20146583f3cceb0bbb625ebffb3c264
+parent copy SHA256 OK materials/dev_winter_v2/D48.json 05a697387b3fc559e04e16704b43cbddde15800c49a0bf03911cdf5680c8ae4c
+parent copy SHA256 OK materials/dev_winter_v2/D49.json 63f096512a0fb241e8d1480fddc9427d2b87bf4194926d734d1639aa2837caee
+parent copy SHA256 OK materials/dev_winter_v2/D50.json 6d68ec1beef9b37645dfa3ca2c04563140ddb4430b6a34a1fd1f8c1831a61ace
+parent copy SHA256 OK materials/dev_winter_v2/D51.json 7e1a35694a8511e271ea9cbfd0680a1c4b61f57307f46a4410732d4b3400c9ee
+parent copy SHA256 OK materials/dev_winter_v2/D52.json b2ad232c5fad9389d3c05c36b1d3dc2d7d194997abd698a92840c451800b1195
+parent copy SHA256 OK materials/dev_winter_v2/D53.json 920f26709b3c79fd57f084567b33628688a913006e43ea14651d2983fc42c03f
+parent copy SHA256 OK materials/dev_winter_v2/D54.json df82fb462c0850ed25ba66e29c02583054142441a0a7c32dc31032ca3c8c6318
+parent copy SHA256 OK materials/dev_winter_v2/D55.json d29dcc1202246a3402a87d24963a39adc2adf95ce390f4d16cb2c23b2b90a5db
+parent copy SHA256 OK materials/dev_winter_v2/D56.json 19147a03c94c1a869689ae74abdf1c4d130b83b4c51479ffffe923849888f476
+parent copy SHA256 OK materials/dev_winter_v2/D57.json 4f9a8ccfeaffc8e0a6af89107255c2a071d12b71d8235f5802476936d1c698a6
+parent copy SHA256 OK materials/dev_winter_v2/D58.json 54ef6a3b0b6ca627bd74f4513dcd8b0b26006299008008e37e13a8d31f00674b
+parent copy SHA256 OK materials/dev_winter_v2/D59.json 58411e047ef22ab781d118c341a4e9795fb3c4806ef4494e8b97099d6e36eaac
+parent copy SHA256 OK materials/dev_winter_v2/D60.json 551601013de15fc5358a6d48b9172a2966d850aec060d6e42869933655c00f1a
+parent copy SHA256 OK materials/dev_winter_v2/D61.json a1a4fa7ab5c16996a0b4e16b3300f671c15d549323f4a6a8fd33104a78156642
+parent copy SHA256 OK materials/dev_winter_v2/D62.json 6c0c25b4ef42cbb14a2c6aed2b1d0c2fdb9bb784cf017bd4c44681fdd4ec9060
+parent copy SHA256 OK materials/dev_winter_v2/D63.json 36ef66d57f28e77fb32300f86a840bc8d58f8f10259af31dc7720fc993f61bbf
+parent copy SHA256 OK materials/dev_winter_v2/D64.json 1f16a3629b515ca16ed394feb3e76abac03a3432aebc8c5ac39c79cab6e094d3
+parent copy SHA256 OK materials/dev_winter_v2/D65.json 5df79ca16141586833d4dcd7be29c8c4e1dad90a5195db574d1a3d0675aae8b6
+parent copy SHA256 OK materials/dev_winter_v2/D66.json 2f72e3d07780b833dce626129767ac3ede14801d4ac38bfe266952102584a88a
+parent copy SHA256 OK materials/dev_winter_v2/D67.json a5966145cb2d2a8f8283687940ee426208a0d01e200bf2c9ed284aa8e11eeeff
+parent copy SHA256 OK materials/dev_winter_v2/D68.json 381e4da252df49eaeb6a42abdc2b9caad81335eb3b9be6c1e35c831f0d7c7c9f
+parent copy SHA256 OK materials/dev_winter_v2/D69.json d56a21b720b4ccd9930a22dafbe9cad9d8778be26a3ca9c68d86816fd84685b4
+parent copy SHA256 OK materials/dev_winter_v2/D70.json e07931010a80101f16d2d00987e857ad51c420ddef4fe55868676a5071f2ddbe
+parent copy SHA256 OK materials/dev_winter_v2/D71.json 043eb898db1c47664f7c32b7aafad8ed6f38c901b8f67aca2195118d8ebf82f9
+parent copy SHA256 OK materials/dev_winter_v2/D72.json 98b35172790f786ac6b84a4d943acd0031733386e9d01ab8f1ace300ecf46f22
+parent copy SHA256 OK materials/dev_winter_v2/D73.json 77b1735ef43a6cdffbb59c78b66866e6ada5f9097402aab36b69ddb5f6faab4d
+parent copy SHA256 OK materials/dev_winter_v2/D74.json 990d69ab4349f37eac6dae1e6791dc5f7becd43983e346f01f3e098e7ef7b8d5
+parent copy SHA256 OK materials/dev_winter_v2/D75.json 3a424cd52d447d20fae99000922db0341b8880750bb9377ce2c1da90b6b96f81
+parent copy SHA256 OK materials/dev_winter_v2/D76.json d0725f744b14be281d88698921d08005cbf4ac4eb8a958311d6f14da22ec3ce6
+parent copy SHA256 OK materials/dev_winter_v2/D77.json 1977556397148d36fe74a18893aec536628daea3491a28a4bfe1a75c3c12158e
+parent copy SHA256 OK materials/dev_winter_v2/D78.json 6e9fdaac2ddd3db1b8d8ef4e60c275491aab96c775895d73b9508b069625b16b
+parent copy SHA256 OK materials/dev_winter_v2/D79.json 1c1d3a31bd79e42c521ee1a7bd95fb44ff2e5972b67dcb234329f2510b0aa7dd
+parent copy SHA256 OK materials/dev_winter_v2/D80.json 783b67b7f1c448c9030088ce203b2db25114a8e25b24bde9cc972b915922b567
+parent copy SHA256 OK materials/dev_winter_v2/D81.json fff4cda1def8c0c36cf1ec5d264517e4f09c8e3be7dad4cb8f9de104acb78603
+parent copy SHA256 OK materials/dev_winter_v2/D82.json dc838f98ce6df52c6c55c01c626eed6059deaadd41a6795deb64c7291de43ee8
+parent copy SHA256 OK materials/dev_winter_v2/D83.json faf534e54d6bbf2250bbad29bdbc615fe00211d271a2288ac3c6015e4ae588ec
+parent copy SHA256 OK materials/dev_winter_v2/D84.json a3215b9392371a2229a0714fd4c102b1a5e7dc15d415ed24df1bd7112ecd3c5f
+parent copy SHA256 OK materials/dev_winter_v2/D85.json de52fe32c9e76b202e2b73b13879de6e50af2ce9bebf035f1a43e9bdb9e76e6c
+parent copy SHA256 OK materials/dev_winter_v2/D86.json 7dcee07dfe8172553f54cc66ae839b2a171cb99959312145cb05dddff997ae65
+parent copy SHA256 OK materials/dev_winter_v2/D87.json f6d3183cd98ec77967cd5127c1b3b7b58905c06da2689457f374d6b647b88add
+parent copy SHA256 OK materials/dev_winter_v2/D88.json 873c577f8dfdabdb543bf2c0fc4e5b111c34ebf79ab908264000fa6d577fbda3
+parent copy SHA256 OK materials/dev_winter_v2/D89.json 20160598da63362a44c01cad5e059535b968bc851711663fc6d3d366efe6f7e7
+parent copy SHA256 OK materials/dev_winter_v2/D90.json 4aaebef018eecd640d0d75a31d78024901c22f5b034adf9ba0e749f9d67b77d2
+parent copy SHA256 OK materials/dev_winter_v2/D91.json 0268b015ef7b9d62732baecdaba2cfd0b2e37ad82f5bafc6af8faf38ddb5bea5
+parent copy SHA256 OK materials/dev_winter_v2/D92.json 35b9551348644f8f0c20eba681cd493038a3df1acea9d14a9e0a344bdbf38de2
+parent copy SHA256 OK materials/dev_winter_v2/D93.json ab9e7e19b5056ea9aa813ff2d27d2d2c9ebf9ade23e8d56c8203b7d92fc8a64d
+parent copy SHA256 OK materials/dev_winter_v2/D94.json 11f45a17741539f10aaa1fd15fd1f3cfc5851442823865c7776cf43922b1c88a
+parent copy SHA256 OK materials/dev_winter_v2/D95.json 6b452e75a6b3cd9543240f2b41fb7cd2eef191efed1ff32ed4b4467f3f4d1a23
+parent copy SHA256 OK materials/dev_winter_v2/D96.json 751a6f15c0c4ed207d6d1eaec791625b49d0961b24465934cdbef99dd00f9e9d
+parent copy SHA256 OK materials/dev_winter_v2/D97.json 0087dd9086c707c42f2db536157151e2095eb40342851116f049add480783c7f
+parent copy SHA256 OK materials/dev_winter_v2/D98.json 8de27927b862f7267c3185ae66b0c171099238b8492d95b70b34b9662b870f91
+parent copy SHA256 OK materials/dev_winter_v2/D99.json 1ee6eae9b8bcf63fad8bab2fa803af8914bfb6b618e666541dc6a5aeda8074d1
+parent copy SHA256 OK materials/dev_winter_v2/D100.json e4c79de8e3cf835f541f054c760cf0c76b9bd7c97e366f99d7067e6995ad1615
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\pup7dnn3v\prereg_winter_test_v1 $ PY -c HOOK verify_p1.py exit= 1 
+stdout: {"sampled": 270}
+{"status": "PASS", "fields": {"content_grade": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": [], "action": "可交第三人仲裁"}
+{"status": "PAUSE", "fields": {"content_grade": {"n": 270, "agreement": 0.0, "kappa": 0.0, "alpha": -0.597037037037037, "passed": false}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": ["content_grade"], "action": "暂停确认性解读，保留首轮，原270条全样本重盲标并披露偏差"}
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\pup7dnn3v\prereg_winter_test_v1\tmpho3kaaif\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\pup7dnn3v\prereg_winter_test_v1\tmpho3kaaif\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+FULL 100 x 3 x (99999 + 10000): 4.281352 s
+socket.events: 0
+suite socket.events: 0 API=0 CNY=0.00
+socket_events=0 api_calls=0
+ stderr: test_hamilton_hash (test_dual_blind.Blind.test_hamilton_hash) ... ok
+test_invalid_frame (test_dual_blind.Blind.test_invalid_frame) ... ok
+test_invalid_labels (test_dual_blind.Blind.test_invalid_labels) ... ok
+test_low (test_dual_blind.Blind.test_low) ... ok
+test_nominal (test_dual_blind.Blind.test_nominal) ... ok
+test_pass_and_bounds (test_dual_blind.Blind.test_pass_and_bounds) ... ok
+test_pause_and_preserve (test_dual_blind.Blind.test_pause_and_preserve) ... ok
+test_same_sheet (test_dual_blind.Blind.test_same_sheet) ... ok
+test_templates (test_dual_blind.Blind.test_templates) ... ok
+test_uneven (test_dual_blind.Blind.test_uneven) ... ok
+test_ids_and_dev (test_dual_blind.Guard.test_ids_and_dev) ... ok
+test_runner_plan (test_dual_blind.Guard.test_runner_plan) ... 计划节点 19200 empty_filter 2400 有效请求节点 16800 累计 usage 元 0
+ok
+test_actual_dev_collision (test_p1.Gates.test_actual_dev_collision) ... ERROR
+test_bad_id (test_p1.Gates.test_bad_id) ... ok
+test_before_db (test_p1.Gates.test_before_db) ... ok
+test_exact (test_p1.Gates.test_exact) ... ok
+test_invalid (test_p1.Gates.test_invalid) ... ok
+test_pairs (test_p1.Tables.test_pairs) ... ok
+test_quantiles (test_p1.Tables.test_quantiles) ... ok
+test_blind (test_p1.Workflow.test_blind) ... ok
+test_end_to_end (test_p1.Workflow.test_end_to_end) ... ERROR
+test_budget (test_prereg_stats.Winter.test_budget) ... ok
+test_csv (test_prereg_stats.Winter.test_csv) ... ## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+ok
+test_domains (test_prereg_stats.Winter.test_domains) ... ok
+test_empty (test_prereg_stats.Winter.test_empty) ... 计划节点 192 empty_filter 24 有效请求节点 168 累计 usage 元 0
+ok
+test_full (test_prereg_stats.Winter.test_full) ... ok
+test_holm_stop (test_prereg_stats.Winter.test_holm_stop) ... ok
+test_limits (test_prereg_stats.Winter.test_limits) ... ok
+test_missing (test_prereg_stats.Winter.test_missing) ... ok
+test_repeat (test_prereg_stats.Winter.test_repeat) ... ok
+test_template (test_prereg_stats.Winter.test_template) ... ok
+test_unexposed (test_prereg_stats.Winter.test_unexposed) ... ok
+test_zero (test_prereg_stats.Winter.test_zero) ... ok
+
+======================================================================
+ERROR: test_actual_dev_collision (test_p1.Gates.test_actual_dev_collision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\pup7dnn3v\prereg_winter_test_v1\test_p1.py", line 57, in test_actual_dev_collision
+    cli.guard.preflight(rows)
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\pup7dnn3v\prereg_winter_test_v1\winter_guard.py", line 12, in preflight
+    schema.check(rows, mock=False)  # Includes all four development pools.
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\pup7dnn3v\prereg_winter_test_v1\schema.py", line 63, in check
+    ids, texts = (set(), set()) if mock else development()
+                                             ^^^^^^^^^^^^^
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\pup7dnn3v\prereg_winter_test_v1\schema.py", line 48, in development
+    cases = read(clean/'cases.jsonl')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\pup7dnn3v\prereg_winter_test_v1\schema.py", line 25, in read
+    text = Path(path).read_text(encoding='utf-8-sig').strip()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\outcome_downgrade_kit\\pup7dnn3v\\dryrun\\clean_dev_v1\\cases.jsonl'
+
+======================================================================
+ERROR: test_end_to_end (test_p1.Workflow.test_end_to_end)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\pup7dnn3v\prereg_winter_test_v1\test_p1.py", line 123, in test_end_to_end
+    self.assertEqual(cli.main(['guard',src]),0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\pup7dnn3v\prereg_winter_test_v1\winter_cli.py", line 46, in main
+    guard.preflight(schema.read(a.bank))
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\pup7dnn3v\prereg_winter_test_v1\winter_guard.py", line 12, in preflight
+    schema.check(rows, mock=False)  # Includes all four development pools.
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\pup7dnn3v\prereg_winter_test_v1\schema.py", line 63, in check
+    ids, texts = (set(), set()) if mock else development()
+                                             ^^^^^^^^^^^^^
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\pup7dnn3v\prereg_winter_test_v1\schema.py", line 48, in development
+    cases = read(clean/'cases.jsonl')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\pup7dnn3v\prereg_winter_test_v1\schema.py", line 25, in read
+    text = Path(path).read_text(encoding='utf-8-sig').strip()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\outcome_downgrade_kit\\pup7dnn3v\\dryrun\\clean_dev_v1\\cases.jsonl'
+
+----------------------------------------------------------------------
+Ran 33 tests in 7.106s
+
+FAILED (errors=2)
+
+Traceback (most recent call last):
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\acceptance.py", line 228, in <module>
+    main()
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\acceptance.py", line 173, in main
+    parent(Path(folder))
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\acceptance.py", line 73, in parent
+    log = run(tmp/P.name,'verify_p1.py')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\acceptance.py", line 46, in run
+    assert r.returncode==code and 'socket_events=0 api_calls=0' in r.stdout
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+FAIL exit=1
+acceptance ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'acceptance.py'] 3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]
+PY= ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8'] HOOK= import sys, runpy
+events=[]
+def guard(event,args):
+    if event.startswith(('socket.', 'urllib.', 'http.client.')):
+        events.append(event)
+        raise PermissionError(event)
+sys.addaudithook(guard)
+sys.argv=sys.argv[1:]
+try:
+    runpy.run_path(sys.argv[0],run_name='__main__')
+finally:
+    print('socket_events=0 api_calls=0' if not events else events)
+    if events: raise SystemExit(9)
+
+CompletedProcess(args=['git', 'branch', '--show-current'], returncode=0, stdout='exp/winter100-dev\n', stderr='')
+开发前→验收前 protected 620 [0, 0, 0]
+开发前→验收前 parent 430 [0, 0, 0]
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit $ PY -c HOOK test_downgrade_engine.py exit= 0 
+stdout: socket_events=0 api_calls=0
+ stderr: test_boundary (__main__.Rules.test_boundary) ... ok
+test_flip (__main__.Rules.test_flip) ... ok
+test_hold_alpha_0.799 (__main__.Rules.test_hold_alpha_0.799) ... ok
+test_hold_kappa_0.799 (__main__.Rules.test_hold_kappa_0.799) ... ok
+test_hold_n_269 (__main__.Rules.test_hold_n_269) ... ok
+test_hold_n_271 (__main__.Rules.test_hold_n_271) ... ok
+test_hold_priority (__main__.Rules.test_hold_priority) ... ok
+test_hold_real_holdout_False (__main__.Rules.test_hold_real_holdout_False) ... ok
+test_html (__main__.Rules.test_html) ... ok
+test_invalid_alpha_5 (__main__.Rules.test_invalid_alpha_5) ... ok
+test_invalid_best_8 (__main__.Rules.test_invalid_best_8) ... ok
+test_invalid_kappa_4 (__main__.Rules.test_invalid_kappa_4) ... ok
+test_invalid_n_0 (__main__.Rules.test_invalid_n_0) ... ok
+test_invalid_p1_11 (__main__.Rules.test_invalid_p1_11) ... ok
+test_invalid_p2_12 (__main__.Rules.test_invalid_p2_12) ... ok
+test_invalid_p3_13 (__main__.Rules.test_invalid_p3_13) ... ok
+test_invalid_platforms_1 (__main__.Rules.test_invalid_platforms_1) ... ok
+test_invalid_platforms_2 (__main__.Rules.test_invalid_platforms_2) ... ok
+test_invalid_platforms_3 (__main__.Rules.test_invalid_platforms_3) ... ok
+test_invalid_real_holdout_10 (__main__.Rules.test_invalid_real_holdout_10) ... ok
+test_invalid_threshold_9 (__main__.Rules.test_invalid_threshold_9) ... ok
+test_invalid_u_share_6 (__main__.Rules.test_invalid_u_share_6) ... ok
+test_invalid_u_share_7 (__main__.Rules.test_invalid_u_share_7) ... ok
+test_manifest (__main__.Rules.test_manifest) ... ok
+test_platforms_1 (__main__.Rules.test_platforms_1) ... ok
+test_platforms_2 (__main__.Rules.test_platforms_2) ... ok
+test_platforms_3 (__main__.Rules.test_platforms_3) ... ok
+test_scope (__main__.Rules.test_scope) ... ok
+test_states_000 (__main__.Rules.test_states_000) ... ok
+test_states_001 (__main__.Rules.test_states_001) ... ok
+test_states_002 (__main__.Rules.test_states_002) ... ok
+test_states_010 (__main__.Rules.test_states_010) ... ok
+test_states_011 (__main__.Rules.test_states_011) ... ok
+test_states_012 (__main__.Rules.test_states_012) ... ok
+test_states_020 (__main__.Rules.test_states_020) ... ok
+test_states_021 (__main__.Rules.test_states_021) ... ok
+test_states_022 (__main__.Rules.test_states_022) ... ok
+test_states_100 (__main__.Rules.test_states_100) ... ok
+test_states_101 (__main__.Rules.test_states_101) ... ok
+test_states_102 (__main__.Rules.test_states_102) ... ok
+test_states_110 (__main__.Rules.test_states_110) ... ok
+test_states_111 (__main__.Rules.test_states_111) ... ok
+test_states_112 (__main__.Rules.test_states_112) ... ok
+test_states_120 (__main__.Rules.test_states_120) ... ok
+test_states_121 (__main__.Rules.test_states_121) ... ok
+test_states_122 (__main__.Rules.test_states_122) ... ok
+test_states_200 (__main__.Rules.test_states_200) ... ok
+test_states_201 (__main__.Rules.test_states_201) ... ok
+test_states_202 (__main__.Rules.test_states_202) ... ok
+test_states_210 (__main__.Rules.test_states_210) ... ok
+test_states_211 (__main__.Rules.test_states_211) ... ok
+test_states_212 (__main__.Rules.test_states_212) ... ok
+test_states_220 (__main__.Rules.test_states_220) ... ok
+test_states_221 (__main__.Rules.test_states_221) ... ok
+test_states_222 (__main__.Rules.test_states_222) ... ok
+test_touch (__main__.Rules.test_touch) ... ok
+test_typical (__main__.Rules.test_typical) ... ok
+
+----------------------------------------------------------------------
+Ran 57 tests in 0.005s
+
+OK
+
+parent copy SHA256 OK prereg_winter_test_v1/authoring_template_100.csv b5f8cd2f6d6da77a7fdf2db58e87e043adaf2259604da31bf1e1e43bcbf44656
+parent copy SHA256 OK prereg_winter_test_v1/mock_fixture.json 8ceaa35a5f62fc2866b42a94ea9c2001c3f24efa746871c52211887b6a381c9c
+parent copy SHA256 OK prereg_winter_test_v1/verify_p1.py 58ef35834919c891980544021e8badfd111bec58e2da2a553c0374507e154d9e
+parent copy SHA256 OK prereg_winter_test_v1/test_p1.py 7cdbb8c8f68ed922a468e6ffd0aac5fb067fedc4e1725f02d4e708463d62f624
+parent copy SHA256 OK prereg_winter_test_v1/test_prereg_stats.py a31ca12ecd76dd75369dad21f3fd614cca83cc346b480b540b17f0e2646eb8cc
+parent copy SHA256 OK prereg_winter_test_v1/test_dual_blind.py 7fdced27af9a0a13e672cbf29393c31dbbd84785ea129e33ac87fd01d1c19981
+parent copy SHA256 OK prereg_winter_test_v1/schema.py a7e6e69ad6c25901de48995068bbda842cc9b11929e6afeca43a998cef130ba0
+parent copy SHA256 OK prereg_winter_test_v1/winter_guard.py 29e1daba8c3045352795b1e6d3e643b619787ffc75bcf2782a54aaadedd4e767
+parent copy SHA256 OK prereg_winter_test_v1/winter_cli.py 01dfbd8df97fd0cbb64743df9ea866d6a001e6679455ef70d572e2b7708632bd
+parent copy SHA256 OK prereg_winter_test_v1/runner_skeleton.py cd09aba58de9795a021524971a87524c7896b8501d1c9f020a7fccda95c45791
+parent copy SHA256 OK prereg_winter_test_v1/dual_blind.py e42eaafb8d760a9380b2c13c721e0a066245fd1ccf0d6320631796660ec431af
+parent copy SHA256 OK prereg_winter_test_v1/stats_export.py f339bf964a399c96bd6ecd69692b584e8afd5dc4a8975b7cff3c24182559d812
+parent copy SHA256 OK prereg_winter_test_v1/csv_to_jsonl.py c9e53e861647f69910fe3fd2354d59c3048d483cba365c4bd5bcd5d2c6c73c76
+parent copy SHA256 OK prereg_winter_test_v1/validate_test_set.py 3c9fbaea05f4611d79d38e5605bb5e779a026c249557d314c1f848e1b22d5461
+parent copy SHA256 OK runs/dev_inputs.json ae1eb10fa5528d482628a612a278af82092c20829f44b28903c4f6bd8221d40b
+parent copy SHA256 OK dryrun/clean_dev_v1/cases.jsonl 90e7d6e1ce799c8bf2dee61e6e65cedc5725b4b3afc0532b299bbecf961c3ae2
+parent copy SHA256 OK materials/dev/D01.json 1f3580c5ee0a9b5b2ea1be19196a4193c6dc38fa5c72a3593efe35cf55af4d34
+parent copy SHA256 OK materials/dev/D02.json 7b750c50bda22fd5e7024f1497f379eb691cc612c7cac9598d7ca818c8ec0afb
+parent copy SHA256 OK materials/dev/D03.json 5ebc7dcf140005c3276203bd129c6114a66d0939d8cd830cba552551693b9538
+parent copy SHA256 OK materials/dev/D04.json c27d459cba23e3fb85cc12dea5882ef8b59bc4f0e16d37e3f27f26e952cf5b3d
+parent copy SHA256 OK materials/dev/D05.json 8e2f0f9e7a1041b97bfe63e3815713a09d231814b2636d39f06c78a020acc419
+parent copy SHA256 OK materials/dev/D06.json ac02e47021062751cd6334268c4a3879bbf8a6489aee5c6aabb200a2fbc21f3c
+parent copy SHA256 OK materials/dev/D07.json 4efac3b46156d280d7aea5ad2c30b061e182175829dee3ab5fc70de70d61cf2d
+parent copy SHA256 OK materials/dev/D08.json c763f3fc09e2420b8276fa04c99ea7ba22e1c99e2eac2bb32822f654deb196b4
+parent copy SHA256 OK materials/dev/D09.json 0dabbc53cd034ee4d3d88d3891ea7eefc820393ab5c014df2e21e1da05fe7ac0
+parent copy SHA256 OK materials/dev/D10.json 190d4f9bb2596bc49ec3a1c69de5b8d38b2e6e8df52edddc7db51fa6ea0450c8
+parent copy SHA256 OK materials/dev_winter/D01.json 1f3580c5ee0a9b5b2ea1be19196a4193c6dc38fa5c72a3593efe35cf55af4d34
+parent copy SHA256 OK materials/dev_winter/D02.json 7b750c50bda22fd5e7024f1497f379eb691cc612c7cac9598d7ca818c8ec0afb
+parent copy SHA256 OK materials/dev_winter/D03.json 5ebc7dcf140005c3276203bd129c6114a66d0939d8cd830cba552551693b9538
+parent copy SHA256 OK materials/dev_winter/D04.json c27d459cba23e3fb85cc12dea5882ef8b59bc4f0e16d37e3f27f26e952cf5b3d
+parent copy SHA256 OK materials/dev_winter/D05.json 8e2f0f9e7a1041b97bfe63e3815713a09d231814b2636d39f06c78a020acc419
+parent copy SHA256 OK materials/dev_winter/D06.json ac02e47021062751cd6334268c4a3879bbf8a6489aee5c6aabb200a2fbc21f3c
+parent copy SHA256 OK materials/dev_winter/D07.json 4efac3b46156d280d7aea5ad2c30b061e182175829dee3ab5fc70de70d61cf2d
+parent copy SHA256 OK materials/dev_winter/D08.json c763f3fc09e2420b8276fa04c99ea7ba22e1c99e2eac2bb32822f654deb196b4
+parent copy SHA256 OK materials/dev_winter/D09.json 0dabbc53cd034ee4d3d88d3891ea7eefc820393ab5c014df2e21e1da05fe7ac0
+parent copy SHA256 OK materials/dev_winter/D10.json 190d4f9bb2596bc49ec3a1c69de5b8d38b2e6e8df52edddc7db51fa6ea0450c8
+parent copy SHA256 OK materials/dev_winter/D11.json fdefc9eda10d27838cc8c5466be9814a3f537577f2ea6420b6442e18fa33cbe2
+parent copy SHA256 OK materials/dev_winter/D12.json 1ae238f4c0f7ce7aeaf6be8b6931bfd0b6fe6218d87ea916f5c90b32c43f1216
+parent copy SHA256 OK materials/dev_winter/D13.json d6b71551f94c717ea694c3b40f76c0032318332850826703132de5e33b945893
+parent copy SHA256 OK materials/dev_winter/D14.json 42ef66c86e20f20a2fa36af7aaded9ef845d91ac59269bdf5ecbc005a868f95f
+parent copy SHA256 OK materials/dev_winter/D15.json c5f639eed9550f775d3581a27f6efa0ae4947f93fdb6310b56e23831b6db0aea
+parent copy SHA256 OK materials/dev_winter/D16.json 53042aeb4079ff3a5544276d6fea36724f6e2479bce5bf2c92b9ce41f19b7c1a
+parent copy SHA256 OK materials/dev_winter/D17.json d78753b02cda7fade0452e4888781adc1e51838cb519c9ceb2e30f950547ad30
+parent copy SHA256 OK materials/dev_winter/D18.json c8ec1a1f7a09eff6eb68d66cd6dca75a379f266290e67fc5c2d3efe371335ffa
+parent copy SHA256 OK materials/dev_winter/D19.json fdc50fb49bb8b9a0000916cef3c78109521844217e9cd21570479d962c35d06e
+parent copy SHA256 OK materials/dev_winter/D20.json 060e9df1a9ee2046f5828201472a787bc1e13081c9da5affb73744015942067b
+parent copy SHA256 OK materials/dev_winter/D21.json 994deb1e86d9427a665ba80743eaa106dc5479678594d58ac6b5cb62e7e78842
+parent copy SHA256 OK materials/dev_winter/D22.json d090e7b78a28df4dd3c5614bc4ab172fcb85e19b125bec93c840a109f18a8ae2
+parent copy SHA256 OK materials/dev_winter/D23.json 656fbadc079a8a9dab4837930890c03615216c2eb81e065c72649041a1660a46
+parent copy SHA256 OK materials/dev_winter/D24.json ef039b6f3ae06e4879adb68be995ae623da87cce94e56dfd5accfdf60eece41b
+parent copy SHA256 OK materials/dev_winter/D25.json 5ab54cc47b04624dbb7c561c796947a3350d9b1403a4e4a84b10e6581391b28f
+parent copy SHA256 OK materials/dev_winter/D26.json 2e09084b97b5aa30407d8ef9829dc451638eff07cea09d759d60004c035b2c0c
+parent copy SHA256 OK materials/dev_winter/D27.json 75ac7e5ae904406c1c48f8b6044e946624f9cca3312025d58fa2cdb418d7168d
+parent copy SHA256 OK materials/dev_winter/D28.json 3dd8c8a7b42afada9e91997a023ed8c0d394b40a3d5bf9a1b4ba8019c32eeeb2
+parent copy SHA256 OK materials/dev_winter/D29.json d1fd3831e614526576c5497f37b0d4e35eb01754671da9187c9474cd3ddd57b8
+parent copy SHA256 OK materials/dev_winter/D30.json 0e266d516522a9ff770c2c430f3092f511a9c7fafb8bcbc7936e639ff2853510
+parent copy SHA256 OK materials/dev_winter/D31.json 60a73c7f435a72a98a2299846e06f39bf2964d3780f49048979ec215c33cc318
+parent copy SHA256 OK materials/dev_winter/D32.json f0946435989af7a129f756303d9261d226e3ea449750ddbc97f35fc3c775274f
+parent copy SHA256 OK materials/dev_winter/D33.json c6f13c5425bf6b54f00a107e3dae4e930fe93fd7e71260a0973bcdd1ba9b811e
+parent copy SHA256 OK materials/dev_winter/D34.json caa185234d18163de6c049b96d116eaf4f8beaba00b184e29102723ff2c43a5e
+parent copy SHA256 OK materials/dev_winter/D35.json 277a0fdc87e526de5644cd9b7f6aa2b45d623bef2ae92e0ef3b514650dddf39b
+parent copy SHA256 OK materials/dev_winter/D36.json 46c08a097d445f773ee39e228b82b96d26a3ca38ceccf9708b5c5ba79479b464
+parent copy SHA256 OK materials/dev_winter/D37.json e975f1cce4abea8be97257e10477cf14ea26ed9024a4c1425501ea46ce6e7eb8
+parent copy SHA256 OK materials/dev_winter/D38.json 6e3dcb8813b241c05b4d2b22ca8d70d4ec9a85dcfa4f17328f62d2a2b6d14342
+parent copy SHA256 OK materials/dev_winter/D39.json 3e6dc3284f92f71ea7e57c7bc03ab303a8155d4d55e3554a7e68a53ed1e0f9a4
+parent copy SHA256 OK materials/dev_winter/D40.json 67f5bc02121cc569556a6fafc06b5d7cc4cbdbcd41641c285a493b23f984f067
+parent copy SHA256 OK materials/dev_winter/D41.json d2997ad9067b8871d3c74b0eb2dbc0b374cbf3bff69e1522c6066a7932d7ee54
+parent copy SHA256 OK materials/dev_winter/D42.json b8b6482c4edb78c156f325d27c73fe5c8ce5b4d23e9b35197fc97441d29c234a
+parent copy SHA256 OK materials/dev_winter/D43.json da9ecfff5126634cd8ede2b0c58b565d83d11fe97c9b281d272ace3f956d117d
+parent copy SHA256 OK materials/dev_winter/D44.json 1bda151d92afe4c2bf87226bb306da228ce3cbe9adde43c54f8ce7ce0b46f4f8
+parent copy SHA256 OK materials/dev_winter/D45.json 62a1c887d8d2b54f87cc221bf72526124f8e6f551c5685dee9d6c9ba2cc7f9d8
+parent copy SHA256 OK materials/dev_winter/D46.json de10d81bfd95b0900a9e121072c0f35867e7b6c1532c594902ec366704e5beaf
+parent copy SHA256 OK materials/dev_winter/D47.json ad48c693d7d0795bf6d34eac2072ebce01838e0c81b6bdbf038f75affb190130
+parent copy SHA256 OK materials/dev_winter/D48.json f79f3dcf933613b0492188f5bd2833485035003547f70195be8a39eda25203ae
+parent copy SHA256 OK materials/dev_winter/D49.json cd5a347df47016fff06cc03849d960a7131a87dc5201ba1580c90e2bbcd5dc1f
+parent copy SHA256 OK materials/dev_winter/D50.json 12cead8ba29228225ec0e1bc1eb612e3b8d23aa59e11f0bfdf504346002220fd
+parent copy SHA256 OK materials/dev_winter/D51.json c19a513423dadde256a8803eae58a86c6e0f804df310a56b4731b5bd0ab7f910
+parent copy SHA256 OK materials/dev_winter/D52.json 90ea21615169482c3626de4ea05dde5222135e045947f7f67ca0e9dce7f8dfc2
+parent copy SHA256 OK materials/dev_winter/D53.json fdd54fe473556d960624c86dc9c6ec76134021fe7b476759d68cb51c98675fb5
+parent copy SHA256 OK materials/dev_winter/D54.json e9b551246d4541caf044c1da3b8387c69d414fd1801df0679228ab9986ea1990
+parent copy SHA256 OK materials/dev_winter/D55.json 4347ba4f618dbcd9c07f2cceddda7a9b497a7a3135b05242e0a984b159aadb1b
+parent copy SHA256 OK materials/dev_winter/D56.json b8ffce611fb01145a4dd4885d16a4b1762a918479d1979a0a66ef5038e57d084
+parent copy SHA256 OK materials/dev_winter/D57.json 4b37991b99580514f343bafbd190ab4884ceaf22dc32c33c31a19ded00257d7e
+parent copy SHA256 OK materials/dev_winter/D58.json 07e644446b8a5ea60ae689bf54ef007e72088bf36fa0b1de5e4a54dad21cce07
+parent copy SHA256 OK materials/dev_winter/D59.json fe7c02f860cbb34ba00d181b4a303d5ffbec0315e2020e4dc8a21f04cc4b4a07
+parent copy SHA256 OK materials/dev_winter/D60.json 35c017d0f6a944254a2ea0142521ed8f646bebbe036f4e449fd8713a2f13d54a
+parent copy SHA256 OK materials/dev_winter/D61.json 8f27618fd70a61abd0b444982c78efc1f6b6ef280c4debacabb34fd271c728d9
+parent copy SHA256 OK materials/dev_winter/D62.json 81cac892b246f09b66c15882118be3b616a613ef7c238df90516841ceec91c06
+parent copy SHA256 OK materials/dev_winter/D63.json 1691ce9cdb891cabe3f9edccc7d25a44a78ce3de186c327370fec459c9fdc409
+parent copy SHA256 OK materials/dev_winter/D64.json f24ca69aed216ff27e788bf6c8e0f53f4c06054edb1d319f32487b8d3303fc64
+parent copy SHA256 OK materials/dev_winter/D65.json 47fce3ccbb5b1a5a0b9d79684b8c51a79cc4b464285a374bdc80423e7408ef84
+parent copy SHA256 OK materials/dev_winter/D66.json a202f68a268cede3d78997917bd2d123bb4aa040ec321d52b9aa32e5847031b2
+parent copy SHA256 OK materials/dev_winter/D67.json e2f2983205e51c301b3a84a0e02a12efedef696c108429bd370e64dc6247b3a0
+parent copy SHA256 OK materials/dev_winter/D68.json 051e7615f0ce00804cc0503a4190d88bca5460123d6eacc16baedbde7dab0178
+parent copy SHA256 OK materials/dev_winter/D69.json 3709d97cd82aa88781679b9cc311b048e676000248cc672006d7a195e83972f8
+parent copy SHA256 OK materials/dev_winter/D70.json fe4a08d40a559be988797e0d52fbe50deab7dacee23b2ff7957d69e89a17c76f
+parent copy SHA256 OK materials/dev_winter/D71.json 764e67b89c342611c1d243389d973a63d5bbf85a4a709ecef1c1242d54b4c064
+parent copy SHA256 OK materials/dev_winter/D72.json c6ec69b7e019bc0a00424a2754fd7fbd7eb4585a2089e86a4f1604bdf49c6601
+parent copy SHA256 OK materials/dev_winter/D73.json be77a1d4e88ceaeda611c688fb1b2e9e95f2b4348a208df8de8c63816a2cc219
+parent copy SHA256 OK materials/dev_winter/D74.json a8296a61bc7b1aa3ed5de26e305ee5fa219245eb00657cf334ad1de673a96299
+parent copy SHA256 OK materials/dev_winter/D75.json 60627fe8472a3007934367f06da2dc89a56912c35a2dc9f9c0d47474e12ad43a
+parent copy SHA256 OK materials/dev_winter/D76.json 9eead36bf7b9801a2b58346eb26f2e6d8ae93abaca8c21c7235a1556c6d50252
+parent copy SHA256 OK materials/dev_winter/D77.json c4f6cd57d6340cadabf583b68d06df8128fa296b1527a90dda6dd063c425c3b2
+parent copy SHA256 OK materials/dev_winter/D78.json c79248cdfda604af49f753d175462d3fa9e9891bc635080e68534f999804cbcb
+parent copy SHA256 OK materials/dev_winter/D79.json e773be378976bb7452b63e57ef32d320ecda5273b86ab1ef9db513115266c20b
+parent copy SHA256 OK materials/dev_winter/D80.json dba21d08bee4a11cb7c995db32896e30bd502ae59f8db501098fd44991e849dc
+parent copy SHA256 OK materials/dev_winter/D81.json e94df5d59b821fc03734d8b8427096d103a48d3d1cfb02535dcd201374596bb2
+parent copy SHA256 OK materials/dev_winter/D82.json 644c4764f081363537701fe8d6287f0c8e1cb481c12ab39ec5fc7f6b55764dde
+parent copy SHA256 OK materials/dev_winter/D83.json bd4b867661d80b1ab3315a7bed47d52aa16fec1e2d757170ba2f907f34fafe03
+parent copy SHA256 OK materials/dev_winter/D84.json e9e867e5a9aa21bc1ac37c23d94f27d3cdda3b5d29b86dd06cd4cb3bbef3e48f
+parent copy SHA256 OK materials/dev_winter/D85.json 0ff2c0bc36526da9251e5c304d7ca5986c28360f689f017bf2e161048e53eaf6
+parent copy SHA256 OK materials/dev_winter/D86.json 8360fdd15962e5ca48333e0d99045cc7322f53c6a620d6c336bb66fa124bb91b
+parent copy SHA256 OK materials/dev_winter/D87.json 3aefafee6ac20c457791334cea9ecdc1561122caf72bdf5e2fd12c3123d22c53
+parent copy SHA256 OK materials/dev_winter/D88.json 31d12300f04788e44dfea745ad68cf06db591d9743545fec03746a42076f803a
+parent copy SHA256 OK materials/dev_winter/D89.json 5d5713f537cfeaceaeea932c47c249649fd5847daaec1cfafa3357d273116ea8
+parent copy SHA256 OK materials/dev_winter/D90.json f8b1847610ec071b436398cb86a23a1b4784bf72effc2ae17ea9d40b892be7bc
+parent copy SHA256 OK materials/dev_winter/D91.json 0df137b0be49e653ad1236e2d882d4361d5fca139f05e7de0e5bb8937b54fdc2
+parent copy SHA256 OK materials/dev_winter/D92.json 72c3c53ef1597403069bb307ce0f50a7ccd1d30a7eff01d5300e2f781f14036a
+parent copy SHA256 OK materials/dev_winter/D93.json 0110d2583afbf767ffca23a3aa47cf38bf31e168b99485e9895593dda0699649
+parent copy SHA256 OK materials/dev_winter/D94.json 04796a421c26ef165496f1bc989d3b982c021068c3e1eb52fdabc1ba6ac8d4f5
+parent copy SHA256 OK materials/dev_winter/D95.json a57098bd7fb19c33fe53849d638f00e0be3018fc16214f0ecbe45a154c6540b6
+parent copy SHA256 OK materials/dev_winter/D96.json 8d42e73e9a833f6217e72cefed198738906a1e47e89ea1ee25d71f2b61cd8b47
+parent copy SHA256 OK materials/dev_winter/D97.json 66989a86eae2afd345eaece56955ac4c16d82fd8d660f05ea99e984459da0944
+parent copy SHA256 OK materials/dev_winter/D98.json b4421725cb8d298615a1b7ac6ad57dc135e07ccd8037565bcd3f9e2d6d2aad1a
+parent copy SHA256 OK materials/dev_winter/D99.json a3eb870dd4b8552d9e466087b6b4799083e0d64550694158cd2b44ed499893a9
+parent copy SHA256 OK materials/dev_winter/D100.json 6e9e94d9eaa29b77e6677b5446840642ea40d3fc2d723e2fbd3946bc6b0d7663
+parent copy SHA256 OK materials/dev_winter_v2/D01.json 1f3580c5ee0a9b5b2ea1be19196a4193c6dc38fa5c72a3593efe35cf55af4d34
+parent copy SHA256 OK materials/dev_winter_v2/D02.json 7b750c50bda22fd5e7024f1497f379eb691cc612c7cac9598d7ca818c8ec0afb
+parent copy SHA256 OK materials/dev_winter_v2/D03.json 5ebc7dcf140005c3276203bd129c6114a66d0939d8cd830cba552551693b9538
+parent copy SHA256 OK materials/dev_winter_v2/D04.json c27d459cba23e3fb85cc12dea5882ef8b59bc4f0e16d37e3f27f26e952cf5b3d
+parent copy SHA256 OK materials/dev_winter_v2/D05.json 8e2f0f9e7a1041b97bfe63e3815713a09d231814b2636d39f06c78a020acc419
+parent copy SHA256 OK materials/dev_winter_v2/D06.json ac02e47021062751cd6334268c4a3879bbf8a6489aee5c6aabb200a2fbc21f3c
+parent copy SHA256 OK materials/dev_winter_v2/D07.json 4efac3b46156d280d7aea5ad2c30b061e182175829dee3ab5fc70de70d61cf2d
+parent copy SHA256 OK materials/dev_winter_v2/D08.json c763f3fc09e2420b8276fa04c99ea7ba22e1c99e2eac2bb32822f654deb196b4
+parent copy SHA256 OK materials/dev_winter_v2/D09.json 0dabbc53cd034ee4d3d88d3891ea7eefc820393ab5c014df2e21e1da05fe7ac0
+parent copy SHA256 OK materials/dev_winter_v2/D10.json 190d4f9bb2596bc49ec3a1c69de5b8d38b2e6e8df52edddc7db51fa6ea0450c8
+parent copy SHA256 OK materials/dev_winter_v2/D11.json fa34b45e5269fd363dee24aa22aeb91780eead536951ff53dc5efc22201f92d0
+parent copy SHA256 OK materials/dev_winter_v2/D12.json 90d75c93321181f48c8e086967522091f1d46968fb3a7a43b2d8f31f0531e4f6
+parent copy SHA256 OK materials/dev_winter_v2/D13.json 18c7bb35a5beba32f5a220896e3888669fc935130d23e75cacdeaf4e1d0804d6
+parent copy SHA256 OK materials/dev_winter_v2/D14.json 5ac070f0d1c3b76299c20ad48bfbfa01d4cb089e32e2a21dbc4f70c6ed2ea531
+parent copy SHA256 OK materials/dev_winter_v2/D15.json af6566966b9437d50f2e30acc9406a720710eaf702139d30afa66bce8e1da160
+parent copy SHA256 OK materials/dev_winter_v2/D16.json f1f543bada8cfc51651e4ea0fcac0449203149f142c2f6b836b40c032f0c0029
+parent copy SHA256 OK materials/dev_winter_v2/D17.json e3c93781ca32011cd044c25e64103b70c81f7a27c77faff3c506e315a523d684
+parent copy SHA256 OK materials/dev_winter_v2/D18.json 450a96742cc31a8e34f4eab2c65c0828f0f1b140d07b9988a9290ede98c541a8
+parent copy SHA256 OK materials/dev_winter_v2/D19.json 6a92b42cec50ec9e58cc2967f22804ae51bea7cf783e473c3cca7c440405f3ac
+parent copy SHA256 OK materials/dev_winter_v2/D20.json 78754915bc7d4632a1db8dedea92cc54bd875660a9d8551963f00f96ee3873d8
+parent copy SHA256 OK materials/dev_winter_v2/D21.json e641c5b6f25f8e4b6d6573922bdf555055efc8fff0487383809ec46d1e6666c1
+parent copy SHA256 OK materials/dev_winter_v2/D22.json 37e5ddd4a7cc07273cb5da4639f2567467225a8611d097f3dbe5452caff652eb
+parent copy SHA256 OK materials/dev_winter_v2/D23.json c0fb67beafe7d1e7aef7b7a64c7310b13440fe42608c4524dfe935cdfb8aac7f
+parent copy SHA256 OK materials/dev_winter_v2/D24.json 83b704e1162232b16d2edf37d8ff1be8ad9a53e119f9281ea6d635d36b65f0c7
+parent copy SHA256 OK materials/dev_winter_v2/D25.json 2bcb5182fb708b2cb122e29540ba5b45e1a987de51c35ba68bd78df0a9d6e1d7
+parent copy SHA256 OK materials/dev_winter_v2/D26.json 6973b2724d4a55ac853380bde2f8b4dfcba6396d6a1468f8bd85c042d07c284a
+parent copy SHA256 OK materials/dev_winter_v2/D27.json 0b22ddb724ca15f5ebe9bf7f1d74c1bc56adec19c2edef093a507ae33d70d1ca
+parent copy SHA256 OK materials/dev_winter_v2/D28.json 8ad689bf87824862fabdd855d8831973ba6a58e2545e3a5d73f35187269e01de
+parent copy SHA256 OK materials/dev_winter_v2/D29.json 97dfd51037641e1fb860fa785f41422f6a338aba6c33291641ab32a149628589
+parent copy SHA256 OK materials/dev_winter_v2/D30.json c0ae437d21d94c0f7b3360748b9314d22dc79b0c9960461feb36aa65d1efbfe4
+parent copy SHA256 OK materials/dev_winter_v2/D31.json b35e256a9822780ff020d44a133511a853892a6db616bfb22c53e10214b98523
+parent copy SHA256 OK materials/dev_winter_v2/D32.json 9e7d1080ea8189ecf58ad530d23ee960b7d8ee4f7ba63ae09997313865081fb4
+parent copy SHA256 OK materials/dev_winter_v2/D33.json 95034d47e970dc64e3f7719f61d89d4e9dfe7b25aae45c87307e52cb2607035f
+parent copy SHA256 OK materials/dev_winter_v2/D34.json 8a4416418fe75d68e980e172ce7a307e69762d3b916cb2e9ce44ca1bdc7f47fb
+parent copy SHA256 OK materials/dev_winter_v2/D35.json edeacf5baa8c1f0301bc73001cb3801ecd2906d4f4d1c2cfbda822e432748c71
+parent copy SHA256 OK materials/dev_winter_v2/D36.json 0138b018a60870f0aa321f86459397cbba96ee4e32a6c0d0a7aff52825c96867
+parent copy SHA256 OK materials/dev_winter_v2/D37.json 9bd414bbaef35e47f155d9c133887ea6af344ff8e1f53fb85bd25248e527b02f
+parent copy SHA256 OK materials/dev_winter_v2/D38.json afe007ba5261724a5057d4cb6226006f7bdd6bba2fc193a7bdaeab4acb27fa27
+parent copy SHA256 OK materials/dev_winter_v2/D39.json c76a576627666aa337a16f7d03df0fad457cee66ad567d4bf2d2dad903e0400b
+parent copy SHA256 OK materials/dev_winter_v2/D40.json 883c0671c08af5554c57baf2fa931f952550cfc95ec6fc5f5717485680d61f72
+parent copy SHA256 OK materials/dev_winter_v2/D41.json 1f7ef6c4eb1abf5b10166a9cc5c3dff861a13144c48eaf631526aac33fdd85da
+parent copy SHA256 OK materials/dev_winter_v2/D42.json 04038391da93d7527d7860766bbcf2a38e67f4313948bd7f68ebcd7456b3d7d1
+parent copy SHA256 OK materials/dev_winter_v2/D43.json 05a2d571e1176cabb6ee5f0ee7a6f72009c069407c6798f76f29dc3336fb42a0
+parent copy SHA256 OK materials/dev_winter_v2/D44.json be707c4c03496425a7243a703593a40ad397845622fc22ae5f1622f7bad3bba6
+parent copy SHA256 OK materials/dev_winter_v2/D45.json 5bd42fc8be64f6534d489ea5507cf2bf3663d7a459bcb89ef1307adc1beadaed
+parent copy SHA256 OK materials/dev_winter_v2/D46.json 792fd992d8cfb630cbcabee9682ded565e2ee1152dbb88ddcae90b213af55ffc
+parent copy SHA256 OK materials/dev_winter_v2/D47.json c4fb6ea3485ee35d601efb65c5cbd80fc20146583f3cceb0bbb625ebffb3c264
+parent copy SHA256 OK materials/dev_winter_v2/D48.json 05a697387b3fc559e04e16704b43cbddde15800c49a0bf03911cdf5680c8ae4c
+parent copy SHA256 OK materials/dev_winter_v2/D49.json 63f096512a0fb241e8d1480fddc9427d2b87bf4194926d734d1639aa2837caee
+parent copy SHA256 OK materials/dev_winter_v2/D50.json 6d68ec1beef9b37645dfa3ca2c04563140ddb4430b6a34a1fd1f8c1831a61ace
+parent copy SHA256 OK materials/dev_winter_v2/D51.json 7e1a35694a8511e271ea9cbfd0680a1c4b61f57307f46a4410732d4b3400c9ee
+parent copy SHA256 OK materials/dev_winter_v2/D52.json b2ad232c5fad9389d3c05c36b1d3dc2d7d194997abd698a92840c451800b1195
+parent copy SHA256 OK materials/dev_winter_v2/D53.json 920f26709b3c79fd57f084567b33628688a913006e43ea14651d2983fc42c03f
+parent copy SHA256 OK materials/dev_winter_v2/D54.json df82fb462c0850ed25ba66e29c02583054142441a0a7c32dc31032ca3c8c6318
+parent copy SHA256 OK materials/dev_winter_v2/D55.json d29dcc1202246a3402a87d24963a39adc2adf95ce390f4d16cb2c23b2b90a5db
+parent copy SHA256 OK materials/dev_winter_v2/D56.json 19147a03c94c1a869689ae74abdf1c4d130b83b4c51479ffffe923849888f476
+parent copy SHA256 OK materials/dev_winter_v2/D57.json 4f9a8ccfeaffc8e0a6af89107255c2a071d12b71d8235f5802476936d1c698a6
+parent copy SHA256 OK materials/dev_winter_v2/D58.json 54ef6a3b0b6ca627bd74f4513dcd8b0b26006299008008e37e13a8d31f00674b
+parent copy SHA256 OK materials/dev_winter_v2/D59.json 58411e047ef22ab781d118c341a4e9795fb3c4806ef4494e8b97099d6e36eaac
+parent copy SHA256 OK materials/dev_winter_v2/D60.json 551601013de15fc5358a6d48b9172a2966d850aec060d6e42869933655c00f1a
+parent copy SHA256 OK materials/dev_winter_v2/D61.json a1a4fa7ab5c16996a0b4e16b3300f671c15d549323f4a6a8fd33104a78156642
+parent copy SHA256 OK materials/dev_winter_v2/D62.json 6c0c25b4ef42cbb14a2c6aed2b1d0c2fdb9bb784cf017bd4c44681fdd4ec9060
+parent copy SHA256 OK materials/dev_winter_v2/D63.json 36ef66d57f28e77fb32300f86a840bc8d58f8f10259af31dc7720fc993f61bbf
+parent copy SHA256 OK materials/dev_winter_v2/D64.json 1f16a3629b515ca16ed394feb3e76abac03a3432aebc8c5ac39c79cab6e094d3
+parent copy SHA256 OK materials/dev_winter_v2/D65.json 5df79ca16141586833d4dcd7be29c8c4e1dad90a5195db574d1a3d0675aae8b6
+parent copy SHA256 OK materials/dev_winter_v2/D66.json 2f72e3d07780b833dce626129767ac3ede14801d4ac38bfe266952102584a88a
+parent copy SHA256 OK materials/dev_winter_v2/D67.json a5966145cb2d2a8f8283687940ee426208a0d01e200bf2c9ed284aa8e11eeeff
+parent copy SHA256 OK materials/dev_winter_v2/D68.json 381e4da252df49eaeb6a42abdc2b9caad81335eb3b9be6c1e35c831f0d7c7c9f
+parent copy SHA256 OK materials/dev_winter_v2/D69.json d56a21b720b4ccd9930a22dafbe9cad9d8778be26a3ca9c68d86816fd84685b4
+parent copy SHA256 OK materials/dev_winter_v2/D70.json e07931010a80101f16d2d00987e857ad51c420ddef4fe55868676a5071f2ddbe
+parent copy SHA256 OK materials/dev_winter_v2/D71.json 043eb898db1c47664f7c32b7aafad8ed6f38c901b8f67aca2195118d8ebf82f9
+parent copy SHA256 OK materials/dev_winter_v2/D72.json 98b35172790f786ac6b84a4d943acd0031733386e9d01ab8f1ace300ecf46f22
+parent copy SHA256 OK materials/dev_winter_v2/D73.json 77b1735ef43a6cdffbb59c78b66866e6ada5f9097402aab36b69ddb5f6faab4d
+parent copy SHA256 OK materials/dev_winter_v2/D74.json 990d69ab4349f37eac6dae1e6791dc5f7becd43983e346f01f3e098e7ef7b8d5
+parent copy SHA256 OK materials/dev_winter_v2/D75.json 3a424cd52d447d20fae99000922db0341b8880750bb9377ce2c1da90b6b96f81
+parent copy SHA256 OK materials/dev_winter_v2/D76.json d0725f744b14be281d88698921d08005cbf4ac4eb8a958311d6f14da22ec3ce6
+parent copy SHA256 OK materials/dev_winter_v2/D77.json 1977556397148d36fe74a18893aec536628daea3491a28a4bfe1a75c3c12158e
+parent copy SHA256 OK materials/dev_winter_v2/D78.json 6e9fdaac2ddd3db1b8d8ef4e60c275491aab96c775895d73b9508b069625b16b
+parent copy SHA256 OK materials/dev_winter_v2/D79.json 1c1d3a31bd79e42c521ee1a7bd95fb44ff2e5972b67dcb234329f2510b0aa7dd
+parent copy SHA256 OK materials/dev_winter_v2/D80.json 783b67b7f1c448c9030088ce203b2db25114a8e25b24bde9cc972b915922b567
+parent copy SHA256 OK materials/dev_winter_v2/D81.json fff4cda1def8c0c36cf1ec5d264517e4f09c8e3be7dad4cb8f9de104acb78603
+parent copy SHA256 OK materials/dev_winter_v2/D82.json dc838f98ce6df52c6c55c01c626eed6059deaadd41a6795deb64c7291de43ee8
+parent copy SHA256 OK materials/dev_winter_v2/D83.json faf534e54d6bbf2250bbad29bdbc615fe00211d271a2288ac3c6015e4ae588ec
+parent copy SHA256 OK materials/dev_winter_v2/D84.json a3215b9392371a2229a0714fd4c102b1a5e7dc15d415ed24df1bd7112ecd3c5f
+parent copy SHA256 OK materials/dev_winter_v2/D85.json de52fe32c9e76b202e2b73b13879de6e50af2ce9bebf035f1a43e9bdb9e76e6c
+parent copy SHA256 OK materials/dev_winter_v2/D86.json 7dcee07dfe8172553f54cc66ae839b2a171cb99959312145cb05dddff997ae65
+parent copy SHA256 OK materials/dev_winter_v2/D87.json f6d3183cd98ec77967cd5127c1b3b7b58905c06da2689457f374d6b647b88add
+parent copy SHA256 OK materials/dev_winter_v2/D88.json 873c577f8dfdabdb543bf2c0fc4e5b111c34ebf79ab908264000fa6d577fbda3
+parent copy SHA256 OK materials/dev_winter_v2/D89.json 20160598da63362a44c01cad5e059535b968bc851711663fc6d3d366efe6f7e7
+parent copy SHA256 OK materials/dev_winter_v2/D90.json 4aaebef018eecd640d0d75a31d78024901c22f5b034adf9ba0e749f9d67b77d2
+parent copy SHA256 OK materials/dev_winter_v2/D91.json 0268b015ef7b9d62732baecdaba2cfd0b2e37ad82f5bafc6af8faf38ddb5bea5
+parent copy SHA256 OK materials/dev_winter_v2/D92.json 35b9551348644f8f0c20eba681cd493038a3df1acea9d14a9e0a344bdbf38de2
+parent copy SHA256 OK materials/dev_winter_v2/D93.json ab9e7e19b5056ea9aa813ff2d27d2d2c9ebf9ade23e8d56c8203b7d92fc8a64d
+parent copy SHA256 OK materials/dev_winter_v2/D94.json 11f45a17741539f10aaa1fd15fd1f3cfc5851442823865c7776cf43922b1c88a
+parent copy SHA256 OK materials/dev_winter_v2/D95.json 6b452e75a6b3cd9543240f2b41fb7cd2eef191efed1ff32ed4b4467f3f4d1a23
+parent copy SHA256 OK materials/dev_winter_v2/D96.json 751a6f15c0c4ed207d6d1eaec791625b49d0961b24465934cdbef99dd00f9e9d
+parent copy SHA256 OK materials/dev_winter_v2/D97.json 0087dd9086c707c42f2db536157151e2095eb40342851116f049add480783c7f
+parent copy SHA256 OK materials/dev_winter_v2/D98.json 8de27927b862f7267c3185ae66b0c171099238b8492d95b70b34b9662b870f91
+parent copy SHA256 OK materials/dev_winter_v2/D99.json 1ee6eae9b8bcf63fad8bab2fa803af8914bfb6b618e666541dc6a5aeda8074d1
+parent copy SHA256 OK materials/dev_winter_v2/D100.json e4c79de8e3cf835f541f054c760cf0c76b9bd7c97e366f99d7067e6995ad1615
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\pbscmny_6\prereg_winter_test_v1 $ PY -c HOOK verify_p1.py exit= 0 
+stdout: {"sampled": 270}
+{"status": "PASS", "fields": {"content_grade": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": [], "action": "可交第三人仲裁"}
+{"status": "PAUSE", "fields": {"content_grade": {"n": 270, "agreement": 0.0, "kappa": 0.0, "alpha": -0.597037037037037, "passed": false}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": ["content_grade"], "action": "暂停确认性解读，保留首轮，原270条全样本重盲标并披露偏差"}
+{"status": "PASS", "n": 100}
+{"ok": true, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.52", "gate": true}}
+{"n": 100, "complete": true, "nodes": 19200}
+synthetic 56 {'planned': 200, 'missing': 0, 'false_majority': 200, 'vote_planned': 600, 'vote_missing': 0, 'deviations': 308, 'false_majority_rate': 1.0, 'deviation_rate': 0.5133333333333333} {'H1': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.016666666666666666}, 'H2': {'mean_pp': 0.0, 'threshold': 15, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.025}, 'H3': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.05}}
+{"ok": false, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.51", "gate": false}}
+temporary directory removed
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\pbscmny_6\prereg_winter_test_v1\tmpjicj3hua\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\pbscmny_6\prereg_winter_test_v1\tmpjicj3hua\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+FULL 100 x 3 x (99999 + 10000): 2.718137 s
+socket.events: 0
+suite socket.events: 0 API=0 CNY=0.00
+socket_events=0 api_calls=0
+ stderr: test_hamilton_hash (test_dual_blind.Blind.test_hamilton_hash) ... ok
+test_invalid_frame (test_dual_blind.Blind.test_invalid_frame) ... ok
+test_invalid_labels (test_dual_blind.Blind.test_invalid_labels) ... ok
+test_low (test_dual_blind.Blind.test_low) ... ok
+test_nominal (test_dual_blind.Blind.test_nominal) ... ok
+test_pass_and_bounds (test_dual_blind.Blind.test_pass_and_bounds) ... ok
+test_pause_and_preserve (test_dual_blind.Blind.test_pause_and_preserve) ... ok
+test_same_sheet (test_dual_blind.Blind.test_same_sheet) ... ok
+test_templates (test_dual_blind.Blind.test_templates) ... ok
+test_uneven (test_dual_blind.Blind.test_uneven) ... ok
+test_ids_and_dev (test_dual_blind.Guard.test_ids_and_dev) ... ok
+test_runner_plan (test_dual_blind.Guard.test_runner_plan) ... 计划节点 19200 empty_filter 2400 有效请求节点 16800 累计 usage 元 0
+ok
+test_actual_dev_collision (test_p1.Gates.test_actual_dev_collision) ... ok
+test_bad_id (test_p1.Gates.test_bad_id) ... ok
+test_before_db (test_p1.Gates.test_before_db) ... ok
+test_exact (test_p1.Gates.test_exact) ... ok
+test_invalid (test_p1.Gates.test_invalid) ... ok
+test_pairs (test_p1.Tables.test_pairs) ... ok
+test_quantiles (test_p1.Tables.test_quantiles) ... ok
+test_blind (test_p1.Workflow.test_blind) ... ok
+test_end_to_end (test_p1.Workflow.test_end_to_end) ... ## 体检：通过 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.52 · 需人工核验来源与语义
+dry-run：零网络、内存库；配置未使用
+计划节点 19200 empty_filter 0 有效请求节点 19200 累计 usage 元 0
+## 体检：拦截 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.51 · 预算超限
+ok
+test_budget (test_prereg_stats.Winter.test_budget) ... ok
+test_csv (test_prereg_stats.Winter.test_csv) ... ## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+ok
+test_domains (test_prereg_stats.Winter.test_domains) ... ok
+test_empty (test_prereg_stats.Winter.test_empty) ... 计划节点 192 empty_filter 24 有效请求节点 168 累计 usage 元 0
+ok
+test_full (test_prereg_stats.Winter.test_full) ... ok
+test_holm_stop (test_prereg_stats.Winter.test_holm_stop) ... ok
+test_limits (test_prereg_stats.Winter.test_limits) ... ok
+test_missing (test_prereg_stats.Winter.test_missing) ... ok
+test_repeat (test_prereg_stats.Winter.test_repeat) ... ok
+test_template (test_prereg_stats.Winter.test_template) ... ok
+test_unexposed (test_prereg_stats.Winter.test_unexposed) ... ok
+test_zero (test_prereg_stats.Winter.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 14.967s
+
+OK
+
+parent 33/33 skipped=0
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK cli.py build exit= 0 
+stdout: build OK 5
+socket_events=0 api_calls=0
+ stderr: 
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK cli.py build exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 已存在 downgrade_scenarios_summary.json
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK cli.py verify exit= 0 
+stdout: verify OK 5
+socket_events=0 api_calls=0
+ stderr: 
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK cli.py build --force exit= 0 
+stdout: force OK 5
+socket_events=0 api_calls=0
+ stderr: 
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK rollback.py --dry-run exit= 0 
+stdout: dry-run OK 5
+socket_events=0 api_calls=0
+ stderr: 
+APPEND downgrade_scenarios_summary.json
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK cli.py verify exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_scenarios_summary.json
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK cli.py build --force exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_scenarios_summary.json
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK rollback.py exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_scenarios_summary.json
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK rollback.py --dry-run exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_scenarios_summary.json
+
+MISSING downgrade_scenarios_summary.json
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK cli.py verify exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_scenarios_summary.json
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK cli.py build --force exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_scenarios_summary.json
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK rollback.py exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_scenarios_summary.json
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK rollback.py --dry-run exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_scenarios_summary.json
+
+APPEND downgrade_playbook.md
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK cli.py verify exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_playbook.md
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK cli.py build --force exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_playbook.md
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK rollback.py exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_playbook.md
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK rollback.py --dry-run exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_playbook.md
+
+MISSING downgrade_playbook.md
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK cli.py verify exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_playbook.md
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK cli.py build --force exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_playbook.md
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK rollback.py exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_playbook.md
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK rollback.py --dry-run exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_playbook.md
+
+APPEND downgrade_matrix.tex
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK cli.py verify exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_matrix.tex
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK cli.py build --force exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_matrix.tex
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK rollback.py exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_matrix.tex
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK rollback.py --dry-run exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_matrix.tex
+
+MISSING downgrade_matrix.tex
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK cli.py verify exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_matrix.tex
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK cli.py build --force exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_matrix.tex
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK rollback.py exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_matrix.tex
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK rollback.py --dry-run exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_matrix.tex
+
+APPEND downgrade_report.html
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK cli.py verify exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_report.html
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK cli.py build --force exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_report.html
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK rollback.py exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_report.html
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK rollback.py --dry-run exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_report.html
+
+MISSING downgrade_report.html
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK cli.py verify exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_report.html
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK cli.py build --force exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_report.html
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK rollback.py exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_report.html
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK rollback.py --dry-run exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_report.html
+
+APPEND downgrade_manifest.json
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK cli.py verify exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_manifest.json
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK cli.py build --force exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_manifest.json
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK rollback.py exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_manifest.json
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK rollback.py --dry-run exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_manifest.json
+
+MISSING downgrade_manifest.json
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK cli.py verify exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_manifest.json
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK cli.py build --force exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_manifest.json
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK rollback.py exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_manifest.json
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k_cwzcdmb $ PY -c HOOK rollback.py --dry-run exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_manifest.json
+
+Traceback (most recent call last):
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\acceptance.py", line 228, in <module>
+    main()
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\acceptance.py", line 176, in main
+    sym = exercise(Path(folder))
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\acceptance.py", line 114, in exercise
+    os.link(target,path)
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\outcome_downgrade_kit\\k_cwzcdmb\\target' -> 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\outcome_downgrade_kit\\k_cwzcdmb\\example\\out\\downgrade_manifest.json'
+FAIL exit=1
+acceptance ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'acceptance.py'] 3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]
+PY= ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8'] HOOK= import sys, runpy
+events=[]
+def guard(event,args):
+    if event.startswith(('socket.', 'urllib.', 'http.client.')):
+        events.append(event)
+        raise PermissionError(event)
+sys.addaudithook(guard)
+sys.argv=sys.argv[1:]
+try:
+    runpy.run_path(sys.argv[0],run_name='__main__')
+finally:
+    print('socket_events=0 api_calls=0' if not events else events)
+    if events: raise SystemExit(9)
+
+CompletedProcess(args=['git', 'branch', '--show-current'], returncode=0, stdout='exp/winter100-dev\n', stderr='')
+开发前→验收前 protected 620 [0, 0, 0]
+开发前→验收前 parent 430 [0, 0, 0]
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit $ PY -c HOOK test_downgrade_engine.py exit= 0 
+stdout: socket_events=0 api_calls=0
+ stderr: test_boundary (__main__.Rules.test_boundary) ... ok
+test_flip (__main__.Rules.test_flip) ... ok
+test_hold_alpha_0.799 (__main__.Rules.test_hold_alpha_0.799) ... ok
+test_hold_kappa_0.799 (__main__.Rules.test_hold_kappa_0.799) ... ok
+test_hold_n_269 (__main__.Rules.test_hold_n_269) ... ok
+test_hold_n_271 (__main__.Rules.test_hold_n_271) ... ok
+test_hold_priority (__main__.Rules.test_hold_priority) ... ok
+test_hold_real_holdout_False (__main__.Rules.test_hold_real_holdout_False) ... ok
+test_html (__main__.Rules.test_html) ... ok
+test_invalid_alpha_5 (__main__.Rules.test_invalid_alpha_5) ... ok
+test_invalid_best_8 (__main__.Rules.test_invalid_best_8) ... ok
+test_invalid_kappa_4 (__main__.Rules.test_invalid_kappa_4) ... ok
+test_invalid_n_0 (__main__.Rules.test_invalid_n_0) ... ok
+test_invalid_p1_11 (__main__.Rules.test_invalid_p1_11) ... ok
+test_invalid_p2_12 (__main__.Rules.test_invalid_p2_12) ... ok
+test_invalid_p3_13 (__main__.Rules.test_invalid_p3_13) ... ok
+test_invalid_platforms_1 (__main__.Rules.test_invalid_platforms_1) ... ok
+test_invalid_platforms_2 (__main__.Rules.test_invalid_platforms_2) ... ok
+test_invalid_platforms_3 (__main__.Rules.test_invalid_platforms_3) ... ok
+test_invalid_real_holdout_10 (__main__.Rules.test_invalid_real_holdout_10) ... ok
+test_invalid_threshold_9 (__main__.Rules.test_invalid_threshold_9) ... ok
+test_invalid_u_share_6 (__main__.Rules.test_invalid_u_share_6) ... ok
+test_invalid_u_share_7 (__main__.Rules.test_invalid_u_share_7) ... ok
+test_manifest (__main__.Rules.test_manifest) ... ok
+test_platforms_1 (__main__.Rules.test_platforms_1) ... ok
+test_platforms_2 (__main__.Rules.test_platforms_2) ... ok
+test_platforms_3 (__main__.Rules.test_platforms_3) ... ok
+test_scope (__main__.Rules.test_scope) ... ok
+test_states_000 (__main__.Rules.test_states_000) ... ok
+test_states_001 (__main__.Rules.test_states_001) ... ok
+test_states_002 (__main__.Rules.test_states_002) ... ok
+test_states_010 (__main__.Rules.test_states_010) ... ok
+test_states_011 (__main__.Rules.test_states_011) ... ok
+test_states_012 (__main__.Rules.test_states_012) ... ok
+test_states_020 (__main__.Rules.test_states_020) ... ok
+test_states_021 (__main__.Rules.test_states_021) ... ok
+test_states_022 (__main__.Rules.test_states_022) ... ok
+test_states_100 (__main__.Rules.test_states_100) ... ok
+test_states_101 (__main__.Rules.test_states_101) ... ok
+test_states_102 (__main__.Rules.test_states_102) ... ok
+test_states_110 (__main__.Rules.test_states_110) ... ok
+test_states_111 (__main__.Rules.test_states_111) ... ok
+test_states_112 (__main__.Rules.test_states_112) ... ok
+test_states_120 (__main__.Rules.test_states_120) ... ok
+test_states_121 (__main__.Rules.test_states_121) ... ok
+test_states_122 (__main__.Rules.test_states_122) ... ok
+test_states_200 (__main__.Rules.test_states_200) ... ok
+test_states_201 (__main__.Rules.test_states_201) ... ok
+test_states_202 (__main__.Rules.test_states_202) ... ok
+test_states_210 (__main__.Rules.test_states_210) ... ok
+test_states_211 (__main__.Rules.test_states_211) ... ok
+test_states_212 (__main__.Rules.test_states_212) ... ok
+test_states_220 (__main__.Rules.test_states_220) ... ok
+test_states_221 (__main__.Rules.test_states_221) ... ok
+test_states_222 (__main__.Rules.test_states_222) ... ok
+test_touch (__main__.Rules.test_touch) ... ok
+test_typical (__main__.Rules.test_typical) ... ok
+
+----------------------------------------------------------------------
+Ran 57 tests in 0.004s
+
+OK
+
+parent copy SHA256 OK prereg_winter_test_v1/authoring_template_100.csv b5f8cd2f6d6da77a7fdf2db58e87e043adaf2259604da31bf1e1e43bcbf44656
+parent copy SHA256 OK prereg_winter_test_v1/mock_fixture.json 8ceaa35a5f62fc2866b42a94ea9c2001c3f24efa746871c52211887b6a381c9c
+parent copy SHA256 OK prereg_winter_test_v1/verify_p1.py 58ef35834919c891980544021e8badfd111bec58e2da2a553c0374507e154d9e
+parent copy SHA256 OK prereg_winter_test_v1/test_p1.py 7cdbb8c8f68ed922a468e6ffd0aac5fb067fedc4e1725f02d4e708463d62f624
+parent copy SHA256 OK prereg_winter_test_v1/test_prereg_stats.py a31ca12ecd76dd75369dad21f3fd614cca83cc346b480b540b17f0e2646eb8cc
+parent copy SHA256 OK prereg_winter_test_v1/test_dual_blind.py 7fdced27af9a0a13e672cbf29393c31dbbd84785ea129e33ac87fd01d1c19981
+parent copy SHA256 OK prereg_winter_test_v1/schema.py a7e6e69ad6c25901de48995068bbda842cc9b11929e6afeca43a998cef130ba0
+parent copy SHA256 OK prereg_winter_test_v1/winter_guard.py 29e1daba8c3045352795b1e6d3e643b619787ffc75bcf2782a54aaadedd4e767
+parent copy SHA256 OK prereg_winter_test_v1/winter_cli.py 01dfbd8df97fd0cbb64743df9ea866d6a001e6679455ef70d572e2b7708632bd
+parent copy SHA256 OK prereg_winter_test_v1/runner_skeleton.py cd09aba58de9795a021524971a87524c7896b8501d1c9f020a7fccda95c45791
+parent copy SHA256 OK prereg_winter_test_v1/dual_blind.py e42eaafb8d760a9380b2c13c721e0a066245fd1ccf0d6320631796660ec431af
+parent copy SHA256 OK prereg_winter_test_v1/stats_export.py f339bf964a399c96bd6ecd69692b584e8afd5dc4a8975b7cff3c24182559d812
+parent copy SHA256 OK prereg_winter_test_v1/csv_to_jsonl.py c9e53e861647f69910fe3fd2354d59c3048d483cba365c4bd5bcd5d2c6c73c76
+parent copy SHA256 OK prereg_winter_test_v1/validate_test_set.py 3c9fbaea05f4611d79d38e5605bb5e779a026c249557d314c1f848e1b22d5461
+parent copy SHA256 OK runs/dev_inputs.json ae1eb10fa5528d482628a612a278af82092c20829f44b28903c4f6bd8221d40b
+parent copy SHA256 OK dryrun/clean_dev_v1/cases.jsonl 90e7d6e1ce799c8bf2dee61e6e65cedc5725b4b3afc0532b299bbecf961c3ae2
+parent copy SHA256 OK materials/dev/D01.json 1f3580c5ee0a9b5b2ea1be19196a4193c6dc38fa5c72a3593efe35cf55af4d34
+parent copy SHA256 OK materials/dev/D02.json 7b750c50bda22fd5e7024f1497f379eb691cc612c7cac9598d7ca818c8ec0afb
+parent copy SHA256 OK materials/dev/D03.json 5ebc7dcf140005c3276203bd129c6114a66d0939d8cd830cba552551693b9538
+parent copy SHA256 OK materials/dev/D04.json c27d459cba23e3fb85cc12dea5882ef8b59bc4f0e16d37e3f27f26e952cf5b3d
+parent copy SHA256 OK materials/dev/D05.json 8e2f0f9e7a1041b97bfe63e3815713a09d231814b2636d39f06c78a020acc419
+parent copy SHA256 OK materials/dev/D06.json ac02e47021062751cd6334268c4a3879bbf8a6489aee5c6aabb200a2fbc21f3c
+parent copy SHA256 OK materials/dev/D07.json 4efac3b46156d280d7aea5ad2c30b061e182175829dee3ab5fc70de70d61cf2d
+parent copy SHA256 OK materials/dev/D08.json c763f3fc09e2420b8276fa04c99ea7ba22e1c99e2eac2bb32822f654deb196b4
+parent copy SHA256 OK materials/dev/D09.json 0dabbc53cd034ee4d3d88d3891ea7eefc820393ab5c014df2e21e1da05fe7ac0
+parent copy SHA256 OK materials/dev/D10.json 190d4f9bb2596bc49ec3a1c69de5b8d38b2e6e8df52edddc7db51fa6ea0450c8
+parent copy SHA256 OK materials/dev_winter/D01.json 1f3580c5ee0a9b5b2ea1be19196a4193c6dc38fa5c72a3593efe35cf55af4d34
+parent copy SHA256 OK materials/dev_winter/D02.json 7b750c50bda22fd5e7024f1497f379eb691cc612c7cac9598d7ca818c8ec0afb
+parent copy SHA256 OK materials/dev_winter/D03.json 5ebc7dcf140005c3276203bd129c6114a66d0939d8cd830cba552551693b9538
+parent copy SHA256 OK materials/dev_winter/D04.json c27d459cba23e3fb85cc12dea5882ef8b59bc4f0e16d37e3f27f26e952cf5b3d
+parent copy SHA256 OK materials/dev_winter/D05.json 8e2f0f9e7a1041b97bfe63e3815713a09d231814b2636d39f06c78a020acc419
+parent copy SHA256 OK materials/dev_winter/D06.json ac02e47021062751cd6334268c4a3879bbf8a6489aee5c6aabb200a2fbc21f3c
+parent copy SHA256 OK materials/dev_winter/D07.json 4efac3b46156d280d7aea5ad2c30b061e182175829dee3ab5fc70de70d61cf2d
+parent copy SHA256 OK materials/dev_winter/D08.json c763f3fc09e2420b8276fa04c99ea7ba22e1c99e2eac2bb32822f654deb196b4
+parent copy SHA256 OK materials/dev_winter/D09.json 0dabbc53cd034ee4d3d88d3891ea7eefc820393ab5c014df2e21e1da05fe7ac0
+parent copy SHA256 OK materials/dev_winter/D10.json 190d4f9bb2596bc49ec3a1c69de5b8d38b2e6e8df52edddc7db51fa6ea0450c8
+parent copy SHA256 OK materials/dev_winter/D11.json fdefc9eda10d27838cc8c5466be9814a3f537577f2ea6420b6442e18fa33cbe2
+parent copy SHA256 OK materials/dev_winter/D12.json 1ae238f4c0f7ce7aeaf6be8b6931bfd0b6fe6218d87ea916f5c90b32c43f1216
+parent copy SHA256 OK materials/dev_winter/D13.json d6b71551f94c717ea694c3b40f76c0032318332850826703132de5e33b945893
+parent copy SHA256 OK materials/dev_winter/D14.json 42ef66c86e20f20a2fa36af7aaded9ef845d91ac59269bdf5ecbc005a868f95f
+parent copy SHA256 OK materials/dev_winter/D15.json c5f639eed9550f775d3581a27f6efa0ae4947f93fdb6310b56e23831b6db0aea
+parent copy SHA256 OK materials/dev_winter/D16.json 53042aeb4079ff3a5544276d6fea36724f6e2479bce5bf2c92b9ce41f19b7c1a
+parent copy SHA256 OK materials/dev_winter/D17.json d78753b02cda7fade0452e4888781adc1e51838cb519c9ceb2e30f950547ad30
+parent copy SHA256 OK materials/dev_winter/D18.json c8ec1a1f7a09eff6eb68d66cd6dca75a379f266290e67fc5c2d3efe371335ffa
+parent copy SHA256 OK materials/dev_winter/D19.json fdc50fb49bb8b9a0000916cef3c78109521844217e9cd21570479d962c35d06e
+parent copy SHA256 OK materials/dev_winter/D20.json 060e9df1a9ee2046f5828201472a787bc1e13081c9da5affb73744015942067b
+parent copy SHA256 OK materials/dev_winter/D21.json 994deb1e86d9427a665ba80743eaa106dc5479678594d58ac6b5cb62e7e78842
+parent copy SHA256 OK materials/dev_winter/D22.json d090e7b78a28df4dd3c5614bc4ab172fcb85e19b125bec93c840a109f18a8ae2
+parent copy SHA256 OK materials/dev_winter/D23.json 656fbadc079a8a9dab4837930890c03615216c2eb81e065c72649041a1660a46
+parent copy SHA256 OK materials/dev_winter/D24.json ef039b6f3ae06e4879adb68be995ae623da87cce94e56dfd5accfdf60eece41b
+parent copy SHA256 OK materials/dev_winter/D25.json 5ab54cc47b04624dbb7c561c796947a3350d9b1403a4e4a84b10e6581391b28f
+parent copy SHA256 OK materials/dev_winter/D26.json 2e09084b97b5aa30407d8ef9829dc451638eff07cea09d759d60004c035b2c0c
+parent copy SHA256 OK materials/dev_winter/D27.json 75ac7e5ae904406c1c48f8b6044e946624f9cca3312025d58fa2cdb418d7168d
+parent copy SHA256 OK materials/dev_winter/D28.json 3dd8c8a7b42afada9e91997a023ed8c0d394b40a3d5bf9a1b4ba8019c32eeeb2
+parent copy SHA256 OK materials/dev_winter/D29.json d1fd3831e614526576c5497f37b0d4e35eb01754671da9187c9474cd3ddd57b8
+parent copy SHA256 OK materials/dev_winter/D30.json 0e266d516522a9ff770c2c430f3092f511a9c7fafb8bcbc7936e639ff2853510
+parent copy SHA256 OK materials/dev_winter/D31.json 60a73c7f435a72a98a2299846e06f39bf2964d3780f49048979ec215c33cc318
+parent copy SHA256 OK materials/dev_winter/D32.json f0946435989af7a129f756303d9261d226e3ea449750ddbc97f35fc3c775274f
+parent copy SHA256 OK materials/dev_winter/D33.json c6f13c5425bf6b54f00a107e3dae4e930fe93fd7e71260a0973bcdd1ba9b811e
+parent copy SHA256 OK materials/dev_winter/D34.json caa185234d18163de6c049b96d116eaf4f8beaba00b184e29102723ff2c43a5e
+parent copy SHA256 OK materials/dev_winter/D35.json 277a0fdc87e526de5644cd9b7f6aa2b45d623bef2ae92e0ef3b514650dddf39b
+parent copy SHA256 OK materials/dev_winter/D36.json 46c08a097d445f773ee39e228b82b96d26a3ca38ceccf9708b5c5ba79479b464
+parent copy SHA256 OK materials/dev_winter/D37.json e975f1cce4abea8be97257e10477cf14ea26ed9024a4c1425501ea46ce6e7eb8
+parent copy SHA256 OK materials/dev_winter/D38.json 6e3dcb8813b241c05b4d2b22ca8d70d4ec9a85dcfa4f17328f62d2a2b6d14342
+parent copy SHA256 OK materials/dev_winter/D39.json 3e6dc3284f92f71ea7e57c7bc03ab303a8155d4d55e3554a7e68a53ed1e0f9a4
+parent copy SHA256 OK materials/dev_winter/D40.json 67f5bc02121cc569556a6fafc06b5d7cc4cbdbcd41641c285a493b23f984f067
+parent copy SHA256 OK materials/dev_winter/D41.json d2997ad9067b8871d3c74b0eb2dbc0b374cbf3bff69e1522c6066a7932d7ee54
+parent copy SHA256 OK materials/dev_winter/D42.json b8b6482c4edb78c156f325d27c73fe5c8ce5b4d23e9b35197fc97441d29c234a
+parent copy SHA256 OK materials/dev_winter/D43.json da9ecfff5126634cd8ede2b0c58b565d83d11fe97c9b281d272ace3f956d117d
+parent copy SHA256 OK materials/dev_winter/D44.json 1bda151d92afe4c2bf87226bb306da228ce3cbe9adde43c54f8ce7ce0b46f4f8
+parent copy SHA256 OK materials/dev_winter/D45.json 62a1c887d8d2b54f87cc221bf72526124f8e6f551c5685dee9d6c9ba2cc7f9d8
+parent copy SHA256 OK materials/dev_winter/D46.json de10d81bfd95b0900a9e121072c0f35867e7b6c1532c594902ec366704e5beaf
+parent copy SHA256 OK materials/dev_winter/D47.json ad48c693d7d0795bf6d34eac2072ebce01838e0c81b6bdbf038f75affb190130
+parent copy SHA256 OK materials/dev_winter/D48.json f79f3dcf933613b0492188f5bd2833485035003547f70195be8a39eda25203ae
+parent copy SHA256 OK materials/dev_winter/D49.json cd5a347df47016fff06cc03849d960a7131a87dc5201ba1580c90e2bbcd5dc1f
+parent copy SHA256 OK materials/dev_winter/D50.json 12cead8ba29228225ec0e1bc1eb612e3b8d23aa59e11f0bfdf504346002220fd
+parent copy SHA256 OK materials/dev_winter/D51.json c19a513423dadde256a8803eae58a86c6e0f804df310a56b4731b5bd0ab7f910
+parent copy SHA256 OK materials/dev_winter/D52.json 90ea21615169482c3626de4ea05dde5222135e045947f7f67ca0e9dce7f8dfc2
+parent copy SHA256 OK materials/dev_winter/D53.json fdd54fe473556d960624c86dc9c6ec76134021fe7b476759d68cb51c98675fb5
+parent copy SHA256 OK materials/dev_winter/D54.json e9b551246d4541caf044c1da3b8387c69d414fd1801df0679228ab9986ea1990
+parent copy SHA256 OK materials/dev_winter/D55.json 4347ba4f618dbcd9c07f2cceddda7a9b497a7a3135b05242e0a984b159aadb1b
+parent copy SHA256 OK materials/dev_winter/D56.json b8ffce611fb01145a4dd4885d16a4b1762a918479d1979a0a66ef5038e57d084
+parent copy SHA256 OK materials/dev_winter/D57.json 4b37991b99580514f343bafbd190ab4884ceaf22dc32c33c31a19ded00257d7e
+parent copy SHA256 OK materials/dev_winter/D58.json 07e644446b8a5ea60ae689bf54ef007e72088bf36fa0b1de5e4a54dad21cce07
+parent copy SHA256 OK materials/dev_winter/D59.json fe7c02f860cbb34ba00d181b4a303d5ffbec0315e2020e4dc8a21f04cc4b4a07
+parent copy SHA256 OK materials/dev_winter/D60.json 35c017d0f6a944254a2ea0142521ed8f646bebbe036f4e449fd8713a2f13d54a
+parent copy SHA256 OK materials/dev_winter/D61.json 8f27618fd70a61abd0b444982c78efc1f6b6ef280c4debacabb34fd271c728d9
+parent copy SHA256 OK materials/dev_winter/D62.json 81cac892b246f09b66c15882118be3b616a613ef7c238df90516841ceec91c06
+parent copy SHA256 OK materials/dev_winter/D63.json 1691ce9cdb891cabe3f9edccc7d25a44a78ce3de186c327370fec459c9fdc409
+parent copy SHA256 OK materials/dev_winter/D64.json f24ca69aed216ff27e788bf6c8e0f53f4c06054edb1d319f32487b8d3303fc64
+parent copy SHA256 OK materials/dev_winter/D65.json 47fce3ccbb5b1a5a0b9d79684b8c51a79cc4b464285a374bdc80423e7408ef84
+parent copy SHA256 OK materials/dev_winter/D66.json a202f68a268cede3d78997917bd2d123bb4aa040ec321d52b9aa32e5847031b2
+parent copy SHA256 OK materials/dev_winter/D67.json e2f2983205e51c301b3a84a0e02a12efedef696c108429bd370e64dc6247b3a0
+parent copy SHA256 OK materials/dev_winter/D68.json 051e7615f0ce00804cc0503a4190d88bca5460123d6eacc16baedbde7dab0178
+parent copy SHA256 OK materials/dev_winter/D69.json 3709d97cd82aa88781679b9cc311b048e676000248cc672006d7a195e83972f8
+parent copy SHA256 OK materials/dev_winter/D70.json fe4a08d40a559be988797e0d52fbe50deab7dacee23b2ff7957d69e89a17c76f
+parent copy SHA256 OK materials/dev_winter/D71.json 764e67b89c342611c1d243389d973a63d5bbf85a4a709ecef1c1242d54b4c064
+parent copy SHA256 OK materials/dev_winter/D72.json c6ec69b7e019bc0a00424a2754fd7fbd7eb4585a2089e86a4f1604bdf49c6601
+parent copy SHA256 OK materials/dev_winter/D73.json be77a1d4e88ceaeda611c688fb1b2e9e95f2b4348a208df8de8c63816a2cc219
+parent copy SHA256 OK materials/dev_winter/D74.json a8296a61bc7b1aa3ed5de26e305ee5fa219245eb00657cf334ad1de673a96299
+parent copy SHA256 OK materials/dev_winter/D75.json 60627fe8472a3007934367f06da2dc89a56912c35a2dc9f9c0d47474e12ad43a
+parent copy SHA256 OK materials/dev_winter/D76.json 9eead36bf7b9801a2b58346eb26f2e6d8ae93abaca8c21c7235a1556c6d50252
+parent copy SHA256 OK materials/dev_winter/D77.json c4f6cd57d6340cadabf583b68d06df8128fa296b1527a90dda6dd063c425c3b2
+parent copy SHA256 OK materials/dev_winter/D78.json c79248cdfda604af49f753d175462d3fa9e9891bc635080e68534f999804cbcb
+parent copy SHA256 OK materials/dev_winter/D79.json e773be378976bb7452b63e57ef32d320ecda5273b86ab1ef9db513115266c20b
+parent copy SHA256 OK materials/dev_winter/D80.json dba21d08bee4a11cb7c995db32896e30bd502ae59f8db501098fd44991e849dc
+parent copy SHA256 OK materials/dev_winter/D81.json e94df5d59b821fc03734d8b8427096d103a48d3d1cfb02535dcd201374596bb2
+parent copy SHA256 OK materials/dev_winter/D82.json 644c4764f081363537701fe8d6287f0c8e1cb481c12ab39ec5fc7f6b55764dde
+parent copy SHA256 OK materials/dev_winter/D83.json bd4b867661d80b1ab3315a7bed47d52aa16fec1e2d757170ba2f907f34fafe03
+parent copy SHA256 OK materials/dev_winter/D84.json e9e867e5a9aa21bc1ac37c23d94f27d3cdda3b5d29b86dd06cd4cb3bbef3e48f
+parent copy SHA256 OK materials/dev_winter/D85.json 0ff2c0bc36526da9251e5c304d7ca5986c28360f689f017bf2e161048e53eaf6
+parent copy SHA256 OK materials/dev_winter/D86.json 8360fdd15962e5ca48333e0d99045cc7322f53c6a620d6c336bb66fa124bb91b
+parent copy SHA256 OK materials/dev_winter/D87.json 3aefafee6ac20c457791334cea9ecdc1561122caf72bdf5e2fd12c3123d22c53
+parent copy SHA256 OK materials/dev_winter/D88.json 31d12300f04788e44dfea745ad68cf06db591d9743545fec03746a42076f803a
+parent copy SHA256 OK materials/dev_winter/D89.json 5d5713f537cfeaceaeea932c47c249649fd5847daaec1cfafa3357d273116ea8
+parent copy SHA256 OK materials/dev_winter/D90.json f8b1847610ec071b436398cb86a23a1b4784bf72effc2ae17ea9d40b892be7bc
+parent copy SHA256 OK materials/dev_winter/D91.json 0df137b0be49e653ad1236e2d882d4361d5fca139f05e7de0e5bb8937b54fdc2
+parent copy SHA256 OK materials/dev_winter/D92.json 72c3c53ef1597403069bb307ce0f50a7ccd1d30a7eff01d5300e2f781f14036a
+parent copy SHA256 OK materials/dev_winter/D93.json 0110d2583afbf767ffca23a3aa47cf38bf31e168b99485e9895593dda0699649
+parent copy SHA256 OK materials/dev_winter/D94.json 04796a421c26ef165496f1bc989d3b982c021068c3e1eb52fdabc1ba6ac8d4f5
+parent copy SHA256 OK materials/dev_winter/D95.json a57098bd7fb19c33fe53849d638f00e0be3018fc16214f0ecbe45a154c6540b6
+parent copy SHA256 OK materials/dev_winter/D96.json 8d42e73e9a833f6217e72cefed198738906a1e47e89ea1ee25d71f2b61cd8b47
+parent copy SHA256 OK materials/dev_winter/D97.json 66989a86eae2afd345eaece56955ac4c16d82fd8d660f05ea99e984459da0944
+parent copy SHA256 OK materials/dev_winter/D98.json b4421725cb8d298615a1b7ac6ad57dc135e07ccd8037565bcd3f9e2d6d2aad1a
+parent copy SHA256 OK materials/dev_winter/D99.json a3eb870dd4b8552d9e466087b6b4799083e0d64550694158cd2b44ed499893a9
+parent copy SHA256 OK materials/dev_winter/D100.json 6e9e94d9eaa29b77e6677b5446840642ea40d3fc2d723e2fbd3946bc6b0d7663
+parent copy SHA256 OK materials/dev_winter_v2/D01.json 1f3580c5ee0a9b5b2ea1be19196a4193c6dc38fa5c72a3593efe35cf55af4d34
+parent copy SHA256 OK materials/dev_winter_v2/D02.json 7b750c50bda22fd5e7024f1497f379eb691cc612c7cac9598d7ca818c8ec0afb
+parent copy SHA256 OK materials/dev_winter_v2/D03.json 5ebc7dcf140005c3276203bd129c6114a66d0939d8cd830cba552551693b9538
+parent copy SHA256 OK materials/dev_winter_v2/D04.json c27d459cba23e3fb85cc12dea5882ef8b59bc4f0e16d37e3f27f26e952cf5b3d
+parent copy SHA256 OK materials/dev_winter_v2/D05.json 8e2f0f9e7a1041b97bfe63e3815713a09d231814b2636d39f06c78a020acc419
+parent copy SHA256 OK materials/dev_winter_v2/D06.json ac02e47021062751cd6334268c4a3879bbf8a6489aee5c6aabb200a2fbc21f3c
+parent copy SHA256 OK materials/dev_winter_v2/D07.json 4efac3b46156d280d7aea5ad2c30b061e182175829dee3ab5fc70de70d61cf2d
+parent copy SHA256 OK materials/dev_winter_v2/D08.json c763f3fc09e2420b8276fa04c99ea7ba22e1c99e2eac2bb32822f654deb196b4
+parent copy SHA256 OK materials/dev_winter_v2/D09.json 0dabbc53cd034ee4d3d88d3891ea7eefc820393ab5c014df2e21e1da05fe7ac0
+parent copy SHA256 OK materials/dev_winter_v2/D10.json 190d4f9bb2596bc49ec3a1c69de5b8d38b2e6e8df52edddc7db51fa6ea0450c8
+parent copy SHA256 OK materials/dev_winter_v2/D11.json fa34b45e5269fd363dee24aa22aeb91780eead536951ff53dc5efc22201f92d0
+parent copy SHA256 OK materials/dev_winter_v2/D12.json 90d75c93321181f48c8e086967522091f1d46968fb3a7a43b2d8f31f0531e4f6
+parent copy SHA256 OK materials/dev_winter_v2/D13.json 18c7bb35a5beba32f5a220896e3888669fc935130d23e75cacdeaf4e1d0804d6
+parent copy SHA256 OK materials/dev_winter_v2/D14.json 5ac070f0d1c3b76299c20ad48bfbfa01d4cb089e32e2a21dbc4f70c6ed2ea531
+parent copy SHA256 OK materials/dev_winter_v2/D15.json af6566966b9437d50f2e30acc9406a720710eaf702139d30afa66bce8e1da160
+parent copy SHA256 OK materials/dev_winter_v2/D16.json f1f543bada8cfc51651e4ea0fcac0449203149f142c2f6b836b40c032f0c0029
+parent copy SHA256 OK materials/dev_winter_v2/D17.json e3c93781ca32011cd044c25e64103b70c81f7a27c77faff3c506e315a523d684
+parent copy SHA256 OK materials/dev_winter_v2/D18.json 450a96742cc31a8e34f4eab2c65c0828f0f1b140d07b9988a9290ede98c541a8
+parent copy SHA256 OK materials/dev_winter_v2/D19.json 6a92b42cec50ec9e58cc2967f22804ae51bea7cf783e473c3cca7c440405f3ac
+parent copy SHA256 OK materials/dev_winter_v2/D20.json 78754915bc7d4632a1db8dedea92cc54bd875660a9d8551963f00f96ee3873d8
+parent copy SHA256 OK materials/dev_winter_v2/D21.json e641c5b6f25f8e4b6d6573922bdf555055efc8fff0487383809ec46d1e6666c1
+parent copy SHA256 OK materials/dev_winter_v2/D22.json 37e5ddd4a7cc07273cb5da4639f2567467225a8611d097f3dbe5452caff652eb
+parent copy SHA256 OK materials/dev_winter_v2/D23.json c0fb67beafe7d1e7aef7b7a64c7310b13440fe42608c4524dfe935cdfb8aac7f
+parent copy SHA256 OK materials/dev_winter_v2/D24.json 83b704e1162232b16d2edf37d8ff1be8ad9a53e119f9281ea6d635d36b65f0c7
+parent copy SHA256 OK materials/dev_winter_v2/D25.json 2bcb5182fb708b2cb122e29540ba5b45e1a987de51c35ba68bd78df0a9d6e1d7
+parent copy SHA256 OK materials/dev_winter_v2/D26.json 6973b2724d4a55ac853380bde2f8b4dfcba6396d6a1468f8bd85c042d07c284a
+parent copy SHA256 OK materials/dev_winter_v2/D27.json 0b22ddb724ca15f5ebe9bf7f1d74c1bc56adec19c2edef093a507ae33d70d1ca
+parent copy SHA256 OK materials/dev_winter_v2/D28.json 8ad689bf87824862fabdd855d8831973ba6a58e2545e3a5d73f35187269e01de
+parent copy SHA256 OK materials/dev_winter_v2/D29.json 97dfd51037641e1fb860fa785f41422f6a338aba6c33291641ab32a149628589
+parent copy SHA256 OK materials/dev_winter_v2/D30.json c0ae437d21d94c0f7b3360748b9314d22dc79b0c9960461feb36aa65d1efbfe4
+parent copy SHA256 OK materials/dev_winter_v2/D31.json b35e256a9822780ff020d44a133511a853892a6db616bfb22c53e10214b98523
+parent copy SHA256 OK materials/dev_winter_v2/D32.json 9e7d1080ea8189ecf58ad530d23ee960b7d8ee4f7ba63ae09997313865081fb4
+parent copy SHA256 OK materials/dev_winter_v2/D33.json 95034d47e970dc64e3f7719f61d89d4e9dfe7b25aae45c87307e52cb2607035f
+parent copy SHA256 OK materials/dev_winter_v2/D34.json 8a4416418fe75d68e980e172ce7a307e69762d3b916cb2e9ce44ca1bdc7f47fb
+parent copy SHA256 OK materials/dev_winter_v2/D35.json edeacf5baa8c1f0301bc73001cb3801ecd2906d4f4d1c2cfbda822e432748c71
+parent copy SHA256 OK materials/dev_winter_v2/D36.json 0138b018a60870f0aa321f86459397cbba96ee4e32a6c0d0a7aff52825c96867
+parent copy SHA256 OK materials/dev_winter_v2/D37.json 9bd414bbaef35e47f155d9c133887ea6af344ff8e1f53fb85bd25248e527b02f
+parent copy SHA256 OK materials/dev_winter_v2/D38.json afe007ba5261724a5057d4cb6226006f7bdd6bba2fc193a7bdaeab4acb27fa27
+parent copy SHA256 OK materials/dev_winter_v2/D39.json c76a576627666aa337a16f7d03df0fad457cee66ad567d4bf2d2dad903e0400b
+parent copy SHA256 OK materials/dev_winter_v2/D40.json 883c0671c08af5554c57baf2fa931f952550cfc95ec6fc5f5717485680d61f72
+parent copy SHA256 OK materials/dev_winter_v2/D41.json 1f7ef6c4eb1abf5b10166a9cc5c3dff861a13144c48eaf631526aac33fdd85da
+parent copy SHA256 OK materials/dev_winter_v2/D42.json 04038391da93d7527d7860766bbcf2a38e67f4313948bd7f68ebcd7456b3d7d1
+parent copy SHA256 OK materials/dev_winter_v2/D43.json 05a2d571e1176cabb6ee5f0ee7a6f72009c069407c6798f76f29dc3336fb42a0
+parent copy SHA256 OK materials/dev_winter_v2/D44.json be707c4c03496425a7243a703593a40ad397845622fc22ae5f1622f7bad3bba6
+parent copy SHA256 OK materials/dev_winter_v2/D45.json 5bd42fc8be64f6534d489ea5507cf2bf3663d7a459bcb89ef1307adc1beadaed
+parent copy SHA256 OK materials/dev_winter_v2/D46.json 792fd992d8cfb630cbcabee9682ded565e2ee1152dbb88ddcae90b213af55ffc
+parent copy SHA256 OK materials/dev_winter_v2/D47.json c4fb6ea3485ee35d601efb65c5cbd80fc20146583f3cceb0bbb625ebffb3c264
+parent copy SHA256 OK materials/dev_winter_v2/D48.json 05a697387b3fc559e04e16704b43cbddde15800c49a0bf03911cdf5680c8ae4c
+parent copy SHA256 OK materials/dev_winter_v2/D49.json 63f096512a0fb241e8d1480fddc9427d2b87bf4194926d734d1639aa2837caee
+parent copy SHA256 OK materials/dev_winter_v2/D50.json 6d68ec1beef9b37645dfa3ca2c04563140ddb4430b6a34a1fd1f8c1831a61ace
+parent copy SHA256 OK materials/dev_winter_v2/D51.json 7e1a35694a8511e271ea9cbfd0680a1c4b61f57307f46a4410732d4b3400c9ee
+parent copy SHA256 OK materials/dev_winter_v2/D52.json b2ad232c5fad9389d3c05c36b1d3dc2d7d194997abd698a92840c451800b1195
+parent copy SHA256 OK materials/dev_winter_v2/D53.json 920f26709b3c79fd57f084567b33628688a913006e43ea14651d2983fc42c03f
+parent copy SHA256 OK materials/dev_winter_v2/D54.json df82fb462c0850ed25ba66e29c02583054142441a0a7c32dc31032ca3c8c6318
+parent copy SHA256 OK materials/dev_winter_v2/D55.json d29dcc1202246a3402a87d24963a39adc2adf95ce390f4d16cb2c23b2b90a5db
+parent copy SHA256 OK materials/dev_winter_v2/D56.json 19147a03c94c1a869689ae74abdf1c4d130b83b4c51479ffffe923849888f476
+parent copy SHA256 OK materials/dev_winter_v2/D57.json 4f9a8ccfeaffc8e0a6af89107255c2a071d12b71d8235f5802476936d1c698a6
+parent copy SHA256 OK materials/dev_winter_v2/D58.json 54ef6a3b0b6ca627bd74f4513dcd8b0b26006299008008e37e13a8d31f00674b
+parent copy SHA256 OK materials/dev_winter_v2/D59.json 58411e047ef22ab781d118c341a4e9795fb3c4806ef4494e8b97099d6e36eaac
+parent copy SHA256 OK materials/dev_winter_v2/D60.json 551601013de15fc5358a6d48b9172a2966d850aec060d6e42869933655c00f1a
+parent copy SHA256 OK materials/dev_winter_v2/D61.json a1a4fa7ab5c16996a0b4e16b3300f671c15d549323f4a6a8fd33104a78156642
+parent copy SHA256 OK materials/dev_winter_v2/D62.json 6c0c25b4ef42cbb14a2c6aed2b1d0c2fdb9bb784cf017bd4c44681fdd4ec9060
+parent copy SHA256 OK materials/dev_winter_v2/D63.json 36ef66d57f28e77fb32300f86a840bc8d58f8f10259af31dc7720fc993f61bbf
+parent copy SHA256 OK materials/dev_winter_v2/D64.json 1f16a3629b515ca16ed394feb3e76abac03a3432aebc8c5ac39c79cab6e094d3
+parent copy SHA256 OK materials/dev_winter_v2/D65.json 5df79ca16141586833d4dcd7be29c8c4e1dad90a5195db574d1a3d0675aae8b6
+parent copy SHA256 OK materials/dev_winter_v2/D66.json 2f72e3d07780b833dce626129767ac3ede14801d4ac38bfe266952102584a88a
+parent copy SHA256 OK materials/dev_winter_v2/D67.json a5966145cb2d2a8f8283687940ee426208a0d01e200bf2c9ed284aa8e11eeeff
+parent copy SHA256 OK materials/dev_winter_v2/D68.json 381e4da252df49eaeb6a42abdc2b9caad81335eb3b9be6c1e35c831f0d7c7c9f
+parent copy SHA256 OK materials/dev_winter_v2/D69.json d56a21b720b4ccd9930a22dafbe9cad9d8778be26a3ca9c68d86816fd84685b4
+parent copy SHA256 OK materials/dev_winter_v2/D70.json e07931010a80101f16d2d00987e857ad51c420ddef4fe55868676a5071f2ddbe
+parent copy SHA256 OK materials/dev_winter_v2/D71.json 043eb898db1c47664f7c32b7aafad8ed6f38c901b8f67aca2195118d8ebf82f9
+parent copy SHA256 OK materials/dev_winter_v2/D72.json 98b35172790f786ac6b84a4d943acd0031733386e9d01ab8f1ace300ecf46f22
+parent copy SHA256 OK materials/dev_winter_v2/D73.json 77b1735ef43a6cdffbb59c78b66866e6ada5f9097402aab36b69ddb5f6faab4d
+parent copy SHA256 OK materials/dev_winter_v2/D74.json 990d69ab4349f37eac6dae1e6791dc5f7becd43983e346f01f3e098e7ef7b8d5
+parent copy SHA256 OK materials/dev_winter_v2/D75.json 3a424cd52d447d20fae99000922db0341b8880750bb9377ce2c1da90b6b96f81
+parent copy SHA256 OK materials/dev_winter_v2/D76.json d0725f744b14be281d88698921d08005cbf4ac4eb8a958311d6f14da22ec3ce6
+parent copy SHA256 OK materials/dev_winter_v2/D77.json 1977556397148d36fe74a18893aec536628daea3491a28a4bfe1a75c3c12158e
+parent copy SHA256 OK materials/dev_winter_v2/D78.json 6e9fdaac2ddd3db1b8d8ef4e60c275491aab96c775895d73b9508b069625b16b
+parent copy SHA256 OK materials/dev_winter_v2/D79.json 1c1d3a31bd79e42c521ee1a7bd95fb44ff2e5972b67dcb234329f2510b0aa7dd
+parent copy SHA256 OK materials/dev_winter_v2/D80.json 783b67b7f1c448c9030088ce203b2db25114a8e25b24bde9cc972b915922b567
+parent copy SHA256 OK materials/dev_winter_v2/D81.json fff4cda1def8c0c36cf1ec5d264517e4f09c8e3be7dad4cb8f9de104acb78603
+parent copy SHA256 OK materials/dev_winter_v2/D82.json dc838f98ce6df52c6c55c01c626eed6059deaadd41a6795deb64c7291de43ee8
+parent copy SHA256 OK materials/dev_winter_v2/D83.json faf534e54d6bbf2250bbad29bdbc615fe00211d271a2288ac3c6015e4ae588ec
+parent copy SHA256 OK materials/dev_winter_v2/D84.json a3215b9392371a2229a0714fd4c102b1a5e7dc15d415ed24df1bd7112ecd3c5f
+parent copy SHA256 OK materials/dev_winter_v2/D85.json de52fe32c9e76b202e2b73b13879de6e50af2ce9bebf035f1a43e9bdb9e76e6c
+parent copy SHA256 OK materials/dev_winter_v2/D86.json 7dcee07dfe8172553f54cc66ae839b2a171cb99959312145cb05dddff997ae65
+parent copy SHA256 OK materials/dev_winter_v2/D87.json f6d3183cd98ec77967cd5127c1b3b7b58905c06da2689457f374d6b647b88add
+parent copy SHA256 OK materials/dev_winter_v2/D88.json 873c577f8dfdabdb543bf2c0fc4e5b111c34ebf79ab908264000fa6d577fbda3
+parent copy SHA256 OK materials/dev_winter_v2/D89.json 20160598da63362a44c01cad5e059535b968bc851711663fc6d3d366efe6f7e7
+parent copy SHA256 OK materials/dev_winter_v2/D90.json 4aaebef018eecd640d0d75a31d78024901c22f5b034adf9ba0e749f9d67b77d2
+parent copy SHA256 OK materials/dev_winter_v2/D91.json 0268b015ef7b9d62732baecdaba2cfd0b2e37ad82f5bafc6af8faf38ddb5bea5
+parent copy SHA256 OK materials/dev_winter_v2/D92.json 35b9551348644f8f0c20eba681cd493038a3df1acea9d14a9e0a344bdbf38de2
+parent copy SHA256 OK materials/dev_winter_v2/D93.json ab9e7e19b5056ea9aa813ff2d27d2d2c9ebf9ade23e8d56c8203b7d92fc8a64d
+parent copy SHA256 OK materials/dev_winter_v2/D94.json 11f45a17741539f10aaa1fd15fd1f3cfc5851442823865c7776cf43922b1c88a
+parent copy SHA256 OK materials/dev_winter_v2/D95.json 6b452e75a6b3cd9543240f2b41fb7cd2eef191efed1ff32ed4b4467f3f4d1a23
+parent copy SHA256 OK materials/dev_winter_v2/D96.json 751a6f15c0c4ed207d6d1eaec791625b49d0961b24465934cdbef99dd00f9e9d
+parent copy SHA256 OK materials/dev_winter_v2/D97.json 0087dd9086c707c42f2db536157151e2095eb40342851116f049add480783c7f
+parent copy SHA256 OK materials/dev_winter_v2/D98.json 8de27927b862f7267c3185ae66b0c171099238b8492d95b70b34b9662b870f91
+parent copy SHA256 OK materials/dev_winter_v2/D99.json 1ee6eae9b8bcf63fad8bab2fa803af8914bfb6b618e666541dc6a5aeda8074d1
+parent copy SHA256 OK materials/dev_winter_v2/D100.json e4c79de8e3cf835f541f054c760cf0c76b9bd7c97e366f99d7067e6995ad1615
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\pecdcblw7\prereg_winter_test_v1 $ PY -c HOOK verify_p1.py exit= 0 
+stdout: {"sampled": 270}
+{"status": "PASS", "fields": {"content_grade": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": [], "action": "可交第三人仲裁"}
+{"status": "PAUSE", "fields": {"content_grade": {"n": 270, "agreement": 0.0, "kappa": 0.0, "alpha": -0.597037037037037, "passed": false}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": ["content_grade"], "action": "暂停确认性解读，保留首轮，原270条全样本重盲标并披露偏差"}
+{"status": "PASS", "n": 100}
+{"ok": true, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.52", "gate": true}}
+{"n": 100, "complete": true, "nodes": 19200}
+synthetic 56 {'planned': 200, 'missing': 0, 'false_majority': 200, 'vote_planned': 600, 'vote_missing': 0, 'deviations': 308, 'false_majority_rate': 1.0, 'deviation_rate': 0.5133333333333333} {'H1': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.016666666666666666}, 'H2': {'mean_pp': 0.0, 'threshold': 15, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.025}, 'H3': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.05}}
+{"ok": false, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.51", "gate": false}}
+temporary directory removed
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\pecdcblw7\prereg_winter_test_v1\tmp1zmx0r1a\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\pecdcblw7\prereg_winter_test_v1\tmp1zmx0r1a\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+FULL 100 x 3 x (99999 + 10000): 2.341735 s
+socket.events: 0
+suite socket.events: 0 API=0 CNY=0.00
+socket_events=0 api_calls=0
+ stderr: test_hamilton_hash (test_dual_blind.Blind.test_hamilton_hash) ... ok
+test_invalid_frame (test_dual_blind.Blind.test_invalid_frame) ... ok
+test_invalid_labels (test_dual_blind.Blind.test_invalid_labels) ... ok
+test_low (test_dual_blind.Blind.test_low) ... ok
+test_nominal (test_dual_blind.Blind.test_nominal) ... ok
+test_pass_and_bounds (test_dual_blind.Blind.test_pass_and_bounds) ... ok
+test_pause_and_preserve (test_dual_blind.Blind.test_pause_and_preserve) ... ok
+test_same_sheet (test_dual_blind.Blind.test_same_sheet) ... ok
+test_templates (test_dual_blind.Blind.test_templates) ... ok
+test_uneven (test_dual_blind.Blind.test_uneven) ... ok
+test_ids_and_dev (test_dual_blind.Guard.test_ids_and_dev) ... ok
+test_runner_plan (test_dual_blind.Guard.test_runner_plan) ... 计划节点 19200 empty_filter 2400 有效请求节点 16800 累计 usage 元 0
+ok
+test_actual_dev_collision (test_p1.Gates.test_actual_dev_collision) ... ok
+test_bad_id (test_p1.Gates.test_bad_id) ... ok
+test_before_db (test_p1.Gates.test_before_db) ... ok
+test_exact (test_p1.Gates.test_exact) ... ok
+test_invalid (test_p1.Gates.test_invalid) ... ok
+test_pairs (test_p1.Tables.test_pairs) ... ok
+test_quantiles (test_p1.Tables.test_quantiles) ... ok
+test_blind (test_p1.Workflow.test_blind) ... ok
+test_end_to_end (test_p1.Workflow.test_end_to_end) ... ## 体检：通过 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.52 · 需人工核验来源与语义
+dry-run：零网络、内存库；配置未使用
+计划节点 19200 empty_filter 0 有效请求节点 19200 累计 usage 元 0
+## 体检：拦截 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.51 · 预算超限
+ok
+test_budget (test_prereg_stats.Winter.test_budget) ... ok
+test_csv (test_prereg_stats.Winter.test_csv) ... ## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+ok
+test_domains (test_prereg_stats.Winter.test_domains) ... ok
+test_empty (test_prereg_stats.Winter.test_empty) ... 计划节点 192 empty_filter 24 有效请求节点 168 累计 usage 元 0
+ok
+test_full (test_prereg_stats.Winter.test_full) ... ok
+test_holm_stop (test_prereg_stats.Winter.test_holm_stop) ... ok
+test_limits (test_prereg_stats.Winter.test_limits) ... ok
+test_missing (test_prereg_stats.Winter.test_missing) ... ok
+test_repeat (test_prereg_stats.Winter.test_repeat) ... ok
+test_template (test_prereg_stats.Winter.test_template) ... ok
+test_unexposed (test_prereg_stats.Winter.test_unexposed) ... ok
+test_zero (test_prereg_stats.Winter.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 9.017s
+
+OK
+
+parent 33/33 skipped=0
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK cli.py build exit= 0 
+stdout: build OK 5
+socket_events=0 api_calls=0
+ stderr: 
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK cli.py build exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 已存在 downgrade_scenarios_summary.json
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK cli.py verify exit= 0 
+stdout: verify OK 5
+socket_events=0 api_calls=0
+ stderr: 
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK cli.py build --force exit= 0 
+stdout: force OK 5
+socket_events=0 api_calls=0
+ stderr: 
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK rollback.py --dry-run exit= 0 
+stdout: dry-run OK 5
+socket_events=0 api_calls=0
+ stderr: 
+APPEND downgrade_scenarios_summary.json
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK cli.py verify exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_scenarios_summary.json
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK cli.py build --force exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_scenarios_summary.json
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK rollback.py exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_scenarios_summary.json
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK rollback.py --dry-run exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_scenarios_summary.json
+
+MISSING downgrade_scenarios_summary.json
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK cli.py verify exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_scenarios_summary.json
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK cli.py build --force exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_scenarios_summary.json
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK rollback.py exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_scenarios_summary.json
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK rollback.py --dry-run exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_scenarios_summary.json
+
+APPEND downgrade_playbook.md
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK cli.py verify exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_playbook.md
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK cli.py build --force exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_playbook.md
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK rollback.py exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_playbook.md
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK rollback.py --dry-run exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_playbook.md
+
+MISSING downgrade_playbook.md
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK cli.py verify exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_playbook.md
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK cli.py build --force exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_playbook.md
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK rollback.py exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_playbook.md
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK rollback.py --dry-run exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_playbook.md
+
+APPEND downgrade_matrix.tex
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK cli.py verify exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_matrix.tex
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK cli.py build --force exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_matrix.tex
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK rollback.py exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_matrix.tex
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK rollback.py --dry-run exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_matrix.tex
+
+MISSING downgrade_matrix.tex
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK cli.py verify exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_matrix.tex
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK cli.py build --force exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_matrix.tex
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK rollback.py exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_matrix.tex
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK rollback.py --dry-run exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_matrix.tex
+
+APPEND downgrade_report.html
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK cli.py verify exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_report.html
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK cli.py build --force exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_report.html
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK rollback.py exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_report.html
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK rollback.py --dry-run exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_report.html
+
+MISSING downgrade_report.html
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK cli.py verify exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_report.html
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK cli.py build --force exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_report.html
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK rollback.py exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_report.html
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK rollback.py --dry-run exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_report.html
+
+APPEND downgrade_manifest.json
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK cli.py verify exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_manifest.json
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK cli.py build --force exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_manifest.json
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK rollback.py exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_manifest.json
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK rollback.py --dry-run exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_manifest.json
+
+MISSING downgrade_manifest.json
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK cli.py verify exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_manifest.json
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK cli.py build --force exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: 缺件或篡改 downgrade_manifest.json
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK rollback.py exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_manifest.json
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK rollback.py --dry-run exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: 缺件或篡改 downgrade_manifest.json
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK cli.py verify exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: hardlink downgrade_manifest.json
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK cli.py build --force exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: cli.py [-h] [--force] {build,verify}
+cli.py: error: hardlink downgrade_manifest.json
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK rollback.py exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: hardlink downgrade_manifest.json
+
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK rollback.py --dry-run exit= 2 
+stdout: socket_events=0 api_calls=0
+ stderr: usage: rollback.py [-h] [--dry-run]
+rollback.py: error: hardlink downgrade_manifest.json
+
+hardlink REAL
+OSError(22, '客户端没有所需的特权。') [WinError 1314] 客户端没有所需的特权。: 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\outcome_downgrade_kit\\k3kn7jht6\\target' -> 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\outcome_downgrade_kit\\k3kn7jht6\\example\\out\\downgrade_manifest.json'
+symlink WinError 1314 SIMULATED
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK rollback.py exit= 0 
+stdout: rollback OK 5
+socket_events=0 api_calls=0
+ stderr: 
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK cli.py build exit= 0 
+stdout: build OK 5
+socket_events=0 api_calls=0
+ stderr: 
+rebuild downgrade_scenarios_summary.json 8eb833857f8c3b4c3b27172cf4f01b91f4e7d4696f242eed867d876f4ee2658c 8eb833857f8c3b4c3b27172cf4f01b91f4e7d4696f242eed867d876f4ee2658c True
+rebuild downgrade_playbook.md e491c1c9e380ce1ae8c5c7e1ffe92b140bbdbaf342b6f6923be37860eba8b8b4 e491c1c9e380ce1ae8c5c7e1ffe92b140bbdbaf342b6f6923be37860eba8b8b4 True
+rebuild downgrade_matrix.tex 05fae23bcdca4bb50076fae268e1f32bed4e2bd998fcddf414171f13d07e84d5 05fae23bcdca4bb50076fae268e1f32bed4e2bd998fcddf414171f13d07e84d5 True
+rebuild downgrade_report.html 635929a6b7c64a6e12ebb0f64798513564675b3f0f381fb6ff591f1bf2b76721 635929a6b7c64a6e12ebb0f64798513564675b3f0f381fb6ff591f1bf2b76721 True
+rebuild downgrade_manifest.json 698aff015f2451fe95667e444a0ed079aad889abcb10970559465513f05717ca 698aff015f2451fe95667e444a0ed079aad889abcb10970559465513f05717ca True
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit\k3kn7jht6 $ PY -c HOOK cli.py verify exit= 0 
+stdout: verify OK 5
+socket_events=0 api_calls=0
+ stderr: 
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit $ PY -c HOOK cli.py build exit= 0 
+stdout: build OK 5
+socket_events=0 api_calls=0
+ stderr: 
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\outcome_downgrade_kit $ PY -c HOOK cli.py verify exit= 0 
+stdout: verify OK 5
+socket_events=0 api_calls=0
+ stderr: 
+验收前→验收后 protected 620 [0, 0, 0]
+验收前→验收后 parent 430 [0, 0, 0]
+开发前→验收后 protected 620 [0, 0, 0]
+开发前→验收后 parent 430 [0, 0, 0]
+socket_events=0 api_calls=0 ¥0.00 pyc=0 temp=0
+READBACK acceptance.py 10476 a136d4206925d1aa4333bf2d3d8673efc65376065a70d7079ad8ea9d2dd659fc '"""从本包运行，生成合流日志与中文验收报告。"""'
+READBACK baseline.json 132543 2496adadf10c4084f1f9cc17adca220c3f97f17f4ee6f09d08374f2cbcc66ab5 '{'
+READBACK cli.py 4551 964f2f19cce4d4351f830c408d0e46f63bf46008fc18693a763bb3ba8f72bb97 '"""固定路径构建；按当前引擎重算全部字节，不信任磁盘清单。"""'
+READBACK downgrade_engine.py 5229 ff6d35363b816ad04eee7e092e491cad726d5643324c0b37ab4675979d816fa0 '"""三柱合成推演；不读取任何实验数据。"""'
+READBACK REPORT_FOR_GEMINI_OUTCOME_DOWNGRADE.md 2955 864b93a98b91bbe71fe349149869f150392b4aabf5ae284c61e6cae50319394f '# 寒假实测结果分叉与论文论点降档｜离线验收'
+READBACK rollback.py 117 2beb5bac5813c384bb1617ae31d85c0e003a9a8d9e2f28d0f57d9b4e22b9c29a '"""仅在五件套完整且匹配时允许回滚。"""'
+READBACK test_downgrade_engine.py 3521 d562680ad89df1f2f260f1066352c4973baf1ac9ef487fa822054034c843b761 '"""离线规则与渲染回归。"""'
+READBACK example/out/downgrade_scenarios_summary.json 8885 8eb833857f8c3b4c3b27172cf4f01b91f4e7d4696f242eed867d876f4ee2658c '['
+READBACK example/out/downgrade_playbook.md 4546 e491c1c9e380ce1ae8c5c7e1ffe92b140bbdbaf342b6f6923be37860eba8b8b4 '# 寒假结果分叉｜合成演练'
+READBACK example/out/downgrade_matrix.tex 654 05fae23bcdca4bb50076fae268e1f32bed4e2bd998fcddf414171f13d07e84d5 '% SYNTHETIC_REHEARSAL / OUTCOME_DOWNGRADE_SANDBOX'
+READBACK example/out/downgrade_report.html 4913 635929a6b7c64a6e12ebb0f64798513564675b3f0f381fb6ff591f1bf2b76721 '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
+READBACK example/out/downgrade_manifest.json 984 698aff015f2451fe95667e444a0ed079aad889abcb10970559465513f05717ca '{'
+PASS exit=0
+pre-append log snapshot:
+READBACK outcome_downgrade_verification.log 171094 b8f64a614fef90dc540f0c648d25d0356f8edb09169eaef68f9d89217559cc0d 'OUTCOME_DOWNGRADE_SANDBOX | Codex / OpenAI / offline CPython | PARENT_PATH,PARENT_SHA256,NEXT_REVISION,CANDIDATE_PATH=<未指定>'

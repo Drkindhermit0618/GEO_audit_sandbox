@@ -1,0 +1,142 @@
+{
+  "pass.jsonl": {
+    "findings": [],
+    "kind": "winter100",
+    "notice": "A/B/C/D 与 U 类分级归属行业团体标准 T/CAPT 026—2026。豆包、DeepSeek、腾讯元宝、千问四平台 2,160 条引用与 Winter100 100 题均为寒假待采入口；当前仅使用刻意构造的合成样例演练，不含任何真实采集数据。",
+    "rows": 1,
+    "scope": "PRE_COLLECTION_INTAKE / SYNTHETIC_REHEARSAL",
+    "verdict": "PASS"
+  },
+  "quarantine.csv": {
+    "findings": [
+      {
+        "code": "duplicate_or_cross_paste",
+        "fix": "逐平台核对原始答案与链接，去重或确认相同来源后再交。",
+        "line": 2,
+        "severity": "QUARANTINE"
+      },
+      {
+        "code": "unnormalized_domain_or_leak",
+        "fix": "只填小写主机名，去掉协议、路径、尾点；同域只放一个分区。",
+        "line": 2,
+        "severity": "QUARANTINE"
+      },
+      {
+        "code": "duplicate_or_cross_paste",
+        "fix": "逐平台核对原始答案与链接，去重或确认相同来源后再交。",
+        "line": 3,
+        "severity": "QUARANTINE"
+      },
+      {
+        "code": "unnormalized_domain_or_leak",
+        "fix": "只填小写主机名，去掉协议、路径、尾点；同域只放一个分区。",
+        "line": 3,
+        "severity": "QUARANTINE"
+      }
+    ],
+    "kind": "citation",
+    "notice": "A/B/C/D 与 U 类分级归属行业团体标准 T/CAPT 026—2026。豆包、DeepSeek、腾讯元宝、千问四平台 2,160 条引用与 Winter100 100 题均为寒假待采入口；当前仅使用刻意构造的合成样例演练，不含任何真实采集数据。",
+    "rows": 2,
+    "scope": "PRE_COLLECTION_INTAKE / SYNTHETIC_REHEARSAL",
+    "verdict": "QUARANTINE"
+  },
+  "reject.csv": {
+    "findings": [
+      {
+        "code": "blind_leakage_marker",
+        "fix": "从盲标副本移除平台、原评级、置信度和提示身份的字段或文字。",
+        "line": 2,
+        "severity": "REJECT"
+      },
+      {
+        "code": "duplicate_or_cross_paste",
+        "fix": "逐平台核对原始答案与链接，去重或确认相同来源后再交。",
+        "line": 2,
+        "severity": "REJECT"
+      },
+      {
+        "code": "encoding_or_bom_defect",
+        "fix": "请另存为无 BOM 的 UTF-8，清除零宽字符后核对表头。",
+        "line": 2,
+        "severity": "REJECT"
+      },
+      {
+        "code": "invalid_grade_or_u_abuse",
+        "fix": "只填 A/B/C/D/U；未覆盖填 U 并写明理由，不要硬塞 C/D。",
+        "line": 2,
+        "severity": "REJECT"
+      },
+      {
+        "code": "missing_provenance_stamp",
+        "fix": "补齐有效日期 YYYY-MM-DD、指定平台和版本或模式。",
+        "line": 2,
+        "severity": "REJECT"
+      },
+      {
+        "code": "unnormalized_domain_or_leak",
+        "fix": "只填小写主机名，去掉协议、路径、尾点；同域只放一个分区。",
+        "line": 2,
+        "severity": "REJECT"
+      },
+      {
+        "code": "blind_leakage_marker",
+        "fix": "从盲标副本移除平台、原评级、置信度和提示身份的字段或文字。",
+        "line": 3,
+        "severity": "REJECT"
+      },
+      {
+        "code": "duplicate_or_cross_paste",
+        "fix": "逐平台核对原始答案与链接，去重或确认相同来源后再交。",
+        "line": 3,
+        "severity": "REJECT"
+      },
+      {
+        "code": "invalid_grade_or_u_abuse",
+        "fix": "只填 A/B/C/D/U；未覆盖填 U 并写明理由，不要硬塞 C/D。",
+        "line": 3,
+        "severity": "REJECT"
+      },
+      {
+        "code": "pii_or_secret_detected",
+        "fix": "停止流转，删除联系方式和密钥，若密钥真实请立即撤销。",
+        "line": 3,
+        "severity": "REJECT"
+      },
+      {
+        "code": "unnormalized_domain_or_leak",
+        "fix": "只填小写主机名，去掉协议、路径、尾点；同域只放一个分区。",
+        "line": 3,
+        "severity": "REJECT"
+      },
+      {
+        "code": "blind_leakage_marker",
+        "fix": "从盲标副本移除平台、原评级、置信度和提示身份的字段或文字。",
+        "line": 4,
+        "severity": "REJECT"
+      },
+      {
+        "code": "excel_mangled_id",
+        "fix": "将编号列设为文本，从原表恢复 Q001 / W001 和两位槽号 01，勿猜补。",
+        "line": 4,
+        "severity": "REJECT"
+      },
+      {
+        "code": "missing_provenance_stamp",
+        "fix": "补齐有效日期 YYYY-MM-DD、指定平台和版本或模式。",
+        "line": 4,
+        "severity": "REJECT"
+      },
+      {
+        "code": "unnormalized_domain_or_leak",
+        "fix": "只填小写主机名，去掉协议、路径、尾点；同域只放一个分区。",
+        "line": 4,
+        "severity": "REJECT"
+      }
+    ],
+    "kind": "citation",
+    "notice": "A/B/C/D 与 U 类分级归属行业团体标准 T/CAPT 026—2026。豆包、DeepSeek、腾讯元宝、千问四平台 2,160 条引用与 Winter100 100 题均为寒假待采入口；当前仅使用刻意构造的合成样例演练，不含任何真实采集数据。",
+    "rows": 3,
+    "scope": "PRE_COLLECTION_INTAKE / SYNTHETIC_REHEARSAL",
+    "verdict": "REJECT"
+  }
+}

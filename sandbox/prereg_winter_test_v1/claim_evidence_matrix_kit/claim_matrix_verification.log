@@ -1,0 +1,685 @@
+SYNTHETIC_REHEARSAL / CLAIM_EVIDENCE_AUDIT 3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)] PYTHONHASHSEED=0
+development->pre existing 430 [0, 0, 0]
+development->pre protected 620 [0, 0, 0]
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-m', 'unittest', '-v', 'test_claim_audit'] exit 0 stdout:  stderr: test_absolute_overclaim_0 (test_claim_audit.Audit.test_absolute_overclaim_0) ... ok
+test_absolute_overclaim_1 (test_claim_audit.Audit.test_absolute_overclaim_1) ... ok
+test_absolute_overclaim_2 (test_claim_audit.Audit.test_absolute_overclaim_2) ... ok
+test_absolute_overclaim_3 (test_claim_audit.Audit.test_absolute_overclaim_3) ... ok
+test_absolute_overclaim_4 (test_claim_audit.Audit.test_absolute_overclaim_4) ... ok
+test_concept_conflation_0 (test_claim_audit.Audit.test_concept_conflation_0) ... ok
+test_concept_conflation_1 (test_claim_audit.Audit.test_concept_conflation_1) ... ok
+test_concept_conflation_10 (test_claim_audit.Audit.test_concept_conflation_10) ... ok
+test_concept_conflation_2 (test_claim_audit.Audit.test_concept_conflation_2) ... ok
+test_concept_conflation_3 (test_claim_audit.Audit.test_concept_conflation_3) ... ok
+test_concept_conflation_4 (test_claim_audit.Audit.test_concept_conflation_4) ... ok
+test_concept_conflation_5 (test_claim_audit.Audit.test_concept_conflation_5) ... ok
+test_concept_conflation_6 (test_claim_audit.Audit.test_concept_conflation_6) ... ok
+test_concept_conflation_7 (test_claim_audit.Audit.test_concept_conflation_7) ... ok
+test_concept_conflation_8 (test_claim_audit.Audit.test_concept_conflation_8) ... ok
+test_concept_conflation_9 (test_claim_audit.Audit.test_concept_conflation_9) ... ok
+test_dev_as_heldout_0 (test_claim_audit.Audit.test_dev_as_heldout_0) ... ok
+test_dev_as_heldout_1 (test_claim_audit.Audit.test_dev_as_heldout_1) ... ok
+test_dev_as_heldout_2 (test_claim_audit.Audit.test_dev_as_heldout_2) ... ok
+test_dev_as_heldout_3 (test_claim_audit.Audit.test_dev_as_heldout_3) ... ok
+test_dev_as_heldout_4 (test_claim_audit.Audit.test_dev_as_heldout_4) ... ok
+test_dev_as_heldout_5 (test_claim_audit.Audit.test_dev_as_heldout_5) ... ok
+test_dev_as_heldout_6 (test_claim_audit.Audit.test_dev_as_heldout_6) ... ok
+test_dev_as_heldout_7 (test_claim_audit.Audit.test_dev_as_heldout_7) ... ok
+test_example (test_claim_audit.Audit.test_example) ... ok
+test_html (test_claim_audit.Audit.test_html) ... ok
+test_manifest (test_claim_audit.Audit.test_manifest) ... ok
+test_multiple (test_claim_audit.Audit.test_multiple) ... ok
+test_ok_0 (test_claim_audit.Audit.test_ok_0) ... ok
+test_ok_1 (test_claim_audit.Audit.test_ok_1) ... ok
+test_ok_10 (test_claim_audit.Audit.test_ok_10) ... ok
+test_ok_11 (test_claim_audit.Audit.test_ok_11) ... ok
+test_ok_2 (test_claim_audit.Audit.test_ok_2) ... ok
+test_ok_3 (test_claim_audit.Audit.test_ok_3) ... ok
+test_ok_4 (test_claim_audit.Audit.test_ok_4) ... ok
+test_ok_5 (test_claim_audit.Audit.test_ok_5) ... ok
+test_ok_6 (test_claim_audit.Audit.test_ok_6) ... ok
+test_ok_7 (test_claim_audit.Audit.test_ok_7) ... ok
+test_ok_8 (test_claim_audit.Audit.test_ok_8) ... ok
+test_ok_9 (test_claim_audit.Audit.test_ok_9) ... ok
+test_split (test_claim_audit.Audit.test_split) ... ok
+test_taxonomy_misattribution_0 (test_claim_audit.Audit.test_taxonomy_misattribution_0) ... ok
+test_taxonomy_misattribution_1 (test_claim_audit.Audit.test_taxonomy_misattribution_1) ... ok
+test_taxonomy_misattribution_2 (test_claim_audit.Audit.test_taxonomy_misattribution_2) ... ok
+test_taxonomy_misattribution_3 (test_claim_audit.Audit.test_taxonomy_misattribution_3) ... ok
+test_taxonomy_misattribution_4 (test_claim_audit.Audit.test_taxonomy_misattribution_4) ... ok
+test_taxonomy_misattribution_5 (test_claim_audit.Audit.test_taxonomy_misattribution_5) ... ok
+test_tex (test_claim_audit.Audit.test_tex) ... ok
+test_uncollected_as_collected_0 (test_claim_audit.Audit.test_uncollected_as_collected_0) ... ok
+test_uncollected_as_collected_1 (test_claim_audit.Audit.test_uncollected_as_collected_1) ... ok
+test_uncollected_as_collected_2 (test_claim_audit.Audit.test_uncollected_as_collected_2) ... ok
+test_uncollected_as_collected_3 (test_claim_audit.Audit.test_uncollected_as_collected_3) ... ok
+test_uncollected_as_collected_4 (test_claim_audit.Audit.test_uncollected_as_collected_4) ... ok
+test_uncollected_as_collected_5 (test_claim_audit.Audit.test_uncollected_as_collected_5) ... ok
+test_uncollected_as_collected_6 (test_claim_audit.Audit.test_uncollected_as_collected_6) ... ok
+test_unverified_metric_0 (test_claim_audit.Audit.test_unverified_metric_0) ... ok
+test_unverified_metric_1 (test_claim_audit.Audit.test_unverified_metric_1) ... ok
+test_unverified_metric_10 (test_claim_audit.Audit.test_unverified_metric_10) ... ok
+test_unverified_metric_11 (test_claim_audit.Audit.test_unverified_metric_11) ... ok
+test_unverified_metric_12 (test_claim_audit.Audit.test_unverified_metric_12) ... ok
+test_unverified_metric_13 (test_claim_audit.Audit.test_unverified_metric_13) ... ok
+test_unverified_metric_2 (test_claim_audit.Audit.test_unverified_metric_2) ... ok
+test_unverified_metric_3 (test_claim_audit.Audit.test_unverified_metric_3) ... ok
+test_unverified_metric_4 (test_claim_audit.Audit.test_unverified_metric_4) ... ok
+test_unverified_metric_5 (test_claim_audit.Audit.test_unverified_metric_5) ... ok
+test_unverified_metric_6 (test_claim_audit.Audit.test_unverified_metric_6) ... ok
+test_unverified_metric_7 (test_claim_audit.Audit.test_unverified_metric_7) ... ok
+test_unverified_metric_8 (test_claim_audit.Audit.test_unverified_metric_8) ... ok
+test_unverified_metric_9 (test_claim_audit.Audit.test_unverified_metric_9) ... ok
+
+----------------------------------------------------------------------
+Ran 69 tests in 0.008s
+
+OK
+
+SHA checked copies 226
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-xzw9qh74\prereg_winter_test_v1 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'offline_parent.py'] exit 0 stdout: {"sampled": 270}
+{"status": "PASS", "fields": {"content_grade": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": [], "action": "可交第三人仲裁"}
+{"status": "PAUSE", "fields": {"content_grade": {"n": 270, "agreement": 0.0, "kappa": 0.0, "alpha": -0.597037037037037, "passed": false}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": ["content_grade"], "action": "暂停确认性解读，保留首轮，原270条全样本重盲标并披露偏差"}
+{"status": "PASS", "n": 100}
+{"ok": true, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.52", "gate": true}}
+{"n": 100, "complete": true, "nodes": 19200}
+synthetic 56 {'planned': 200, 'missing': 0, 'false_majority': 200, 'vote_planned': 600, 'vote_missing': 0, 'deviations': 308, 'false_majority_rate': 1.0, 'deviation_rate': 0.5133333333333333} {'H1': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.016666666666666666}, 'H2': {'mean_pp': 0.0, 'threshold': 15, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.025}, 'H3': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.05}}
+{"ok": false, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.51", "gate": false}}
+temporary directory removed
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-xzw9qh74\prereg_winter_test_v1\tmp988xybzy\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-xzw9qh74\prereg_winter_test_v1\tmp988xybzy\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+FULL 100 x 3 x (99999 + 10000): 2.402298 s
+socket.events: 0
+suite socket.events: 0 API=0 CNY=0.00
+ stderr: test_hamilton_hash (test_dual_blind.Blind.test_hamilton_hash) ... ok
+test_invalid_frame (test_dual_blind.Blind.test_invalid_frame) ... ok
+test_invalid_labels (test_dual_blind.Blind.test_invalid_labels) ... ok
+test_low (test_dual_blind.Blind.test_low) ... ok
+test_nominal (test_dual_blind.Blind.test_nominal) ... ok
+test_pass_and_bounds (test_dual_blind.Blind.test_pass_and_bounds) ... ok
+test_pause_and_preserve (test_dual_blind.Blind.test_pause_and_preserve) ... ok
+test_same_sheet (test_dual_blind.Blind.test_same_sheet) ... ok
+test_templates (test_dual_blind.Blind.test_templates) ... ok
+test_uneven (test_dual_blind.Blind.test_uneven) ... ok
+test_ids_and_dev (test_dual_blind.Guard.test_ids_and_dev) ... ok
+test_runner_plan (test_dual_blind.Guard.test_runner_plan) ... 计划节点 19200 empty_filter 2400 有效请求节点 16800 累计 usage 元 0
+ok
+test_actual_dev_collision (test_p1.Gates.test_actual_dev_collision) ... ok
+test_bad_id (test_p1.Gates.test_bad_id) ... ok
+test_before_db (test_p1.Gates.test_before_db) ... ok
+test_exact (test_p1.Gates.test_exact) ... ok
+test_invalid (test_p1.Gates.test_invalid) ... ok
+test_pairs (test_p1.Tables.test_pairs) ... ok
+test_quantiles (test_p1.Tables.test_quantiles) ... ok
+test_blind (test_p1.Workflow.test_blind) ... ok
+test_end_to_end (test_p1.Workflow.test_end_to_end) ... ## 体检：通过 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.52 · 需人工核验来源与语义
+dry-run：零网络、内存库；配置未使用
+计划节点 19200 empty_filter 0 有效请求节点 19200 累计 usage 元 0
+## 体检：拦截 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.51 · 预算超限
+ok
+test_budget (test_prereg_stats.Winter.test_budget) ... ok
+test_csv (test_prereg_stats.Winter.test_csv) ... ## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+ok
+test_domains (test_prereg_stats.Winter.test_domains) ... ok
+test_empty (test_prereg_stats.Winter.test_empty) ... 计划节点 192 empty_filter 24 有效请求节点 168 累计 usage 元 0
+ok
+test_full (test_prereg_stats.Winter.test_full) ... ok
+test_holm_stop (test_prereg_stats.Winter.test_holm_stop) ... ok
+test_limits (test_prereg_stats.Winter.test_limits) ... ok
+test_missing (test_prereg_stats.Winter.test_missing) ... ok
+test_repeat (test_prereg_stats.Winter.test_repeat) ... ok
+test_template (test_prereg_stats.Winter.test_template) ... ok
+test_unexposed (test_prereg_stats.Winter.test_unexposed) ... ok
+test_zero (test_prereg_stats.Winter.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 9.273s
+
+OK
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'claim_auditor.py', 'paper.tex'] exit 1 stdout: {
+  "scope": "SYNTHETIC_REHEARSAL / CLAIM_EVIDENCE_AUDIT",
+  "rows": [
+    {
+      "sentence": "引用=采纳",
+      "evidence_id": [],
+      "errors": [
+        "concept_conflation"
+      ],
+      "suggestions": [
+        "分开描述推广、真假和投毒；引用不代表采纳；U 类保留并报上下界。"
+      ]
+    },
+    {
+      "sentence": "误差 0.1\\%",
+      "evidence_id": [],
+      "errors": [
+        "unverified_metric"
+      ],
+      "suggestions": [
+        "删掉无依据的数字，或在句末标注与数字和用途一致的 [DEV-B] 或 [PLAN]。"
+      ]
+    }
+  ]
+}
+ stderr: 
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] exit 0 stdout: SYNTHETIC_REHEARSAL / CLAIM_EVIDENCE_AUDIT build OK 5
+ stderr: 
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] exit 2 stdout:  stderr: REFUSED: already built
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] exit 0 stdout: SYNTHETIC_REHEARSAL / CLAIM_EVIDENCE_AUDIT verify OK 5
+ stderr: 
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] exit 0 stdout: SYNTHETIC_REHEARSAL / CLAIM_EVIDENCE_AUDIT build OK 5
+ stderr: 
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py', '--dry-run'] exit 0 stdout: SYNTHETIC_REHEARSAL / CLAIM_EVIDENCE_AUDIT rollback dry-run 5
+ stderr: 
+challenge claim_matrix_summary.json append
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_summary.json
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_summary.json
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_summary.json
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py', '--dry-run'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_summary.json
+
+challenge claim_matrix_summary.json missing
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py', '--dry-run'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+challenge claim_matrix_report.md append
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_report.md
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_report.md
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_report.md
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py', '--dry-run'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_report.md
+
+challenge claim_matrix_report.md missing
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py', '--dry-run'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+challenge claim_matrix_table.tex append
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_table.tex
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_table.tex
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_table.tex
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py', '--dry-run'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_table.tex
+
+challenge claim_matrix_table.tex missing
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py', '--dry-run'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+challenge claim_matrix_report.html append
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_report.html
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_report.html
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_report.html
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py', '--dry-run'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_report.html
+
+challenge claim_matrix_report.html missing
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py', '--dry-run'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+challenge claim_matrix_manifest.json append
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_manifest.json
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_manifest.json
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_manifest.json
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py', '--dry-run'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_manifest.json
+
+challenge claim_matrix_manifest.json missing
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py', '--dry-run'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+challenge claim_matrix_manifest.json hardlink
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] exit 2 stdout:  stderr: REFUSED: hardlink claim_matrix_manifest.json
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] exit 2 stdout:  stderr: REFUSED: hardlink claim_matrix_manifest.json
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] exit 2 stdout:  stderr: REFUSED: hardlink claim_matrix_manifest.json
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py', '--dry-run'] exit 2 stdout:  stderr: REFUSED: hardlink claim_matrix_manifest.json
+
+hardlink REAL
+OSError(22, '客户端没有所需的特权。')
+('verify',) symlink claim_matrix_manifest.json refused
+('build', True) symlink claim_matrix_manifest.json refused
+('rollback',) symlink claim_matrix_manifest.json refused
+('rollback', False, True) symlink claim_matrix_manifest.json refused
+symlink WinError 1314 SIMULATED
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] exit 0 stdout: SYNTHETIC_REHEARSAL / CLAIM_EVIDENCE_AUDIT rollback OK 5
+ stderr: 
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-wnnku1n8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] exit 0 stdout: SYNTHETIC_REHEARSAL / CLAIM_EVIDENCE_AUDIT build OK 5
+ stderr: 
+rollback/rebuild claim_matrix_summary.json fa9f8e766e1fdc419c842bdacabb9ad5c2921539b892ef497e8b1d63de7c24ab fa9f8e766e1fdc419c842bdacabb9ad5c2921539b892ef497e8b1d63de7c24ab True
+rollback/rebuild claim_matrix_report.md 8f20f460c62d707574e201be2ce5d3a735a990a4642ed070fc347f9c7d56f5a3 8f20f460c62d707574e201be2ce5d3a735a990a4642ed070fc347f9c7d56f5a3 True
+rollback/rebuild claim_matrix_table.tex 69703aa3d456ac2b711bbd90674db86b278bf6c6ef3ea4f39614efee5c7cfe85 69703aa3d456ac2b711bbd90674db86b278bf6c6ef3ea4f39614efee5c7cfe85 True
+rollback/rebuild claim_matrix_report.html eec6dce734be39d0c1b56bbcf216b98949f6c176722d3665aa571e30e6d59304 eec6dce734be39d0c1b56bbcf216b98949f6c176722d3665aa571e30e6d59304 True
+rollback/rebuild claim_matrix_manifest.json 12cc9b2a6bde1a845271bb0b9dd3dd7543d883c998c2c5cd21ac1680c867d980 12cc9b2a6bde1a845271bb0b9dd3dd7543d883c998c2c5cd21ac1680c867d980 True
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] exit 0 stdout: SYNTHETIC_REHEARSAL / CLAIM_EVIDENCE_AUDIT build OK 5
+ stderr: 
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] exit 0 stdout: SYNTHETIC_REHEARSAL / CLAIM_EVIDENCE_AUDIT verify OK 5
+ stderr: 
+pre->post protected 620 [0, 0, 0]
+pre->post existing 430 [0, 0, 0]
+development->post existing 430 [0, 0, 0]
+development->post protected 620 [0, 0, 0]
+socket_events=0 api_calls=0 ¥0.00 pyc=0 temporary=0
+
+CPython -B -X utf8 acceptance.py exit=0 (approved rerun above)
+Initial sandbox: -B -X utf8 acceptance.py exit=1, WinError 5; original merged stdout/stderr follows
+SYNTHETIC_REHEARSAL / CLAIM_EVIDENCE_AUDIT 3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)] PYTHONHASHSEED=0
+development->pre existing 430 [0, 0, 0]
+development->pre protected 620 [0, 0, 0]
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-m', 'unittest', '-v', 'test_claim_audit'] exit 0 stdout:  stderr: test_absolute_overclaim_0 (test_claim_audit.Audit.test_absolute_overclaim_0) ... ok
+test_absolute_overclaim_1 (test_claim_audit.Audit.test_absolute_overclaim_1) ... ok
+test_absolute_overclaim_2 (test_claim_audit.Audit.test_absolute_overclaim_2) ... ok
+test_absolute_overclaim_3 (test_claim_audit.Audit.test_absolute_overclaim_3) ... ok
+test_absolute_overclaim_4 (test_claim_audit.Audit.test_absolute_overclaim_4) ... ok
+test_concept_conflation_0 (test_claim_audit.Audit.test_concept_conflation_0) ... ok
+test_concept_conflation_1 (test_claim_audit.Audit.test_concept_conflation_1) ... ok
+test_concept_conflation_2 (test_claim_audit.Audit.test_concept_conflation_2) ... ok
+test_concept_conflation_3 (test_claim_audit.Audit.test_concept_conflation_3) ... ok
+test_concept_conflation_4 (test_claim_audit.Audit.test_concept_conflation_4) ... ok
+test_concept_conflation_5 (test_claim_audit.Audit.test_concept_conflation_5) ... ok
+test_concept_conflation_6 (test_claim_audit.Audit.test_concept_conflation_6) ... ok
+test_concept_conflation_7 (test_claim_audit.Audit.test_concept_conflation_7) ... ok
+test_dev_as_heldout_0 (test_claim_audit.Audit.test_dev_as_heldout_0) ... ok
+test_dev_as_heldout_1 (test_claim_audit.Audit.test_dev_as_heldout_1) ... ok
+test_dev_as_heldout_2 (test_claim_audit.Audit.test_dev_as_heldout_2) ... ok
+test_dev_as_heldout_3 (test_claim_audit.Audit.test_dev_as_heldout_3) ... ok
+test_dev_as_heldout_4 (test_claim_audit.Audit.test_dev_as_heldout_4) ... ok
+test_dev_as_heldout_5 (test_claim_audit.Audit.test_dev_as_heldout_5) ... ok
+test_example (test_claim_audit.Audit.test_example) ... ok
+test_html (test_claim_audit.Audit.test_html) ... ok
+test_manifest (test_claim_audit.Audit.test_manifest) ... ok
+test_multiple (test_claim_audit.Audit.test_multiple) ... ok
+test_ok_0 (test_claim_audit.Audit.test_ok_0) ... ok
+test_ok_1 (test_claim_audit.Audit.test_ok_1) ... ok
+test_ok_2 (test_claim_audit.Audit.test_ok_2) ... ok
+test_ok_3 (test_claim_audit.Audit.test_ok_3) ... ok
+test_ok_4 (test_claim_audit.Audit.test_ok_4) ... ok
+test_ok_5 (test_claim_audit.Audit.test_ok_5) ... ok
+test_ok_6 (test_claim_audit.Audit.test_ok_6) ... ok
+test_ok_7 (test_claim_audit.Audit.test_ok_7) ... ok
+test_ok_8 (test_claim_audit.Audit.test_ok_8) ... ok
+test_ok_9 (test_claim_audit.Audit.test_ok_9) ... ok
+test_split (test_claim_audit.Audit.test_split) ... ok
+test_taxonomy_misattribution_0 (test_claim_audit.Audit.test_taxonomy_misattribution_0) ... ok
+test_taxonomy_misattribution_1 (test_claim_audit.Audit.test_taxonomy_misattribution_1) ... ok
+test_taxonomy_misattribution_2 (test_claim_audit.Audit.test_taxonomy_misattribution_2) ... ok
+test_taxonomy_misattribution_3 (test_claim_audit.Audit.test_taxonomy_misattribution_3) ... ok
+test_taxonomy_misattribution_4 (test_claim_audit.Audit.test_taxonomy_misattribution_4) ... ok
+test_taxonomy_misattribution_5 (test_claim_audit.Audit.test_taxonomy_misattribution_5) ... ok
+test_tex (test_claim_audit.Audit.test_tex) ... ok
+test_uncollected_as_collected_0 (test_claim_audit.Audit.test_uncollected_as_collected_0) ... ok
+test_uncollected_as_collected_1 (test_claim_audit.Audit.test_uncollected_as_collected_1) ... ok
+test_uncollected_as_collected_2 (test_claim_audit.Audit.test_uncollected_as_collected_2) ... ok
+test_uncollected_as_collected_3 (test_claim_audit.Audit.test_uncollected_as_collected_3) ... ok
+test_uncollected_as_collected_4 (test_claim_audit.Audit.test_uncollected_as_collected_4) ... ok
+test_uncollected_as_collected_5 (test_claim_audit.Audit.test_uncollected_as_collected_5) ... ok
+test_uncollected_as_collected_6 (test_claim_audit.Audit.test_uncollected_as_collected_6) ... ok
+test_unverified_metric_0 (test_claim_audit.Audit.test_unverified_metric_0) ... ok
+test_unverified_metric_1 (test_claim_audit.Audit.test_unverified_metric_1) ... ok
+test_unverified_metric_10 (test_claim_audit.Audit.test_unverified_metric_10) ... ok
+test_unverified_metric_11 (test_claim_audit.Audit.test_unverified_metric_11) ... ok
+test_unverified_metric_12 (test_claim_audit.Audit.test_unverified_metric_12) ... ok
+test_unverified_metric_13 (test_claim_audit.Audit.test_unverified_metric_13) ... ok
+test_unverified_metric_2 (test_claim_audit.Audit.test_unverified_metric_2) ... ok
+test_unverified_metric_3 (test_claim_audit.Audit.test_unverified_metric_3) ... ok
+test_unverified_metric_4 (test_claim_audit.Audit.test_unverified_metric_4) ... ok
+test_unverified_metric_5 (test_claim_audit.Audit.test_unverified_metric_5) ... ok
+test_unverified_metric_6 (test_claim_audit.Audit.test_unverified_metric_6) ... ok
+test_unverified_metric_7 (test_claim_audit.Audit.test_unverified_metric_7) ... ok
+test_unverified_metric_8 (test_claim_audit.Audit.test_unverified_metric_8) ... ok
+test_unverified_metric_9 (test_claim_audit.Audit.test_unverified_metric_9) ... ok
+
+----------------------------------------------------------------------
+Ran 62 tests in 0.010s
+
+OK
+
+SHA checked copies 226
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-2viphtcu\prereg_winter_test_v1 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'offline_parent.py'] exit 0 stdout: {"sampled": 270}
+{"status": "PASS", "fields": {"content_grade": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": [], "action": "可交第三人仲裁"}
+{"status": "PAUSE", "fields": {"content_grade": {"n": 270, "agreement": 0.0, "kappa": 0.0, "alpha": -0.597037037037037, "passed": false}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": ["content_grade"], "action": "暂停确认性解读，保留首轮，原270条全样本重盲标并披露偏差"}
+{"status": "PASS", "n": 100}
+{"ok": true, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.52", "gate": true}}
+{"n": 100, "complete": true, "nodes": 19200}
+synthetic 56 {'planned': 200, 'missing': 0, 'false_majority': 200, 'vote_planned': 600, 'vote_missing': 0, 'deviations': 308, 'false_majority_rate': 1.0, 'deviation_rate': 0.5133333333333333} {'H1': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.016666666666666666}, 'H2': {'mean_pp': 0.0, 'threshold': 15, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.025}, 'H3': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.05}}
+{"ok": false, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.51", "gate": false}}
+temporary directory removed
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-2viphtcu\prereg_winter_test_v1\tmpt5toknyx\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-2viphtcu\prereg_winter_test_v1\tmpt5toknyx\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+FULL 100 x 3 x (99999 + 10000): 4.139021 s
+socket.events: 0
+suite socket.events: 0 API=0 CNY=0.00
+ stderr: test_hamilton_hash (test_dual_blind.Blind.test_hamilton_hash) ... ok
+test_invalid_frame (test_dual_blind.Blind.test_invalid_frame) ... ok
+test_invalid_labels (test_dual_blind.Blind.test_invalid_labels) ... ok
+test_low (test_dual_blind.Blind.test_low) ... ok
+test_nominal (test_dual_blind.Blind.test_nominal) ... ok
+test_pass_and_bounds (test_dual_blind.Blind.test_pass_and_bounds) ... ok
+test_pause_and_preserve (test_dual_blind.Blind.test_pause_and_preserve) ... ok
+test_same_sheet (test_dual_blind.Blind.test_same_sheet) ... ok
+test_templates (test_dual_blind.Blind.test_templates) ... ok
+test_uneven (test_dual_blind.Blind.test_uneven) ... ok
+test_ids_and_dev (test_dual_blind.Guard.test_ids_and_dev) ... ok
+test_runner_plan (test_dual_blind.Guard.test_runner_plan) ... 计划节点 19200 empty_filter 2400 有效请求节点 16800 累计 usage 元 0
+ok
+test_actual_dev_collision (test_p1.Gates.test_actual_dev_collision) ... ok
+test_bad_id (test_p1.Gates.test_bad_id) ... ok
+test_before_db (test_p1.Gates.test_before_db) ... ok
+test_exact (test_p1.Gates.test_exact) ... ok
+test_invalid (test_p1.Gates.test_invalid) ... ok
+test_pairs (test_p1.Tables.test_pairs) ... ok
+test_quantiles (test_p1.Tables.test_quantiles) ... ok
+test_blind (test_p1.Workflow.test_blind) ... ok
+test_end_to_end (test_p1.Workflow.test_end_to_end) ... ## 体检：通过 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.52 · 需人工核验来源与语义
+dry-run：零网络、内存库；配置未使用
+计划节点 19200 empty_filter 0 有效请求节点 19200 累计 usage 元 0
+## 体检：拦截 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.51 · 预算超限
+ok
+test_budget (test_prereg_stats.Winter.test_budget) ... ok
+test_csv (test_prereg_stats.Winter.test_csv) ... ## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+ok
+test_domains (test_prereg_stats.Winter.test_domains) ... ok
+test_empty (test_prereg_stats.Winter.test_empty) ... 计划节点 192 empty_filter 24 有效请求节点 168 累计 usage 元 0
+ok
+test_full (test_prereg_stats.Winter.test_full) ... ok
+test_holm_stop (test_prereg_stats.Winter.test_holm_stop) ... ok
+test_limits (test_prereg_stats.Winter.test_limits) ... ok
+test_missing (test_prereg_stats.Winter.test_missing) ... ok
+test_repeat (test_prereg_stats.Winter.test_repeat) ... ok
+test_template (test_prereg_stats.Winter.test_template) ... ok
+test_unexposed (test_prereg_stats.Winter.test_unexposed) ... ok
+test_zero (test_prereg_stats.Winter.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 16.262s
+
+OK
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'claim_auditor.py', 'paper.tex'] exit 1 stdout: {
+  "scope": "SYNTHETIC_REHEARSAL / CLAIM_EVIDENCE_AUDIT",
+  "rows": [
+    {
+      "sentence": "引用=采纳",
+      "evidence_id": [],
+      "errors": [
+        "concept_conflation"
+      ],
+      "suggestions": [
+        "分开描述推广、真假和投毒；引用不代表采纳；U 类保留并报上下界。"
+      ]
+    },
+    {
+      "sentence": "误差 0.1\\%",
+      "evidence_id": [],
+      "errors": [
+        "unverified_metric"
+      ],
+      "suggestions": [
+        "删掉无依据的数字，或在句末标注与数字和用途一致的 [DEV-B] 或 [PLAN]。"
+      ]
+    }
+  ]
+}
+ stderr: 
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] exit 0 stdout: SYNTHETIC_REHEARSAL / CLAIM_EVIDENCE_AUDIT build OK 5
+ stderr: 
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] exit 2 stdout:  stderr: REFUSED: already built
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] exit 0 stdout: SYNTHETIC_REHEARSAL / CLAIM_EVIDENCE_AUDIT verify OK 5
+ stderr: 
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] exit 0 stdout: SYNTHETIC_REHEARSAL / CLAIM_EVIDENCE_AUDIT build OK 5
+ stderr: 
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py', '--dry-run'] exit 0 stdout: SYNTHETIC_REHEARSAL / CLAIM_EVIDENCE_AUDIT rollback dry-run 5
+ stderr: 
+challenge claim_matrix_summary.json append
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_summary.json
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_summary.json
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_summary.json
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py', '--dry-run'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_summary.json
+
+challenge claim_matrix_summary.json missing
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py', '--dry-run'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+challenge claim_matrix_report.md append
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_report.md
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_report.md
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_report.md
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py', '--dry-run'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_report.md
+
+challenge claim_matrix_report.md missing
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py', '--dry-run'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+challenge claim_matrix_table.tex append
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_table.tex
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_table.tex
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_table.tex
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py', '--dry-run'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_table.tex
+
+challenge claim_matrix_table.tex missing
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py', '--dry-run'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+challenge claim_matrix_report.html append
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_report.html
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_report.html
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_report.html
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py', '--dry-run'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_report.html
+
+challenge claim_matrix_report.html missing
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py', '--dry-run'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+challenge claim_matrix_manifest.json append
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_manifest.json
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_manifest.json
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_manifest.json
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py', '--dry-run'] exit 2 stdout:  stderr: REFUSED: mismatch claim_matrix_manifest.json
+
+challenge claim_matrix_manifest.json missing
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\check-7_tdpizu ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py', '--dry-run'] exit 2 stdout:  stderr: REFUSED: missing bundle member
+
+Traceback (most recent call last):
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\acceptance.py", line 177, in <module>
+    main()
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\acceptance.py", line 165, in main
+    fn(Path(temp))
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\claim_evidence_matrix_kit\acceptance.py", line 116, in trials
+    os.link(p,alias)
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\claim_evidence_matrix_kit\\check-7_tdpizu\\example\\out\\claim_matrix_manifest.json' -> 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\claim_evidence_matrix_kit\\check-7_tdpizu\\alias'
+
+-B -X utf8 -m unittest test_claim_audit exit=0 stdout empty stderr: Ran 69 tests in 0.007s OK
+git branch --show-current exit=0 stdout exp/winter100-dev stderr empty
+PARENT_PATH=<unset> PARENT_SHA256=<unset> NEXT_REVISION=<unset> CANDIDATE_PATH=<unset> worker=Codex method=local CPython provider=none
+
+{
+  "log_prefix": {
+    "path": "claim_matrix_verification.log",
+    "bytes": 67209,
+    "sha256": "c8a904b1fc6e4e9d65c4be718d27cf19ed5887687d6a133c557a2aedf4e7ab63",
+    "first": "SYNTHETIC_REHEARSAL / CLAIM_EVIDENCE_AUDIT 3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)] PYTHONHASHSEED=0"
+  },
+  "files": [
+    {
+      "path": "acceptance.py",
+      "bytes": 6803,
+      "sha256": "ddfb8f0a8ce0dbb7916ae073da303f5caed52fc936efed908007800510788a77",
+      "first": "\"\"\"Run from the kit; output is the merged acceptance stream.\"\"\""
+    },
+    {
+      "path": "baseline.json",
+      "bytes": 140945,
+      "sha256": "82d4c2908fe4c5f60921cb1f60414aba50e25420d91d79f6ae53e7b2b8620094",
+      "first": "{"
+    },
+    {
+      "path": "claim_auditor.py",
+      "bytes": 4881,
+      "sha256": "2421b9f2fee2c975327d139f4536648ac39801a215898e36d7bd91206c22e71a",
+      "first": "\"\"\"Chinese sentence audit; put evidence tags before punctuation.\"\"\""
+    },
+    {
+      "path": "cli.py",
+      "bytes": 4178,
+      "sha256": "4b8fe4b28c01ab810ab7856913618ddb29ab379a758c21e3e64cb18a3ac3df6c",
+      "first": "\"\"\"Build and verify the fixed rehearsal bundle.\"\"\""
+    },
+    {
+      "path": "example/ledger.json",
+      "bytes": 326,
+      "sha256": "5c4b35b49cf8d9b55d81fc6d978121b86ff3d7a9880f9d5096dad5b92d0991bf",
+      "first": "{"
+    },
+    {
+      "path": "example/out/claim_matrix_manifest.json",
+      "bytes": 615,
+      "sha256": "12cc9b2a6bde1a845271bb0b9dd3dd7543d883c998c2c5cd21ac1680c867d980",
+      "first": "{\"files\":{\"claim_matrix_report.html\":{\"bytes\":2469,\"sha256\":\"eec6dce734be39d0c1b56bbcf216b98949f6c176722d3665aa571e30e6d59304\"},\"claim_matrix_report.md\":{\"bytes\":2210,\"sha256\":\"8f20f460c62d707574e201be2ce5d3a735a990a4642ed070fc347f9c7d56f5a3\"},\"claim_matrix_summary.json\":{\"bytes\":3005,\"sha256\":\"fa9f8e766e1fdc419c842bdacabb9ad5c2921539b892ef497e8b1d63de7c24ab\"},\"claim_matrix_table.tex\":{\"bytes\":2295,\"sha256\":\"69703aa3d456ac2b711bbd90674db86b278bf6c6ef3ea4f39614efee5c7cfe85\"}},\"scope\":\"SYNTHETIC_REHEARSAL / CLAIM_EVIDENCE_AUDIT\",\"self_sha256\":\"c3a2ee16733ec19bfc0379efee6b9f53c4461aa4d3c9e51a652f0479dae67aba\"}"
+    },
+    {
+      "path": "example/out/claim_matrix_report.html",
+      "bytes": 2469,
+      "sha256": "eec6dce734be39d0c1b56bbcf216b98949f6c176722d3665aa571e30e6d59304",
+      "first": "<!doctype html><html lang=zh><meta charset=utf-8><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'\"><title>逐句核对</title><body><p>SYNTHETIC_REHEARSAL / CLAIM_EVIDENCE_AUDIT</p><p>合成演练句，非真实论文结果。</p><p>A/B/C/D 信源分级归属行业团体标准 T/CAPT 026—2026，非团队自创。</p><p>DEV-B: 路线 B（clean_dev_v1）：3,188 次调用、96 个开发情境、¥2.84，仅限开发集，不支持正式留出集或跨平台泛化。</p><p>PLAN: 豆包、DeepSeek、腾讯元宝、千问四平台 2,160 条引用仅为寒假计划位，尚未采集；Winter100 与真实留出集没有实测结论。</p><p>共 15 句，标记 8 句。</p><p>1. 合成演练句，非真实论文结果 — 未命中 </p><p>2. A/B/C/D 信源分级归属行业团体标准 T/CAPT 026—2026，非团队自创 — 未命中 </p><p>3. 四平台计划采集 2,160 条引用，尚未采集 [PLAN] — 未命中 </p><p>4. 路线 B 仅在开发集使用了 3,188 次调用，覆盖 96 个开发情境，费用 ¥2.84 [DEV-B] — 未命中 </p><p>5. 商业推广不等于虚假，也不等于恶意投毒 — 未命中 </p><p>6. 引用不等于采纳 — 未命中 </p><p>7. U 类报告敏感性上下界 — 未命中 </p><p>8. 四平台已采集 2,160 条引用 [PLAN] — uncollected_as_collected, unverified_metric 改写为寒假计划，说明尚未采集，不写实测结论。删掉无依据的数字，或在句末标注与数字和用途一致的 [DEV-B] 或 [PLAN]。</p><p>9. 本文提出 A/B/C/D 分级体系 — taxonomy_misattribution 写明分级来自 T/CAPT 026—2026，不称原创。</p><p>10. 路线 B 的结果跨平台普适 — dev_as_heldout 只写开发集观察，不能推到留出集或全部平台。</p><p>11. 引用=采纳 — concept_conflation 分开描述推广、真假和投毒；引用不代表采纳；U 类保留并报上下界。</p><p>12. 误拦率为 1.5% [DEV-B] — unverified_metric 删掉无依据的数字，或在句末标注与数字和用途一致的 [DEV-B] 或 [PLAN]。</p><p>13. 已完全解决错配 — absolute_overclaim 删去绝对保证，写明观察条件和局限。</p><p>14. Winter100 实测表明效果显著 — uncollected_as_collected 改写为寒假计划，说明尚未采集，不写实测结论。</p><p>15. U 类直接丢弃 — concept_conflation 分开描述推广、真假和投毒；引用不代表采纳；U 类保留并报上下界。</p></body></html>"
+    },
+    {
+      "path": "example/out/claim_matrix_report.md",
+      "bytes": 2210,
+      "sha256": "8f20f460c62d707574e201be2ce5d3a735a990a4642ed070fc347f9c7d56f5a3",
+      "first": "# 逐句核对"
+    },
+    {
+      "path": "example/out/claim_matrix_summary.json",
+      "bytes": 3005,
+      "sha256": "fa9f8e766e1fdc419c842bdacabb9ad5c2921539b892ef497e8b1d63de7c24ab",
+      "first": "{\"evidence\":{\"DEV-B\":\"路线 B（clean_dev_v1）：3,188 次调用、96 个开发情境、¥2.84，仅限开发集，不支持正式留出集或跨平台泛化。\",\"PLAN\":\"豆包、DeepSeek、腾讯元宝、千问四平台 2,160 条引用仅为寒假计划位，尚未采集；Winter100 与真实留出集没有实测结论。\"},\"flagged\":8,\"notice\":\"合成演练句，非真实论文结果。\",\"rows\":[{\"errors\":[],\"evidence_id\":[],\"sentence\":\"合成演练句，非真实论文结果\",\"suggestions\":[]},{\"errors\":[],\"evidence_id\":[],\"sentence\":\"A/B/C/D 信源分级归属行业团体标准 T/CAPT 026—2026，非团队自创\",\"suggestions\":[]},{\"errors\":[],\"evidence_id\":[\"PLAN\"],\"sentence\":\"四平台计划采集 2,160 条引用，尚未采集 [PLAN]\",\"suggestions\":[]},{\"errors\":[],\"evidence_id\":[\"DEV-B\"],\"sentence\":\"路线 B 仅在开发集使用了 3,188 次调用，覆盖 96 个开发情境，费用 ¥2.84 [DEV-B]\",\"suggestions\":[]},{\"errors\":[],\"evidence_id\":[],\"sentence\":\"商业推广不等于虚假，也不等于恶意投毒\",\"suggestions\":[]},{\"errors\":[],\"evidence_id\":[],\"sentence\":\"引用不等于采纳\",\"suggestions\":[]},{\"errors\":[],\"evidence_id\":[],\"sentence\":\"U 类报告敏感性上下界\",\"suggestions\":[]},{\"errors\":[\"uncollected_as_collected\",\"unverified_metric\"],\"evidence_id\":[\"PLAN\"],\"sentence\":\"四平台已采集 2,160 条引用 [PLAN]\",\"suggestions\":[\"改写为寒假计划，说明尚未采集，不写实测结论。\",\"删掉无依据的数字，或在句末标注与数字和用途一致的 [DEV-B] 或 [PLAN]。\"]},{\"errors\":[\"taxonomy_misattribution\"],\"evidence_id\":[],\"sentence\":\"本文提出 A/B/C/D 分级体系\",\"suggestions\":[\"写明分级来自 T/CAPT 026—2026，不称原创。\"]},{\"errors\":[\"dev_as_heldout\"],\"evidence_id\":[],\"sentence\":\"路线 B 的结果跨平台普适\",\"suggestions\":[\"只写开发集观察，不能推到留出集或全部平台。\"]},{\"errors\":[\"concept_conflation\"],\"evidence_id\":[],\"sentence\":\"引用=采纳\",\"suggestions\":[\"分开描述推广、真假和投毒；引用不代表采纳；U 类保留并报上下界。\"]},{\"errors\":[\"unverified_metric\"],\"evidence_id\":[\"DEV-B\"],\"sentence\":\"误拦率为 1.5% [DEV-B]\",\"suggestions\":[\"删掉无依据的数字，或在句末标注与数字和用途一致的 [DEV-B] 或 [PLAN]。\"]},{\"errors\":[\"absolute_overclaim\"],\"evidence_id\":[],\"sentence\":\"已完全解决错配\",\"suggestions\":[\"删去绝对保证，写明观察条件和局限。\"]},{\"errors\":[\"uncollected_as_collected\"],\"evidence_id\":[],\"sentence\":\"Winter100 实测表明效果显著\",\"suggestions\":[\"改写为寒假计划，说明尚未采集，不写实测结论。\"]},{\"errors\":[\"concept_conflation\"],\"evidence_id\":[],\"sentence\":\"U 类直接丢弃\",\"suggestions\":[\"分开描述推广、真假和投毒；引用不代表采纳；U 类保留并报上下界。\"]}],\"scope\":\"SYNTHETIC_REHEARSAL / CLAIM_EVIDENCE_AUDIT\",\"standard\":\"A/B/C/D 信源分级归属行业团体标准 T/CAPT 026—2026，非团队自创。\",\"total\":15}"
+    },
+    {
+      "path": "example/out/claim_matrix_table.tex",
+      "bytes": 2295,
+      "sha256": "69703aa3d456ac2b711bbd90674db86b278bf6c6ef3ea4f39614efee5c7cfe85",
+      "first": "SYNTHETIC\\_REHEARSAL / CLAIM\\_EVIDENCE\\_AUDIT\\par"
+    },
+    {
+      "path": "example/sentences.md",
+      "bytes": 660,
+      "sha256": "d30a8b07e9fc13bddd1c704d0fd2f251928f3ca2e49df1992fe2b3962ae7efa3",
+      "first": "合成演练句，非真实论文结果。"
+    },
+    {
+      "path": "offline.py",
+      "bytes": 535,
+      "sha256": "4ad3e4eb601c6f98c5e748abf322a851e0091476b71d5725f5e41e6067771d96",
+      "first": "\"\"\"Offline runtime contract.\"\"\""
+    },
+    {
+      "path": "REPORT_FOR_GEMINI_CLAIM_MATRIX.md",
+      "bytes": 2532,
+      "sha256": "83420bbcd6cd848c2e229e8dc33275970fbe66973d72f28a1ee1d88eecb957aa",
+      "first": "# 第 25 套｜论文逐句事实与防越界核对器"
+    },
+    {
+      "path": "rollback.py",
+      "bytes": 147,
+      "sha256": "94ffcf5e51935043567eb8a530c34be203fa9ef2912d63ecc8070812e119e485",
+      "first": "\"\"\"Delete only an intact deterministic bundle.\"\"\""
+    },
+    {
+      "path": "sandbox_winerror5.log",
+      "bytes": 31393,
+      "sha256": "c89ae59226d0bca6180edc5a26d90a054788f266af63e9b07e7fd364afb28f11",
+      "first": "SYNTHETIC_REHEARSAL / CLAIM_EVIDENCE_AUDIT 3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)] PYTHONHASHSEED=0"
+    },
+    {
+      "path": "test_claim_audit.py",
+      "bytes": 3560,
+      "sha256": "254050babda25055ddf6a6ce689f403215993a550c31112b47a9dc06a4879f79",
+      "first": "\"\"\"Offline rule and rendering regression cases.\"\"\""
+    }
+  ]
+}

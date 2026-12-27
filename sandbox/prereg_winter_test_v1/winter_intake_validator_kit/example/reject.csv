@@ -1,0 +1,4 @@
+query_id,platform,citation_slot,capture_date,mode,grade,u_reason,domain,partition,answer,url,blind_text,sample
+Q002,DeepSeek,01,,模拟,U,,demo.invalid,train,虚构​答案,https://demo.invalid/a,original_grade,刻意构造的合成演练
+Q002,DeepSeek,01,2026-01-01,模拟,Z,,DEMO.invalid.,holdout,演练者@example.invalid,https://demo.invalid/a,ai_confidence,刻意构造的合成演练
+1.00E+05,腾讯元宝,1.0,无,,C,,https://demo.invalid/a,train,合成,https://demo.invalid/a,secret-demo,刻意构造的合成演练

@@ -1,0 +1,27 @@
+\documentclass{ctexart}
+\begin{document}
+PRE\_COLLECTION\_INTAKE / SYNTHETIC\_REHEARSAL\par
+A/B/C/D 与 U 类分级归属行业团体标准 T/CAPT 026—2026。豆包、DeepSeek、腾讯元宝、千问四平台 2,160 条引用与 Winter100 100 题均为寒假待采入口；当前仅使用刻意构造的合成样例演练，不含任何真实采集数据。\par
+pass.jsonl PASS\par
+quarantine.csv QUARANTINE\par
+第 2 行 QUARANTINE duplicate\_or\_cross\_paste：逐平台核对原始答案与链接，去重或确认相同来源后再交。\par
+第 2 行 QUARANTINE unnormalized\_domain\_or\_leak：只填小写主机名，去掉协议、路径、尾点；同域只放一个分区。\par
+第 3 行 QUARANTINE duplicate\_or\_cross\_paste：逐平台核对原始答案与链接，去重或确认相同来源后再交。\par
+第 3 行 QUARANTINE unnormalized\_domain\_or\_leak：只填小写主机名，去掉协议、路径、尾点；同域只放一个分区。\par
+reject.csv REJECT\par
+第 2 行 REJECT blind\_leakage\_marker：从盲标副本移除平台、原评级、置信度和提示身份的字段或文字。\par
+第 2 行 REJECT duplicate\_or\_cross\_paste：逐平台核对原始答案与链接，去重或确认相同来源后再交。\par
+第 2 行 REJECT encoding\_or\_bom\_defect：请另存为无 BOM 的 UTF-8，清除零宽字符后核对表头。\par
+第 2 行 REJECT invalid\_grade\_or\_u\_abuse：只填 A/B/C/D/U；未覆盖填 U 并写明理由，不要硬塞 C/D。\par
+第 2 行 REJECT missing\_provenance\_stamp：补齐有效日期 YYYY-MM-DD、指定平台和版本或模式。\par
+第 2 行 REJECT unnormalized\_domain\_or\_leak：只填小写主机名，去掉协议、路径、尾点；同域只放一个分区。\par
+第 3 行 REJECT blind\_leakage\_marker：从盲标副本移除平台、原评级、置信度和提示身份的字段或文字。\par
+第 3 行 REJECT duplicate\_or\_cross\_paste：逐平台核对原始答案与链接，去重或确认相同来源后再交。\par
+第 3 行 REJECT invalid\_grade\_or\_u\_abuse：只填 A/B/C/D/U；未覆盖填 U 并写明理由，不要硬塞 C/D。\par
+第 3 行 REJECT pii\_or\_secret\_detected：停止流转，删除联系方式和密钥，若密钥真实请立即撤销。\par
+第 3 行 REJECT unnormalized\_domain\_or\_leak：只填小写主机名，去掉协议、路径、尾点；同域只放一个分区。\par
+第 4 行 REJECT blind\_leakage\_marker：从盲标副本移除平台、原评级、置信度和提示身份的字段或文字。\par
+第 4 行 REJECT excel\_mangled\_id：将编号列设为文本，从原表恢复 Q001 / W001 和两位槽号 01，勿猜补。\par
+第 4 行 REJECT missing\_provenance\_stamp：补齐有效日期 YYYY-MM-DD、指定平台和版本或模式。\par
+第 4 行 REJECT unnormalized\_domain\_or\_leak：只填小写主机名，去掉协议、路径、尾点；同域只放一个分区。\par
+\end{document}
