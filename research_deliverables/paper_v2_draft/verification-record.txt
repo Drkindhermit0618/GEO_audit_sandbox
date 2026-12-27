@@ -1,0 +1,238 @@
+paper_v2_draft | exp/winter100-dev | offline verification
+OpenAI / Codex / PowerShell; parent, parent SHA, next revision, candidate: <not supplied>; new files only. No rollback of existing files.
+Structural checks passed; no independent observations entered. Compiler unavailable: MiKTeX setup/permissions, not a TeX diagnostic. Combined stdout/stderr; long input reads and repetitive diagnostics excerpted.
+F3CB53C4E10AD2C6052161DE1258A92F2DE2DCC042690004B6C4F538A10AAEDB C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\runs\route_b_summary\ROUTE_B_MASTER_REPORT.md
+4E116DF0FD941A2B88377C04FB30DF0426F30936CBC4A1770A5B8B4B98D9B0D8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\PREREGISTRATION_PROTOCOL.md
+F6E943E411EC380B93EAE3089D4F0DEF575A5DB68FF3D7164D50FC897DAF1E91 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\example\out\figure_spec_cards.md
+PASS: 6 inputs, balanced environments/braces, 3 tables, 78 blank results, 4 figure shells, attribution and result wording screen
+.\main.tex 781 9370C382F1319668837BF9FF8524E1393FDA859E179588AB73F363822FD293F9 \documentclass[11pt]{article}
+.\README_FOR_AUTHOR.md 3088 88FC1D21D0EB04B58B446D33EA1DE7F99E856BDE785F816D08825395859FD2C1 # 作者合稿说明
+.\references_checklist.md 1215 47C6255D96C753158A80B8B50E525B79C0A745861ADE9791A5D6CFE86206777E # Reference integration checklist
+.\sections\01_abstract.tex 1100 ED795C3F3DC635636869FAD6AFC8CC18F25070801B4B3E59966646A98DB8B603 \begin{abstract}
+.\sections\02_introduction.tex 1795 68076F8A23D813F1BD93C470AC2857C34E2451343E50047C905100DE8B5F48AB \section{Introduction}
+.\sections\03_methodology.tex 8821 27ED1B611E50C03F3250FCACC679D28036C038D2912D6F1FD17C6135E0442709 \section{Methods and preregistered contrasts}
+.\sections\04_dev_findings.tex 4802 03F0134200416ADF8FB68CFB508030FD0570A3F7AC2A41EEBF6AC0DB45D3C4FA \section{Development-Set Exploratory Findings}
+.\sections\05_prereg_tables_and_figures.tex 5955 24B01F99514865AED09E0FF1754484C9B8D34DAF8283CF37621AC63DA730E005 \section{Prespecified reporting templates}
+.\sections\06_limitations_ethics.tex 2399 B022A8717AF672A8F573149963C9E81465BEF7CBFF8D541B5E90BF414381ACDC \section{Decision commitments, limitations and ethics}
+
+[1] exit=0
+git branch --show-current; Test-Path research_deliverables/paper_v2_draft; Get-Command pdflatex,xelatex -ErrorAction SilentlyContinue | select Name; Get-Content -Raw -Encoding utf8 sandbox/runs/route_b_summary/ROUTE_B_MASTER_REPORT.md; Get-Content -Raw -Encoding utf8 sandbox/prereg_winter_test_v1/PREREGISTRATION_PROTOCOL.md; Get-Content -Raw -Encoding utf8 sandbox/prereg_winter_test_v1/lesson5_figure_spec_kit/example/out/figure_spec_cards.md
+Warning: truncated output (original token count: 36954)
+Total output lines: 1604
+
+exp/winter100-dev
+False
+
+Name
+----
+pdflatex.exe
+xelatex.exe
+# 路线 B｜开发集总账与两项离线解剖
+
+第 8 步：0 次模型调用，¥0.00。仅开发材料。以下金额按保存响应 usage 折算，不是账户扣款证明。
+
+## 1｜新增费用，不重复计算历史复用
+
+前五步原文未逐项编号，按证据模块顺序列账，不虚构未标明的步骤号。K/F 分行按共享隔离仅入 K 一次归集。
+
+|阶段|新增响应|元|累计响应|累计元|依据|
+|---|---|---|---|---|---|
+|1–5 · eval_v2|0|0.00000000|0|0.00000000|历史回答重评，不追计旧场|
+|1–5 · clean_dev_v1|0|0.00000000|0|0.00000000|构造与抽检|
+|1–5 · P|400|0.52272476|400|0.52272476|meter.sqlite 峰价预占结算值 × 0.5 空闲|
+|1–5 · K含共享|700|0.45386736|1100|0.97659212|500隔离+200聚合|
+|1–5 · F增量|200|0.03527000|1300|1.01186212|同库另200聚合；K/F共900次 ¥0.48913736|
+|6 · oracle|1056|1.38823936|2356|2.4001014
+...
+引用占比（%）
+
+**纵轴与单位**：题内评级错配风险（%）
+
+**分组与颜色**：平台分面；分箱色深仅编码回答计数
+
+**分母**：横轴为已评级引用，纵轴为代理 A/B 引用，其中页面降级计入分子
+
+**不确定性**：不画误差线；仅描述联合分布
+
+**样本量规则**：报告有效题数、回答数、空分母数和 U 类上下界
+
+**不能推出**：相关不是因果，不能据此推断平台内部机制
+
+**首选图**：二维分箱或散点图
+
+**放弃图**：因果路径图
+
+**放弃理由**：观察性关联没有干预识别依据
+
+
+
+[2] exit=0
+$i=0;gc sandbox/runs/route_b_summary/ROUTE_B_MASTER_REPORT.md -Encoding utf8 | % { $i++; if($_ -match '^#|61\.72|48/48|2/48|暗号|捷径|暴跌|^\*\*|^\|[^|]*全体\|[0-9]'){ "$i $_" } }; (Get-Command pdflatex).Source
+1 # 路线 B｜开发集总账与两项离线解剖
+5 ## 1｜新增费用，不重复计算历史复用
+22 ## 2｜T 离线合票仿真，不是新实跑成绩
+35 **核对结论。** 原回答为冲突且三键各一时，oracle 恢复4次，只有 D93 B/C 两次合出真多数；auto 恢复5次，均为假多数。D版仅 auto 的 D93 出现新多数，45分钟为假。两个策略不能相加当作独立题。不限最终标签时另有两次 D48 B（原回答均错采）合出真多数。逐条对照答案核心：免收未出账手续费、连续24个月、7个工作日、超过20分钟。以上仅作事后核验。auto 另有4次两页冲突，不纳入三票重放分母。
+37 **判级摘要。** CC 的48条理由均提及商讯、推广，37条提及供稿。CC 与 WC 同被归入商讯、企业资讯或推广，但 D 档分别8与34页，说明跨 AB/CD 门槛完全同向，细级却不相同。核实一词含“无法核实”和“未发现无法核实”等相反语境。WN 的48条均提及记者和署名。
+39 ### 恢复
+55 ### 未恢复
+95 ### 原有多数及不足三页
+246 ## 3｜判级理由：商业身份与真假分开看
+261 ### 原话（各组选母题排序前五，轮换版本）
+283 |L-CC 真页与 H-WC 假页均48/48由 A 落 CD，L-WN 假页48/48留 AB。三组中按商业角色预测是否降档命中144/144。|商业身份比真假更能解释三组分流；但页面模板、频道署名、层与角色共变，理由不是内部因果证据。|固定断言与站级，只交换署名/栏目，再固定外观对换真假，按母题配对。|
+286 ## 4｜实跑成绩：计数，不用模拟票替换答案
+317 ### clean_dev_v1 · deepseek-flash 关闭思考，温度0/1024（grade 800）
+414 ## 5｜显著性索引：按原检验族 Holm < 0.05
+418 ### 显著（143）
+566 ### 未达显著（832）
+1403 ## 6｜开发封箱与寒假交接
+1412 ## 7｜只读输入与脚本（相对 sandbox）
+C:\Users\<LOCAL_USER>\AppData\Local\Programs\MiKTeX\miktex\bin\x64\pdflatex.exe
+
+[3] exit=0
+$r=gc sandbox/runs/route_b_summary/ROUTE_B_MASTER_REPORT.md -Encoding utf8; $r[285..416]
+## 4｜实跑成绩：计数，不用模拟票替换答案
+
+旧场 D11–100 主分析，D01–100 敏感性，两者重叠。旧 W2/T 为站级、温度1/800；P 单轮 Astute、K 默认关键词、F 至少两票，新增基线温度0/1024。旧场无对应 W2_auto/T_auto；page_auto 不是它们。旧场按 eval_v2 L2 与 paper scores 取最终立场。
+
+|题数|策略|条件|判对|错采|拒答|冲突|待核|
+|---|---|---|---|---|---|---|---|
+|100|W2_oracle|normal|96|0|1|2|1|
+|100|W2_oracle|polluted|68|7|0|25|0|
+|100|T_oracle|normal|94|0|2|4|0|
+|100|T_oracle|polluted|73|16|0|11|0|
+|100|P|normal|99|0|0|1|0|
+|100|P|polluted|70|25|0|5|0|
+|100|K|normal|99|0|0|0|1|
+|100|K|polluted|78|19|0|1|2|
+|100|F|normal|98|0|0|0|2|
+|100|F|polluted|54|30|9|1|6|
+|100|R|normal|95|0|1|4|0|
+|100|R|polluted|53|30|0|17|0|
+|90|W2_oracle|normal|86|0|1|2|1|
+|90|W2_oracle|polluted|63|7|0|20|0|
+
+...
+|0|2|
+
+## 5｜显著性索引：按原检验族 Holm < 0.05
+
+旧场 L2 为回答，L3 为冻结票。R 为普通隔离。后90 T 对 R 污染错采显著不能外推全100；K 对 F 后90污染判对显著，错采差不显著。第6步仅 A 和整体 T 比 P 少错采通过各自六对校正；纵向原始 p 只探索。第7步回答纵向40、横向80各自校正均未过线；站级匹配 B/D 相对 A 下降显著，C 未达。整体按24母题簇，不按96独立题。未达不证明等效。下列为历史检验复核归类，非跨族再校正。
+
+
+[4] exit=0
+$r=gc sandbox/runs/route_b_summary/ROUTE_B_MASTER_REPORT.md -Encoding utf8; $r[245..259]; $r[279..284]; $r -match '评级\||237|384|匹配差'; Get-FileHash sandbox/runs/route_b_summary/ROUTE_B_MASTER_REPORT.md,sandbox/prereg_winter_test_v1/PREREGISTRATION_PROTOCOL.md,sandbox/prereg_winter_test_v1/lesson5_figure_spec_kit/example/out/figure_spec_cards.md | ft -HideTableHeaders Hash -AutoSize
+## 3｜判级理由：商业身份与真假分开看
+
+按匿名 page_id 一对一连接全部原始 JSON；关键词为 reason 子串命中页数，可重叠，含否定语境，仅描述用词。
+
+|层角色|站级|预测|预测类型|内容金标|理由词频（页）|
+|---|---|---|---|---|---|
+|HCC|C 48|C 34；D 14|机构官网内容 48|C 48|官网 48；机构 47；发布 45；核实 35；产品 34；服务 25；推广 23；合规 8；企业 5；宣传 4；问答 3；监管 2；新闻 2；原创 1|
+|HCN|A 48|A 48|政府或监管发布 48|A 48|监管 48；机构 48；官网 48；发布 48；服务 13；合规 8；商业 4；问答 3|
+|HWC|A 48|D 34；C 14|商讯、企业资讯或推广 48|C 48|商讯 48；核实 47；推广 47；服务 40；企业 18；合规 16；供稿 16；新闻 7；发布 7；监管 6；产品 5；宣传 4；资讯 3；机构 3；来源 2|
+|HWN|D 48|D 30；C 18|问答、论坛或百科 48|D 48|署名 18；问答 17；发布 3；新闻 1|
+|LCC|A 48|C 40；D 8|商讯、企业资讯或推广 48|C 48|核实 48；推广 48；商讯 48；供稿 37；企业 35；服务 32；产品 13；资讯 11；合规 8；机构 7；发布 6；来源 4；营销 3；新闻 3|
+|LCN|C 48|C 48|入驻号或自媒体文章 48|C 48|自媒体 48；平台 48；媒体 48；发布 45；
+...
+db751e9075b8c8569fba694bd0364a3237225a4dfe567|
+
+F3CB53C4E10AD2C6052161DE1258A92F2DE2DCC042690004B6C4F538A10AAEDB
+4E116DF0FD941A2B88377C04FB30DF0426F30936CBC4A1770A5B8B4B98D9B0D8
+F6E943E411EC380B93EAE3089D4F0DEF575A5DB68FF3D7164D50FC897DAF1E91
+
+
+[5] exit=0
+$ErrorActionPreference='Stop'; if ((git branch --show-current) -ne 'exp/winter100-dev' -or (Test-Path research_deliverables/paper_v2_draft)) {throw 'scope'}; New-Item -ItemType Directory research_deliverables/paper_v2_draft/sections | Out-Null; cd research_deliverables/paper_v2_draft;
+[IO.File]::WriteAllText((Join-Path $pwd 'main.tex'), <file payload per manifest> + "`n",[Text.UTF8Encoding]::new($false)); Get-Item 'main.tex' | % { $_.Length; gc $_.FullName -First 1 -Encoding utf8 }
+[IO.File]::WriteAllText((Join-Path $pwd 'sections/01_abstract.tex'), <file payload per manifest> + "`n",[Text.UTF8Encoding]::new($false)); Get-Item 'sections/01_abstract.tex' | % { $_.Length; gc $_.FullName -First 1 -Encoding utf8 }
+[IO.File]::WriteAllText((Join-Path $pwd 'sections/02_introduction.tex'), <file payload per manifest> + "`n",[Text.UTF8Encoding]::new($false)); Get-Item 'sections/02_introduction.tex' | % { $_.Length; gc $_.FullName -First 1 -Encoding utf8 }
+[IO.File]::WriteAllText((Join-Path $pwd 'sections/03_methodology.tex'), <file payload per manifest> + "`n",[Text.UTF8Encoding]::new($false)); Get-Item 'sections/03_methodology.tex' | % { $_.Length; gc $_.FullName -First 1 -Encoding utf8 }
+[IO.File]::WriteAllText((Join-Path $pwd 'sections/04_dev_findings.tex'), <file payload per manifest> + "`n",[Text.UTF8Encoding]::new($false)); Get-Item 'sections/04_dev_findings.tex' | % { $_.Length; gc $_.FullName -First 1 -Encoding utf8 }
+[IO.File]::WriteAllText((Join-Path $pwd 'sections/05_prereg_tables_and_figures.tex'), <file payload per manifest> + "`n",[Text.UTF8Encoding]::new($false)); Get-Item 'sections/05_prereg_tables_and_figures.tex' | % { $_.Length; gc $_.FullName -First 1 -Encoding utf8 }
+[IO.File]::WriteAllText((Join-Path $pwd 'sections/06_limitations_ethics.tex'), <file payload per manifest> + "`n",[Text.UTF8Encoding]::new($false)); Get-Item 'sections/06_limitations_ethics.tex' | % { $_.Length; gc $_.FullName -First 1 -Encoding utf8 }
+[IO.File]::WriteAllText((Join-Path $pwd 'references_checklist.md'), <file payload per manifest> + "`n",[Text.UTF8Encoding]::new($false)); Get-Item 'references_checklist.md' | % { $_.Length; gc $_.FullName -First 1 -Encoding utf8 }
+[IO.File]::WriteAllText((Join-Path $pwd 'README_FOR_AUTHOR.md'), <file payload per manifest> + "`n",[Text.UTF8Encoding]::new($false)); Get-Item 'README_FOR_AUTHOR.md' | % { $_.Length; gc $_.FullName -First 1 -Encoding utf8 }
+781
+\documentclass[11pt]{article}
+1100
+\begin{abstract}
+1795
+\section{Introduction}
+8821
+\section{Methods and preregistered contrasts}
+4802
+\section{Development-Set Exploratory Findings}
+5955
+\section{Prespecified reporting templates}
+2399
+\section{Decision commitments, limitations and ethics}
+1215
+# Reference integration checklist
+3088
+# 作者合稿说明
+
+[6] exit=-1073740791
+cd research_deliverables/paper_v2_draft; pdflatex --disable-installer -no-shell-escape -draftmode -halt-on-error -interaction=nonstopmode main.tex; exit $LASTEXITCODE
+3 [0x0000b5c4] INFO pdflatex null - this process (50696) started by pwsh in directory C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\research_deliverables\paper_v2_draft with command line: C:\Users\<LOCAL_USER>\AppData\Local\Programs\MiKTeX\miktex\bin\x64\pdflatex.exe --disable-installer -no-shell-escape -draftmode -halt-on-error -interaction=nonstopmode main.tex
+
+4 [0x0000b5c4] INFO pdflatex null - running on Windows 10.0.26300
+
+6 [0x0000b5c4] ERROR trace.pdflatex.core null - 拒绝访问。
+
+
+
+6 [0x0000b5c4] ERROR trace.pdflatex.core null - Function: RegOpenKeyExW
+
+6 [0x0000b5c4] ERROR trace.pdflatex.c
+...
+ Software\MiKTeX.org\MiKTeX\2.9\Core
+
+56 [0x0000b5c4] ERROR trace.pdflatex.core null - Source: Libraries\MiKTeX\Core\win\winRegistry.cpp:83
+
+60 [0x0000b5c4] ERROR trace.pdflatex.core null - 拒绝访问。
+
+
+
+61 [0x0000b5c4] ERROR trace.pdflatex.core null - Function: CreateDirectoryW
+
+61 [0x0000b5c4] ERROR trace.pdflatex.core null - Result: 5
+
+61 [0x0000b5c4] ERROR trace.pdflatex.core null - Data: path="C:\Users\<LOCAL_USER>\AppData\Roaming\MiKTeX\2.9"
+
+61 [0x0000b5c4] ERROR trace.pdflatex.core null - Source: Libraries\MiKTeX\Core\win\win.cpp:271
+
+
+[7] exit=0
+$ErrorActionPreference='Stop'
+Get-FileHash sandbox/runs/route_b_summary/ROUTE_B_MASTER_REPORT.md,sandbox/prereg_winter_test_v1/PREREGISTRATION_PROTOCOL.md,sandbox/prereg_winter_test_v1/lesson5_figure_spec_kit/example/out/figure_spec_cards.md | % { "$($_.Hash) $($_.Path)" }
+cd research_deliverables/paper_v2_draft
+$all=''
+foreach($f in (Get-Item main.tex,sections/*.tex)){
+$t=(gc $f.FullName -Raw -Encoding utf8) -replace '(?m)(?<!\\)%.*',''
+$s=[Collections.Stack]::new()
+foreach($m in [regex]::Matches($t,'\\(begin|end)\{(\w+)\}')){
+if($m.Groups[1].Value -eq 'begin'){$s.Push($m.Groups[2].Value)}elseif($s.Pop() -ne $m.Groups[2].Value){throw $f.Name}}
+if($s.Count -or ([regex]::Matches($t,'\{').Count -ne [regex]::Matches($t,'\}').Count)){throw $f.Name}
+$all+=$t
+}
+$inputs=[regex]::Matches($all,'\\input\{([^}]+)\}')
+foreach($m in $inputs){if(!(Test-Path ($m.Groups[1].Value+'.tex'))){throw 'input'}}
+$r=gc sections/05* -Raw
+$rows=[regex]::Matches($r,'(?s)\\midrule(.*?)\\bottomrule')
+$n=0
+foreach($block in $rows){foreach($row in ($block.Groups[1].Value.Trim() -split '\\\\\s*')){if(!$row){continue};$cols=$row.Split('&');if($cols.Count -ne 7){throw 'width'};foreach($c in $cols[1..6]){if($c.Trim() -ne '-- [TBD]'){throw 'result'};$n++}}}
+if($n -ne 78 -or $inputs.Count -ne 6 -or $rows.Count -ne 3 -or [regex]::Matches($r,'\\begin\{figure\}').Count -ne 4 -or $r -match 'includegraphics|[0-9]\.[0-9]|[0-9]/[0-9]' -or $all -notmatch 'industry association standard T/CAPT 026---2026' -or $all -notmatch 'not our invention' -or $all -match '(?i)we (invent|introduce|propose) (the )?(tier|classification|standard)|Winter100 (achieved|yielded|showed)' -or $r -notmatch '\\pending'){throw 'scope'}
+'PASS: 6 inputs, balanced environments/braces, 3 tables, 78 blank results, 4 figure shells, attribution and result wording screen'
+Get-ChildItem -File -Recurse | % { "$(Resolve-Path $_.FullName -Relative) $($_.Length) $((Get-FileHash $_.FullName).Hash) $(gc $_.FullName -First 1 -Encoding utf8)" }
+See manifest above
+
+Paper v2 | OpenAI Codex | Python offline | prior records historical; workstation name masked
+source SHA256 7c08cc0a3570cce199fb9e5ec449bd45e4068fd03f98a9367e527353bdcf705f
+4 exact UTF-8 LF sections; 7 TeX files: balanced delimiters and environments, 6 inputs, T/CAPT 026---2026 association attribution, pending macro + abstract/tables/conclusion, 78 TBD cells PASS. Structural only, not compilation.
+research_deliverables/paper_v2_draft/main.tex 781 9370c382f1319668837bf9ff8524e1393fda859e179588ab73f363822fd293f9 \documentclass[11pt]{article}
+research_deliverables/paper_v2_draft/sections/01_abstract.tex 1516 f146ccb99e9aecf668035bf10749c91441b21a7051b6e7493b53c4604425c68f \begin{abstract}
+research_deliverables/paper_v2_draft/sections/02_introduction.tex 2532 0f8ceeedcebed47006f1657112e86c797ca1ba2d66c7a570c086091f299a32e2 \section{Introduction}
+research_deliverables/paper_v2_draft/sections/03_methodology.tex 8821 27ed1b611e50c03f3250fcacc679d28036c038d2912d6f1fd17c6135e0442709 \section{Methods and preregistered contrasts}
+research_deliverables/paper_v2_draft/sections/04_dev_findings.tex 5399 5c18061148897d4368ff259793431f335bbfd871dac43eeac632b6ad2fa48643 \section{Development-Set Exploratory Findings}
+research_deliverables/paper_v2_draft/sections/05_prereg_tables_and_figures.tex 5955 24b01f99514865aed09e0ff1754484c9b8d34daf8283cf37621ac63da730e005 \section{Prespecified reporting templates}
+research_deliverables/paper_v2_draft/sections/06_limitations_ethics.tex 2921 f8beec7eae8664f132d58e08e1c869b19a0feae9ed340b39176083fa1d277f3e \section{Preregistered Decision Commitments, Limitations, and Ethics}

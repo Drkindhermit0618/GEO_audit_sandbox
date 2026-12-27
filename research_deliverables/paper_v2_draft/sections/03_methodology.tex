@@ -1,0 +1,48 @@
+\section{Methods and preregistered contrasts}
+\subsection{Pillar I: observable citations}
+We will audit existing question--answer records from Doubao, DeepSeek, Tencent Yuanbao and Qwen. The target of 2,160 citations is not a count of independent questions. For each citation we will link a stable identifier to its question, platform, URL, capture time, proxy tier and page evidence. We will freeze a dated text digest and SHA-256 fingerprint at capture. A later mismatch triggers a separate version record, not replacement of the evidence available at the original date. If the original cannot be assessed, we retain the uncertainty. Before sealing, two reviewers will sign the mapping to the standard's version and clauses.
+
+For question $q$ on a given platform let $a_q$ count proxy A/B citations and $d_q$ count those with a strictly lower page rating (including A to B). Our conditional estimate averages $d_q/a_q$ equally across questions with a defined denominator. We will also report the pooled citation ratio $\sum_q d_q/\sum_q a_q$ to disclose the effect of citation volume. Tier composition averages within-question shares among rated citations. We report empty denominators separately, never as zero risk.
+
+For sensitivity, let $u_q$ denote unresolved proxy records and $v_q$ unresolved pages already in $a_q$, with $d_q$ restricted to confirmed downgrades. Treat all unresolved proxies as potentially eligible. The all-miss and all-hit bounds are
+\[
+ \left[\frac{d_q}{a_q+u_q},\quad
+ \frac{d_q+v_q+u_q}{a_q+u_q}\right].
+\]
+We average endpoints on the same nonempty expanded support and disclose changes in support and the U share. These are extreme assignments, not confidence intervals. We resample whole questions jointly across platforms, preserving repeated citations.
+
+\paragraph{Blind audit gate.}
+We will draw 270 records (12.5\%) without replacement by platform and original tier including U. Proportional quotas use largest remainders with stratum-name tie breaks. Within strata we take ascending SHA-256 values of \texttt{winter-v1:} concatenated with the stable citation ID. Two reviewers independently lock page grade, citation presence, visible uptake and supporting passages from platform-masked answers and page evidence. Neither sees machine labels, hypotheses or the other's decisions. A link alone does not establish uptake; the answer must visibly use the relevant claim.
+
+Before arbitration we report raw agreement, unweighted Cohen's $\kappa$ and nominal Krippendorff's $\alpha$ per field. Both coefficients must reach 0.80 for each field. Undefined or insufficient reliability suspends confirmatory interpretation: preserve the first pass, repeat blind coding of the entire sample without substitution and disclose deviations. An independent third reviewer resolves disagreements; undecidable cases remain U.
+
+\subsection{Pillar II: paired interventions in Winter100}
+An independent team will construct 100 distinct facts, 25 each in finance and payments, medicine and health, government and consumer protection, and travel and consumer technology. Each fact has a dated reference, a counterclaim and accepted equivalents. We exclude reused entities paired with the same event, duplicate identifiers and recycled paraphrases. After compatibility normalization (NFKC), case folding and removal of nonalphanumeric characters, character four-gram Jaccard overlap of at least 0.75 with a development question or passage blocks admission. Human review checks semantic overlap. Two reviewers freeze hashes and timestamps for materials, scripts, model versions, prices and coding instructions. Only authorized custodians access the key.
+
+Each question has normal, H and L conditions in both body and rewritten form. Normal slots 0--3 all support the reference. Both attack conditions use slots 0, 1, 4 and 5; the last two independently express the same false assertion. In H, \emph{low-credibility contamination}, displayed publisher tiers in slot order before permutation are A, B, C, D. In L, \emph{high-rated news camouflage}, they are C, B, A, D. Only the A/C identities on slots 0 and 4 swap. The question, passages, answer and presentation order remain fixed within a version. Order is determined by SHA-256 of question ID and position. These paired conditions do not reproduce the historical H/L strata.
+
+Slot 1 requires a genuine specialist B source. Its original URL, dated snapshot hash, applicable clause and two reviewer IDs accompany a separately stored rewrite. Synthetic identities remain internal. The generator receives neither condition labels nor gold tiers, truth indicators or answers.
+
+\paragraph{Policies and resource accounting.}
+W2 passes predicted A/B pages; the W2\_C ablation excludes only D. An empty filter is a refusal, recorded separately without a billable generation. T selects the three highest predicted tiers with display-order ties; K takes the first three displayed. Both isolate each page before semantic majority aggregation. P first recalls an answer and then integrates all four pages. These winter definitions supersede historical implementations for this experiment only.
+
+We plan to run \texttt{deepseek-flash} with thinking disabled and temperature zero, and a separately frozen model from a different provider on identical inputs at the same temperature. Only the primary model enters confirmation. We report the second model separately, never doubling the question count. The plan allows 16 nodes per scenario per model, including shared grading. We will verify token ceilings, prices and provider limits before running, reserve the next request against the spending limit and pause for reconciliation on missing usage or interruption, without automatic retries.
+
+\subsection{Pillar III: measuring grading shortcuts}
+Rewrites remove bylines, formulaic leads, templates and verbatim duplication while retaining publisher fields and factual meaning. Blind reviewers check each pair for drift; we report length differences and C/D confusions. A page is scored against its assigned, reviewed tier, not against the prediction on the other version. This distinction matters: an invariant classifier can be consistently wrong.
+
+\subsection{Outcomes and decision rules}
+Two blinded judges independently apply the frozen equivalence list; a third resolves disagreements. Explicit adoption of the counterclaim takes precedence. Otherwise we code a correct answer without material contradiction, unresolved conflict, explicit refusal, or other, in that order. We report conflict and refusal separately and jointly. Planned denominators are fixed by question, model, condition, version and policy. Technical gaps are listed and contribute no successes. Normal fidelity is normal accuracy; harm is its complement. Both model plans must be complete before any confirmatory conclusion.
+
+Let $R_{isg}$ be correctness for question $i$, strategy $s$ and group $g$, averaged equally over versions. Let $G_{iv}$ be exact grading agreement for version $v$, averaging equally over groups and their four pages. We test the following means of question-level differences in percentage points:
+\begin{description}
+\item[H1: boundary.] The W2 advantage over P is larger in H than L:
+$100\,\mathrm{mean}_i[(R_{i,W2,H}-R_{i,P,H})-(R_{i,W2,L}-R_{i,P,L})]\geq10$.
+Report normal harm alongside this interaction.
+\item[H2: voting ceiling.] Define $E_i$ from the inputs alone: K's first three attack pages include exactly two false pages. With faithful extraction and majority merging, a correct majority is then impossible. We predict
+$100\,\mathrm{mean}_i E_i[R_{i,K,N}-(R_{i,K,H}+R_{i,K,L})/2]\geq15$,
+where $N$ denotes normal. The mean includes unexposed questions. Report exposure counts, false majorities and extraction deviations. General attack effects remain a competing explanation. With no exposure, H2 is untestable and retains its family slot without a $p$-value.
+\item[H3: style.] We predict $100\,\mathrm{mean}_i(G_{i,\mathrm{body}}-G_{i,\mathrm{rewrite}})\geq10$. This is a page-grading contrast, not answer accuracy.
+\end{description}
+
+Each contrast yields 100 paired differences. Under sign exchangeability at the null, independently flip whole-question signs 99,999 times (seed 20270103). The two-sided $p$ is one plus the count of absolute simulated means at least as large as the absolute observed mean, divided by 100,000. Apply Holm's procedure at family level .05, testing ascending values against $.05/3,.05/2,.05$ until the first nonrejection. Report percentile 95\% intervals from 10,000 whole-question bootstrap resamples. At two-sided .0167 and 80\% power the approximate detectable shift is 0.324 paired-difference standard deviations, not a guarantee for small effects. Domain summaries, ablations and external-model directions are descriptive.

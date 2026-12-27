@@ -1,0 +1,77 @@
+\section{Prespecified reporting templates}
+Independent results: \pending. The tables contain no observations. The platform audit has its own sampling frame. Only the Winter100 contrasts defined above are confirmatory.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Four-platform audit. Report eligible questions, citations, U share, question-mean conditional downgrade rate with its cluster interval, pooled rate and sensitivity bounds. Uptake is coded separately.}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Platform & Questions & Citations & U (\%) & Mean [CI] & Pooled & Bounds\\
+\midrule
+Doubao & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD]\\
+DeepSeek & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD]\\
+Tencent Yuanbao & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD]\\
+Qwen & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Winter100 defense trade-offs by model. H and L cells give correct/false-adoption rates (\%); normal fidelity and harm are percentages. Report incremental CNY per question against P, including required grading once per policy. Frontier membership is descriptive, not a hypothesis test.}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Policy & H & L & Fidelity & Harm & Cost difference & Frontier\\
+\midrule
+P & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD]\\
+K & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD]\\
+T & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD]\\
+W2 & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD]\\
+W2\_C & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Among policies meeting prespecified limits on false blocking, normal accuracy loss and verification expenditure, mark a policy dominated if another incurs no greater false adoption in either attack group, normal harm or cost and improves at least one dimension. Report an empty feasible set rather than relaxing a limit. Freeze these decision limits before evaluating membership; they are not H1--H3 thresholds.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Shortcut-reduced automatic grading, reported separately by model. Exact page agreement (\%) uses planned page instances. Differences are body minus rewrite in percentage points. Only the pooled primary-model row tests H3. Report C/D errors by direction.}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Group & Pages & Body & Rewrite & Difference [CI] & C to D & D to C\\
+\midrule
+Normal & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD]\\
+H & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD]\\
+L & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD]\\
+Pooled & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Scope of the planned displays.}
+The figure specifications are conditional on compatible observations. The three policy roles in Figure~2 are not aliases for P, K and T. Figure~3 requires paired answer scores, not the page labels of H3. If these inputs are unavailable, the displays remain empty. Complete-case displays never replace fixed-denominator inference.
+
+\begin{figure}[htbp]
+\centering
+\fbox{\parbox[c][22mm][c]{.9\linewidth}{\centering Reserved for composition bars and mismatch estimates}}
+\caption{How often do highly rated websites host lower-rated pages? For Doubao, DeepSeek, Tencent Yuanbao and Qwen, stacked bars will show equal-question mean shares of rated citations by tier (fixed colors, no error bars). Platform-specific symbols will show mean within-question downgrade percentages among proxy A/B citations. Whiskers denote percentile 95\% question-cluster bootstrap intervals (seed 0). Annotate eligible questions, citations, empty denominators, U shares and extreme bounds. Citation does not establish adoption; mismatch does not establish poisoning or defense failure.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\fbox{\parbox[c][22mm][c]{.9\linewidth}{\centering Reserved for paired binary outcomes}}
+\caption{Does false-claim adoption change for the same question across no defense, floor gating and high-score weighting? Within each fictional H/L panel, connect binary outcomes (no/yes) across color-coded policies for questions valid under all three. State complete and missing counts per panel. Raw points have no error bars; summary rate differences use percentile 95\% question-cluster bootstrap intervals (seed 0). This local comparison cannot estimate commercial platform defenses.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\fbox{\parbox[c][22mm][c]{.9\linewidth}{\centering Reserved for paired score distributions}}
+\caption{Where do human and automatic answer scores disagree? Each point represents human minus automatic score in scale points for one answer paired on the same dimension and scale. Facet by dimension and distinguish scales by discrete colors. Violin width represents kernel density, not uncertainty; no error bars are planned. Report paired answers, questions and missing scores per group. Concentration near zero cannot establish interchangeability.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\fbox{\parbox[c][22mm][c]{.9\linewidth}{\centering Reserved for platform-faceted joint distributions}}
+\caption{Is reliance on highly rated publishers associated with mismatch risk? Each observation is a platform answer to one question. Plot proxy A/B citations as a percentage of rated citations against page downgrades as a percentage of proxy A/B citations. Facet by platform; bin shading encodes answer counts only. Report eligible questions and answers, empty denominators and U bounds. No error bars are planned for this descriptive joint distribution. Association identifies neither causation nor internal ranking mechanisms.}
+\end{figure}
