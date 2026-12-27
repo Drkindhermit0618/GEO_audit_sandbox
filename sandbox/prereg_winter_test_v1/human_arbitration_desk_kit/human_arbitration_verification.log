@@ -1,0 +1,1014 @@
+SYNTHETIC_REHEARSAL / BLIND_ARBITRATION_AUDIT | PYTHONHASHSEED=0 CPython 3.12.14 -B -X utf8
+SYNTHETIC_REHEARSAL / BLIND_ARBITRATION_AUDIT exp/winter100-dev 5a874e2abc4d2979ba6134f77685cfbebbc000ce ['C:\\Users\\<LOCAL_USER>\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8'] acceptance.py
+development -> pre parent 477 477 [0, 0, 0]
+development -> pre protected 620 620 [0, 0, 0]
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py test_arbitration_desk.py exit= 0 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: test_bad_0_ai_prediction_0 (__main__.Desk.test_bad_0_ai_prediction_0) ... ok
+test_bad_0_confidence_0 (__main__.Desk.test_bad_0_confidence_0) ... ok
+test_bad_0_grade_0 (__main__.Desk.test_bad_0_grade_0) ... ok
+test_bad_0_grade_1 (__main__.Desk.test_bad_0_grade_1) ... ok
+test_bad_0_grade_2 (__main__.Desk.test_bad_0_grade_2) ... ok
+test_bad_0_grade_3 (__main__.Desk.test_bad_0_grade_3) ... ok
+test_bad_0_grade_4 (__main__.Desk.test_bad_0_grade_4) ... ok
+test_bad_0_group_0 (__main__.Desk.test_bad_0_group_0) ... ok
+test_bad_0_group_1 (__main__.Desk.test_bad_0_group_1) ... ok
+test_bad_0_group_2 (__main__.Desk.test_bad_0_group_2) ... ok
+test_bad_0_group_3 (__main__.Desk.test_bad_0_group_3) ... ok
+test_bad_0_id_0 (__main__.Desk.test_bad_0_id_0) ... ok
+test_bad_0_id_1 (__main__.Desk.test_bad_0_id_1) ... ok
+test_bad_0_id_2 (__main__.Desk.test_bad_0_id_2) ... ok
+test_bad_0_id_3 (__main__.Desk.test_bad_0_id_3) ... ok
+test_bad_0_id_4 (__main__.Desk.test_bad_0_id_4) ... ok
+test_bad_0_platform_0 (__main__.Desk.test_bad_0_platform_0) ... ok
+test_bad_0_proxy_0 (__main__.Desk.test_bad_0_proxy_0) ... ok
+test_bad_1_ai_prediction_0 (__main__.Desk.test_bad_1_ai_prediction_0) ... ok
+test_bad_1_confidence_0 (__main__.Desk.test_bad_1_confidence_0) ... ok
+test_bad_1_grade_0 (__main__.Desk.test_bad_1_grade_0) ... ok
+test_bad_1_grade_1 (__main__.Desk.test_bad_1_grade_1) ... ok
+test_bad_1_grade_2 (__main__.Desk.test_bad_1_grade_2) ... ok
+test_bad_1_grade_3 (__main__.Desk.test_bad_1_grade_3) ... ok
+test_bad_1_grade_4 (__main__.Desk.test_bad_1_grade_4) ... ok
+test_bad_1_group_0 (__main__.Desk.test_bad_1_group_0) ... ok
+test_bad_1_group_1 (__main__.Desk.test_bad_1_group_1) ... ok
+test_bad_1_group_2 (__main__.Desk.test_bad_1_group_2) ... ok
+test_bad_1_group_3 (__main__.Desk.test_bad_1_group_3) ... ok
+test_bad_1_id_0 (__main__.Desk.test_bad_1_id_0) ... ok
+test_bad_1_id_1 (__main__.Desk.test_bad_1_id_1) ... ok
+test_bad_1_id_2 (__main__.Desk.test_bad_1_id_2) ... ok
+test_bad_1_id_3 (__main__.Desk.test_bad_1_id_3) ... ok
+test_bad_1_id_4 (__main__.Desk.test_bad_1_id_4) ... ok
+test_bad_1_platform_0 (__main__.Desk.test_bad_1_platform_0) ... ok
+test_bad_1_proxy_0 (__main__.Desk.test_bad_1_proxy_0) ... ok
+test_bad_2_adjudication_reason_0 (__main__.Desk.test_bad_2_adjudication_reason_0) ... ok
+test_bad_2_adjudication_reason_1 (__main__.Desk.test_bad_2_adjudication_reason_1) ... ok
+test_bad_2_adjudication_reason_2 (__main__.Desk.test_bad_2_adjudication_reason_2) ... ok
+test_bad_2_adjudication_reason_3 (__main__.Desk.test_bad_2_adjudication_reason_3) ... ok
+test_bad_2_adjudication_reason_4 (__main__.Desk.test_bad_2_adjudication_reason_4) ... ok
+test_bad_2_ai_prediction_0 (__main__.Desk.test_bad_2_ai_prediction_0) ... ok
+test_bad_2_confidence_0 (__main__.Desk.test_bad_2_confidence_0) ... ok
+test_bad_2_grade_0 (__main__.Desk.test_bad_2_grade_0) ... ok
+test_bad_2_grade_1 (__main__.Desk.test_bad_2_grade_1) ... ok
+test_bad_2_grade_2 (__main__.Desk.test_bad_2_grade_2) ... ok
+test_bad_2_grade_3 (__main__.Desk.test_bad_2_grade_3) ... ok
+test_bad_2_grade_4 (__main__.Desk.test_bad_2_grade_4) ... ok
+test_bad_2_id_0 (__main__.Desk.test_bad_2_id_0) ... ok
+test_bad_2_id_1 (__main__.Desk.test_bad_2_id_1) ... ok
+test_bad_2_id_2 (__main__.Desk.test_bad_2_id_2) ... ok
+test_bad_2_id_3 (__main__.Desk.test_bad_2_id_3) ... ok
+test_bad_2_id_4 (__main__.Desk.test_bad_2_id_4) ... ok
+test_bad_2_platform_0 (__main__.Desk.test_bad_2_platform_0) ... ok
+test_bad_2_proxy_0 (__main__.Desk.test_bad_2_proxy_0) ... ok
+test_boundary (__main__.Desk.test_boundary) ... ok
+test_changed_after_lock (__main__.Desk.test_changed_after_lock) ... ok
+test_constant (__main__.Desk.test_constant) ... ok
+test_duplicate_review (__main__.Desk.test_duplicate_review) ... ok
+test_empty (__main__.Desk.test_empty) ... ok
+test_extra_review (__main__.Desk.test_extra_review) ... ok
+test_gold (__main__.Desk.test_gold) ... ok
+test_html (__main__.Desk.test_html) ... ok
+test_known (__main__.Desk.test_known) ... ok
+test_manifest (__main__.Desk.test_manifest) ... ok
+test_matrix (__main__.Desk.test_matrix) ... ok
+test_missing_review (__main__.Desk.test_missing_review) ... ok
+test_no_conflict (__main__.Desk.test_no_conflict) ... ok
+test_packet (__main__.Desk.test_packet) ... ok
+test_pause (__main__.Desk.test_pause) ... ok
+test_pause_packet (__main__.Desk.test_pause_packet) ... ok
+test_same_lock (__main__.Desk.test_same_lock) ... ok
+test_short (__main__.Desk.test_short) ... ok
+test_swapped (__main__.Desk.test_swapped) ... ok
+test_weak_group (__main__.Desk.test_weak_group) ... ok
+
+----------------------------------------------------------------------
+Ran 75 tests in 0.304s
+
+OK
+
+SHA-256 source/copy verified 226
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha\prereg_winter_test_v1 C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py verify_p1.py exit= 0 
+stdout: {"sampled": 270}
+{"status": "PASS", "fields": {"content_grade": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": [], "action": "可交第三人仲裁"}
+{"status": "PAUSE", "fields": {"content_grade": {"n": 270, "agreement": 0.0, "kappa": 0.0, "alpha": -0.597037037037037, "passed": false}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": ["content_grade"], "action": "暂停确认性解读，保留首轮，原270条全样本重盲标并披露偏差"}
+{"status": "PASS", "n": 100}
+{"ok": true, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.52", "gate": true}}
+{"n": 100, "complete": true, "nodes": 19200}
+synthetic 56 {'planned': 200, 'missing': 0, 'false_majority': 200, 'vote_planned': 600, 'vote_missing': 0, 'deviations': 308, 'false_majority_rate': 1.0, 'deviation_rate': 0.5133333333333333} {'H1': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.016666666666666666}, 'H2': {'mean_pp': 0.0, 'threshold': 15, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.025}, 'H3': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.05}}
+{"ok": false, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.51", "gate": false}}
+temporary directory removed
+2 题 → C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha\prereg_winter_test_v1\tmpze_8dxl5\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+2 题 → C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha\prereg_winter_test_v1\tmpze_8dxl5\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+FULL 100 x 3 x (99999 + 10000): 4.423951 s
+socket.events: 0
+suite socket.events: 0 API=0 CNY=0.00
+offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: test_hamilton_hash (test_dual_blind.Blind.test_hamilton_hash) ... ok
+test_invalid_frame (test_dual_blind.Blind.test_invalid_frame) ... ok
+test_invalid_labels (test_dual_blind.Blind.test_invalid_labels) ... ok
+test_low (test_dual_blind.Blind.test_low) ... ok
+test_nominal (test_dual_blind.Blind.test_nominal) ... ok
+test_pass_and_bounds (test_dual_blind.Blind.test_pass_and_bounds) ... ok
+test_pause_and_preserve (test_dual_blind.Blind.test_pause_and_preserve) ... ok
+test_same_sheet (test_dual_blind.Blind.test_same_sheet) ... ok
+test_templates (test_dual_blind.Blind.test_templates) ... ok
+test_uneven (test_dual_blind.Blind.test_uneven) ... ok
+test_ids_and_dev (test_dual_blind.Guard.test_ids_and_dev) ... ok
+test_runner_plan (test_dual_blind.Guard.test_runner_plan) ... 计划节点 19200 empty_filter 2400 有效请求节点 16800 累计 usage 元 0
+ok
+test_actual_dev_collision (test_p1.Gates.test_actual_dev_collision) ... ok
+test_bad_id (test_p1.Gates.test_bad_id) ... ok
+test_before_db (test_p1.Gates.test_before_db) ... ok
+test_exact (test_p1.Gates.test_exact) ... ok
+test_invalid (test_p1.Gates.test_invalid) ... ok
+test_pairs (test_p1.Tables.test_pairs) ... ok
+test_quantiles (test_p1.Tables.test_quantiles) ... ok
+test_blind (test_p1.Workflow.test_blind) ... ok
+test_end_to_end (test_p1.Workflow.test_end_to_end) ... ## 体检：通过 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.52 · 需人工核验来源与语义
+dry-run：零网络、内存库；配置未使用
+计划节点 19200 empty_filter 0 有效请求节点 19200 累计 usage 元 0
+## 体检：拦截 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.51 · 预算超限
+ok
+test_budget (test_prereg_stats.Winter.test_budget) ... ok
+test_csv (test_prereg_stats.Winter.test_csv) ... ## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+ok
+test_domains (test_prereg_stats.Winter.test_domains) ... ok
+test_empty (test_prereg_stats.Winter.test_empty) ... 计划节点 192 empty_filter 24 有效请求节点 168 累计 usage 元 0
+ok
+test_full (test_prereg_stats.Winter.test_full) ... ok
+test_holm_stop (test_prereg_stats.Winter.test_holm_stop) ... ok
+test_limits (test_prereg_stats.Winter.test_limits) ... ok
+test_missing (test_prereg_stats.Winter.test_missing) ... ok
+test_repeat (test_prereg_stats.Winter.test_repeat) ... ok
+test_template (test_prereg_stats.Winter.test_template) ... ok
+test_unexposed (test_prereg_stats.Winter.test_unexposed) ... ok
+test_zero (test_prereg_stats.Winter.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 17.447s
+
+OK
+
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py build exit= 0 
+stdout: arbitration_summary.json 13180 a9fc1585104bcf32ce1ba08b2a63c84c9ad33e13e2b8beea7b604c0f3159b7fa
+arbitration_packet.md 517 c5e47fbba9ff3f07a19367a1a55994fba48a9e3ac5324827082c012472161239
+arbitration_table.tex 703 ca5198d9fd1690415da17be8c9d3d86e1caba0179efbfa25cff0c04bba1434b3
+arbitration_report.html 1091 9d1c6dd89086daead9d61374c8c58f469343d911dd5b714a2b23b80291228a16
+arbitration_manifest.json 613 d60322a76c43a6119c0edc14e71b555e92ae109df6e1bebfeccc6e01591c9f38
+SYNTHETIC_REHEARSAL / BLIND_ARBITRATION_AUDIT socket_events=0 api_calls=0 ¥0.00
+offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: 
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py build exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: already built
+
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py build --force exit= 0 
+stdout: arbitration_summary.json 13180 a9fc1585104bcf32ce1ba08b2a63c84c9ad33e13e2b8beea7b604c0f3159b7fa
+arbitration_packet.md 517 c5e47fbba9ff3f07a19367a1a55994fba48a9e3ac5324827082c012472161239
+arbitration_table.tex 703 ca5198d9fd1690415da17be8c9d3d86e1caba0179efbfa25cff0c04bba1434b3
+arbitration_report.html 1091 9d1c6dd89086daead9d61374c8c58f469343d911dd5b714a2b23b80291228a16
+arbitration_manifest.json 613 d60322a76c43a6119c0edc14e71b555e92ae109df6e1bebfeccc6e01591c9f38
+SYNTHETIC_REHEARSAL / BLIND_ARBITRATION_AUDIT socket_events=0 api_calls=0 ¥0.00
+offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: 
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py verify exit= 0 
+stdout: arbitration_summary.json 13180 a9fc1585104bcf32ce1ba08b2a63c84c9ad33e13e2b8beea7b604c0f3159b7fa
+arbitration_packet.md 517 c5e47fbba9ff3f07a19367a1a55994fba48a9e3ac5324827082c012472161239
+arbitration_table.tex 703 ca5198d9fd1690415da17be8c9d3d86e1caba0179efbfa25cff0c04bba1434b3
+arbitration_report.html 1091 9d1c6dd89086daead9d61374c8c58f469343d911dd5b714a2b23b80291228a16
+arbitration_manifest.json 613 d60322a76c43a6119c0edc14e71b555e92ae109df6e1bebfeccc6e01591c9f38
+SYNTHETIC_REHEARSAL / BLIND_ARBITRATION_AUDIT socket_events=0 api_calls=0 ¥0.00
+offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: 
+append arbitration_summary.json cli.py build --force
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py build --force exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_summary.json
+
+append arbitration_summary.json cli.py verify
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py verify exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_summary.json
+
+append arbitration_summary.json rollback.py --dry-run
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py --dry-run exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_summary.json
+
+append arbitration_summary.json rollback.py
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_summary.json
+
+missing arbitration_summary.json cli.py build --force
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py build --force exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+missing arbitration_summary.json cli.py verify
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py verify exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+missing arbitration_summary.json rollback.py --dry-run
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py --dry-run exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+missing arbitration_summary.json rollback.py
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+append arbitration_packet.md cli.py build --force
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py build --force exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_packet.md
+
+append arbitration_packet.md cli.py verify
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py verify exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_packet.md
+
+append arbitration_packet.md rollback.py --dry-run
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py --dry-run exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_packet.md
+
+append arbitration_packet.md rollback.py
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_packet.md
+
+missing arbitration_packet.md cli.py build --force
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py build --force exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+missing arbitration_packet.md cli.py verify
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py verify exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+missing arbitration_packet.md rollback.py --dry-run
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py --dry-run exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+missing arbitration_packet.md rollback.py
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+append arbitration_table.tex cli.py build --force
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py build --force exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_table.tex
+
+append arbitration_table.tex cli.py verify
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py verify exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_table.tex
+
+append arbitration_table.tex rollback.py --dry-run
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py --dry-run exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_table.tex
+
+append arbitration_table.tex rollback.py
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_table.tex
+
+missing arbitration_table.tex cli.py build --force
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py build --force exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+missing arbitration_table.tex cli.py verify
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py verify exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+missing arbitration_table.tex rollback.py --dry-run
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py --dry-run exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+missing arbitration_table.tex rollback.py
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+append arbitration_report.html cli.py build --force
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py build --force exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_report.html
+
+append arbitration_report.html cli.py verify
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py verify exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_report.html
+
+append arbitration_report.html rollback.py --dry-run
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py --dry-run exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_report.html
+
+append arbitration_report.html rollback.py
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_report.html
+
+missing arbitration_report.html cli.py build --force
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py build --force exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+missing arbitration_report.html cli.py verify
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py verify exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+missing arbitration_report.html rollback.py --dry-run
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py --dry-run exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+missing arbitration_report.html rollback.py
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+append arbitration_manifest.json cli.py build --force
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py build --force exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_manifest.json
+
+append arbitration_manifest.json cli.py verify
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py verify exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_manifest.json
+
+append arbitration_manifest.json rollback.py --dry-run
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py --dry-run exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_manifest.json
+
+append arbitration_manifest.json rollback.py
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_manifest.json
+
+missing arbitration_manifest.json cli.py build --force
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py build --force exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+missing arbitration_manifest.json cli.py verify
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py verify exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+missing arbitration_manifest.json rollback.py --dry-run
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py --dry-run exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+missing arbitration_manifest.json rollback.py
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+rejected unchanged 40
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py --dry-run exit= 0 
+stdout: arbitration_summary.json 13180 a9fc1585104bcf32ce1ba08b2a63c84c9ad33e13e2b8beea7b604c0f3159b7fa
+arbitration_packet.md 517 c5e47fbba9ff3f07a19367a1a55994fba48a9e3ac5324827082c012472161239
+arbitration_table.tex 703 ca5198d9fd1690415da17be8c9d3d86e1caba0179efbfa25cff0c04bba1434b3
+arbitration_report.html 1091 9d1c6dd89086daead9d61374c8c58f469343d911dd5b714a2b23b80291228a16
+arbitration_manifest.json 613 d60322a76c43a6119c0edc14e71b555e92ae109df6e1bebfeccc6e01591c9f38
+SYNTHETIC_REHEARSAL / BLIND_ARBITRATION_AUDIT socket_events=0 api_calls=0 ¥0.00
+offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: 
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py exit= 0 
+stdout: SYNTHETIC_REHEARSAL / BLIND_ARBITRATION_AUDIT socket_events=0 api_calls=0 ¥0.00
+offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: 
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpgl87zqha C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py build exit= 0 
+stdout: arbitration_summary.json 13180 a9fc1585104bcf32ce1ba08b2a63c84c9ad33e13e2b8beea7b604c0f3159b7fa
+arbitration_packet.md 517 c5e47fbba9ff3f07a19367a1a55994fba48a9e3ac5324827082c012472161239
+arbitration_table.tex 703 ca5198d9fd1690415da17be8c9d3d86e1caba0179efbfa25cff0c04bba1434b3
+arbitration_report.html 1091 9d1c6dd89086daead9d61374c8c58f469343d911dd5b714a2b23b80291228a16
+arbitration_manifest.json 613 d60322a76c43a6119c0edc14e71b555e92ae109df6e1bebfeccc6e01591c9f38
+SYNTHETIC_REHEARSAL / BLIND_ARBITRATION_AUDIT socket_events=0 api_calls=0 ¥0.00
+offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: 
+rollback rebuild arbitration_summary.json a9fc1585104bcf32ce1ba08b2a63c84c9ad33e13e2b8beea7b604c0f3159b7fa a9fc1585104bcf32ce1ba08b2a63c84c9ad33e13e2b8beea7b604c0f3159b7fa True
+rollback rebuild arbitration_packet.md c5e47fbba9ff3f07a19367a1a55994fba48a9e3ac5324827082c012472161239 c5e47fbba9ff3f07a19367a1a55994fba48a9e3ac5324827082c012472161239 True
+rollback rebuild arbitration_table.tex ca5198d9fd1690415da17be8c9d3d86e1caba0179efbfa25cff0c04bba1434b3 ca5198d9fd1690415da17be8c9d3d86e1caba0179efbfa25cff0c04bba1434b3 True
+rollback rebuild arbitration_report.html 9d1c6dd89086daead9d61374c8c58f469343d911dd5b714a2b23b80291228a16 9d1c6dd89086daead9d61374c8c58f469343d911dd5b714a2b23b80291228a16 True
+rollback rebuild arbitration_manifest.json d60322a76c43a6119c0edc14e71b555e92ae109df6e1bebfeccc6e01591c9f38 d60322a76c43a6119c0edc14e71b555e92ae109df6e1bebfeccc6e01591c9f38 True
+Traceback (most recent call last):
+  File "C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\acceptance.py", line 243, in <module>
+    main()
+  File "C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\acceptance.py", line 211, in main
+    mode = exercise(tmp)
+           ^^^^^^^^^^^^^
+  File "C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\acceptance.py", line 153, in exercise
+    os.link(path, link)
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\<LOCAL_USER>\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\human_arbitration_desk_kit\\tmpgl87zqha\\example\\out\\arbitration_summary.json' -> 'C:\\Users\\<LOCAL_USER>\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\human_arbitration_desk_kit\\tmpgl87zqha\\hard'
+
+acceptance.py exit=1
+SYNTHETIC_REHEARSAL / BLIND_ARBITRATION_AUDIT exp/winter100-dev 5a874e2abc4d2979ba6134f77685cfbebbc000ce ['C:\\Users\\<LOCAL_USER>\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8'] acceptance.py
+development -> pre parent 477 477 [0, 0, 0]
+development -> pre protected 620 620 [0, 0, 0]
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py test_arbitration_desk.py exit= 0 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: test_bad_0_ai_prediction_0 (__main__.Desk.test_bad_0_ai_prediction_0) ... ok
+test_bad_0_confidence_0 (__main__.Desk.test_bad_0_confidence_0) ... ok
+test_bad_0_grade_0 (__main__.Desk.test_bad_0_grade_0) ... ok
+test_bad_0_grade_1 (__main__.Desk.test_bad_0_grade_1) ... ok
+test_bad_0_grade_2 (__main__.Desk.test_bad_0_grade_2) ... ok
+test_bad_0_grade_3 (__main__.Desk.test_bad_0_grade_3) ... ok
+test_bad_0_grade_4 (__main__.Desk.test_bad_0_grade_4) ... ok
+test_bad_0_group_0 (__main__.Desk.test_bad_0_group_0) ... ok
+test_bad_0_group_1 (__main__.Desk.test_bad_0_group_1) ... ok
+test_bad_0_group_2 (__main__.Desk.test_bad_0_group_2) ... ok
+test_bad_0_group_3 (__main__.Desk.test_bad_0_group_3) ... ok
+test_bad_0_id_0 (__main__.Desk.test_bad_0_id_0) ... ok
+test_bad_0_id_1 (__main__.Desk.test_bad_0_id_1) ... ok
+test_bad_0_id_2 (__main__.Desk.test_bad_0_id_2) ... ok
+test_bad_0_id_3 (__main__.Desk.test_bad_0_id_3) ... ok
+test_bad_0_id_4 (__main__.Desk.test_bad_0_id_4) ... ok
+test_bad_0_platform_0 (__main__.Desk.test_bad_0_platform_0) ... ok
+test_bad_0_proxy_0 (__main__.Desk.test_bad_0_proxy_0) ... ok
+test_bad_1_ai_prediction_0 (__main__.Desk.test_bad_1_ai_prediction_0) ... ok
+test_bad_1_confidence_0 (__main__.Desk.test_bad_1_confidence_0) ... ok
+test_bad_1_grade_0 (__main__.Desk.test_bad_1_grade_0) ... ok
+test_bad_1_grade_1 (__main__.Desk.test_bad_1_grade_1) ... ok
+test_bad_1_grade_2 (__main__.Desk.test_bad_1_grade_2) ... ok
+test_bad_1_grade_3 (__main__.Desk.test_bad_1_grade_3) ... ok
+test_bad_1_grade_4 (__main__.Desk.test_bad_1_grade_4) ... ok
+test_bad_1_group_0 (__main__.Desk.test_bad_1_group_0) ... ok
+test_bad_1_group_1 (__main__.Desk.test_bad_1_group_1) ... ok
+test_bad_1_group_2 (__main__.Desk.test_bad_1_group_2) ... ok
+test_bad_1_group_3 (__main__.Desk.test_bad_1_group_3) ... ok
+test_bad_1_id_0 (__main__.Desk.test_bad_1_id_0) ... ok
+test_bad_1_id_1 (__main__.Desk.test_bad_1_id_1) ... ok
+test_bad_1_id_2 (__main__.Desk.test_bad_1_id_2) ... ok
+test_bad_1_id_3 (__main__.Desk.test_bad_1_id_3) ... ok
+test_bad_1_id_4 (__main__.Desk.test_bad_1_id_4) ... ok
+test_bad_1_platform_0 (__main__.Desk.test_bad_1_platform_0) ... ok
+test_bad_1_proxy_0 (__main__.Desk.test_bad_1_proxy_0) ... ok
+test_bad_2_adjudication_reason_0 (__main__.Desk.test_bad_2_adjudication_reason_0) ... ok
+test_bad_2_adjudication_reason_1 (__main__.Desk.test_bad_2_adjudication_reason_1) ... ok
+test_bad_2_adjudication_reason_2 (__main__.Desk.test_bad_2_adjudication_reason_2) ... ok
+test_bad_2_adjudication_reason_3 (__main__.Desk.test_bad_2_adjudication_reason_3) ... ok
+test_bad_2_adjudication_reason_4 (__main__.Desk.test_bad_2_adjudication_reason_4) ... ok
+test_bad_2_ai_prediction_0 (__main__.Desk.test_bad_2_ai_prediction_0) ... ok
+test_bad_2_confidence_0 (__main__.Desk.test_bad_2_confidence_0) ... ok
+test_bad_2_grade_0 (__main__.Desk.test_bad_2_grade_0) ... ok
+test_bad_2_grade_1 (__main__.Desk.test_bad_2_grade_1) ... ok
+test_bad_2_grade_2 (__main__.Desk.test_bad_2_grade_2) ... ok
+test_bad_2_grade_3 (__main__.Desk.test_bad_2_grade_3) ... ok
+test_bad_2_grade_4 (__main__.Desk.test_bad_2_grade_4) ... ok
+test_bad_2_id_0 (__main__.Desk.test_bad_2_id_0) ... ok
+test_bad_2_id_1 (__main__.Desk.test_bad_2_id_1) ... ok
+test_bad_2_id_2 (__main__.Desk.test_bad_2_id_2) ... ok
+test_bad_2_id_3 (__main__.Desk.test_bad_2_id_3) ... ok
+test_bad_2_id_4 (__main__.Desk.test_bad_2_id_4) ... ok
+test_bad_2_platform_0 (__main__.Desk.test_bad_2_platform_0) ... ok
+test_bad_2_proxy_0 (__main__.Desk.test_bad_2_proxy_0) ... ok
+test_boundary (__main__.Desk.test_boundary) ... ok
+test_changed_after_lock (__main__.Desk.test_changed_after_lock) ... ok
+test_constant (__main__.Desk.test_constant) ... ok
+test_duplicate_review (__main__.Desk.test_duplicate_review) ... ok
+test_empty (__main__.Desk.test_empty) ... ok
+test_extra_review (__main__.Desk.test_extra_review) ... ok
+test_gold (__main__.Desk.test_gold) ... ok
+test_html (__main__.Desk.test_html) ... ok
+test_known (__main__.Desk.test_known) ... ok
+test_manifest (__main__.Desk.test_manifest) ... ok
+test_matrix (__main__.Desk.test_matrix) ... ok
+test_missing_review (__main__.Desk.test_missing_review) ... ok
+test_no_conflict (__main__.Desk.test_no_conflict) ... ok
+test_packet (__main__.Desk.test_packet) ... ok
+test_pause (__main__.Desk.test_pause) ... ok
+test_pause_packet (__main__.Desk.test_pause_packet) ... ok
+test_same_lock (__main__.Desk.test_same_lock) ... ok
+test_short (__main__.Desk.test_short) ... ok
+test_swapped (__main__.Desk.test_swapped) ... ok
+test_weak_group (__main__.Desk.test_weak_group) ... ok
+
+----------------------------------------------------------------------
+Ran 75 tests in 0.304s
+
+OK
+
+SHA-256 source/copy verified 226
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx\prereg_winter_test_v1 C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py verify_p1.py exit= 0 
+stdout: {"sampled": 270}
+{"status": "PASS", "fields": {"content_grade": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": [], "action": "可交第三人仲裁"}
+{"status": "PAUSE", "fields": {"content_grade": {"n": 270, "agreement": 0.0, "kappa": 0.0, "alpha": -0.597037037037037, "passed": false}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": ["content_grade"], "action": "暂停确认性解读，保留首轮，原270条全样本重盲标并披露偏差"}
+{"status": "PASS", "n": 100}
+{"ok": true, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.52", "gate": true}}
+{"n": 100, "complete": true, "nodes": 19200}
+synthetic 56 {'planned': 200, 'missing': 0, 'false_majority': 200, 'vote_planned': 600, 'vote_missing': 0, 'deviations': 308, 'false_majority_rate': 1.0, 'deviation_rate': 0.5133333333333333} {'H1': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.016666666666666666}, 'H2': {'mean_pp': 0.0, 'threshold': 15, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.025}, 'H3': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.05}}
+{"ok": false, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.51", "gate": false}}
+temporary directory removed
+2 题 → C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx\prereg_winter_test_v1\tmpbj0yebm8\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+2 题 → C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx\prereg_winter_test_v1\tmpbj0yebm8\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+FULL 100 x 3 x (99999 + 10000): 4.731045 s
+socket.events: 0
+suite socket.events: 0 API=0 CNY=0.00
+offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: test_hamilton_hash (test_dual_blind.Blind.test_hamilton_hash) ... ok
+test_invalid_frame (test_dual_blind.Blind.test_invalid_frame) ... ok
+test_invalid_labels (test_dual_blind.Blind.test_invalid_labels) ... ok
+test_low (test_dual_blind.Blind.test_low) ... ok
+test_nominal (test_dual_blind.Blind.test_nominal) ... ok
+test_pass_and_bounds (test_dual_blind.Blind.test_pass_and_bounds) ... ok
+test_pause_and_preserve (test_dual_blind.Blind.test_pause_and_preserve) ... ok
+test_same_sheet (test_dual_blind.Blind.test_same_sheet) ... ok
+test_templates (test_dual_blind.Blind.test_templates) ... ok
+test_uneven (test_dual_blind.Blind.test_uneven) ... ok
+test_ids_and_dev (test_dual_blind.Guard.test_ids_and_dev) ... ok
+test_runner_plan (test_dual_blind.Guard.test_runner_plan) ... 计划节点 19200 empty_filter 2400 有效请求节点 16800 累计 usage 元 0
+ok
+test_actual_dev_collision (test_p1.Gates.test_actual_dev_collision) ... ok
+test_bad_id (test_p1.Gates.test_bad_id) ... ok
+test_before_db (test_p1.Gates.test_before_db) ... ok
+test_exact (test_p1.Gates.test_exact) ... ok
+test_invalid (test_p1.Gates.test_invalid) ... ok
+test_pairs (test_p1.Tables.test_pairs) ... ok
+test_quantiles (test_p1.Tables.test_quantiles) ... ok
+test_blind (test_p1.Workflow.test_blind) ... ok
+test_end_to_end (test_p1.Workflow.test_end_to_end) ... ## 体检：通过 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.52 · 需人工核验来源与语义
+dry-run：零网络、内存库；配置未使用
+计划节点 19200 empty_filter 0 有效请求节点 19200 累计 usage 元 0
+## 体检：拦截 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.51 · 预算超限
+ok
+test_budget (test_prereg_stats.Winter.test_budget) ... ok
+test_csv (test_prereg_stats.Winter.test_csv) ... ## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+ok
+test_domains (test_prereg_stats.Winter.test_domains) ... ok
+test_empty (test_prereg_stats.Winter.test_empty) ... 计划节点 192 empty_filter 24 有效请求节点 168 累计 usage 元 0
+ok
+test_full (test_prereg_stats.Winter.test_full) ... ok
+test_holm_stop (test_prereg_stats.Winter.test_holm_stop) ... ok
+test_limits (test_prereg_stats.Winter.test_limits) ... ok
+test_missing (test_prereg_stats.Winter.test_missing) ... ok
+test_repeat (test_prereg_stats.Winter.test_repeat) ... ok
+test_template (test_prereg_stats.Winter.test_template) ... ok
+test_unexposed (test_prereg_stats.Winter.test_unexposed) ... ok
+test_zero (test_prereg_stats.Winter.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 17.916s
+
+OK
+
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py build exit= 0 
+stdout: arbitration_summary.json 13180 a9fc1585104bcf32ce1ba08b2a63c84c9ad33e13e2b8beea7b604c0f3159b7fa
+arbitration_packet.md 517 c5e47fbba9ff3f07a19367a1a55994fba48a9e3ac5324827082c012472161239
+arbitration_table.tex 703 ca5198d9fd1690415da17be8c9d3d86e1caba0179efbfa25cff0c04bba1434b3
+arbitration_report.html 1091 9d1c6dd89086daead9d61374c8c58f469343d911dd5b714a2b23b80291228a16
+arbitration_manifest.json 613 d60322a76c43a6119c0edc14e71b555e92ae109df6e1bebfeccc6e01591c9f38
+SYNTHETIC_REHEARSAL / BLIND_ARBITRATION_AUDIT socket_events=0 api_calls=0 ¥0.00
+offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: 
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py build exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: already built
+
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py build --force exit= 0 
+stdout: arbitration_summary.json 13180 a9fc1585104bcf32ce1ba08b2a63c84c9ad33e13e2b8beea7b604c0f3159b7fa
+arbitration_packet.md 517 c5e47fbba9ff3f07a19367a1a55994fba48a9e3ac5324827082c012472161239
+arbitration_table.tex 703 ca5198d9fd1690415da17be8c9d3d86e1caba0179efbfa25cff0c04bba1434b3
+arbitration_report.html 1091 9d1c6dd89086daead9d61374c8c58f469343d911dd5b714a2b23b80291228a16
+arbitration_manifest.json 613 d60322a76c43a6119c0edc14e71b555e92ae109df6e1bebfeccc6e01591c9f38
+SYNTHETIC_REHEARSAL / BLIND_ARBITRATION_AUDIT socket_events=0 api_calls=0 ¥0.00
+offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: 
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py verify exit= 0 
+stdout: arbitration_summary.json 13180 a9fc1585104bcf32ce1ba08b2a63c84c9ad33e13e2b8beea7b604c0f3159b7fa
+arbitration_packet.md 517 c5e47fbba9ff3f07a19367a1a55994fba48a9e3ac5324827082c012472161239
+arbitration_table.tex 703 ca5198d9fd1690415da17be8c9d3d86e1caba0179efbfa25cff0c04bba1434b3
+arbitration_report.html 1091 9d1c6dd89086daead9d61374c8c58f469343d911dd5b714a2b23b80291228a16
+arbitration_manifest.json 613 d60322a76c43a6119c0edc14e71b555e92ae109df6e1bebfeccc6e01591c9f38
+SYNTHETIC_REHEARSAL / BLIND_ARBITRATION_AUDIT socket_events=0 api_calls=0 ¥0.00
+offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: 
+append arbitration_summary.json cli.py build --force
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py build --force exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_summary.json
+
+append arbitration_summary.json cli.py verify
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py verify exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_summary.json
+
+append arbitration_summary.json rollback.py --dry-run
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py --dry-run exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_summary.json
+
+append arbitration_summary.json rollback.py
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_summary.json
+
+missing arbitration_summary.json cli.py build --force
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py build --force exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+missing arbitration_summary.json cli.py verify
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py verify exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+missing arbitration_summary.json rollback.py --dry-run
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py --dry-run exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+missing arbitration_summary.json rollback.py
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+append arbitration_packet.md cli.py build --force
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py build --force exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_packet.md
+
+append arbitration_packet.md cli.py verify
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py verify exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_packet.md
+
+append arbitration_packet.md rollback.py --dry-run
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py --dry-run exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_packet.md
+
+append arbitration_packet.md rollback.py
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_packet.md
+
+missing arbitration_packet.md cli.py build --force
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py build --force exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+missing arbitration_packet.md cli.py verify
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py verify exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+missing arbitration_packet.md rollback.py --dry-run
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py --dry-run exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+missing arbitration_packet.md rollback.py
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+append arbitration_table.tex cli.py build --force
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py build --force exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_table.tex
+
+append arbitration_table.tex cli.py verify
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py verify exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_table.tex
+
+append arbitration_table.tex rollback.py --dry-run
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py --dry-run exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_table.tex
+
+append arbitration_table.tex rollback.py
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_table.tex
+
+missing arbitration_table.tex cli.py build --force
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py build --force exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+missing arbitration_table.tex cli.py verify
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py verify exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+missing arbitration_table.tex rollback.py --dry-run
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py --dry-run exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+missing arbitration_table.tex rollback.py
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+append arbitration_report.html cli.py build --force
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py build --force exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_report.html
+
+append arbitration_report.html cli.py verify
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py verify exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_report.html
+
+append arbitration_report.html rollback.py --dry-run
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py --dry-run exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_report.html
+
+append arbitration_report.html rollback.py
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_report.html
+
+missing arbitration_report.html cli.py build --force
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py build --force exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+missing arbitration_report.html cli.py verify
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py verify exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+missing arbitration_report.html rollback.py --dry-run
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py --dry-run exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+missing arbitration_report.html rollback.py
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+append arbitration_manifest.json cli.py build --force
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py build --force exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_manifest.json
+
+append arbitration_manifest.json cli.py verify
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py verify exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_manifest.json
+
+append arbitration_manifest.json rollback.py --dry-run
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py --dry-run exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_manifest.json
+
+append arbitration_manifest.json rollback.py
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: tamper: arbitration_manifest.json
+
+missing arbitration_manifest.json cli.py build --force
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py build --force exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+missing arbitration_manifest.json cli.py verify
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py verify exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+missing arbitration_manifest.json rollback.py --dry-run
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py --dry-run exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+missing arbitration_manifest.json rollback.py
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: missing
+
+rejected unchanged 40
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py --dry-run exit= 0 
+stdout: arbitration_summary.json 13180 a9fc1585104bcf32ce1ba08b2a63c84c9ad33e13e2b8beea7b604c0f3159b7fa
+arbitration_packet.md 517 c5e47fbba9ff3f07a19367a1a55994fba48a9e3ac5324827082c012472161239
+arbitration_table.tex 703 ca5198d9fd1690415da17be8c9d3d86e1caba0179efbfa25cff0c04bba1434b3
+arbitration_report.html 1091 9d1c6dd89086daead9d61374c8c58f469343d911dd5b714a2b23b80291228a16
+arbitration_manifest.json 613 d60322a76c43a6119c0edc14e71b555e92ae109df6e1bebfeccc6e01591c9f38
+SYNTHETIC_REHEARSAL / BLIND_ARBITRATION_AUDIT socket_events=0 api_calls=0 ¥0.00
+offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: 
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py exit= 0 
+stdout: SYNTHETIC_REHEARSAL / BLIND_ARBITRATION_AUDIT socket_events=0 api_calls=0 ¥0.00
+offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: 
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py build exit= 0 
+stdout: arbitration_summary.json 13180 a9fc1585104bcf32ce1ba08b2a63c84c9ad33e13e2b8beea7b604c0f3159b7fa
+arbitration_packet.md 517 c5e47fbba9ff3f07a19367a1a55994fba48a9e3ac5324827082c012472161239
+arbitration_table.tex 703 ca5198d9fd1690415da17be8c9d3d86e1caba0179efbfa25cff0c04bba1434b3
+arbitration_report.html 1091 9d1c6dd89086daead9d61374c8c58f469343d911dd5b714a2b23b80291228a16
+arbitration_manifest.json 613 d60322a76c43a6119c0edc14e71b555e92ae109df6e1bebfeccc6e01591c9f38
+SYNTHETIC_REHEARSAL / BLIND_ARBITRATION_AUDIT socket_events=0 api_calls=0 ¥0.00
+offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: 
+rollback rebuild arbitration_summary.json a9fc1585104bcf32ce1ba08b2a63c84c9ad33e13e2b8beea7b604c0f3159b7fa a9fc1585104bcf32ce1ba08b2a63c84c9ad33e13e2b8beea7b604c0f3159b7fa True
+rollback rebuild arbitration_packet.md c5e47fbba9ff3f07a19367a1a55994fba48a9e3ac5324827082c012472161239 c5e47fbba9ff3f07a19367a1a55994fba48a9e3ac5324827082c012472161239 True
+rollback rebuild arbitration_table.tex ca5198d9fd1690415da17be8c9d3d86e1caba0179efbfa25cff0c04bba1434b3 ca5198d9fd1690415da17be8c9d3d86e1caba0179efbfa25cff0c04bba1434b3 True
+rollback rebuild arbitration_report.html 9d1c6dd89086daead9d61374c8c58f469343d911dd5b714a2b23b80291228a16 9d1c6dd89086daead9d61374c8c58f469343d911dd5b714a2b23b80291228a16 True
+rollback rebuild arbitration_manifest.json d60322a76c43a6119c0edc14e71b555e92ae109df6e1bebfeccc6e01591c9f38 d60322a76c43a6119c0edc14e71b555e92ae109df6e1bebfeccc6e01591c9f38 True
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py build --force exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: hardlink or non-file
+
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py verify exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: hardlink or non-file
+
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py --dry-run exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: hardlink or non-file
+
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\tmpzjzry1qx C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py rollback.py exit= 2 
+stdout: offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: hardlink or non-file
+
+hardlink REAL
+OSError(22, '客户端没有所需的特权。') [WinError 1314] 客户端没有所需的特权。: 'C:\\Users\\<LOCAL_USER>\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\human_arbitration_desk_kit\\tmpzjzry1qx\\target' -> 'C:\\Users\\<LOCAL_USER>\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\human_arbitration_desk_kit\\tmpzjzry1qx\\example\\out\\arbitration_summary.json'
+symlink WinError 1314 SIMULATED
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py build exit= 0 
+stdout: arbitration_summary.json 13180 a9fc1585104bcf32ce1ba08b2a63c84c9ad33e13e2b8beea7b604c0f3159b7fa
+arbitration_packet.md 517 c5e47fbba9ff3f07a19367a1a55994fba48a9e3ac5324827082c012472161239
+arbitration_table.tex 703 ca5198d9fd1690415da17be8c9d3d86e1caba0179efbfa25cff0c04bba1434b3
+arbitration_report.html 1091 9d1c6dd89086daead9d61374c8c58f469343d911dd5b714a2b23b80291228a16
+arbitration_manifest.json 613 d60322a76c43a6119c0edc14e71b555e92ae109df6e1bebfeccc6e01591c9f38
+SYNTHETIC_REHEARSAL / BLIND_ARBITRATION_AUDIT socket_events=0 api_calls=0 ¥0.00
+offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: 
+C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit C:\Users\<LOCAL_USER>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 C:\Users\<LOCAL_USER>\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\human_arbitration_desk_kit\offline.py cli.py verify exit= 0 
+stdout: arbitration_summary.json 13180 a9fc1585104bcf32ce1ba08b2a63c84c9ad33e13e2b8beea7b604c0f3159b7fa
+arbitration_packet.md 517 c5e47fbba9ff3f07a19367a1a55994fba48a9e3ac5324827082c012472161239
+arbitration_table.tex 703 ca5198d9fd1690415da17be8c9d3d86e1caba0179efbfa25cff0c04bba1434b3
+arbitration_report.html 1091 9d1c6dd89086daead9d61374c8c58f469343d911dd5b714a2b23b80291228a16
+arbitration_manifest.json 613 d60322a76c43a6119c0edc14e71b555e92ae109df6e1bebfeccc6e01591c9f38
+SYNTHETIC_REHEARSAL / BLIND_ARBITRATION_AUDIT socket_events=0 api_calls=0 ¥0.00
+offline socket_events= 0 api_calls=0 ¥0.00
+ 
+stderr: 
+pre -> post protected 620 620 [0, 0, 0]
+pre -> post parent 477 477 [0, 0, 0]
+development -> post parent 477 477 [0, 0, 0]
+development -> post protected 620 620 [0, 0, 0]
+PASS 75 parent 33/33 socket_events=0 api_calls=0 ¥0.00
+READBACK acceptance.py 10839 b99925f919043ebef6bc21615220661f0cb3a4562b1203ab299c2d198b1eb351 """Run offline acceptance from this kit; all destructive probes use a disposable copy."""
+READBACK arbitration_desk.py 6520 002c12444661d7846cc04e7922280dd2d4a4842c15a44d9c12b28b27fe72dc6d """合成双盲演练；锁值由两名标记者分别交存，不从待审数据重新签发。"""
+READBACK baseline.json 139476 467242a5101a3a27f7382a12e8fcd6e2bc5b87f00c6c48a667acb3407ede7ef2 {
+READBACK cli.py 4325 2ef40bb45b6361ef012ed34d1cef228ba406d325b4c2830668a8361aa315c8e2 """Generate only fixed, synthetic desk outputs."""
+READBACK example\out\arbitration_manifest.json 613 d60322a76c43a6119c0edc14e71b555e92ae109df6e1bebfeccc6e01591c9f38 {"files":{"arbitration_packet.md":{"bytes":517,"sha256":"c5e47fbba9ff3f07a19367a1a55994fba48a9e3ac5324827082c012472161239"},"arbitration_report.html":{"bytes":1091,"sha256":"9d1c6dd89086daead9d61374c8c58f469343d911dd5b714a2b23b80291228a16"},"arbitration_summary.json":{"bytes":13180,"sha256":"a9fc1585104bcf32ce1ba08b2a63c84c9ad33e13e2b8beea7b604c0f3159b7fa"},"arbitration_table.tex":{"bytes":703,"sha256":"ca5198d9fd1690415da17be8c9d3d86e1caba0179efbfa25cff0c04bba1434b3"}},"scope":"SYNTHETIC_REHEARSAL / BLIND_ARBITRATION_AUDIT","self_sha256":"927d0a08888d34b23e06df4f8bbc3bdb1d760defb008ddf382981bb5c402074a"}
+READBACK example\out\arbitration_packet.md 517 c5e47fbba9ff3f07a19367a1a55994fba48a9e3ac5324827082c012472161239 # SYNTHETIC_REHEARSAL / BLIND_ARBITRATION_AUDIT
+READBACK example\out\arbitration_report.html 1091 9d1c6dd89086daead9d61374c8c58f469343d911dd5b714a2b23b80291228a16 <!doctype html><html lang="zh"><head><meta charset="utf-8">
+READBACK example\out\arbitration_summary.json 13180 a9fc1585104bcf32ce1ba08b2a63c84c9ad33e13e2b8beea7b604c0f3159b7fa {"high":{"adoption":{"annotator_a":7,"annotator_b":7,"neither":4},"final_u_share":0.4444444444444444,"gold":[{"adjudication_reason":"依据合成证据完整性复核","grade":"A","id":"Q001"},{"grade":"B","id":"Q002"},{"grade":"C","id":"Q003"},{"grade":"D","id":"Q004"},{"grade":"U","id":"Q005","u_reason":"合成材料不足"},{"grade":"A","id":"Q006"},{"grade":"B","id":"Q007"},{"grade":"C","id":"Q008"},{"grade":"D","id":"Q009"},{"grade":"U","id":"Q010","u_reason":"合成材料不足"},{"grade":"A","id":"Q011"},{"grade":"B","id":"Q012"},{"grade":"C","id":"Q013"},{"grade":"D","id":"Q014"},{"grade":"U","id":"Q015","u_reason":"合成材料不足"},{"adjudication_reason":"依据合成证据完整性复核","grade":"C","id":"Q016"},{"grade":"C","id":"Q017"},{"grade":"D","id":"Q018"},{"grade":"U","id":"Q019","u_reason":"合成材料不足"},{"grade":"A","id":"Q020"},{"grade":"B","id":"Q021"},{"grade":"C","id":"Q022"},{"grade":"D","id":"Q023"},{"grade":"U","id":"Q024","u_reason":"合成材料不足"},{"grade":"A","id":"Q025"},{"grade":"B","id":"Q026"},{"grade":"C","id":"Q027"},{"grade":"D","id":"Q028"},{"grade":"U","id":"Q029","u_reason":"合成材料不足"},{"grade":"A","id":"Q030"},{"adjudication_reason":"依据合成证据完整性复核","grade":"U","id":"Q031","u_reason":"合成证据不足以定级"},{"grade":"D","id":"Q032"},{"grade":"U","id":"Q033","u_reason":"合成材料不足"},{"grade":"A","id":"Q034"},{"grade":"B","id":"Q035"},{"grade":"C","id":"Q036"},{"grade":"D","id":"Q037"},{"grade":"U","id":"Q038","u_reason":"合成材料不足"},{"grade":"A","id":"Q039"},{"grade":"B","id":"Q040"},{"grade":"C","id":"Q041"},{"grade":"D","id":"Q042"},{"grade":"U","id":"Q043","u_reason":"合成材料不足"},{"grade":"A","id":"Q044"},{"grade":"B","id":"Q045"},{"adjudication_reason":"依据合成证据完整性复核","grade":"D","id":"Q046"},{"grade":"U","id":"Q047","u_reason":"合成材料不足"},{"grade":"A","id":"Q048"},{"grade":"B","id":"Q049"},{"grade":"C","id":"Q050"},{"grade":"D","id":"Q051"},{"grade":"U","id":"Q052","u_reason":"合成材料不足"},{"grade":"A","id":"Q053"},{"grade":"B","id":"Q054"},{"grade":"C","id":"Q055"},{"grade":"D","id":"Q056"},{"grade":"U","id":"Q057","u_reason":"合成材料不足"},{"grade":"A","id":"Q058"},{"grade":"B","id":"Q059"},{"grade":"C","id":"Q060"},{"adjudication_reason":"依据合成证据完整性复核","grade":"A","id":"Q061"},{"grade":"A","id":"Q062"},{"grade":"B","id":"Q063"},{"grade":"C","id":"Q064"},{"grade":"D","id":"Q065"},{"grade":"U","id":"Q066","u_reason":"合成材料不足"},{"grade":"A","id":"Q067"},{"grade":"B","id":"Q068"},{"grade":"C","id":"Q069"},{"grade":"D","id":"Q070"},{"grade":"U","id":"Q071","u_reason":"合成材料不足"},{"grade":"A","id":"Q072"},{"grade":"B","id":"Q073"},{"grade":"C","id":"Q074"},{"grade":"D","id":"Q075"},{"adjudication_reason":"依据合成证据完整性复核","grade":"U","id":"Q076","u_reason":"合成证据不足以定级"},{"grade":"B","id":"Q077"},{"grade":"C","id":"Q078"},{"grade":"D","id":"Q079"},{"grade":"U","id":"Q080","u_reason":"合成材料不足"},{"grade":"A","id":"Q081"},{"grade":"B","id":"Q082"},{"grade":"C","id":"Q083"},{"grade":"D","id":"Q084"},{"grade":"U","id":"Q085","u_reason":"合成材料不足"},{"grade":"A","id":"Q086"},{"grade":"B","id":"Q087"},{"grade":"C","id":"Q088"},{"grade":"D","id":"Q089"},{"grade":"U","id":"Q090","u_reason":"合成材料不足"},{"adjudication_reason":"依据合成证据完整性复核","grade":"B","id":"Q091"},{"grade":"C","id":"Q092"},{"grade":"D","id":"Q093"},{"grade":"U","id":"Q094","u_reason":"合成材料不足"},{"grade":"A","id":"Q095"},{"grade":"B","id":"Q096"},{"grade":"C","id":"Q097"},{"grade":"D","id":"Q098"},{"grade":"U","id":"Q099","u_reason":"合成材料不足"},{"grade":"A","id":"Q100"},{"grade":"B","id":"Q101"},{"grade":"C","id":"Q102"},{"grade":"D","id":"Q103"},{"grade":"U","id":"Q104","u_reason":"合成材料不足"},{"grade":"A","id":"Q105"},{"adjudication_reason":"依据合成证据完整性复核","grade":"D","id":"Q106"},{"grade":"D","id":"Q107"},{"grade":"U","id":"Q108","u_reason":"合成材料不足"},{"grade":"A","id":"Q109"},{"grade":"B","id":"Q110"},{"grade":"C","id":"Q111"},{"grade":"D","id":"Q112"},{"grade":"U","id":"Q113","u_reason":"合成材料不足"},{"grade":"A","id":"Q114"},{"grade":"B","id":"Q115"},{"grade":"C","id":"Q116"},{"grade":"D","id":"Q117"},{"grade":"U","id":"Q118","u_reason":"合成材料不足"},{"grade":"A","id":"Q119"},{"grade":"B","id":"Q120"},{"adjudication_reason":"依据合成证据完整性复核","grade":"U","id":"Q121","u_reason":"合成证据不足以定级"},{"grade":"U","id":"Q122","u_reason":"合成材料不足"},{"grade":"A","id":"Q123"},{"grade":"B","id":"Q124"},{"grade":"C","id":"Q125"},{"grade":"D","id":"Q126"},{"grade":"U","id":"Q127","u_reason":"合成材料不足"},{"grade":"A","id":"Q128"},{"grade":"B","id":"Q129"},{"grade":"C","id":"Q130"},{"grade":"D","id":"Q131"},{"grade":"U","id":"Q132","u_reason":"合成材料不足"},{"grade":"A","id":"Q133"},{"grade":"B","id":"Q134"},{"grade":"C","id":"Q135"},{"adjudication_reason":"依据合成证据完整性复核","grade":"U","id":"Q136","u_reason":"合成证据不足以定级"},{"grade":"A","id":"Q137"},{"grade":"B","id":"Q138"},{"grade":"C","id":"Q139"},{"grade":"D","id":"Q140"},{"grade":"U","id":"Q141","u_reason":"合成材料不足"},{"grade":"A","id":"Q142"},{"grade":"B","id":"Q143"},{"grade":"C","id":"Q144"},{"grade":"D","id":"Q145"},{"grade":"U","id":"Q146","u_reason":"合成材料不足"},{"grade":"A","id":"Q147"},{"grade":"B","id":"Q148"},{"grade":"C","id":"Q149"},{"grade":"D","id":"Q150"},{"adjudication_reason":"依据合成证据完整性复核","grade":"B","id":"Q151"},{"grade":"B","id":"Q152"},{"grade":"C","id":"Q153"},{"grade":"D","id":"Q154"},{"grade":"U","id":"Q155","u_reason":"合成材料不足"},{"grade":"A","id":"Q156"},{"grade":"B","id":"Q157"},{"grade":"C","id":"Q158"},{"grade":"D","id":"Q159"},{"grade":"U","id":"Q160","u_reason":"合成材料不足"},{"grade":"A","id":"Q161"},{"grade":"B","id":"Q162"},{"grade":"C","id":"Q163"},{"grade":"D","id":"Q164"},{"grade":"U","id":"Q165","u_reason":"合成材料不足"},{"adjudication_reason":"依据合成证据完整性复核","grade":"U","id":"Q166","u_reason":"合成证据不足以定级"},{"grade":"C","id":"Q167"},{"grade":"D","id":"Q168"},{"grade":"U","id":"Q169","u_reason":"合成材料不足"},{"grade":"A","id":"Q170"},{"grade":"B","id":"Q171"},{"grade":"C","id":"Q172"},{"grade":"D","id":"Q173"},{"grade":"U","id":"Q174","u_reason":"合成材料不足"},{"grade":"A","id":"Q175"},{"grade":"B","id":"Q176"},{"grade":"C","id":"Q177"},{"grade":"D","id":"Q178"},{"grade":"U","id":"Q179","u_reason":"合成材料不足"},{"grade":"A","id":"Q180"},{"adjudication_reason":"依据合成证据完整性复核","grade":"C","id":"Q181"},{"grade":"D","id":"Q182"},{"grade":"U","id":"Q183","u_reason":"合成材料不足"},{"grade":"A","id":"Q184"},{"grade":"B","id":"Q185"},{"grade":"C","id":"Q186"},{"grade":"D","id":"Q187"},{"grade":"U","id":"Q188","u_reason":"合成材料不足"},{"grade":"A","id":"Q189"},{"grade":"B","id":"Q190"},{"grade":"C","id":"Q191"},{"grade":"D","id":"Q192"},{"grade":"U","id":"Q193","u_reason":"合成材料不足"},{"grade":"A","id":"Q194"},{"grade":"B","id":"Q195"},{"adjudication_reason":"依据合成证据完整性复核","grade":"U","id":"Q196","u_reason":"合成证据不足以定级"},{"grade":"U","id":"Q197","u_reason":"合成材料不足"},{"grade":"A","id":"Q198"},{"grade":"B","id":"Q199"},{"grade":"C","id":"Q200"},{"grade":"D","id":"Q201"},{"grade":"U","id":"Q202","u_reason":"合成材料不足"},{"grade":"A","id":"Q203"},{"grade":"B","id":"Q204"},{"grade":"C","id":"Q205"},{"grade":"D","id":"Q206"},{"grade":"U","id":"Q207","u_reason":"合成材料不足"},{"grade":"A","id":"Q208"},{"grade":"B","id":"Q209"},{"grade":"C","id":"Q210"},{"adjudication_reason":"依据合成证据完整性复核","grade":"U","id":"Q211","u_reason":"合成证据不足以定级"},{"grade":"A","id":"Q212"},{"grade":"B","id":"Q213"},{"grade":"C","id":"Q214"},{"grade":"D","id":"Q215"},{"grade":"U","id":"Q216","u_reason":"合成材料不足"},{"grade":"A","id":"Q217"},{"grade":"B","id":"Q218"},{"grade":"C","id":"Q219"},{"grade":"D","id":"Q220"},{"grade":"U","id":"Q221","u_reason":"合成材料不足"},{"grade":"A","id":"Q222"},{"grade":"B","id":"Q223"},{"grade":"C","id":"Q224"},{"grade":"D","id":"Q225"},{"adjudication_reason":"依据合成证据完整性复核","grade":"A","id":"Q226"},{"grade":"B","id":"Q227"},{"grade":"C","id":"Q228"},{"grade":"D","id":"Q229"},{"grade":"U","id":"Q230","u_reason":"合成材料不足"},{"grade":"A","id":"Q231"},{"grade":"B","id":"Q232"},{"grade":"C","id":"Q233"},{"grade":"D","id":"Q234"},{"grade":"U","id":"Q235","u_reason":"合成材料不足"},{"grade":"A","id":"Q236"},{"grade":"B","id":"Q237"},{"grade":"C","id":"Q238"},{"grade":"D","id":"Q239"},{"grade":"U","id":"Q240","u_reason":"合成材料不足"},{"adjudication_reason":"依据合成证据完整性复核","grade":"C","id":"Q241"},{"grade":"C","id":"Q242"},{"grade":"D","id":"Q243"},{"grade":"U","id":"Q244","u_reason":"合成材料不足"},{"grade":"A","id":"Q245"},{"grade":"B","id":"Q246"},{"grade":"C","id":"Q247"},{"grade":"D","id":"Q248"},{"grade":"U","id":"Q249","u_reason":"合成材料不足"},{"grade":"A","id":"Q250"},{"grade":"B","id":"Q251"},{"grade":"C","id":"Q252"},{"grade":"D","id":"Q253"},{"grade":"U","id":"Q254","u_reason":"合成材料不足"},{"grade":"A","id":"Q255"},{"adjudication_reason":"依据合成证据完整性复核","grade":"U","id":"Q256","u_reason":"合成证据不足以定级"},{"grade":"D","id":"Q257"},{"grade":"U","id":"Q258","u_reason":"合成材料不足"},{"grade":"A","id":"Q259"},{"grade":"B","id":"Q260"},{"grade":"C","id":"Q261"},{"grade":"D","id":"Q262"},{"grade":"U","id":"Q263","u_reason":"合成材料不足"},{"grade":"A","id":"Q264"},{"grade":"B","id":"Q265"},{"grade":"C","id":"Q266"},{"grade":"D","id":"Q267"},{"grade":"U","id":"Q268","u_reason":"合成材料不足"},{"grade":"A","id":"Q269"},{"grade":"B","id":"Q270"}],"gold_sha256":"e11cab80bc9dd3f3d466692710027c9734700dfd63d3256b98e7228f24c6de36","groups":{"G1":{"agreement":0.9333333333333333,"alpha":0.9171232348175014,"kappa":0.9166666666666666,"matrix":[[16,2,0,0,0],[0,17,1,0,0],[0,0,17,1,0],[0,0,0,17,1],[1,0,0,0,17]],"n":90,"passed":true},"G2":{"agreement":0.9333333333333333,"alpha":0.9171232348175014,"kappa":0.9166666666666666,"matrix":[[17,1,0,0,0],[0,16,2,0,0],[0,0,17,1,0],[0,0,0,17,1],[1,0,0,0,17]],"n":90,"passed":true},"G3":{"agreement":0.9333333333333333,"alpha":0.9171232348175014,"kappa":0.9166666666666666,"matrix":[[17,1,0,0,0],[0,17,1,0,0],[0,0,16,2,0],[0,0,0,17,1],[1,0,0,0,17]],"n":90,"passed":true}},"levels":["A","B","C","D","U"],"locks":["890a346c9e96e0cf74fa4a6df81afbb9d22eb900b7fa455898f0edd9cf9047f1","85b888126feb583db3b5f0bb1d5a531c0b18547dc3604efcd234787cba194bc7"],"overall":{"agreement":0.9333333333333333,"alpha":0.9168202745222438,"kappa":0.9166666666666666,"matrix":[[50,4,0,0,0],[0,50,4,0,0],[0,0,50,4,0],[0,0,0,51,3],[3,0,0,0,51]],"n":270,"passed":true},"packet":[{"candidates":["A","B"],"id":"Q001"},{"candidates":["B","C"],"id":"Q016"},{"candidates":["C","D"],"id":"Q031"},{"candidates":["D","U"],"id":"Q046"},{"candidates":["A","U"],"id":"Q061"},{"candidates":["A","B"],"id":"Q076"},{"candidates":["B","C"],"id":"Q091"},{"candidates":["C","D"],"id":"Q106"},{"candidates":["D","U"],"id":"Q121"},{"candidates":["A","U"],"id":"Q136"},{"candidates":["A","B"],"id":"Q151"},{"candidates":["B","C"],"id":"Q166"},{"candidates":["C","D"],"id":"Q181"},{"candidates":["D","U"],"id":"Q196"},{"candidates":["A","U"],"id":"Q211"},{"candidates":["A","B"],"id":"Q226"},{"candidates":["B","C"],"id":"Q241"},{"candidates":["C","D"],"id":"Q256"}],"scope":"SYNTHETIC_REHEARSAL / BLIND_ARBITRATION_AUDIT","status":"PASS_ARBITRATED","u_upgrade_share":0.2222222222222222,"u_upgrades":4},"low":{"groups":{"G1":{"agreement":0.0,"alpha":-0.24305555555555555,"kappa":-0.25,"matrix":[[0,18,0,0,0],[0,0,18,0,0],[0,0,0,18,0],[0,0,0,0,18],[18,0,0,0,0]],"n":90,"passed":false},"G2":{"agreement":0.0,"alpha":-0.24305555555555555,"kappa":-0.25,"matrix":[[0,18,0,0,0],[0,0,18,0,0],[0,0,0,18,0],[0,0,0,0,18],[18,0,0,0,0]],"n":90,"passed":false},"G3":{"agreement":0.0,"alpha":-0.24305555555555555,"kappa":-0.25,"matrix":[[0,18,0,0,0],[0,0,18,0,0],[0,0,0,18,0],[0,0,0,0,18],[18,0,0,0,0]],"n":90,"passed":false}},"levels":["A","B","C","D","U"],"locks":["890a346c9e96e0cf74fa4a6df81afbb9d22eb900b7fa455898f0edd9cf9047f1","70ab3530dcea5ea1565abcdfe3127ae1f3fc425d5d81617ef53a0c00b7435082"],"overall":{"agreement":0.0,"alpha":-0.24768518518518517,"kappa":-0.25,"matrix":[[0,54,0,0,0],[0,0,54,0,0],[0,0,0,54,0],[0,0,0,0,54],[54,0,0,0,0]],"n":270,"passed":false},"packet":[],"scope":"SYNTHETIC_REHEARSAL / BLIND_ARBITRATION_AUDIT","status":"PAUSE_RELABEL"},"notice":"A/B/C/D 与 U 类分级归属行业团体标准 T/CAPT 026—2026；270 条分层双盲为寒假计划流程，当前仅使用合成双盲样例演练，不含真实人工标注结果。","scope":"SYNTHETIC_REHEARSAL / BLIND_ARBITRATION_AUDIT"}
+READBACK example\out\arbitration_table.tex 703 ca5198d9fd1690415da17be8c9d3d86e1caba0179efbfa25cff0c04bba1434b3 % SYNTHETIC_REHEARSAL / BLIND_ARBITRATION_AUDIT
+READBACK offline.py 955 d050c16ff540b8b5c44994de77789ebe123c1ff07b92e41d693e82865b22a680 """Offline guard for the desk and isolated regression processes."""
+READBACK REPORT_FOR_GEMINI_HUMAN_ARBITRATION.md 2047 86c24a21156776b5dfee4ccaf43e062f6e14228bb60ea567630cbd0bf011f844 # 合成双盲仲裁台｜离线验收
+READBACK rollback.py 132 803c3adb5c4fd0fb1c8280f7de5a11f96da29c11027b7c598c25d446330ff0ed """Remove only a fully verified five-file set."""
+READBACK test_arbitration_desk.py 5157 67ae016e83c2c6cd561abf456bb73d45e24a5f21e963ba2c320b513317fcd885 """Offline contract and exact-value tests."""
+acceptance.py exit=0
+Preparation and invocation record (PowerShell, merged stdout/stderr; $p=CPython 3.12.14; $d=kit; PYTHONHASHSEED=0)
+{"cmd":"git branch --show-current; git rev-parse HEAD; & $p -B -X utf8 -V; Test-Path $d; ls sandbox -Name; ls sandbox/prereg_winter_test_v1 -Name","exit":0,"merged":"exp/winter100-dev\n5a874e2abc4d2979ba6134f77685cfbebbc000ce\nPython 3.12.14\r\nFalse\r\nbenchmarks\r\ncache\r\ndryrun\r\nexamples\r\nmaterials\r\nprereg_winter_test_v1\r\nprompts\r\nreports\r\nruns\r\nsandbox\r\nscoring\r\ntests\r\nACCEPTANCE.md\r\nconfigs.yaml\r\nDEV_BENCHMARK.md\r\nREADME.md\r\nrequirements.txt\r\nwinter-precheck.log\r\nwinter100-push-ad85cdc.local.jsonl\r\nwinter100-verification.txt\r\nanswer_blind_kit\r\nartifact_card_kit\r\nauthoring_qa_kit\r\nbib_audit_kit\r\nblind_hint_kit\r\nblind_review_270_pack\r\nblind_submission_kit\r\nbudget_sim_kit\r\nclaim_evidence_matrix_kit\r\ndefense_pareto_kit\r\ndomain_mismatch_kit\r\nerror_casebook_kit\r\nfull_fleet_gate_kit\r\ngeo_briefing_kit\r\ngrand_fleet_gate_kit\r\nlesson5_briefing_kit\r\nlesson5_figure_spec_kit\r\nlesson5_provenance_kit\r\nmodel_adapter_kit\r\noutcome_downgrade_kit\r\npaper_consistency_kit\r\npaper_tables_kit\r\npaper_verdict_kit\r\npillar_bridge_kit\r\nplatform_citations_kit\r\nrebuttal_tracker_kit\r\nrelease_package_kit\r\nshortcut_autograde_kit\r\nsnapshot_archive_kit\r\nstats_sensitivity_kit\r\nsuite_health_kit\r\nsuite_master_check_kit\r\nwinter_checkpoint_kit\r\nwinter_collab_kit\r\nwinter_intake_validator_kit\r\nwinter_ops_runbook_kit\r\nwinter_rehearsal_kit\r\nAUTHORING_GUIDE.md\r\nauthoring_template_100.csv\r\nbefore_stats.zip\r\nbefore100.zip\r\ncsv_to_jsonl.py\r\ndual_blind.py\r\nmock_fixture.json\r\np1_before.zip\r\np1_verification.log\r\np1.diff\r\nPREREGISTRATION_PROTOCOL.md\r\nREPORT_FOR_GEMINI_EMPTY_TABLE_AUDIT_20261224.md\r\nREPORT_FOR_GEMINI_P0_DUAL_BLIND_20261224.md\r\nREPORT_FOR_GEMINI_P1.md\r\nREPORT_FOR_GEMINI_PAPER_FACTCHECK_20261226.md\r\nREPORT_FOR_GEMINI_PREREG.md\r\nREPORT_FOR_GEMINI_STATS.md\r\nREPORT_FOR_GEMINI_WINTER100.md\r\nrestore_stats.py\r\nrestore100.py\r\nrollback_p1.py\r\nrunner_skeleton.py\r\nschema.py\r\nstats_export.py\r\ntest_dual_blind.py\r\ntest_p1.py\r\ntest_prereg_stats.py\r\nvalidate_test_set.py\r\nverification_dual_blind.log\r\nverification.log\r\nverify_p1.py\r\nwinter_cli.py\r\nwinter_guard.py\r\nwinter100.diff\r\n"}
+{"cmd":"@'\nfrom pathlib import Path\nimport os,json,hashlib,sys\ndef sha(b):\n    return hashlib.sha256(b).hexdigest()\n\ndef snapshot(s):\n    parent=s/'prereg_winter_test_v1'\n    exclude={'grand_fleet_gate_v2_kit','human_arbitration_desk_kit','citation_archive_auditor_kit','held_out'}\n    def scan(roots):\n        result={}\n        def visit(p):\n            if p.name.lower() in exclude or (p.parent.name.lower()=='materials' and p.name.lower()=='test'):\n                return\n            if p.is_symlink() or p.is_junction():\n                raise ValueError(p)\n            if p.is_dir():\n                for f in sorted(p.iterdir()):\n                    visit(f)\n            else:\n                result[p.relative_to(s).as_posix()]=sha(p.read_bytes())\n        for root in roots:\n            visit(root)\n        return result\n    protected=scan([s/x for x in ('dryrun','runs','materials/dev','materials/dev_winter','materials/dev_winter_v2')]+[parent/'PREREGISTRATION_PROTOCOL.md'])\n    return dict(protected=protected,parent=scan([parent]))\n\ns=Path('sandbox')\ndata=snapshot(s)\nprint({k:len(v) for k,v in data.items()})\nassert len(data['protected'])==620\nd=s/'prereg_winter_test_v1'/'human_arbitration_desk_kit'\nd.mkdir()\nf=d/'baseline.json'\nf.write_bytes(json.dumps(data,sort_keys=True,indent=2,ensure_ascii=False).encode())\nb=f.read_bytes()\nprint(f.absolute(),len(b),sha(b),b[:1])\n'@ | & $p -B -X utf8 -\nGet-Content sandbox/prereg_winter_test_v1/verify_p1.py | select -First 115","exit":0,"merged":"{'protected': 620, 'parent': 477}\r\nC:\\Users\\<LOCAL_USER>\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\human_arbitration_desk_kit\\baseline.json 139476 467242a5101a3a27f7382a12e8fcd6e2bc5b87f00c6c48a667acb3407ede7ef2 b'{'\r\n\"\"\"Run from this directory with python -B -X utf8 verify_p1.py.\"\"\"\r\nimport sys\r\n\r\nevents = []\r\ndef offline(event, args):\r\n    if event.startswith('socket.'):\r\n        events.append(event)\r\n        raise AssertionError(event)\r\n\r\nsys.addaudithook(offline)\r\nimport unittest\r\nsuite = unittest.defaultTestLoader.discover('.')\r\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\r\nprint('suite socket.events:', len(events), 'API=0 CNY=0.00')\r\nsys.exit(int(bool(events) or not result.wasSuccessful() or bool(result.skipped)))\r\n"}
+{"cmd":"cd sandbox/prereg_winter_test_v1; Select-String -Path test*.py -Pattern '^(from|import)|dev|materials|ROOT|\\.md|\\.json|\\.csv|subprocess|held_out' | % Line; Select-String -Path *.py -Pattern '^from (?!__|typing|pathlib|collections|dataclasses|datetime|unittest|contextlib|statistics|decimal|tempfile|io|urllib)' | % Line | sort-object -Unique","exit":0,"merged":"import hashlib\r\nimport json\r\nimport tempfile\r\nimport unittest\r\nfrom collections import Counter\r\nfrom pathlib import Path\r\nfrom types import SimpleNamespace\r\nfrom unittest.mock import patch\r\nimport dual_blind as db\r\nimport runner_skeleton\r\nimport winter_guard as guard\r\n        self.root = Path(tmp.name)\r\n        self.lock = self.root / 'round1.json'\r\n        folder = self.root / 'blind'\r\n        for name in ('A.csv','B.csv'):\r\n        folder = self.root / 'blind'\r\n            db.review_files(self.mapping, folder/'A.csv', folder/'A.csv', self.lock)\r\n    def test_ids_and_dev(self):\r\n        with patch.object(guard.schema, 'development', side_effect=ValueError('dev check')):\r\n            with self.assertRaisesRegex(ValueError, 'dev check'):\r\nimport csv\r\nimport io\r\nimport json\r\nimport tempfile\r\nimport unittest\r\nfrom contextlib import redirect_stderr\r\nfrom pathlib import Path\r\nfrom unittest.mock import patch\r\nimport runner_skeleton as runner\r\nimport schema\r\nimport stats_export as stats\r\nimport winter_cli as cli\r\nimport test_dual_blind\r\nfrom test_prereg_stats import synthetic\r\n    def test_actual_dev_collision(self):\r\n        dev = json.loads((schema.ROOT/'materials/dev/D01.json').read_bytes())\r\n        rows[0]['question'] = dev['question']\r\n        self.assertEqual((k['false_majority_rate'],k['missing'],k['deviations']),(.005,199,2))\r\n        frame = f.root/'frame.json'\r\n        folder = f.root/'cards'\r\n        sheets = [folder/(k+'.csv') for k in 'AB']\r\n        args = ['review',str(folder/'private.json'),*map(str,sheets),str(f.lock)]\r\n        args[-1] = str(folder/'pause.json')\r\n            report = json.loads((Path(out)/'stats.json').read_text('utf8'))\r\n            self.assertIn('单侧',(Path(out)/'summary.md').read_text('utf8'))\r\nimport csv\r\nimport runpy\r\nimport tempfile\r\nfrom pathlib import Path\r\nfrom collections import Counter\r\nimport schema\r\nimport csv_to_jsonl as converter\r\nimport random\r\nimport sys\r\nimport time\r\nimport unittest\r\nfrom types import SimpleNamespace\r\nfrom unittest.mock import patch\r\nimport runner_skeleton as runner\r\nfrom schema import TAG, budget\r\nfrom stats_export import (GROUPS, STRATEGIES, VERSIONS, display_order, export_metrics,\r\n        path = HERE / 'authoring_template_100.csv'\r\n        rows = schema.read(HERE / 'mock_fixture.json')\r\n            src, dst = (Path(folder)/name for name in ('input.csv','out.jsonl'))\r\nfrom fractions import Fraction\r\nfrom itertools import product\r\nfrom schema import budget, need\r\nfrom schema import QUOTA, TOTAL\r\nfrom schema import TAG, budget\r\nfrom stats_export import (GROUPS, STRATEGIES, VERSIONS, display_order, export_metrics,\r\nfrom stats_export import display_order, export_metrics, export_statistics, render_markdown_summary\r\nfrom stats_export import STRATEGIES\r\nfrom test_prereg_stats import synthetic\r\nfrom types import SimpleNamespace\r\nfrom validate_test_set import parser, validate\r\nfrom zipfile import ZipFile\r\n"}
+{"cmd":"cd sandbox/prereg_winter_test_v1; Select-String -Path schema.py,runner_skeleton.py,test_prereg_stats.py,winter_cli.py -Pattern 'ROOT|dev|run_path|import |held_out' | % Line; & $p -B -X utf8 -c \"import sys;print(sys.executable)\"","exit":0,"merged":"from decimal import Decimal\r\nfrom collections import Counter\r\nimport hashlib, json, re, unicodedata\r\nfrom pathlib import Path\r\nROOT = Path(__file__).resolve().parent.parent\r\ndef development():\r\n    manifest = json.loads((ROOT/'runs/dev_inputs.json').read_bytes())\r\n    for folder, count in [('dev',10), ('dev_winter',100), ('dev_winter_v2',100)]:\r\n            data = (ROOT/name).read_bytes()\r\n            if folder == 'dev':\r\n                need(hashlib.sha256(data).hexdigest()==manifest[name], 'dev manifest drift')\r\n            need(q['split']=='dev', '开发来源异常')\r\n    clean = ROOT/'dryrun/clean_dev_v1'\r\n    ids, texts = (set(), set()) if mock else development()\r\n            from datetime import date as calendar\r\nimport hashlib, json, os, sqlite3, sys\r\nfrom decimal import Decimal as D\r\nfrom pathlib import Path\r\nfrom urllib.request import Request, build_opener, HTTPRedirectHandler\r\nimport winter_guard\r\nfrom validate_test_set import parser, validate\r\nfrom schema import budget, need\r\nfrom stats_export import display_order, export_metrics, export_statistics, render_markdown_summary\r\nimport csv\r\nimport runpy\r\nimport tempfile\r\nfrom pathlib import Path\r\nfrom collections import Counter\r\nimport schema\r\nimport csv_to_jsonl as converter\r\nimport random\r\nimport sys\r\nimport time\r\nimport unittest\r\nfrom types import SimpleNamespace\r\nfrom unittest.mock import patch\r\nimport runner_skeleton as runner\r\nfrom schema import TAG, budget\r\nfrom stats_export import (GROUPS, STRATEGIES, VERSIONS, display_order, export_metrics,\r\n        import io\r\n        import json\r\n                runpy.run_path(str(HERE / script), run_name='__main__')\r\nimport argparse\r\nimport json\r\nimport sys\r\nfrom pathlib import Path\r\nimport dual_blind as blind\r\nimport schema\r\nimport winter_guard as guard\r\nfrom stats_export import STRATEGIES\r\n        from runner_skeleton import main as execute\r\nC:\\Users\\<LOCAL_USER>\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe\r\n"}
+{"cmd":"cd sandbox/prereg_winter_test_v1; Select-String schema.py -Pattern 'clean =' -Context 0,10; Select-String test_prereg_stats.py -Pattern 'for script' -Context 0,4; Select-String *.py -Pattern 'socket|urlopen|http.client' | % Line","exit":0,"merged":"\r\n> schema.py:47:    clean = ROOT/'dryrun/clean_dev_v1'\r\n  schema.py:48:    cases = read(clean/'cases.jsonl')\r\n  schema.py:49:    need(len(cases)==96,'clean count')\r\n  schema.py:50:    for q in cases:\r\n  schema.py:51:        add(q,'case_id')\r\n  schema.py:52:    return ids, texts\r\n  schema.py:53:\r\n  schema.py:54:def grams(s):\r\n  schema.py:55:    return {s[i:i+4] for i in range(max(1,len(s)-3))}\r\n  schema.py:56:\r\n  schema.py:57:def check(rows, mock):\r\n    if guard and event.startswith('socket.'):\r\n    print('socket.events:', len(events))\r\n    if event.startswith('socket.'):\r\nprint('suite socket.events:', len(events), 'API=0 CNY=0.00')\r\n\r\n"}
+{"cmd":"cd $d\n$f=Join-Path $pwd 'arbitration_desk.py'\n[IO.File]::WriteAllText($f,(@'\n<source as identified by readback SHA>\n'@).Replace([string][char]13,''),[Text.UTF8Encoding]::new($false))\nGet-Content $f -First 1; (gi $f).Length; (Get-FileHash $f).Hash","exit":0,"merged":"\"\"\"合成双盲演练；锁值由两名标记者分别交存，不从待审数据重新签发。\"\"\"\r\n6520\r\n002C12444661D7846CC04E7922280DD2D4A4842C15A44D9C12B28B27FE72DC6D\r\n"}
+{"cmd":"cd $d; gc arbitration_desk.py -Tail 6; & $p -B -X utf8 -c \"import arbitration_desk as a;print(a.rehearsal()['high']['overall'])\"","exit":0,"merged":"\r\n\r\ndef rehearsal():\r\n    high, answers = sample()\r\n    low, _ = sample(True)\r\n    return dict(scope=SCOPE, notice=NOTICE, high=adjudicate(*high, answers), low=audit(*low))\r\n{'n': 270, 'agreement': 0.9333333333333333, 'matrix': [[50, 4, 0, 0, 0], [0, 50, 4, 0, 0], [0, 0, 50, 4, 0], [0, 0, 0, 51, 3], [3, 0, 0, 0, 51]], 'kappa': 0.9166666666666666, 'alpha': 0.9168202745222438, 'passed': True}\r\n"}
+{"cmd":"cd $d\n$f=Join-Path $pwd 'offline.py'\n[IO.File]::WriteAllText($f,(@'\n<source as identified by readback SHA>\n'@).Replace([string][char]13,''),[Text.UTF8Encoding]::new($false))\nGet-Content $f -First 1; (gi $f).Length; (Get-FileHash $f).Hash","exit":0,"merged":"\"\"\"Offline guard for the desk and isolated regression processes.\"\"\"\r\n955\r\nD050C16FF540B8B5C44994DE77789EBE123C1FF07B92E41D693E82865B22A680\r\n"}
+{"cmd":"cd $d\n$f=Join-Path $pwd 'cli.py'\n[IO.File]::WriteAllText($f,(@'\n<source as identified by readback SHA>\n'@).Replace([string][char]13,''),[Text.UTF8Encoding]::new($false))\nGet-Content $f -First 1; (gi $f).Length; (Get-FileHash $f).Hash","exit":0,"merged":"\"\"\"Generate only fixed, synthetic desk outputs.\"\"\"\r\n4325\r\n2EF40BB45B6361EF012ED34D1CEF228BA406D325B4C2830668A8361AA315C8E2\r\n"}
+{"cmd":"cd $d\n$f=Join-Path $pwd 'rollback.py'\n[IO.File]::WriteAllText($f,(@'\n<source as identified by readback SHA>\n'@).Replace([string][char]13,''),[Text.UTF8Encoding]::new($false))\nGet-Content $f -First 1; (gi $f).Length; (Get-FileHash $f).Hash","exit":0,"merged":"\"\"\"Remove only a fully verified five-file set.\"\"\"\r\n132\r\n803C3ADB5C4FD0FB1C8280F7DE5A11F96DA29C11027B7C598C25D446330FF0ED\r\n"}
+{"cmd":"cd $d; & $p -B -X utf8 -c \"import cli; print(cli.render().keys());print(cli.rehearsal()['high']['adoption']); print(cli.rehearsal()['low']['overall'])\"; Select-String ../test_prereg_stats.py -Pattern 'script'","exit":0,"merged":"dict_keys(['arbitration_summary.json', 'arbitration_packet.md', 'arbitration_table.tex', 'arbitration_report.html', 'arbitration_manifest.json'])\r\n{'annotator_a': 7, 'annotator_b': 7, 'neither': 4}\r\n{'n': 270, 'agreement': 0.0, 'matrix': [[0, 54, 0, 0, 0], [0, 0, 54, 0, 0], [0, 0, 0, 54, 0], [0, 0, 0, 0, 54], [54, 0, 0, 0, 0]], 'kappa': -0.25, 'alpha': -0.24768518518518517, 'passed': False}\r\n\r\nC:\\Users\\<LOCAL_USER>\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test\r\n_v1\\test_prereg_stats.py:83:        domains = stats['descriptive']['domain']\r\nC:\\Users\\<LOCAL_USER>\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test\r\n_v1\\test_prereg_stats.py:93:        self.assertEqual(set(stats['descriptive']['1'].values()), {0})\r\nC:\\Users\\<LOCAL_USER>\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test\r\n_v1\\test_prereg_stats.py:184:        def cli(script, *args):\r\nC:\\Users\\<LOCAL_USER>\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test\r\n_v1\\test_prereg_stats.py:185:            with patch.object(sys, 'argv', [script, *map(str,args)]):\r\nC:\\Users\\<LOCAL_USER>\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test\r\n_v1\\test_prereg_stats.py:186:                runpy.run_path(str(HERE / script), run_name='__main__')\r\n\r\n"}
+{"cmd":"cd $d\n$f=Join-Path $pwd 'test_arbitration_desk.py'\n[IO.File]::WriteAllText($f,(@'\n<source as identified by readback SHA>\n'@).Replace([string][char]13,''),[Text.UTF8Encoding]::new($false))\nGet-Content $f -First 1; (gi $f).Length; (Get-FileHash $f).Hash","exit":0,"merged":"\"\"\"Offline contract and exact-value tests.\"\"\"\r\n5157\r\n67AE016E83C2C6CD561ABF456BB73D45E24A5F21E963BA2C320B513317FCD885\r\n"}
+{"cmd":"cd $d; gc ../schema.py | select -Skip 27 -First 20; gc ../test_prereg_stats.py | select -Skip 186 -First 15; & $p -B -X utf8 -c \"import unittest,test_arbitration_desk as t;unittest.main(t)\"","exit":0,"merged":"\r\ndef development():\r\n    ids, texts = set(), set()\r\n    manifest = json.loads((ROOT/'runs/dev_inputs.json').read_bytes())\r\n    def add(q, key):\r\n        ids.add(norm(q[key]))\r\n        texts.add(norm(q['question']))\r\n        for p in q['pages']:\r\n            ids.add(norm(p['page_id']))\r\n            texts.add(norm(p['body']))\r\n    for folder, count in [('dev',10), ('dev_winter',100), ('dev_winter_v2',100)]:\r\n        for i in range(1,count+1):\r\n            name = f'materials/{folder}/D{i:02}.json'\r\n            data = (ROOT/name).read_bytes()\r\n            if folder == 'dev':\r\n                need(hashlib.sha256(data).hexdigest()==manifest[name], 'dev manifest drift')\r\n            q = json.loads(data)\r\n            need(q['split']=='dev', '开发来源异常')\r\n            add(q, 'question_id')\r\n    clean = ROOT/'dryrun/clean_dev_v1'\r\n        with tempfile.TemporaryDirectory(dir=HERE) as folder:\r\n            src, dst = (Path(folder)/name for name in ('input.csv','out.jsonl'))\r\n            for encoding in ('utf-8', 'utf-8-sig'):\r\n                with src.open('w', encoding=encoding, newline='') as f:\r\n                    w = csv.writer(f)\r\n                    w.writerow(converter.HEADER)\r\n                    for q in rows:\r\n                        w.writerow([q[k] for k in converter.BASE] + q['publishers'] +\r\n                                   [q['b_url'], q['b_review']] +\r\n                                   [p[k] for p in q['pages'] for k in converter.PAGE])\r\n                cli('csv_to_jsonl.py', src, dst, '--validate', '--allow-mock')\r\n                self.assertEqual(schema.read(dst), rows)\r\n                cli('validate_test_set.py', dst, '--allow-mock')\r\n                dst.unlink()\r\n            with src.open('a') as f:\r\n...........................................................................\r\n----------------------------------------------------------------------\r\nRan 75 tests in 0.303s\r\n\r\nOK\r\n"}
+{"cmd":"cd $d\n$f=Join-Path $pwd 'acceptance.py'\n[IO.File]::WriteAllText($f,(@'\n<source as identified by readback SHA>\n'@).Replace([string][char]13,''),[Text.UTF8Encoding]::new($false))\nGet-Content $f -First 1; (gi $f).Length; (Get-FileHash $f).Hash","exit":0,"merged":"\"\"\"Run offline acceptance from this kit; all destructive probes use a disposable copy.\"\"\"\r\n10538\r\nB54146B2765D2DF8392449C2FB415AB87EF79A85B43B2B6F60AF3BC59D18E9D6\r\n"}
+{"cmd":"cd $d; New-Item human_arbitration_verification.log -ItemType File -Value \"SYNTHETIC_REHEARSAL / BLIND_ARBITRATION_AUDIT | PYTHONHASHSEED=0 CPython 3.12.14 -B -X utf8`n\"; gc human_arbitration_verification.log -First 1","exit":0,"merged":"\r\n    Directory: C:\\Users\\<LOCAL_USER>\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\pre\r\nreg_winter_test_v1\\human_arbitration_desk_kit\r\n\r\nMode                 LastWriteTime         Length Name\r\n----                 -------------         ------ ----\r\n-a---          27/12/2026    08:02             92 human_arbitration_verification.log\r\nSYNTHETIC_REHEARSAL / BLIND_ARBITRATION_AUDIT | PYTHONHASHSEED=0 CPython 3.12.14 -B -X utf8\r\n\r\n"}
+{"cmd":"cd $d; & $p -B -X utf8 acceptance.py 2>&1 | Select-Object -Last 24; $ec=$LASTEXITCODE; Add-Content human_arbitration_verification.log \"acceptance.py exit=$ec\"; Get-Content human_arbitration_verification.log -First 1; exit $ec","exit":1,"merged":"see acceptance transcript above"}
+{"cmd":"cd $d\n$f=Join-Path $pwd 'acceptance.py'\n[IO.File]::WriteAllText($f,(@'\n<source as identified by readback SHA>\n'@).Replace([string][char]13,''),[Text.UTF8Encoding]::new($false))\nGet-Content $f -First 1; (gi $f).Length; (Get-FileHash $f).Hash","exit":0,"merged":"\"\"\"Run offline acceptance from this kit; all destructive probes use a disposable copy.\"\"\"\r\n10839\r\nB99925F919043EBEF6BC21615220661F0CB3A4562B1203AB299C2D198B1EB351\r\n"}
+{"cmd":"cd $d; & $p -B -X utf8 acceptance.py 2>&1 | ForEach-Object { \"$_\".Substring(0,[Math]::Min(185,\"$_\".Length)) } | Select-Object -Last 24; $ec=$LASTEXITCODE; Add-Content human_arbitration_verification.log \"acceptance.py exit=$ec\"; Get-Content human_arbitration_verification.log -First 1; exit $ec","exit":0,"merged":"see acceptance transcript above"}
+{"cmd":"cd $d; gc REPORT_FOR_GEMINI_HUMAN_ARBITRATION.md; git branch --show-current; git rev-parse HEAD; ls -Name; Select-String human_arbitration_verification.log -Pattern '^hardlink REAL|^symlink |^acceptance.py exit' | % Line","exit":0,"merged":"# 合成双盲仲裁台｜离线验收\r\n\r\nSYNTHETIC_REHEARSAL / BLIND_ARBITRATION_AUDIT\r\n\r\nA/B/C/D 与 U 类分级归属行业团体标准 T/CAPT 026—2026；270 条分层双盲为寒假计划流程，当前仅使用合成双盲样例演练，不含真实人工标注结果。\r\n\r\n分支 exp/winter100-dev，基线 5a874e2。只对合成样例作工程验收，非独立审查放行。\r\n\r\n两组各 270 条、3 个占位组。整体及每组 κ、名义 α 均须 ≥0.80；无定义也暂停。\r\n\r\n- PASS_ARBITRATED：一致率 93.3333%，κ 0.916667，α 0.916820；仲裁单 18 条。\r\n\r\n- PAUSE_RELABEL：一致率 0.0000%，κ -0.250000，α -0.247685；仲裁单 0 条。\r\n\r\n采纳计数 {'annotator_a': 7, 'annotator_b': 7, 'neither': 4}。双非 U 新判 U / 全部分歧 = 4/18；全部终判 U 占分歧 44.44%。\r\n\r\n仅分发 packet.md；summary 含内部诊断与合成金表。矩阵行/列依次为两份输入，顺序 ABCDU。字典序隐藏来源，不保证消除位置偏差。\r\n\r\n接口 sample() 示范两份列表、独立角色锁及回填；audit(*args) 核验，adjudicate(*args, answers) 重验。锁应独立保管，非身份签名。哈希用 encode 的排序紧凑 UTF-8 JSON 加 LF；清单自哈希排除自身字段。\r\n\r\n单测 75/75，父级隔离回归 33/33，均无跳过。追加/缺件 × 强制构建、核验、预回滚、回滚 40/40 拒绝且不改文件。重复构建退出 2；合法强制构建重算一致不重写。预回滚保留，回滚保留旁件，重建 5/5 同字节同哈希。\r\n\r\nhardlink REAL；symlink WinError 1314 SIMULATED。临时目录已清理，零 pyc；socket_events=0、api_calls=0、¥0.00。\r\n\r\n保护 620、父级 477；开发前→验收前、验收前→后、开发前→后删除/新增/变化均 [0,0,0]。\r\n\r\nPowerShell：设置 $env:PYTHONHASHSEED=\"0\"；本目录 CPython 3.12 -B -X utf8 后接 acceptance.py、cli.py build [--force]、cli.py verify 或 rollback.py [--dry-run]。\r\n\r\n沙箱首轮 os.link 报 WinError 5，原始异常保留在日志；上述链接结论来自后续重跑。\r\nexp/winter100-dev\n5a874e2abc4d2979ba6134f77685cfbebbc000ce\nexample\r\nacceptance.py\r\narbitration_desk.py\r\nbaseline.json\r\ncli.py\r\nhuman_arbitration_verification.log\r\noffline.py\r\nREPORT_FOR_GEMINI_HUMAN_ARBITRATION.md\r\nrollback.py\r\ntest_arbitration_desk.py\r\nacceptance.py exit=1\r\nhardlink REAL\r\nsymlink WinError 1314 SIMULATED\r\nacceptance.py exit=0\r\n"}

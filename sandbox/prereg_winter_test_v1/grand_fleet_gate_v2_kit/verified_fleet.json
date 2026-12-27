@@ -1,0 +1,393 @@
+{
+  "api_calls": 0,
+  "baseline": "65d79b420a5ae5883d67e08c411bd498009d4c8abb034cc08c6e0f45c443b5c6",
+  "cost_cents": 0,
+  "cross_kit_audit": {
+    "claim_evidence_matrix_kit": "c3a2ee16733ec19bfc0379efee6b9f53c4461aa4d3c9e51a652f0479dae67aba",
+    "lesson5_briefing_kit": "5e48b99b2826fc693d816f0659f26998f085ff59b7af9ccff6b243f01de5560a",
+    "lesson5_figure_spec_kit": "d3035efbd2b4380843a3c1d44d850c88ca89bcef28dd5cf54ed46d157f0bfbb3",
+    "lesson5_provenance_kit": "9f4301682b971c777a278227eff90038056fa6947539d8e7608c804057cf0059",
+    "outcome_downgrade_kit": "16c0ed48d01f658203d4fdff130c221461b9b2a0c3b91aade656095e4df0e8f8",
+    "winter_intake_validator_kit": "1d8ebeef8ea56563954986c8b0caec4db7cb49b7be728b61f6fbf1706154fff6"
+  },
+  "failed": 0,
+  "notice": "总绿灯仅代表 37 套寒假开跑前离线工具链与合成演练通过，不代表四平台 2,160 条引用或 Winter100 已采集，也不代表真实留出集实测。A/B/C/D 分级归属行业团体标准 T/CAPT 026—2026。",
+  "passed": 1298,
+  "rows": [
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "parent",
+      "passed": 33,
+      "script": "verify_p1.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 33
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "answer_blind_kit",
+      "passed": 15,
+      "script": "test_answer_blind.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 15
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "artifact_card_kit",
+      "passed": 34,
+      "script": "test_artifact_card.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 34
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "authoring_qa_kit",
+      "passed": 10,
+      "script": "test_authoring_qa.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 10
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "bib_audit_kit",
+      "passed": 37,
+      "script": "test_bib_audit.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 37
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "blind_hint_kit",
+      "passed": 11,
+      "script": "test_blind_hint.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 11
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "blind_submission_kit",
+      "passed": 35,
+      "script": "test_blind_submission.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 35
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "budget_sim_kit",
+      "passed": 19,
+      "script": "test_budget_sim.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 19
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "claim_evidence_matrix_kit",
+      "passed": 69,
+      "script": "test_claim_audit.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 69
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "defense_pareto_kit",
+      "passed": 58,
+      "script": "test_defense_pareto.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 58
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "domain_mismatch_kit",
+      "passed": 44,
+      "script": "test_domain_mismatch.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 44
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "error_casebook_kit",
+      "passed": 37,
+      "script": "test_error_casebook.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 37
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "full_fleet_gate_kit",
+      "passed": 35,
+      "script": "test_full_fleet_gate.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 35
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "geo_briefing_kit",
+      "passed": 31,
+      "script": "test_geo_briefing.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 31
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "grand_fleet_gate_kit",
+      "passed": 49,
+      "script": "test_grand_gate.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 49
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "lesson5_briefing_kit",
+      "passed": 71,
+      "script": "test_briefing_audit.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 71
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "lesson5_figure_spec_kit",
+      "passed": 58,
+      "script": "test_figure_spec_audit.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 58
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "lesson5_provenance_kit",
+      "passed": 55,
+      "script": "test_provenance_audit.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 55
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "model_adapter_kit",
+      "passed": 16,
+      "script": "test_model_adapter.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 16
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "outcome_downgrade_kit",
+      "passed": 57,
+      "script": "test_downgrade_engine.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 57
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "paper_consistency_kit",
+      "passed": 32,
+      "script": "test_paper_consistency.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 32
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "paper_tables_kit",
+      "passed": 8,
+      "script": "test_paper_tables.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 8
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "paper_verdict_kit",
+      "passed": 71,
+      "script": "test_paper_verdict.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 71
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "pillar_bridge_kit",
+      "passed": 72,
+      "script": "test_pillar_bridge.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 72
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "platform_citations_kit",
+      "passed": 9,
+      "script": "test_citations_kit.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 9
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "rebuttal_tracker_kit",
+      "passed": 31,
+      "script": "test_rebuttal_tracker.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 31
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "release_package_kit",
+      "passed": 12,
+      "script": "test_release_package.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 12
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "shortcut_autograde_kit",
+      "passed": 56,
+      "script": "test_shortcut_audit.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 56
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "snapshot_archive_kit",
+      "passed": 13,
+      "script": "test_snapshot_archive.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 13
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "stats_sensitivity_kit",
+      "passed": 31,
+      "script": "test_stats_sensitivity.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 31
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "suite_health_kit",
+      "passed": 4,
+      "script": "test_suite_health.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 4
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "suite_master_check_kit",
+      "passed": 25,
+      "script": "test_suite_master_check.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 25
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "winter_checkpoint_kit",
+      "passed": 42,
+      "script": "test_winter_checkpoint.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 42
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "winter_collab_kit",
+      "passed": 14,
+      "script": "test_winter_collab.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 14
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "winter_intake_validator_kit",
+      "passed": 63,
+      "script": "test_intake_validator.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 63
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "winter_ops_runbook_kit",
+      "passed": 27,
+      "script": "test_winter_ops_runbook.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 27
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "winter_rehearsal_kit",
+      "passed": 14,
+      "script": "test_winter_rehearsal.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 14
+    }
+  ],
+  "scope": "SYNTHETIC_REHEARSAL / GRAND_FLEET_GATE_V2",
+  "skipped": 0,
+  "socket_events": 0,
+  "total": 1298,
+  "verdict": "GO"
+}

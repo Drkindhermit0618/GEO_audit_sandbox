@@ -1,0 +1,23 @@
+{
+  "files": {
+    "fleet_v2_report.html": {
+      "bytes": 2638,
+      "sha256": "dccc08a7935a0a9f91652633ca3beae73c3b7943fc40ec0ff109f86b8b2222d8"
+    },
+    "fleet_v2_report.md": {
+      "bytes": 1470,
+      "sha256": "f08c3d8ab59f0dcc3ac4865549c80c3b280cbf6451a0a8bbf8ce7f5f6bbdbf6a"
+    },
+    "fleet_v2_summary.json": {
+      "bytes": 9177,
+      "sha256": "cf41657f8f8e9fb4ac64d3df55845bc08b8c1e444179e2b911075a926055a581"
+    },
+    "fleet_v2_table.tex": {
+      "bytes": 1594,
+      "sha256": "ada9cc2e28ead01945cbbd55c2f33c173c70f63119adfc98b7ed4aa1e782116b"
+    }
+  },
+  "notice": "总绿灯仅代表 37 套寒假开跑前离线工具链与合成演练通过，不代表四平台 2,160 条引用或 Winter100 已采集，也不代表真实留出集实测。A/B/C/D 分级归属行业团体标准 T/CAPT 026—2026。",
+  "scope": "SYNTHETIC_REHEARSAL / GRAND_FLEET_GATE_V2",
+  "self_sha256": "2b940607ac6fa4383675d0d93c5cc0f6dfc68ef9a82c62003201abd52c335e84"
+}

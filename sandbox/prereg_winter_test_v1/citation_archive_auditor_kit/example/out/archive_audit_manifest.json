@@ -1,0 +1,23 @@
+{
+  "files": {
+    "archive_audit_report.html": {
+      "bytes": 1128,
+      "sha256": "cdcb56676a2bce32da60492440def4de497a30213e416a4f385e031cdb5ceeb4"
+    },
+    "archive_audit_report.md": {
+      "bytes": 848,
+      "sha256": "32ad1024dd3ec9501d4a8c188999f11a38c90855e251e35d6b6a38b4fb9d220b"
+    },
+    "archive_audit_summary.json": {
+      "bytes": 4980,
+      "sha256": "a591af40941e3d30194275340471747a385788a56a45f734c1d0fdb2650b737d"
+    },
+    "archive_audit_table.tex": {
+      "bytes": 872,
+      "sha256": "36aeaced07b79750a8c2e4d1c4916ed6bdb2860c6e0a57f750ec51a390a95110"
+    }
+  },
+  "notice": "按项目口径，A/B/C/D 与 U 类分级归属行业团体标准 T/CAPT 026—2026。豆包、DeepSeek、腾讯元宝、千问的 2,160 条引用尚未采集；所有 URL 与快照记录均为 .invalid 域名离线合成演练，严禁网络请求。",
+  "scope": "PRE_COLLECTION_ARCHIVE / SYNTHETIC_REHEARSAL",
+  "self_sha256": "f570e83f5fe47ccefb12d91152c4f2ce807911070349e518823de0a17e6b643d"
+}
