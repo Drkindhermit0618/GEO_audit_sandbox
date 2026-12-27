@@ -1,0 +1,337 @@
+{
+  "api_calls": 0,
+  "baseline": "be18ad47733cbeee6b13cf0389e60ee395890c92503fd6877c7e427c79db7f75",
+  "blockers": [],
+  "changes": {
+    "parent": [
+      0,
+      0,
+      0
+    ],
+    "protected": [
+      0,
+      0,
+      0
+    ]
+  },
+  "core": {
+    "defense_pareto": true,
+    "domain_mismatch": true,
+    "paper_verdict": true,
+    "pillar_bridge": true,
+    "shortcut_autograde": true
+  },
+  "cost_cents": 0,
+  "notice": "仅代表离线工程就绪，不替代寒假真实采集与双盲人工复核。",
+  "rows": [
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "parent",
+      "passed": 33,
+      "script": "verify_p1.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 33
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "answer_blind_kit",
+      "passed": 15,
+      "script": "test_answer_blind.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 15
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "artifact_card_kit",
+      "passed": 34,
+      "script": "test_artifact_card.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 34
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "authoring_qa_kit",
+      "passed": 10,
+      "script": "test_authoring_qa.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 10
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "bib_audit_kit",
+      "passed": 37,
+      "script": "test_bib_audit.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 37
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "blind_hint_kit",
+      "passed": 11,
+      "script": "test_blind_hint.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 11
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "blind_submission_kit",
+      "passed": 35,
+      "script": "test_blind_submission.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 35
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "budget_sim_kit",
+      "passed": 19,
+      "script": "test_budget_sim.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 19
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "defense_pareto_kit",
+      "passed": 58,
+      "script": "test_defense_pareto.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 58
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "domain_mismatch_kit",
+      "passed": 44,
+      "script": "test_domain_mismatch.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 44
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "error_casebook_kit",
+      "passed": 37,
+      "script": "test_error_casebook.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 37
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "full_fleet_gate_kit",
+      "passed": 35,
+      "script": "test_full_fleet_gate.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 35
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "geo_briefing_kit",
+      "passed": 31,
+      "script": "test_geo_briefing.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 31
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "model_adapter_kit",
+      "passed": 16,
+      "script": "test_model_adapter.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 16
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "paper_consistency_kit",
+      "passed": 32,
+      "script": "test_paper_consistency.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 32
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "paper_tables_kit",
+      "passed": 8,
+      "script": "test_paper_tables.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 8
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "paper_verdict_kit",
+      "passed": 71,
+      "script": "test_paper_verdict.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 71
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "pillar_bridge_kit",
+      "passed": 72,
+      "script": "test_pillar_bridge.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 72
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "platform_citations_kit",
+      "passed": 9,
+      "script": "test_citations_kit.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 9
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "rebuttal_tracker_kit",
+      "passed": 31,
+      "script": "test_rebuttal_tracker.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 31
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "release_package_kit",
+      "passed": 12,
+      "script": "test_release_package.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 12
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "shortcut_autograde_kit",
+      "passed": 56,
+      "script": "test_shortcut_audit.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 56
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "snapshot_archive_kit",
+      "passed": 13,
+      "script": "test_snapshot_archive.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 13
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "stats_sensitivity_kit",
+      "passed": 31,
+      "script": "test_stats_sensitivity.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 31
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "suite_health_kit",
+      "passed": 4,
+      "script": "test_suite_health.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 4
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "suite_master_check_kit",
+      "passed": 25,
+      "script": "test_suite_master_check.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 25
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "winter_checkpoint_kit",
+      "passed": 42,
+      "script": "test_winter_checkpoint.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 42
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "winter_collab_kit",
+      "passed": 14,
+      "script": "test_winter_collab.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 14
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "winter_ops_runbook_kit",
+      "passed": 27,
+      "script": "test_winter_ops_runbook.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 27
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "winter_rehearsal_kit",
+      "passed": 14,
+      "script": "test_winter_rehearsal.py",
+      "skipped": 0,
+      "socket_events": 0,
+      "total": 14
+    }
+  ],
+  "socket_events": 0,
+  "totals": {
+    "failed": 0,
+    "passed": 876,
+    "skipped": 0,
+    "total": 876
+  },
+  "verdict": "GO",
+  "watermark": "SYNTHETIC / OFFLINE_FLEET_GATE"
+}

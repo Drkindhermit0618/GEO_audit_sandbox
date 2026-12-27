@@ -1,0 +1,15 @@
+{
+  "mode": "SYNTHETIC",
+  "status": "PASS",
+  "n_sampled": 80,
+  "fields": {
+    "page_grade": {
+      "kappa": "4/5",
+      "alpha": "0.85"
+    },
+    "adoption": {
+      "kappa": "9/10",
+      "alpha": "0.8"
+    }
+  }
+}

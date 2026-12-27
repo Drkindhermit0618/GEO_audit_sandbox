@@ -1,0 +1,32 @@
+{
+  "config_sha256": "c121b87654a87182952995201bff727668da7afd7beb363af1bb307d061c6e6e",
+  "dataset_mode": "SYNTHETIC",
+  "input": {
+    "bytes": 26951,
+    "sha256": "578619b5dd381cbc0e4b08608bfb0861dd407a39822dcc0efda2f2c217218489"
+  },
+  "outputs": {
+    "mismatch_manifest.json": {
+      "bytes": 1071,
+      "sha256": "e0cae5e0e48cbf003e2d4246e7ea981e7f63d50e15846966f671151644f11455"
+    },
+    "mismatch_report.html": {
+      "bytes": 10055,
+      "sha256": "ecc8ff01af7957145f4eb245aef09ed33380cbcf5ae83da1e6a8be964f1f6169"
+    },
+    "mismatch_summary.json": {
+      "bytes": 27015,
+      "sha256": "3d69c81cbb426cc80c6df2d3f2a93217cd923ab99e862943d4f5256f5922dc8d"
+    },
+    "mismatch_tables.md": {
+      "bytes": 5697,
+      "sha256": "d2b4133e1e1bfa3cf73ac75e4071008db7a2b98de8ee670276a9f878c532c352"
+    },
+    "mismatch_tables.tex": {
+      "bytes": 6173,
+      "sha256": "00abd31f993f3bbadc082bac4c98ebadcd930b4db058011fdff01bd0424a7e1f"
+    }
+  },
+  "self_hash": "canonical JSON with manifest sha256 set to 64 zeros",
+  "tool": "domain_mismatch_kit/1"
+}

@@ -1,0 +1,19 @@
+{
+  "contribution": true,
+  "counts": {
+    "NA": 2,
+    "PASS": 7,
+    "PENDING_WINTER": 5
+  },
+  "defense": true,
+  "issues": [],
+  "mode": "SYNTHETIC",
+  "ok": true,
+  "pending": [
+    8,
+    9,
+    10,
+    11,
+    12
+  ]
+}

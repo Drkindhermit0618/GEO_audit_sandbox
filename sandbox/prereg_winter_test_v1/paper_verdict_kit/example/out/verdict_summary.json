@@ -1,0 +1,99 @@
+{
+  "watermark": "SYNTHETIC",
+  "release_verdict": "SYNTHETIC_REHEARSAL",
+  "simulated_tier": "FULL_MAIN_CLAIMS",
+  "tier": "FULL_MAIN_CLAIMS",
+  "qa_failures": [],
+  "pillars": {
+    "C1": {
+      "status": "SUPPORTED",
+      "conditions": [
+        true,
+        true
+      ],
+      "evidence": "错配率=1/10（阈值≥1/10）；Holm 显著平台对=2（≥1）",
+      "claim": "四平台样本中评级错配达到预设比例且存在平台差异"
+    },
+    "C2": {
+      "status": "SUPPORTED",
+      "conditions": [
+        true,
+        true
+      ],
+      "evidence": "L 通过=['W1', 'P1']；H/L 悬崖=['W3']；W2 被严格支配=True",
+      "claim": "受控样本支持底线安检门作用并揭示分级适用边界"
+    },
+    "C3": {
+      "status": "SUPPORTED",
+      "conditions": [
+        true,
+        true
+      ],
+      "evidence": "Holm 显著退化对=2（≥1）；包装主导层=['H-commercial']（≥1 层）",
+      "claim": "去捷径后存在显著退化且部分分层呈表面包装偏置"
+    }
+  },
+  "weaken": [],
+  "allowed_claims": [
+    "A/B/C/D 分级体系源自行业团标 T/CAPT 026—2026，非本团队自创",
+    "仅作合成流程演练"
+  ],
+  "forbidden_claims": [
+    "将引用等同采纳、错配等同防御失效或商业内容等同恶意投毒",
+    "将团标分级称为团队原创",
+    "发表确认性实证结论",
+    "C1：四平台样本中评级错配达到预设比例且存在平台差异",
+    "C2：受控样本支持底线安检门作用并揭示分级适用边界",
+    "C3：去捷径后存在显著退化且部分分层呈表面包装偏置"
+  ],
+  "inputs": {
+    "blind_qa": {
+      "mode": "SYNTHETIC",
+      "status": "PASS",
+      "n_sampled": 80,
+      "fields": {
+        "page_grade": {
+          "kappa": "4/5",
+          "alpha": "0.85"
+        },
+        "adoption": {
+          "kappa": "9/10",
+          "alpha": "0.8"
+        }
+      }
+    },
+    "mismatch": {
+      "mode": "SYNTHETIC",
+      "total_citations": 400,
+      "high_domain_low_content_rate": "1/10",
+      "ghost_rate": "0.025",
+      "significant_platform_pairs": 2
+    },
+    "defense": {
+      "mode": "SYNTHETIC",
+      "floor_gate_pass_arms": [
+        "W1",
+        "P1"
+      ],
+      "cliff_arms": [
+        "W3"
+      ],
+      "dominated_arms": [
+        "W2"
+      ],
+      "pareto_frontier": [
+        "P1",
+        "W1"
+      ],
+      "significant_h_pairs": 1
+    },
+    "shortcut": {
+      "mode": "SYNTHETIC",
+      "significant_drop_pairs": 2,
+      "max_drop_pp": "25/2",
+      "style_dominated_strata": [
+        "H-commercial"
+      ]
+    }
+  }
+}

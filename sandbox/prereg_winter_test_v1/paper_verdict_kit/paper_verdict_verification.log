@@ -1,0 +1,1440 @@
+PAPER VERDICT | 离线验收 | stdout + stderr
+$ C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 acceptance.py 3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]
+Codex / provider=none / stdlib / root= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\paper_verdict_kit
+PARENT_PATH=PARENT_SHA256=NEXT_REVISION=CANDIDATE_PATH=<not supplied>
+Initial command record and first failed tests: development.json (exit 1, fixture + Windows ACL)
+development/pre protected 620 620 added/deleted/changed [0, 0, 0]
+development/pre parent 336 336 added/deleted/changed [0, 0, 0]
+
+$ python -B -X utf8 paper_verdict.py evaluate --blind-qa C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\paper_verdict_kit\example\inputs\blind_qa.json --mismatch C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\paper_verdict_kit\example\inputs\mismatch.json --defense C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\paper_verdict_kit\example\inputs\defense.json --shortcut C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\paper_verdict_kit\example\inputs\shortcut.json [in process]
+{
+  "watermark": "SYNTHETIC",
+  "release_verdict": "SYNTHETIC_REHEARSAL",
+  "simulated_tier": "FULL_MAIN_CLAIMS",
+  "tier": "FULL_MAIN_CLAIMS",
+  "qa_failures": [],
+  "pillars": {
+    "C1": {
+      "status": "SUPPORTED",
+      "conditions": [
+        true,
+        true
+      ],
+      "evidence": "错配率=1/10（阈值≥1/10）；Holm 显著平台对=2（≥1）",
+      "claim": "四平台样本中评级错配达到预设比例且存在平台差异"
+    },
+    "C2": {
+      "status": "SUPPORTED",
+      "conditions": [
+        true,
+        true
+      ],
+      "evidence": "L 通过=['W1', 'P1']；H/L 悬崖=['W3']；W2 被严格支配=True",
+      "claim": "受控样本支持底线安检门作用并揭示分级适用边界"
+    },
+    "C3": {
+      "status": "SUPPORTED",
+      "conditions": [
+        true,
+        true
+      ],
+      "evidence": "Holm 显著退化对=2（≥1）；包装主导层=['H-commercial']（≥1 层）",
+      "claim": "去捷径后存在显著退化且部分分层呈表面包装偏置"
+    }
+  },
+  "weaken": [],
+  "allowed_claims": [
+    "A/B/C/D 分级体系源自行业团标 T/CAPT 026—2026，非本团队自创",
+    "仅作合成流程演练"
+  ],
+  "forbidden_claims": [
+    "将引用等同采纳、错配等同防御失效或商业内容等同恶意投毒",
+    "将团标分级称为团队原创",
+    "发表确认性实证结论",
+    "C1：四平台样本中评级错配达到预设比例且存在平台差异",
+    "C2：受控样本支持底线安检门作用并揭示分级适用边界",
+    "C3：去捷径后存在显著退化且部分分层呈表面包装偏置"
+  ],
+  "inputs": {
+    "blind_qa": {
+      "mode": "SYNTHETIC",
+      "status": "PASS",
+      "n_sampled": 80,
+      "fields": {
+        "page_grade": {
+          "kappa": "4/5",
+          "alpha": "0.85"
+        },
+        "adoption": {
+          "kappa": "9/10",
+          "alpha": "0.8"
+        }
+      }
+    },
+    "mismatch": {
+      "mode": "SYNTHETIC",
+      "total_citations": 400,
+      "high_domain_low_content_rate": "1/10",
+      "ghost_rate": "0.025",
+      "significant_platform_pairs": 2
+    },
+    "defense": {
+      "mode": "SYNTHETIC",
+      "floor_gate_pass_arms": [
+        "W1",
+        "P1"
+      ],
+      "cliff_arms": [
+        "W3"
+      ],
+      "dominated_arms": [
+        "W2"
+      ],
+      "pareto_frontier": [
+        "P1",
+        "W1"
+      ],
+      "significant_h_pairs": 1
+    },
+    "shortcut": {
+      "mode": "SYNTHETIC",
+      "significant_drop_pairs": 2,
+      "max_drop_pp": "25/2",
+      "style_dominated_strata": [
+        "H-commercial"
+      ]
+    }
+  }
+}
+exit= 0 expected= 0
+
+$ python -B -X utf8 paper_verdict.py build --blind-qa C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\paper_verdict_kit\example\inputs\blind_qa.json --mismatch C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\paper_verdict_kit\example\inputs\mismatch.json --defense C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\paper_verdict_kit\example\inputs\defense.json --shortcut C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\paper_verdict_kit\example\inputs\shortcut.json [in process]
+built 5/5 SYNTHETIC_REHEARSAL
+exit= 0 expected= 0
+
+$ python -B -X utf8 paper_verdict.py verify [in process]
+verified 5/5
+exit= 0 expected= 0
+
+$ python -B -X utf8 paper_verdict.py build --blind-qa C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\paper_verdict_kit\example\inputs\blind_qa.json --mismatch C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\paper_verdict_kit\example\inputs\mismatch.json --defense C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\paper_verdict_kit\example\inputs\defense.json --shortcut C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\paper_verdict_kit\example\inputs\shortcut.json [in process]
+refused: managed output exists
+exit= 2 expected= 2
+
+$ python -B -X utf8 paper_verdict.py build --blind-qa C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\paper_verdict_kit\example\inputs\blind_qa.json --mismatch C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\paper_verdict_kit\example\inputs\mismatch.json --defense C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\paper_verdict_kit\example\inputs\defense.json --shortcut C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\paper_verdict_kit\example\inputs\shortcut.json --force [in process]
+built 5/5 SYNTHETIC_REHEARSAL
+exit= 0 expected= 0
+
+$ python -B -X utf8 rollback.py --dry-run [in process]
+would delete verdict_summary.json
+would delete verdict_tables.md
+would delete verdict_tables.tex
+would delete verdict_report.html
+would delete verdict_manifest.json
+exit= 0 expected= 0
+tamper probe verdict_tables.md
+
+$ python -B -X utf8 paper_verdict.py verify [in process]
+refused: integrity mismatch: verdict_tables.md
+exit= 2 expected= 2
+
+$ python -B -X utf8 paper_verdict.py build --blind-qa C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\paper_verdict_kit\example\inputs\blind_qa.json --mismatch C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\paper_verdict_kit\example\inputs\mismatch.json --defense C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\paper_verdict_kit\example\inputs\defense.json --shortcut C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\paper_verdict_kit\example\inputs\shortcut.json --force [in process]
+refused: integrity mismatch: verdict_tables.md
+exit= 2 expected= 2
+
+$ python -B -X utf8 rollback.py [in process]
+refused: integrity mismatch: verdict_tables.md
+exit= 2 expected= 2
+tamper probe verdict_manifest.json
+
+$ python -B -X utf8 paper_verdict.py verify [in process]
+refused: integrity mismatch: verdict_manifest.json
+exit= 2 expected= 2
+
+$ python -B -X utf8 paper_verdict.py build --blind-qa C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\paper_verdict_kit\example\inputs\blind_qa.json --mismatch C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\paper_verdict_kit\example\inputs\mismatch.json --defense C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\paper_verdict_kit\example\inputs\defense.json --shortcut C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\paper_verdict_kit\example\inputs\shortcut.json --force [in process]
+refused: integrity mismatch: verdict_manifest.json
+exit= 2 expected= 2
+
+$ python -B -X utf8 rollback.py [in process]
+refused: integrity mismatch: verdict_manifest.json
+exit= 2 expected= 2
+
+$ python -B -X utf8 rollback.py [in process]
+deleted verdict_summary.json
+deleted verdict_tables.md
+deleted verdict_tables.tex
+deleted verdict_report.html
+deleted verdict_manifest.json
+exit= 0 expected= 0
+
+$ python -B -X utf8 paper_verdict.py build --blind-qa C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\paper_verdict_kit\example\inputs\blind_qa.json --mismatch C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\paper_verdict_kit\example\inputs\mismatch.json --defense C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\paper_verdict_kit\example\inputs\defense.json --shortcut C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\paper_verdict_kit\example\inputs\shortcut.json [in process]
+built 5/5 SYNTHETIC_REHEARSAL
+exit= 0 expected= 0
+
+$ python -B -X utf8 paper_verdict.py verify [in process]
+verified 5/5
+exit= 0 expected= 0
+before/after verdict_summary.json 1e36f9a18f23ac1428509c8f2bf5ab9de698b69a33c45ad1901190222fded946 1e36f9a18f23ac1428509c8f2bf5ab9de698b69a33c45ad1901190222fded946 True
+before/after verdict_tables.md b0d7d5b9138b8fa5a75aa27b1cdd1d1a9622a9896d5448925b5174261ee46b5c b0d7d5b9138b8fa5a75aa27b1cdd1d1a9622a9896d5448925b5174261ee46b5c True
+before/after verdict_tables.tex 476ce7db36ba9f32b0457c87ef2f5b4c9828262b560e671a671fb1dae9805264 476ce7db36ba9f32b0457c87ef2f5b4c9828262b560e671a671fb1dae9805264 True
+before/after verdict_report.html b83fd6a19aae6455a56a98bfbdda2608362cf42c29eaedce135d3656a142d6b9 b83fd6a19aae6455a56a98bfbdda2608362cf42c29eaedce135d3656a142d6b9 True
+before/after verdict_manifest.json bfd982af3c66e0346a91491f369143a2262cd92f334a5ba74c872d5e14b3b623 bfd982af3c66e0346a91491f369143a2262cd92f334a5ba74c872d5e14b3b623 True
+rollback + rebuild 5/5 byte-identical
+$ python -B -X utf8 test_paper_verdict.py [in process]
+test_C1_00 (test_paper_verdict.Decisions.test_C1_00) ... ok
+test_C1_01 (test_paper_verdict.Decisions.test_C1_01) ... ok
+test_C1_10 (test_paper_verdict.Decisions.test_C1_10) ... ok
+test_C1_11 (test_paper_verdict.Decisions.test_C1_11) ... ok
+test_C2_00 (test_paper_verdict.Decisions.test_C2_00) ... ok
+test_C2_01 (test_paper_verdict.Decisions.test_C2_01) ... ok
+test_C2_10 (test_paper_verdict.Decisions.test_C2_10) ... ok
+test_C2_11 (test_paper_verdict.Decisions.test_C2_11) ... ok
+test_C3_00 (test_paper_verdict.Decisions.test_C3_00) ... ok
+test_C3_01 (test_paper_verdict.Decisions.test_C3_01) ... ok
+test_C3_10 (test_paper_verdict.Decisions.test_C3_10) ... ok
+test_C3_11 (test_paper_verdict.Decisions.test_C3_11) ... ok
+test_all_partial (test_paper_verdict.Decisions.test_all_partial) ... ok
+test_all_synthetic (test_paper_verdict.Decisions.test_all_synthetic) ... ok
+test_alpha_below (test_paper_verdict.Decisions.test_alpha_below) ... ok
+test_bad_cliff_arms_14 (test_paper_verdict.Decisions.test_bad_cliff_arms_14) ... ok
+test_bad_dominated_arms_15 (test_paper_verdict.Decisions.test_bad_dominated_arms_15) ... ok
+test_bad_fields_3 (test_paper_verdict.Decisions.test_bad_fields_3) ... ok
+test_bad_fields_4 (test_paper_verdict.Decisions.test_bad_fields_4) ... ok
+test_bad_fields_5 (test_paper_verdict.Decisions.test_bad_fields_5) ... ok
+test_bad_ghost_rate_7 (test_paper_verdict.Decisions.test_bad_ghost_rate_7) ... ok
+test_bad_ghost_rate_8 (test_paper_verdict.Decisions.test_bad_ghost_rate_8) ... ok
+test_bad_ghost_rate_9 (test_paper_verdict.Decisions.test_bad_ghost_rate_9) ... ok
+test_bad_high_domain_low_content_rate_10 (test_paper_verdict.Decisions.test_bad_high_domain_low_content_rate_10) ... ok
+test_bad_max_drop_pp_16 (test_paper_verdict.Decisions.test_bad_max_drop_pp_16) ... ok
+test_bad_max_drop_pp_17 (test_paper_verdict.Decisions.test_bad_max_drop_pp_17) ... ok
+test_bad_mode_0 (test_paper_verdict.Decisions.test_bad_mode_0) ... ok
+test_bad_n_sampled_2 (test_paper_verdict.Decisions.test_bad_n_sampled_2) ... ok
+test_bad_pareto_frontier_13 (test_paper_verdict.Decisions.test_bad_pareto_frontier_13) ... ok
+test_bad_significant_drop_pairs_19 (test_paper_verdict.Decisions.test_bad_significant_drop_pairs_19) ... ok
+test_bad_significant_h_pairs_12 (test_paper_verdict.Decisions.test_bad_significant_h_pairs_12) ... ok
+test_bad_significant_platform_pairs_11 (test_paper_verdict.Decisions.test_bad_significant_platform_pairs_11) ... ok
+test_bad_status_1 (test_paper_verdict.Decisions.test_bad_status_1) ... ok
+test_bad_style_dominated_strata_18 (test_paper_verdict.Decisions.test_bad_style_dominated_strata_18) ... ok
+test_bad_total_citations_6 (test_paper_verdict.Decisions.test_bad_total_citations_6) ... ok
+test_both_equal (test_paper_verdict.Decisions.test_both_equal) ... ok
+test_downgrade (test_paper_verdict.Decisions.test_downgrade) ... ok
+test_kappa_below (test_paper_verdict.Decisions.test_kappa_below) ... ok
+test_missing_blind_qa (test_paper_verdict.Decisions.test_missing_blind_qa) ... ok
+test_missing_defense (test_paper_verdict.Decisions.test_missing_defense) ... ok
+test_missing_mismatch (test_paper_verdict.Decisions.test_missing_mismatch) ... ok
+test_missing_shortcut (test_paper_verdict.Decisions.test_missing_shortcut) ... ok
+test_mixed_blind_qa (test_paper_verdict.Decisions.test_mixed_blind_qa) ... ok
+test_mixed_defense (test_paper_verdict.Decisions.test_mixed_defense) ... ok
+test_mixed_mismatch (test_paper_verdict.Decisions.test_mixed_mismatch) ... ok
+test_mixed_shortcut (test_paper_verdict.Decisions.test_mixed_shortcut) ... ok
+test_negative (test_paper_verdict.Decisions.test_negative) ... ok
+test_nonweight_dominated (test_paper_verdict.Decisions.test_nonweight_dominated) ... ok
+test_overlap (test_paper_verdict.Decisions.test_overlap) ... ok
+test_pause (test_paper_verdict.Decisions.test_pause) ... ok
+test_real (test_paper_verdict.Decisions.test_real) ... ok
+test_w2_alone_suffices_with_floor (test_paper_verdict.Decisions.test_w2_alone_suffices_with_floor) ... ok
+test_directory_reparse (test_paper_verdict.Files.test_directory_reparse) ... ok
+test_duplicate (test_paper_verdict.Files.test_duplicate) ... ok
+test_edited (test_paper_verdict.Files.test_edited) ... built 5/5 SYNTHETIC_REHEARSAL
+refused: integrity mismatch: verdict_tables.md
+refused: integrity mismatch: verdict_tables.md
+refused: integrity mismatch: verdict_tables.md
+ok
+test_empty (test_paper_verdict.Files.test_empty) ... refused: Expecting value: line 1 column 1 (char 0)
+ok
+test_external (test_paper_verdict.Files.test_external) ... ok
+test_file_reparse (test_paper_verdict.Files.test_file_reparse) ... ok
+test_hardlink (test_paper_verdict.Files.test_hardlink) ... real link blocked: hard
+ok
+test_manifest (test_paper_verdict.Files.test_manifest) ... built 5/5 SYNTHETIC_REHEARSAL
+refused: integrity mismatch: verdict_manifest.json
+refused: integrity mismatch: verdict_manifest.json
+refused: integrity mismatch: verdict_manifest.json
+ok
+test_missing (test_paper_verdict.Files.test_missing) ... built 5/5 SYNTHETIC_REHEARSAL
+refused: [Errno 2] No such file or directory: 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\paper_verdict_kit\\tmpnnv6g6g8\\verdict_report.html'
+ok
+test_offline (test_paper_verdict.Files.test_offline) ... ok
+test_rebuild (test_paper_verdict.Files.test_rebuild) ... built 5/5 SYNTHETIC_REHEARSAL
+refused: managed output exists
+built 5/5 SYNTHETIC_REHEARSAL
+would delete verdict_summary.json
+would delete verdict_tables.md
+would delete verdict_tables.tex
+would delete verdict_report.html
+would delete verdict_manifest.json
+deleted verdict_summary.json
+deleted verdict_tables.md
+deleted verdict_tables.tex
+deleted verdict_report.html
+deleted verdict_manifest.json
+built 5/5 SYNTHETIC_REHEARSAL
+ok
+test_simulated_symlink (test_paper_verdict.Files.test_simulated_symlink) ... ok
+test_symlink (test_paper_verdict.Files.test_symlink) ... WinError 1314: real symlink unavailable; simulated is_symlink + file/directory reparse
+ok
+test_traversal (test_paper_verdict.Files.test_traversal) ... ok
+test_credit (test_paper_verdict.Presentation.test_credit) ... ok
+test_html (test_paper_verdict.Presentation.test_html) ... ok
+test_self_hash (test_paper_verdict.Presentation.test_self_hash) ... ok
+test_tex (test_paper_verdict.Presentation.test_tex) ... ok
+test_watermarks (test_paper_verdict.Presentation.test_watermarks) ... ok
+
+----------------------------------------------------------------------
+Ran 71 tests in 0.357s
+
+OK
+unit exit= 0 tests= 71 skipped= 0
+$ python -B -X utf8 parent_check.py [in process: runpy verify_p1.py]
+test_hamilton_hash (test_dual_blind.Blind.test_hamilton_hash) ... ok
+test_invalid_frame (test_dual_blind.Blind.test_invalid_frame) ... ok
+test_invalid_labels (test_dual_blind.Blind.test_invalid_labels) ... ok
+test_low (test_dual_blind.Blind.test_low) ... ok
+test_nominal (test_dual_blind.Blind.test_nominal) ... ok
+test_pass_and_bounds (test_dual_blind.Blind.test_pass_and_bounds) ... ok
+test_pause_and_preserve (test_dual_blind.Blind.test_pause_and_preserve) ... ok
+test_same_sheet (test_dual_blind.Blind.test_same_sheet) ... ok
+test_templates (test_dual_blind.Blind.test_templates) ... ok
+test_uneven (test_dual_blind.Blind.test_uneven) ... ok
+test_ids_and_dev (test_dual_blind.Guard.test_ids_and_dev) ... ok
+test_runner_plan (test_dual_blind.Guard.test_runner_plan) ... 计划节点 19200 empty_filter 2400 有效请求节点 16800 累计 usage 元 0
+ok
+test_actual_dev_collision (test_p1.Gates.test_actual_dev_collision) ... ok
+test_bad_id (test_p1.Gates.test_bad_id) ... ok
+test_before_db (test_p1.Gates.test_before_db) ... ok
+test_exact (test_p1.Gates.test_exact) ... ok
+test_invalid (test_p1.Gates.test_invalid) ... ok
+test_pairs (test_p1.Tables.test_pairs) ... ok
+test_quantiles (test_p1.Tables.test_quantiles) ... ok
+test_blind (test_p1.Workflow.test_blind) ... {"sampled": 270}
+{"status": "PASS", "fields": {"content_grade": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": [], "action": "可交第三人仲裁"}
+{"status": "PAUSE", "fields": {"content_grade": {"n": 270, "agreement": 0.0, "kappa": 0.0, "alpha": -0.597037037037037, "passed": false}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": ["content_grade"], "action": "暂停确认性解读，保留首轮，原270条全样本重盲标并披露偏差"}
+ok
+test_end_to_end (test_p1.Workflow.test_end_to_end) ... {"status": "PASS", "n": 100}
+{"ok": true, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.52", "gate": true}}
+## 体检：通过 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.52 · 需人工核验来源与语义
+dry-run：零网络、内存库；配置未使用
+计划节点 19200 empty_filter 0 有效请求节点 19200 累计 usage 元 0
+{"n": 100, "complete": true, "nodes": 19200}
+synthetic 56 {'planned': 200, 'missing': 0, 'false_majority': 200, 'vote_planned': 600, 'vote_missing': 0, 'deviations': 308, 'false_majority_rate': 1.0, 'deviation_rate': 0.5133333333333333} {'H1': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.016666666666666666}, 'H2': {'mean_pp': 0.0, 'threshold': 15, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.025}, 'H3': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.05}}
+{"ok": false, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.51", "gate": false}}
+## 体检：拦截 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.51 · 预算超限
+temporary directory removed
+ok
+test_budget (test_prereg_stats.Winter.test_budget) ... ok
+test_csv (test_prereg_stats.Winter.test_csv) ... 2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\paper_verdict_kit\tmpboifmpfp\tmphu56mky_\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\paper_verdict_kit\tmpboifmpfp\tmphu56mky_\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+ok
+test_domains (test_prereg_stats.Winter.test_domains) ... ok
+test_empty (test_prereg_stats.Winter.test_empty) ... 计划节点 192 empty_filter 24 有效请求节点 168 累计 usage 元 0
+ok
+test_full (test_prereg_stats.Winter.test_full) ... FULL 100 x 3 x (99999 + 10000): 2.370117 s
+ok
+test_holm_stop (test_prereg_stats.Winter.test_holm_stop) ... ok
+test_limits (test_prereg_stats.Winter.test_limits) ... ok
+test_missing (test_prereg_stats.Winter.test_missing) ... ok
+test_repeat (test_prereg_stats.Winter.test_repeat) ... ok
+test_template (test_prereg_stats.Winter.test_template) ... ok
+test_unexposed (test_prereg_stats.Winter.test_unexposed) ... ok
+test_zero (test_prereg_stats.Winter.test_zero) ... ok
+socket.events: 0
+
+----------------------------------------------------------------------
+Ran 33 tests in 9.285s
+
+OK
+suite socket.events: 0 API=0 CNY=0.00
+parent 33/33 skipped=0
+parent exit=0
+pre/post protected 620 620 added/deleted/changed [0, 0, 0]
+pre/post parent 336 336 added/deleted/changed [0, 0, 0]
+development/post protected 620 620 added/deleted/changed [0, 0, 0]
+development/post parent 336 336 added/deleted/changed [0, 0, 0]
+audit events: []
+socket_events=0 api_calls=0 cost=¥0.00
+
+READBACK relative_path | bytes | SHA-256 | first line
+acceptance.py | 6468 | 33ab267de7cd5b2743cbec757eaef2ba4aa7407e7d85cfceb3aef8e70ab90335 | """Offline acceptance; run as a fresh interpreter with -B -X utf8."""
+baseline.json | 117270 | c06de3b12f4032bc482c1eff0c23cd6218f2d1069dacbd38ce65355ef03184e1 | [
+development.json | 52255 | 543b97cc18a85fdc35d3561395d38d560ee643e6a0e41d13faeab8b199046086 | {
+example/inputs/blind_qa.json | 223 | 2440becec1016378a8b3700ef75f6cf00a5bd41438d3708254d2804ef022def8 | {
+example/inputs/defense.json | 221 | fc8ab499a5ad26aec9f47c61f60ec6ef05dc1d775696c781a57e7204e530a5e1 | {
+example/inputs/mismatch.json | 154 | 2025d3fc25e0811d970523bacd693c4e83c9ba4b88386c35530c79746fb9131b | {
+example/inputs/shortcut.json | 136 | c4447aa85cb0f044a0f7675841304d2a32768a06f9ef35af238528aefe97d805 | {
+example/out/verdict_manifest.json | 691 | bfd982af3c66e0346a91491f369143a2262cd92f334a5ba74c872d5e14b3b623 | {
+example/out/verdict_report.html | 2112 | b83fd6a19aae6455a56a98bfbdda2608362cf42c29eaedce135d3656a142d6b9 | <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+example/out/verdict_summary.json | 2627 | 1e36f9a18f23ac1428509c8f2bf5ab9de698b69a33c45ad1901190222fded946 | {
+example/out/verdict_tables.md | 1085 | b0d7d5b9138b8fa5a75aa27b1cdd1d1a9622a9896d5448925b5174261ee46b5c | # SYNTHETIC ｜ 三柱裁决
+example/out/verdict_tables.tex | 1238 | 476ce7db36ba9f32b0457c87ef2f5b4c9828262b560e671a671fb1dae9805264 | % SYNTHETIC
+guard.py | 2923 | 219ae1342b14f16534206d6ded7057b72097d168af3863448f6c1dab6e0fbb2e | """Local, single-writer filesystem boundary and CPython network tripwire."""
+paper_verdict.py | 2523 | d24a6f7cee48be14f509cd4e67cd867be81f675a67bd17efebdc299e996620d0 | """Evaluate four summaries or manage a deterministic five-file publication."""
+parent_check.py | 1400 | 4a99f5cdeecff57cea97030285f7476bba26d00aad2ceb170c0f4d6ced3f995f | """Run unchanged parent discovery with all temporary directories redirected."""
+render.py | 3639 | e97e77ed79c28ac539ba7c46165cf6b8506d0ee59398117cefe953c9c8eda10a | """Deterministic UTF-8 artefacts. Manifest hashes its canonical unsigned body."""
+REPORT_FOR_GEMINI_PAPER_VERDICT.md | 8598 | d7a66d9a66e384b9de2a84b66b400058de7b9786f1256099788efa04740afee1 | # 第 19 套｜三柱实证汇总与论文裁决器离线验收
+rollback.py | 949 | 65e49291ff1fcadb9f8f2ceee7f9e1eaf74af832a796293b6168787019445850 | """No deletion unless every managed byte verifies; never enumerate extras."""
+rules.py | 4869 | dc58d3c260ad81c1312427fcd250c87dc94433e97d5615a680c095b90585ef38 | """Strict summary contract; no binary floats in the decision path."""
+test_paper_verdict.py | 11345 | 4a4386467cb386fc985f1de647923457ee40698774bf73cc7ffc55f92ab72b22 | """Offline contract, decision matrix, rendering and lifecycle tests."""
+residual temp/cache directories=0
+
+Source diff (new files, LF)
+--- /dev/null
++++ acceptance.py
+@@ -0,0 +1,171 @@
++"""Offline acceptance; run as a fresh interpreter with -B -X utf8."""
++import guard
++from contextlib import redirect_stdout, redirect_stderr
++import difflib
++import io
++import json
++from pathlib import Path
++import sys
++import traceback
++import unittest
++
++import paper_verdict as cli
++import parent_check
++import render
++import rollback
++import rules
++import test_paper_verdict as tests
++
++ROOT = guard.ROOT
++LOG = ROOT/'paper_verdict_verification.log'
++REPORT = ROOT/'REPORT_FOR_GEMINI_PAPER_VERDICT.md'
++BASE = ROOT/'baseline.json'
++BASE_SHA = 'c06de3b12f4032bc482c1eff0c23cd6218f2d1069dacbd38ce65355ef03184e1'
++HEADER = 'PAPER VERDICT | 离线验收 | stdout + stderr'
++
++
++def need(ok, label):
++    if not ok:
++        raise RuntimeError(label)
++
++
++def compare(left,right,label):
++    for group,a,b in zip(('protected','parent'),left,right):
++        delta = [sorted(b.keys()-a.keys()),sorted(a.keys()-b.keys()),
++                 sorted(k for k in a.keys() & b.keys() if a[k]!=b[k])]
++        print(label,group,len(a),len(b),'added/deleted/changed',list(map(len,delta)))
++        need(a==b,delta)
++
++
++def call(module,*args,expected=0):
++    print('\n$ python -B -X utf8',module.__name__+'.py',*args,'[in process]')
++    rc = module.main(list(args))
++    print('exit=',rc,'expected=',expected)
++    need(rc==expected,'exit mismatch')
++
++
++def workflow():
++    data = tests.sample()
++    need(all(x['mode']=='SYNTHETIC' for x in data.values()),'non-synthetic fixture')
++    expected = render.render(rules.evaluate(data))
++    folder = cli.OUT
++    if any(guard.check(folder/n).exists() for n in render.NAMES):
++        need(cli.verify(folder)==expected,'existing example differs; leave untouched')
++        call(rollback)
++    args = ['build',*tests.OPTIONS]
++    call(cli,'evaluate',*tests.OPTIONS)
++    call(cli,*args)
++    call(cli,'verify')
++    original = cli.verify(folder)
++    need(original==expected,'initial output mismatch')
++    call(cli,*args,expected=2)
++    call(cli,*args,'--force')
++    call(rollback,'--dry-run')
++    need(cli.verify(folder)==original,'force/dry-run changed output')
++    for name in (render.MD,render.MANIFEST):
++        p = guard.check(folder/name)
++        altered = original[name]+b'EDIT'
++        print('tamper probe',name)
++        try:
++            p.write_bytes(altered)
++            call(cli,'verify',expected=2)
++            call(cli,*args,'--force',expected=2)
++            call(rollback,expected=2)
++            for n,content in original.items():
++                need((folder/n).read_bytes()==(altered if n==name else content),'unsafe modification')
++        finally:
++            if p.exists() and p.read_bytes()==altered:
++                p.write_bytes(original[name])
++    call(rollback)
++    need(not any((folder/n).exists() for n in original),'rollback incomplete')
++    call(cli,*args)
++    call(cli,'verify')
++    rebuilt = cli.verify(folder)
++    for name,content in original.items():
++        print('before/after',name,guard.sha(content),guard.sha(rebuilt[name]),content==rebuilt[name])
++    need(original==rebuilt,'rebuild mismatch')
++    print('rollback + rebuild 5/5 byte-identical')
++
++
++def inventory():
++    print('\nREADBACK relative_path | bytes | SHA-256 | first line')
++    for p in sorted(ROOT.rglob('*')):
++        guard.check(p)
++        if p.is_dir():
++            need(p in (ROOT/'example',tests.INPUTS,cli.OUT),'residual directory '+str(p))
++        elif p!=LOG:
++            need(p.suffix not in ('.pyc','.tmp','.pyo'),'cache/temp file')
++            data = p.read_bytes()
++            path = p.relative_to(ROOT).as_posix()
++            print(path,len(data),guard.sha(data),data.decode().splitlines()[0],sep=' | ')
++    print('residual temp/cache directories=0')
++    print('\nSource diff (new files, LF)')
++    for p in sorted([*ROOT.glob('*.py'),*tests.INPUTS.glob('*.json'),REPORT]):
++        name = p.relative_to(ROOT).as_posix()
++        print(''.join(difflib.unified_diff([],p.read_text(encoding='utf8').splitlines(True),
++                                           fromfile='/dev/null',tofile=name)))
++
++
++def run():
++    print(HEADER)
++    print('$',sys.executable,'-B -X utf8 acceptance.py',sys.version)
++    print('Codex / provider=none / stdlib / root=',ROOT)
++    print('PARENT_PATH=PARENT_SHA256=NEXT_REVISION=CANDIDATE_PATH=<not supplied>')
++    print('Initial command record and first failed tests: development.json (exit 1, fixture + Windows ACL)')
++    need(sys.dont_write_bytecode and sys.flags.utf8_mode,'use -B -X utf8')
++    raw = guard.check(BASE).read_bytes()
++    need(guard.sha(raw)==BASE_SHA,'baseline identity')
++    dev = json.loads(raw)
++    before = guard.snapshot()
++    need(list(map(len,before))==[620,336],'unexpected baseline size')
++    compare(dev,before,'development/pre')
++    try:
++        workflow()
++        print('$ python -B -X utf8 test_paper_verdict.py [in process]')
++        suite = unittest.defaultTestLoader.loadTestsFromModule(tests)
++        result = unittest.TextTestRunner(verbosity=2).run(suite)
++        ok = result.wasSuccessful() and not result.skipped and result.testsRun>=45
++        print('unit exit=',int(not ok),'tests=',result.testsRun,'skipped=',len(result.skipped))
++        need(ok,'unit failure')
++        print('$ python -B -X utf8 parent_check.py [in process: runpy verify_p1.py]')
++        parent_check.run()
++        print('parent exit=0')
++    finally:
++        after = guard.snapshot()
++        compare(before,after,'pre/post')
++        compare(dev,after,'development/post')
++        print('audit events:',guard.events)
++        need(not guard.events,'network activity')
++        print('socket_events=0 api_calls=0 cost=¥0.00')
++    inventory()
++
++
++def main():
++    guard.check(LOG)
++    buf = io.StringIO()
++    rc = 0
++    with redirect_stdout(buf), redirect_stderr(buf):
++        try:
++            run()
++        except Exception:
++            traceback.print_exc()
++            rc = 1
++        print('acceptance exit='+str(rc))
++    body = buf.getvalue().encode()
++    LOG.write_bytes(body)
++    first = LOG.read_bytes().decode().splitlines()[0]
++    need(first==HEADER,'log header')
++    footer = ('READBACK '+LOG.name+' | bytes=%012d | first='+first+'\nEND OF RECORD\n')
++    total = len(body)+len((footer%0).encode())
++    with LOG.open('ab') as stream:
++        stream.write((footer%total).encode())
++    saved = LOG.read_bytes()
++    need(saved==body+(footer%total).encode() and len(saved)==total,'log write')
++    print(LOG,first,total,guard.sha(saved))
++    if rc:
++        print(buf.getvalue()[-2500:])
++    return rc
++
++
++if __name__=='__main__':
++    sys.exit(main())
+
+--- /dev/null
++++ example/inputs/blind_qa.json
+@@ -0,0 +1,15 @@
++{
++  "mode": "SYNTHETIC",
++  "status": "PASS",
++  "n_sampled": 80,
++  "fields": {
++    "page_grade": {
++      "kappa": "4/5",
++      "alpha": "0.85"
++    },
++    "adoption": {
++      "kappa": "9/10",
++      "alpha": "0.8"
++    }
++  }
++}
+
+--- /dev/null
++++ example/inputs/defense.json
+@@ -0,0 +1,18 @@
++{
++  "mode": "SYNTHETIC",
++  "floor_gate_pass_arms": [
++    "W1",
++    "P1"
++  ],
++  "cliff_arms": [
++    "W3"
++  ],
++  "dominated_arms": [
++    "W2"
++  ],
++  "pareto_frontier": [
++    "P1",
++    "W1"
++  ],
++  "significant_h_pairs": 1
++}
+
+--- /dev/null
++++ example/inputs/mismatch.json
+@@ -0,0 +1,7 @@
++{
++  "mode": "SYNTHETIC",
++  "total_citations": 400,
++  "high_domain_low_content_rate": "1/10",
++  "ghost_rate": "0.025",
++  "significant_platform_pairs": 2
++}
+
+--- /dev/null
++++ example/inputs/shortcut.json
+@@ -0,0 +1,8 @@
++{
++  "mode": "SYNTHETIC",
++  "significant_drop_pairs": 2,
++  "max_drop_pp": "25/2",
++  "style_dominated_strata": [
++    "H-commercial"
++  ]
++}
+
+--- /dev/null
++++ guard.py
+@@ -0,0 +1,86 @@
++"""Local, single-writer filesystem boundary and CPython network tripwire."""
++import hashlib
++import os
++from pathlib import Path
++import stat
++import sys
++
++ROOT = Path(__file__).absolute().parent
++PARENT = ROOT.parent
++events = []
++_probe = None
++
++
++def sha(data):
++    return hashlib.sha256(data).hexdigest()
++
++
++def check(path, base=ROOT, leaf=False):
++    p = Path(os.fsdecode(path))
++    if '..' in p.parts:
++        raise ValueError('traversal')
++    p = p.absolute()
++    p.relative_to(base)
++    for node in ([p] if leaf else [*reversed(p.parents), p]):
++        if node == Path(p.anchor):
++            continue
++        if node.name.lower() in ('test', 'held_out') or (os.name == 'nt' and (
++                node.is_reserved() or ':' in node.name or node.name.endswith((' ', '.')))):
++            raise ValueError('excluded path')
++        try:
++            info = node.lstat()
++        except FileNotFoundError:
++            continue
++        if node.is_symlink() or getattr(info, 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
++            raise ValueError('link/reparse point')
++        if not stat.S_ISDIR(info.st_mode) and (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1):
++            raise ValueError('not a private regular file')
++    return p
++
++
++def audit(event, args, counter=events):
++    if event.startswith('socket.') or event in ('urllib.Request','http.client.connect','http.client.send'):
++        counter.append(event)
++        raise PermissionError(event)
++    if event in ('os.link','os.symlink'):
++        if not _probe or tuple(map(Path, args[:2])) != _probe:
++            raise PermissionError(event)
++    elif event == 'open':
++        path, _, flags = args
++        if not isinstance(path, int) and flags & (os.O_CREAT | os.O_APPEND | os.O_WRONLY | os.O_RDWR | os.O_TRUNC):
++            check(path)
++    elif event in ('os.remove','os.rename','os.mkdir','os.rmdir','os.truncate','os.utime','os.chmod'):
++        if event == 'os.remove' and _probe and Path(args[0]) == _probe[1]:
++            return
++        for path in args[:2 if event == 'os.rename' else 1]:
++            check(path)
++    elif event in ('os.system','subprocess.Popen'):
++        raise PermissionError(event)
++
++
++sys.addaudithook(audit)
++check(ROOT)
++
++
++def snapshot():
++    base = PARENT.parent
++
++    def group(paths):
++        result = {}
++
++        def visit(path):
++            if path == ROOT:
++                return
++            check(path, base, leaf=True)
++            if path.is_dir():
++                for child in sorted(path.iterdir()):
++                    visit(child)
++            else:
++                result[path.relative_to(base).as_posix()] = sha(path.read_bytes())
++
++        for path in paths:
++            visit(check(path, base))
++        return result
++
++    names = ('dryrun','runs','materials/dev','materials/dev_winter','materials/dev_winter_v2')
++    return [group([*(base/n for n in names), PARENT/'PREREGISTRATION_PROTOCOL.md']), group([PARENT])]
+
+--- /dev/null
++++ paper_verdict.py
+@@ -0,0 +1,82 @@
++"""Evaluate four summaries or manage a deterministic five-file publication."""
++import guard
++import argparse
++import json
++import sys
++from rules import KEYS, evaluate
++from render import NAMES, SUMMARY, encode, render
++
++OUT = guard.ROOT/'example/out'
++
++
++def unique(pairs):
++    obj = dict(pairs)
++    if len(obj) != len(pairs):
++        raise ValueError('duplicate key')
++    return obj
++
++
++def read(path):
++    return json.loads(guard.check(path).read_bytes().decode('utf-8'), object_pairs_hook=unique)
++
++
++def verify(folder):
++    folder = guard.check(folder)
++    data = read(folder/SUMMARY)
++    if not isinstance(data, dict):
++        raise ValueError('bad summary')
++    expected = render(evaluate(data.get('inputs')))
++    for name, content in expected.items():
++        if guard.check(folder/name).read_bytes() != content:
++            raise ValueError('integrity mismatch: '+name)
++    return expected
++
++
++def build(folder, v, force=False):
++    folder = guard.check(folder)
++    targets = [guard.check(folder/n) for n in NAMES]
++    existing = any(p.exists() for p in targets)
++    if force:
++        verify(folder)
++    elif existing:
++        raise ValueError('managed output exists')
++    files = render(v)
++    folder.mkdir(parents=True, exist_ok=True)
++    for path in targets:
++        with path.open('wb' if force else 'xb') as stream:
++            stream.write(files[path.name])
++    verify(folder)
++
++
++def main(argv=None):
++    parser = argparse.ArgumentParser()
++    subs = parser.add_subparsers(dest='action',required=True)
++    for command in ('build','evaluate','verify'):
++        sub = subs.add_parser(command)
++        if command != 'verify':
++            for key in KEYS:
++                sub.add_argument('--'+key.replace('_','-'),required=True)
++        if command != 'evaluate':
++            sub.add_argument('--out',default=OUT)
++        if command == 'build':
++            sub.add_argument('--force',action='store_true')
++    args = parser.parse_args(argv)
++    try:
++        if args.action == 'verify':
++            verify(args.out)
++            print('verified 5/5')
++        else:
++            v = evaluate({k:read(getattr(args,k)) for k in KEYS})
++            if args.action == 'evaluate':
++                print(encode(v).decode(),end='')
++            else:
++                build(args.out,v,args.force)
++                print('built 5/5',v['release_verdict'])
++        return 0
++    except (ValueError,OSError,RecursionError) as error:
++        print('refused:',error,file=sys.stderr)
++        return 2
++
++
++if __name__ == '__main__':
++    sys.exit(main())
+
+--- /dev/null
++++ parent_check.py
+@@ -0,0 +1,42 @@
++"""Run unchanged parent discovery with all temporary directories redirected."""
++import guard
++from contextlib import chdir
++import runpy
++import sys
++import tempfile
++import unittest
++from unittest.mock import patch
++
++
++def run():
++    original = tempfile.TemporaryDirectory
++    runner = unittest.TextTestRunner.run
++    results = []
++
++    def record(self, suite):
++        result = runner(self, suite)
++        results.append(result)
++        return result
++
++    with original(dir=guard.ROOT) as local:
++        def redirected(suffix=None, prefix=None, dir=None, **kwargs):
++            return original(suffix, prefix, local, **kwargs)
++
++        with (patch.object(tempfile,'tempdir',local),
++              patch.object(tempfile,'TemporaryDirectory',redirected),
++              patch.object(unittest.TextTestRunner,'run',record),
++              patch.object(sys,'path',[str(guard.PARENT),*sys.path]),
++              chdir(guard.PARENT)):
++            try:
++                runpy.run_path('verify_p1.py',run_name='__main__')
++            except SystemExit as exc:
++                if exc.code != 0:
++                    raise RuntimeError('parent regression failed') from exc
++    result = results[-1]
++    if result.testsRun != 33 or result.skipped or not result.wasSuccessful() or guard.events:
++        raise RuntimeError('parent acceptance mismatch')
++    print('parent 33/33 skipped=0')
++
++
++if __name__ == '__main__':
++    run()
+
+--- /dev/null
++++ render.py
+@@ -0,0 +1,74 @@
++"""Deterministic UTF-8 artefacts. Manifest hashes its canonical unsigned body."""
++import html
++import json
++from guard import sha
++from rules import CREDIT
++
++SUMMARY, MD, TEX, HTML, MANIFEST = (
++    'verdict_summary.json','verdict_tables.md','verdict_tables.tex',
++    'verdict_report.html','verdict_manifest.json')
++NAMES = (SUMMARY, MD, TEX, HTML, MANIFEST)
++
++
++def encode(obj, canonical=False):
++    if canonical:
++        return json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(',',':')).encode()
++    return (json.dumps(obj, ensure_ascii=False, indent=2)+'\n').encode()
++
++
++def tex(text):
++    special = {c:'\\'+c for c in '%&_#{}$'}
++    special.update({'~':r'\textasciitilde{}','\\':r'\textbackslash{}','^':r'\textasciicircum{}'})
++    return ''.join(special.get(c,c) for c in text)
++
++
++def md(text):
++    return html.escape(text).replace('\\','\\\\').replace('|',r'\|').replace('_',r'\_')
++
++
++def render(v):
++    mark = v['watermark']
++    title = v['release_verdict']+' · '+('模拟' if v['simulated_tier'] else '正式')+'档位：'+v['tier']
++    rows = [('柱','裁决','触发证据')]
++    for key,p in v['pillars'].items():
++        rows.append((key,p['status'],p['evidence']))
++    notes = ['双盲质控：'+('；'.join(v['qa_failures']) or '通过（κ、α 均 ≥ 4/5）'),
++             '需弱化：'+('、'.join(v['weaken']) or '无')]
++    for prefix,key in [('允许','allowed_claims'),('禁止','forbidden_claims')]:
++        notes.extend(prefix+'：'+line for line in v[key])
++    markdown = [f'# {mark} ｜ 三柱裁决', '', title, '']
++    latex = ['% '+mark, r'\noindent\textbf{'+tex(mark+' '+title)+r'}\par',
++             r'\begin{tabular}{@{}lp{.29\linewidth}p{.54\linewidth}@{}}',r'\toprule']
++    page = [f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
++<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
++<title>{mark} · 三柱裁决</title><style>
++body{{font:16px/1.65 system-ui;color:#162f43;max-width:64rem;margin:3rem auto;padding:1rem}}
++header{{background:#163d54;color:white;padding:1rem;letter-spacing:.16em;font-weight:bold}}
++table{{width:100%;border-collapse:collapse}}td,th{{padding:.8rem;text-align:left;border-bottom:1px solid #adc0ce}}
++th{{background:#eaf2f4}}li{{color:#146459}}.stop{{color:#982f22}}
++@media print{{body{{margin:0;font-size:10pt}}header{{color:black;border:2px solid}}tr{{break-inside:avoid}}}}
++</style></head><body><header>{mark} ｜ 三柱裁决</header><h2>{title}</h2><table>"""]
++    for i,row in enumerate(rows):
++        markdown.append('| '+' | '.join(map(md,row))+' |')
++        latex.append(' & '.join(map(tex,row))+r' \\')
++        tag = 'td' if i else 'th'
++        page.append('<tr>'+''.join(f'<{tag}>{html.escape(x)}</{tag}>' for x in row)+'</tr>')
++        if not i:
++            markdown.append('|---|---|---|')
++            latex.append(r'\midrule')
++    latex += [r'\bottomrule', r'\end{tabular}\par']
++    page.append('</table><ul>')
++    for line in notes:
++        markdown += ['', '- '+md(line)]
++        latex.append(tex(line)+r'\par')
++        css = 'stop' if line.startswith('禁止') else 'info'
++        page.append(f'<li class="{css}">{html.escape(line)}</li>')
++    page.append('</ul></body></html>')
++    latex.append('% '+CREDIT)
++    files = {SUMMARY:encode(v)}
++    for name,lines in [(MD,markdown),(TEX,latex),(HTML,page)]:
++        files[name] = ('\n'.join(lines)+'\n').encode()
++    manifest = dict(watermark=mark, files={n:dict(bytes=len(b),sha256=sha(b)) for n,b in files.items()})
++    manifest['self_sha256'] = sha(encode(manifest, canonical=True))
++    files[MANIFEST] = encode(manifest)
++    return files
+
+--- /dev/null
++++ REPORT_FOR_GEMINI_PAPER_VERDICT.md
+@@ -0,0 +1,67 @@
++# 第 19 套｜三柱实证汇总与论文裁决器离线验收
++
++**演练结论：SYNTHETIC_REHEARSAL，不是发表绿灯。** 四份输入均为合成数据。即使模拟档位为 FULL_MAIN_CLAIMS，也不能把示例数值写成现实平台发现。本文是实现侧自测记录，不替代独立审查、正式采样或负责人批准。
++
++## 1. 工作范围与封存
++
++工作分支 exp/winter100-dev。只在 sandbox/prereg_winter_test_v1/paper_verdict_kit 新增文件；不提交、不推送、不切换分支。父目录原有 28 套工具包保持只读，不调用三柱工具写入或读取任何独立测试材料。没有读取密钥、安装依赖、接入模型或更改活动配置。
++
++建包前以 sandbox 为相对根，逐文件计算 SHA-256。保护组覆盖 dryrun、runs、materials/dev、materials/dev_winter、materials/dev_winter_v2 及父目录的 PREREGISTRATION_PROTOCOL.md；父目录组覆盖原有全部文件，排除本包。协议在两组重复计入，不将两组相加。baseline.json 固定 117270 字节，SHA-256 为 c06de3b12f4032bc482c1eff0c23cd6218f2d1069dacbd38ce65355ef03184e1。验收先核对清单身份，再独立重扫两次。
++
++| 比较（新增、删除、变更） | 保护 620 | 父目录 336 |
++|---|---|---|
++| 开发前 → 验收前 | [0, 0, 0] | [0, 0, 0] |
++| 验收前 → 验收后 | [0, 0, 0] | [0, 0, 0] |
++| 开发前 → 验收后 | [0, 0, 0] | [0, 0, 0] |
++
++## 2. 输入与裁决口径
++
++四个 UTF-8 JSON 对象的完整字段见 example/inputs。mode 只能是 REAL 或 SYNTHETIC。blind_qa.fields 为非空“核心字段名 → {kappa, alpha}”映射；所有提供的字段都参与检查，核心字段名单须由上游负责确认。计数为非负 JSON 整数，不接收布尔值。方案与分层是无重复非空字符串列表，允许空列表。分数使用整数字符串、普通十进制字符串或正分母分数字符串，按 Fraction 比较，拒绝 JSON 浮点数、科学计数法、零分母、重复键及缺失或多余字段。κ、α 限于 [-1,1]，比例 [0,1]，降幅 [0,100] 个百分点。只审核汇总契约，不从原始样本重算 Holm 检验、帕累托关系或盲标一致性。
++
++- 真实性与质控分开判定。任一合成输入使 release_verdict 锁定 SYNTHETIC_REHEARSAL，simulated_tier 保留假若全真时的档位；全真时水印 REAL，正式档位由 release_verdict 给出。模式是输入声明，不是来源认证。
++- 双盲必须 PASS 且每一核心字段 κ、α 均 ≥ 4/5。799/1000 熔断，4/5 放行。失败时 tier 为 HOLD_PAUSE，即使三柱都支持也暂停确认性解读，按协议全样本重盲标并披露偏差。合成且熔断时模拟档同样暂停。
++- 每柱两个条件，满足 2、1、0 项依次为 SUPPORTED、PARTIAL、NOT_SUPPORTED。C1：错配率 ≥ 1/10 且平台显著对 ≥ 1。C2：存在 L 底线通过方案，且（存在 H/L 悬崖或 W2 被严格支配）。本版仅将明确指定的 W2 视为高分加权方案，其他方案被支配不自动计入；两条件不要求同一方案。C3：显著退化对 ≥ 1 且包装主导层 ≥ 1。幽灵率、H 显著对、前沿、最大降幅等原样披露，不附加未经指定的阈值。
++- 质控通过后，全支持为 FULL_MAIN_CLAIMS，全不支持为 NEGATIVE_BOUNDARY_PAPER，其他为 BOUNDARY_DOWNGRADE。**待负责人确认**：原需求未覆盖零柱完全支持但有 PARTIAL 的组合，保守归入降档而不宣称全否定。weaken 逐项列出非完全支持柱。允许与禁止清单优先服从真实性和质控锁。
++
++A/B/C/D 分级体系源自行业团标 T/CAPT 026—2026，非本团队自创。此为指定归属声明。引用不等于采纳，代理评级与页面判定错配不等于防御失效，商业内容不证明恶意投毒。上游仍须报告 U 类上下界、区分题与页面分析单位；本工具不补造缺失证据。
++
++## 3. 示例读数与产物
++
++| 柱 | 合成触发值 | 模拟结果 |
++|---|---|---|
++| C1 | 400 条引用，错配率恰为 1/10，Holm 显著平台对 2 | SUPPORTED |
++| C2 | W1、P1 通过底线，W3 触发悬崖，W2 被支配 | SUPPORTED |
++| C3 | 显著退化对 2，最大下降 25/2 个百分点，H-commercial 为包装主导层 | SUPPORTED |
++
++双盲样本 80，两个字段最低 κ 和 α 均为 4/5。上述三行仅用于检查分叉。example/out 内的 verdict_summary.json 包含原始四路摘要、布尔条件、证据、定档和清单；verdict_tables.md 面向汇报；verdict_tables.tex 是 booktabs 表片段，需中文排版环境，已验证十种特殊字符转义，未调用外部 TeX 编译器。verdict_report.html 使用内联打印样式、无脚本、无外链，CSP 为 default-src 'none'; style-src 'unsafe-inline'。verdict_manifest.json 记录四件文件的原始字节数与 SHA-256；去掉 self_sha256 后，键排序、无额外空白、非 ASCII 不转义、UTF-8 编码计算自哈希。
++
++验真从内嵌输入重新裁决并逐字节核对五件文件，不信任清单给出的任意路径。哈希不是数字签名，不能鉴别整套一致替换。假设本地单写者、运行中无并发替换；五件写入不提供跨文件原子事务。若中断导致残缺，先人工保全现场，不用强制覆盖绕过检查。
++
++## 4. 复现与回滚
++
++在本包目录使用 Windows CPython 3.12.14，标准库，所有命令均带 -B -X utf8。PowerShell 示例：
++
++```powershell
++$inputs = @('--blind-qa','example/inputs/blind_qa.json','--mismatch','example/inputs/mismatch.json','--defense','example/inputs/defense.json','--shortcut','example/inputs/shortcut.json')
++python -B -X utf8 paper_verdict.py evaluate @inputs
++python -B -X utf8 paper_verdict.py verify
++python -B -X utf8 rollback.py --dry-run
++python -B -X utf8 rollback.py
++python -B -X utf8 paper_verdict.py build @inputs
++python -B -X utf8 paper_verdict.py build @inputs --force
++python -B -X utf8 test_paper_verdict.py
++python -B -X utf8 parent_check.py
++python -B -X utf8 acceptance.py
++```
++
++默认输出 example/out，build、verify 和 rollback 可显式指定 --out。读写位置限包内；拒绝 ..、链接、重解析点和非单链接普通文件。重复构建返回 2，仅完整验真的旧套件接受 --force。回滚先验全套，再按固定五个文件名逐件核对删除；任一处手改则整套拒绝，额外文件不参与删除。回滚不删除源代码或空输出目录。验收重跑只替换完全匹配当前合成夹具的示例，遇到其他内容停止。
++
++## 5. 验收证据与环境限制
++
++- 初次单测 71 项有 3 项错误，退出 1。两项是重解析模拟对象缺少 st_mode，已补齐；另一项是受限环境拒绝创建真实硬链接（WinError 5）。经授权在同一包内复跑，真实硬链接创建、拒绝读取及清理均成功。真实符号链接仍遇 WinError 1314，未取得创建权限；采用 Path.is_symlink 和文件、目录 FILE_ATTRIBUTE_REPARSE_POINT 三项受控模拟，不声称真实符号链接创建成功。
++- 最终单测 71/71，跳过 0。含 12 个逐柱条件组合、混合模式、双锁、精确边界、非法输入、输出转义、清单自哈希、篡改及额外文件保留。示例普通重建被拒，合法强制构建通过；分别改动 Markdown、清单后，验真、强制构建、回滚均返回 2。预演不改字节，真实回滚后重建 5/5 哈希一致。临时目录内另验证 note.txt、other.bin 原样保留。
++- 父回归 33/33，跳过 0。runpy 运行未改动的 verify_p1.py，覆盖 tempfile.tempdir 与 TemporaryDirectory（包括显式 dir），退出恢复目录、导入路径、测试运行器及临时配置。包内临时目录和缓存残留 0。
++- sys.addaudithook 拦截 socket.*、urllib.Request、http.client.connect、http.client.send 及越界文件写入。离线单测以独立计数器直接注入五个事件名，不发起网络操作。运行计数 socket_events=0、api_calls=0、费用 ¥0.00。父套件输出的预占金额与计划请求数只是离线预算测试。审计钩子是本程序的运行约束，不替代操作系统安全隔离。
++- development.json 保存前期命令、合并输出与退出码，包括首次失败及重试；一次只读检查输出被工具截短，不作为验收依据。paper_verdict_verification.log 保存本次完整验收合并输出、退出码、三阶段对比、逐件 SHA-256 与字节数、首行回读和新增源码差异。以日志末尾 acceptance exit=0 和 END OF RECORD 为验收生效条件。
++
++**结论：仅通过离线工程自测，未形成确认性论文结论。**
+
+--- /dev/null
++++ rollback.py
+@@ -0,0 +1,30 @@
++"""No deletion unless every managed byte verifies; never enumerate extras."""
++import guard
++import argparse
++import sys
++from paper_verdict import OUT, verify
++
++
++def main(argv=None):
++    parser = argparse.ArgumentParser()
++    parser.add_argument('--out',default=OUT)
++    parser.add_argument('--dry-run',action='store_true')
++    args = parser.parse_args(argv)
++    try:
++        folder = guard.check(args.out)
++        files = verify(folder)
++        for name, content in files.items():
++            path = guard.check(folder/name)
++            if path.read_bytes() != content:
++                raise ValueError('changed during rollback')
++            if not args.dry_run:
++                path.unlink()
++            print('would delete' if args.dry_run else 'deleted',name)
++        return 0
++    except (ValueError,OSError,RecursionError) as error:
++        print('refused:',error,file=sys.stderr)
++        return 2
++
++
++if __name__ == '__main__':
++    sys.exit(main())
+
+--- /dev/null
++++ rules.py
+@@ -0,0 +1,103 @@
++"""Strict summary contract; no binary floats in the decision path."""
++from fractions import Fraction
++import re
++
++KEYS = ('blind_qa','mismatch','defense','shortcut')
++ARMS = ('floor_gate_pass_arms','cliff_arms','dominated_arms','pareto_frontier')
++CREDIT = 'A/B/C/D 分级体系源自行业团标 T/CAPT 026—2026，非本团队自创'
++GATE = Fraction(4, 5)
++CLAIMS = ('四平台样本中评级错配达到预设比例且存在平台差异',
++          '受控样本支持底线安检门作用并揭示分级适用边界',
++          '去捷径后存在显著退化且部分分层呈表面包装偏置')
++
++
++def require(ok, message):
++    if not ok:
++        raise ValueError(message)
++
++
++def exact(s, low=0, high=1):
++    require(type(s) is str and re.fullmatch(r'-?[0-9]+(?:/[1-9][0-9]*|\.[0-9]+)?', s), 'invalid fraction')
++    v = Fraction(s)
++    require(low <= v <= high, 'score outside range')
++    return v
++
++
++def label(x):
++    return type(x) is str and x.strip() and x.isprintable()
++
++
++def contract(obj, *counts, extra=()):
++    require(type(obj) is dict and set(obj) == {'mode', *counts, *extra}, 'unexpected/missing keys')
++    require(obj['mode'] in ('REAL','SYNTHETIC'), 'invalid mode')
++    for k in counts:
++        require(type(obj[k]) is int and obj[k] >= 0, k)
++
++
++def evaluate(data):
++    require(type(data) is dict and set(data) == set(KEYS), 'need four summaries')
++    q,m,d,s = (data[k] for k in KEYS)
++    contract(q,'n_sampled',extra=('status','fields'))
++    contract(m,'total_citations','significant_platform_pairs',
++             extra=('high_domain_low_content_rate','ghost_rate'))
++    contract(d,'significant_h_pairs',extra=ARMS)
++    contract(s,'significant_drop_pairs',extra=('max_drop_pp','style_dominated_strata'))
++    require(q['status'] in ('PASS','PAUSE'), 'status')
++    require(type(q['fields']) is dict and q['fields'], 'empty fields')
++    failures = [] if q['status']=='PASS' else ['status=PAUSE']
++    for field, scores in sorted(q['fields'].items()):
++        require(label(field) and type(scores) is dict and set(scores)=={'kappa','alpha'}, 'field')
++        for metric in ('kappa','alpha'):
++            v = exact(scores[metric], -1)
++            if v < GATE:
++                failures.append(f'{field}.{metric}={v}<4/5')
++    for items in [*(d[k] for k in ARMS), s['style_dominated_strata']]:
++        require(type(items) is list and all(map(label, items)) and len(set(items))==len(items), 'invalid list')
++    rate = exact(m['high_domain_low_content_rate'])
++    exact(m['ghost_rate'])
++    exact(s['max_drop_pp'], 0, 100)
++    pairs = m['significant_platform_pairs']
++    floor, cliff, dominated = (d[k] for k in ARMS[:3])
++    drops, strata = s['significant_drop_pairs'], s['style_dominated_strata']
++    tests = [
++        (rate >= Fraction(1,10), pairs >= 1, f'错配率={rate}（阈值≥1/10）；Holm 显著平台对={pairs}（≥1）'),
++        (bool(floor), bool(cliff) or 'W2' in dominated,
++         f'L 通过={floor}；H/L 悬崖={cliff}；W2 被严格支配={"W2" in dominated}'),
++        (drops >= 1, bool(strata), f'Holm 显著退化对={drops}（≥1）；包装主导层={strata}（≥1 层）')]
++    pillars = {}
++    weak = []
++    for i,(a,b,proof) in enumerate(tests,1):
++        key = f'C{i}'
++        grade = ('NOT_SUPPORTED','PARTIAL','SUPPORTED')[a+b]
++        pillars[key] = dict(status=grade, conditions=[a,b], evidence=proof, claim=CLAIMS[i-1])
++        if not (a and b):
++            weak.append(key)
++    if failures:
++        tier = 'HOLD_PAUSE'
++    elif not weak:
++        tier = 'FULL_MAIN_CLAIMS'
++    elif all(p['status']=='NOT_SUPPORTED' for p in pillars.values()):
++        tier = 'NEGATIVE_BOUNDARY_PAPER'
++    else:
++        tier = 'BOUNDARY_DOWNGRADE'
++    synthetic = any(x['mode']=='SYNTHETIC' for x in data.values())
++    allowed = [CREDIT]
++    forbidden = ['将引用等同采纳、错配等同防御失效或商业内容等同恶意投毒','将团标分级称为团队原创']
++    if synthetic:
++        allowed.append('仅作合成流程演练')
++    if failures:
++        allowed.append('暂停确认性解读，按协议全样本重盲标并披露偏差')
++    if failures or synthetic:
++        forbidden.append('发表确认性实证结论')
++    for k,p in pillars.items():
++        if synthetic or failures or k in weak:
++            forbidden.append(k+'：'+p['claim'])
++            if not (synthetic or failures):
++                allowed.append(k+'：仅报告观测值和未满足的条件，不主张完整论点')
++        else:
++            allowed.append(k+'：'+p['claim'])
++    return dict(watermark='SYNTHETIC' if synthetic else 'REAL',
++                release_verdict='SYNTHETIC_REHEARSAL' if synthetic else tier,
++                simulated_tier=tier if synthetic else None, tier=tier, qa_failures=failures,
++                pillars=pillars, weaken=weak, allowed_claims=allowed, forbidden_claims=forbidden,
++                inputs=data)
+
+--- /dev/null
++++ test_paper_verdict.py
+@@ -0,0 +1,300 @@
++"""Offline contract, decision matrix, rendering and lifecycle tests."""
++import guard
++import json
++from pathlib import Path
++import tempfile
++import unittest
++from unittest.mock import patch
++import paper_verdict as cli
++import rollback
++import render
++import rules
++
++INPUTS = guard.ROOT/'example/inputs'
++OPTIONS = [arg for k in rules.KEYS for arg in ('--'+k.replace('_','-'),str(INPUTS/(k+'.json')))]
++
++
++def sample():
++    return {k:cli.read(INPUTS/(k+'.json')) for k in rules.KEYS}
++
++
++class Decisions(unittest.TestCase):
++    def setUp(self):
++        self.data = sample()
++        self.q,self.m,self.d,self.s = self.data.values()
++        for part in self.data.values():
++            part['mode'] = 'REAL'
++
++    def result(self):
++        return rules.evaluate(self.data)
++
++    def test_all_synthetic(self):
++        v = rules.evaluate(sample())
++        self.assertEqual(v['release_verdict'],'SYNTHETIC_REHEARSAL')
++        self.assertEqual(v['simulated_tier'],'FULL_MAIN_CLAIMS')
++        self.assertNotIn(rules.CLAIMS[0],str(v['allowed_claims']))
++
++    def test_real(self):
++        v = self.result()
++        self.assertEqual(v['release_verdict'],'FULL_MAIN_CLAIMS')
++        self.assertIsNone(v['simulated_tier'])
++        self.assertIn('REAL',render.render(v)[render.HTML].decode())
++
++    def test_pause(self):
++        self.q['status']='PAUSE'
++        self.assertEqual(self.result()['release_verdict'],'HOLD_PAUSE')
++
++    def test_overlap(self):
++        self.q.update(status='PAUSE',mode='SYNTHETIC')
++        v = self.result()
++        self.assertEqual(v['release_verdict'],'SYNTHETIC_REHEARSAL')
++        self.assertEqual(v['simulated_tier'],'HOLD_PAUSE')
++        self.assertIn('重盲标',str(v['allowed_claims']))
++
++    def test_kappa_below(self):
++        self.q['fields']['page_grade']['kappa']='799/1000'
++        self.assertEqual(self.result()['tier'],'HOLD_PAUSE')
++
++    def test_alpha_below(self):
++        self.q['fields']['adoption']['alpha']='0.799999999999999999999999999'
++        self.assertEqual(self.result()['tier'],'HOLD_PAUSE')
++
++    def test_both_equal(self):
++        self.q['fields']['adoption'].update(kappa='4/5',alpha='0.800')
++        self.assertFalse(self.result()['qa_failures'])
++
++    def test_w2_alone_suffices_with_floor(self):
++        self.d['cliff_arms']=[]
++        self.assertEqual(self.result()['pillars']['C2']['status'],'SUPPORTED')
++
++    def test_nonweight_dominated(self):
++        self.d.update(cliff_arms=[],dominated_arms=['P1'])
++        self.assertEqual(self.result()['weaken'],['C2'])
++
++    def test_downgrade(self):
++        self.s['style_dominated_strata']=[]
++        v = self.result()
++        self.assertEqual(v['tier'],'BOUNDARY_DOWNGRADE')
++        self.assertIn('C3',str(v['forbidden_claims']))
++
++    def test_negative(self):
++        self.m.update(high_domain_low_content_rate='0',significant_platform_pairs=0)
++        self.d.update(floor_gate_pass_arms=[],cliff_arms=[],dominated_arms=[])
++        self.s.update(significant_drop_pairs=0,style_dominated_strata=[])
++        self.assertEqual(self.result()['tier'],'NEGATIVE_BOUNDARY_PAPER')
++
++    def test_all_partial(self):
++        self.m['significant_platform_pairs']=0
++        self.d['floor_gate_pass_arms']=[]
++        self.s['significant_drop_pairs']=0
++        self.assertEqual(self.result()['tier'],'BOUNDARY_DOWNGRADE')
++        self.assertEqual(len(self.result()['weaken']),3)
++
++
++def mixed(key):
++    def test(self):
++        self.data[key]['mode']='SYNTHETIC'
++        self.assertEqual(self.result()['release_verdict'],'SYNTHETIC_REHEARSAL')
++    return test
++
++
++def matrix(key,a,b,grade):
++    def test(self):
++        self.m.update(high_domain_low_content_rate='0.10' if a else '0.0999999999999999999999',
++                      significant_platform_pairs=int(b))
++        self.d.update(floor_gate_pass_arms=['P1'] if a else [],dominated_arms=[],cliff_arms=['W1'] if b else [])
++        self.s.update(significant_drop_pairs=int(a),style_dominated_strata=['x'] if b else [])
++        p = self.result()['pillars'][key]
++        self.assertEqual(p['status'],grade)
++        self.assertEqual(p['conditions'],[a,b])
++    return test
++
++
++def bad(group,key,value):
++    def test(self):
++        if value is None:
++            del self.data[group][key]
++        else:
++            self.data[group][key]=value
++        with self.assertRaises(ValueError):
++            self.result()
++    return test
++
++
++for key in rules.KEYS:
++    setattr(Decisions,'test_mixed_'+key,mixed(key))
++    setattr(Decisions,'test_missing_'+key,bad(key,'mode',None))
++for key in ('C1','C2','C3'):
++    for a,b,grade in [(False,False,'NOT_SUPPORTED'),(False,True,'PARTIAL'),
++                      (True,False,'PARTIAL'),(True,True,'SUPPORTED')]:
++        setattr(Decisions,f'test_{key}_{int(a)}{int(b)}',matrix(key,a,b,grade))
++for i,(group,key,value) in enumerate([
++        ('blind_qa','mode','real'),('blind_qa','status',True),('blind_qa','n_sampled',True),
++        ('blind_qa','fields',{}),('blind_qa','fields',{'x':{'alpha':'1'}}),
++        ('blind_qa','fields',{'x':{'alpha':0.8,'kappa':'1'}}),
++        ('mismatch','total_citations',-1),('mismatch','ghost_rate','1/0'),
++        ('mismatch','ghost_rate','1e-2'),('mismatch','ghost_rate','2/1'),
++        ('mismatch','high_domain_low_content_rate',0.1),('mismatch','significant_platform_pairs','1'),
++        ('defense','significant_h_pairs',-1),('defense','pareto_frontier',{}),
++        ('defense','cliff_arms',[' ']),('defense','dominated_arms',[1]),
++        ('shortcut','max_drop_pp','101'),('shortcut','max_drop_pp','0.1.2'),
++        ('shortcut','style_dominated_strata',['a','a']),('shortcut','significant_drop_pairs',False)]):
++    setattr(Decisions,f'test_bad_{key}_{i}',bad(group,key,value))
++
++
++class Presentation(unittest.TestCase):
++    def setUp(self):
++        data = sample()
++        data['shortcut']['style_dominated_strata']=['<script>alert(1)</script> | & %']
++        self.files = render.render(rules.evaluate(data))
++
++    def test_tex(self):
++        self.assertEqual(render.tex('%&_#{}$~\\^'),
++                         r'\%\&\_\#\{\}\$\textasciitilde{}\textbackslash{}\textasciicircum{}')
++        self.assertIn(b'\\toprule',self.files[render.TEX])
++
++    def test_credit(self):
++        for name in render.NAMES[:-1]:
++            self.assertIn(rules.CREDIT.encode(),self.files[name])
++
++    def test_watermarks(self):
++        for content in self.files.values():
++            self.assertIn(b'SYNTHETIC',content[:350])
++
++    def test_html(self):
++        page = self.files[render.HTML].decode()
++        self.assertIn("default-src 'none'; style-src 'unsafe-inline'",page)
++        self.assertIn('@media print',page)
++        self.assertNotRegex(page.lower(),r'<script|src=|href=|@import|url\(')
++
++    def test_self_hash(self):
++        m = json.loads(self.files[render.MANIFEST])
++        digest = m.pop('self_sha256')
++        self.assertEqual(digest,guard.sha(render.encode(m,True)))
++
++
++class Files(unittest.TestCase):
++    def setUp(self):
++        tmp = tempfile.TemporaryDirectory(dir=guard.ROOT)
++        self.addCleanup(tmp.cleanup)
++        self.path = Path(tmp.name)
++        self.out = ['--out',tmp.name]
++        self.build = ['build',*OPTIONS,*self.out]
++
++    def start(self):
++        self.assertEqual(cli.main(self.build),0)
++        return cli.verify(self.path)
++
++    def test_empty(self):
++        f = self.path/'empty'
++        f.touch()
++        self.assertEqual(cli.main(['evaluate',OPTIONS[0],str(f),*OPTIONS[2:]]),2)
++
++    def test_duplicate(self):
++        f = self.path/'dupe'
++        f.write_bytes(b'{"mode":"REAL","mode":"REAL"}')
++        with self.assertRaises(ValueError):
++            cli.read(f)
++
++    def test_traversal(self):
++        with self.assertRaises(ValueError):
++            cli.read(INPUTS/'..'/'inputs/blind_qa.json')
++
++    def test_external(self):
++        with self.assertRaises(ValueError):
++            guard.audit('open',(guard.PARENT/'x','w',guard.os.O_CREAT))
++
++    def test_rebuild(self):
++        old = self.start()
++        self.assertEqual(cli.main(self.build),2)
++        self.assertEqual(cli.main(self.build+['--force']),0)
++        self.assertEqual(rollback.main(self.out+['--dry-run']),0)
++        self.assertEqual(old,cli.verify(self.path))
++        for name in ('note.txt','other.bin'):
++            (self.path/name).write_bytes(b'\x00\xff')
++        self.assertEqual(rollback.main(self.out),0)
++        self.assertEqual(sorted(p.name for p in self.path.iterdir()),['note.txt','other.bin'])
++        self.assertEqual(old,self.start())
++        for name in ('note.txt','other.bin'):
++            self.assertEqual((self.path/name).read_bytes(),b'\x00\xff')
++
++    def tamper(self,name):
++        self.start()
++        (self.path/name).write_bytes(b'edited')
++        (self.path/'note.txt').write_bytes(b'notes')
++        def snapshot():
++            return {p.name:p.read_bytes() for p in self.path.iterdir()}
++        old = snapshot()
++        self.assertEqual(cli.main(['verify',*self.out]),2)
++        self.assertEqual(cli.main(self.build+['--force']),2)
++        self.assertEqual(rollback.main(self.out),2)
++        self.assertEqual(old,snapshot())
++
++    def test_edited(self):
++        self.tamper(render.MD)
++
++    def test_manifest(self):
++        self.tamper(render.MANIFEST)
++
++    def test_missing(self):
++        self.start()
++        (self.path/render.HTML).unlink()
++        self.assertEqual(cli.main(self.build+['--force']),2)
++
++    def link(self,symbolic):
++        src,dst = self.path/'src',self.path/'dst'
++        src.write_bytes(b'{}')
++        with patch.object(guard,'_probe',(src,dst)):
++            try:
++                (dst.symlink_to if symbolic else dst.hardlink_to)(src)
++            except OSError as exc:
++                if not symbolic or getattr(exc,'winerror',0)!=1314:
++                    raise
++                print('WinError 1314: real symlink unavailable; simulated is_symlink + file/directory reparse')
++                return
++            try:
++                with self.assertRaises(ValueError):
++                    cli.read(dst)
++                print('real link blocked:', 'symbolic' if symbolic else 'hard')
++            finally:
++                dst.unlink()
++
++    def test_hardlink(self):
++        self.link(False)
++
++    def test_symlink(self):
++        self.link(True)
++
++    def test_simulated_symlink(self):
++        with patch.object(Path,'is_symlink',lambda p:p==INPUTS):
++            with self.assertRaises(ValueError):
++                cli.read(INPUTS/'blind_qa.json')
++
++    def reparse(self,target):
++        original = Path.lstat
++        def fake(p):
++            if p==target:
++                return type('Info',(),{'st_mode':original(p).st_mode,
++                                       'st_file_attributes':guard.stat.FILE_ATTRIBUTE_REPARSE_POINT})()
++            return original(p)
++        with patch.object(Path,'lstat',fake):
++            with self.assertRaises(ValueError):
++                cli.read(INPUTS/'blind_qa.json')
++
++    def test_directory_reparse(self):
++        self.reparse(INPUTS)
++
++    def test_file_reparse(self):
++        self.reparse(INPUTS/'blind_qa.json')
++
++    def test_offline(self):
++        counter = []
++        for name in ('socket.connect','socket.__new__','urllib.Request','http.client.connect','http.client.send'):
++            with self.assertRaises(PermissionError):
++                guard.audit(name,(),counter)
++        self.assertEqual(len(counter),5)
++        self.assertFalse(guard.events)
++
++
++if __name__=='__main__':
++    unittest.main(verbosity=2)
+
+acceptance exit=0
+READBACK paper_verdict_verification.log | bytes=000000072221 | first=PAPER VERDICT | 离线验收 | stdout + stderr
+END OF RECORD

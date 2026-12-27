@@ -1,0 +1,12 @@
+{
+  "checksum": "d5a5d7f94dcd3c3aec296297ec7f558977c8300f1172d1f215cbc5d6313289aa",
+  "command": "normalize",
+  "directory": "sandbox/prereg_winter_test_v1/bib_audit_kit/example/normalize",
+  "inputs": {
+    "sandbox/prereg_winter_test_v1/bib_audit_kit/example/sample.bib": "51cbd2b4c0da9158e7f97e4853c64ebf55cf782b95022d17d581501ff0253a8c"
+  },
+  "outputs": {
+    "normalized.bib": "bcd13cf251533166d21bb24629aac28e3d7338004ec2864e2ec94fb2a910b96a",
+    "references_gbt7714.txt": "eb81efbd26fe286e05d68dde767f57324e6d250c88632aee375d3d2ea75e170c"
+  }
+}

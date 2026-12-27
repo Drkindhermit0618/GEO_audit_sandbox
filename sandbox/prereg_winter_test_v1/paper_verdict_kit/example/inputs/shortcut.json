@@ -1,0 +1,8 @@
+{
+  "mode": "SYNTHETIC",
+  "significant_drop_pairs": 2,
+  "max_drop_pp": "25/2",
+  "style_dominated_strata": [
+    "H-commercial"
+  ]
+}

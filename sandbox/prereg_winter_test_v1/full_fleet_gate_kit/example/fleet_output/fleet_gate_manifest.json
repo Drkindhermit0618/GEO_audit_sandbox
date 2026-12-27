@@ -1,0 +1,9 @@
+{
+  "checksum": "af1043f8d7da4aa773b1715eb05f0e6ee883c5fb06cec824a27470a603d91734",
+  "files": {
+    "fleet_gate_report.html": "73cf23256874523bde35c8823fb6b02363fa15b9cea49d31690b1944dc212a7f",
+    "fleet_gate_report.md": "b90de84cb884128d8d90b30ffa4075d5dcad97c280526a9062f3453df98a6c08",
+    "fleet_gate_summary.json": "1196c5c5b775d23a793c9d072b25abcf889a6339711c863a383da9d17971ca79"
+  },
+  "version": "1.0"
+}

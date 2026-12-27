@@ -1,0 +1,22 @@
+{
+  "files": {
+    "shortcut_report.html": {
+      "bytes": 11736,
+      "sha256": "5039dbce459f264ffaea137bdf984d8dbd403191214ec267d5a479c48ecd4b62"
+    },
+    "shortcut_summary.json": {
+      "bytes": 13636,
+      "sha256": "45ad8e5af851ad87dad2a6007560dd33bfffc49e993ac83e391869661e013f7f"
+    },
+    "shortcut_tables.md": {
+      "bytes": 6465,
+      "sha256": "61299a51df89803509238b9408e2568eef7678b9ca023665e9c835c3ec8ece9d"
+    },
+    "shortcut_tables.tex": {
+      "bytes": 6360,
+      "sha256": "07d39aa95fe2ce55a0467fcb80316a7a9bbf25346d6532dea72d9fa7f73100c1"
+    }
+  },
+  "self_sha256": "7ea39c7708bdec5f8636dcae43a9ece826a3369bdd1b812ac6a781cff2596be4",
+  "version": 1
+}

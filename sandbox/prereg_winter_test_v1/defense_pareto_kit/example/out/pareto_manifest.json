@@ -1,0 +1,22 @@
+{
+  "pareto_manifest.json": {
+    "bytes": 661,
+    "sha256": "d0549e426ed48dc9b8cadf4e82622fa4c44a5a819402140e4d0e5ae8cbcb28c9"
+  },
+  "pareto_report.html": {
+    "bytes": 20325,
+    "sha256": "64a183e21b97784bd7e1b8e0cab5276a352b4351ed57d1417676b17821345e3c"
+  },
+  "pareto_summary.json": {
+    "bytes": 56610,
+    "sha256": "a06c03fe17029cc8df46a4183d457ba99344ad2d97f19d7f4c7ba7bec3b7e04a"
+  },
+  "pareto_tables.md": {
+    "bytes": 13897,
+    "sha256": "6341869a5292fbcef638186108696e2dd5f00bb68b9cb3622f624e6ee744bd59"
+  },
+  "pareto_tables.tex": {
+    "bytes": 13197,
+    "sha256": "00d58c1d00662e4f4e637df7c0590d1ab9db486a3296baf2789b585c1fdba314"
+  }
+}

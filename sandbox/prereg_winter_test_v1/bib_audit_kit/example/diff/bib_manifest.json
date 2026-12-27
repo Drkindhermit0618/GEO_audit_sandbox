@@ -1,0 +1,13 @@
+{
+  "checksum": "13109a9b4b02084e2db72d8453de48a5311d4044bebce4b28f814bba627658e4",
+  "command": "diff",
+  "directory": "sandbox/prereg_winter_test_v1/bib_audit_kit/example/diff",
+  "inputs": {
+    "sandbox/prereg_winter_test_v1/bib_audit_kit/example/old.bib": "620db6644b88df0d29ed10d62e23fdea7141c6a2165300891aa77ea55fc13e5e",
+    "sandbox/prereg_winter_test_v1/bib_audit_kit/example/sample.bib": "51cbd2b4c0da9158e7f97e4853c64ebf55cf782b95022d17d581501ff0253a8c"
+  },
+  "outputs": {
+    "bib_diff.json": "28da47aea867812257980a85a49cec5a71a3105b5a7b5c76233f5b780d0eadae",
+    "bib_diff.md": "27ab3eef34352cecea6dc6736f63fb116ce455066de7c03020ac8e838af15f1f"
+  }
+}

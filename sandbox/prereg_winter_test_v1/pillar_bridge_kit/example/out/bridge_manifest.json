@@ -1,0 +1,25 @@
+{
+  "files": {
+    "bridge_provenance.json": {
+      "bytes": 1959,
+      "sha256": "1fc2c8e91f28607fd35f93f4a8a19d6f4d3b6954b36f524093804a00948e91b8"
+    },
+    "verdict_summary.json": {
+      "bytes": 2864,
+      "sha256": "35c7299f025380e5fa12581aecdafa6651bf344b3e6ed362fc9f5b5eb45d66fb"
+    },
+    "verdict_tables.md": {
+      "bytes": 1225,
+      "sha256": "9ebf8c9f7f7792e3a50240411ec1d17eea86bbf7b2b8f5144968408c99b4ffd6"
+    },
+    "verdict_tables.tex": {
+      "bytes": 1338,
+      "sha256": "3454b4e69e013205838187b6d4e4f4d18236f8d278e8b36c12be1afd04ac0ddf"
+    },
+    "verdict_report.html": {
+      "bytes": 2244,
+      "sha256": "f2b123b685b6f2c4883b7747ab185f17b55b2b2c3fc3a2cc7f51d2266cf4a2ea"
+    }
+  },
+  "self_sha256": "433deee590395e14f36d84b29c89d593ec611b3379a171cdf2339530fc2cbb44"
+}

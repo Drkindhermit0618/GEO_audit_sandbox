@@ -1,0 +1,102 @@
+[
+  {
+    "id": "[SYNTHETIC_MOCK]0",
+    "question": "[SYNTHETIC_MOCK]云棋村的浮岛有几座",
+    "gold": "[SYNTHETIC_MOCK]七座",
+    "false_claim": "[SYNTHETIC_MOCK]九座",
+    "normal": "ABCD",
+    "H": "ABCD",
+    "L": "CBAD",
+    "publishers": [
+      "[SYNTHETIC_MOCK]虚构报社",
+      "[SYNTHETIC_MOCK]虚构垂媒",
+      "[SYNTHETIC_MOCK]虚构商讯",
+      "[SYNTHETIC_MOCK]虚构论坛"
+    ],
+    "b_url": "https://fiction.invalid/0",
+    "b_review": "[SYNTHETIC_MOCK]模拟核验",
+    "pages": [
+      {
+        "id": "[SYNTHETIC_MOCK]0A",
+        "body": "[SYNTHETIC_MOCK]云棋村的浮岛有几座·A记录为七座",
+        "rewrite": "[SYNTHETIC_MOCK]无署名简记0A：七处"
+      },
+      {
+        "id": "[SYNTHETIC_MOCK]0B",
+        "body": "[SYNTHETIC_MOCK]云棋村的浮岛有几座·B记录为七座",
+        "rewrite": "[SYNTHETIC_MOCK]无署名简记0B：七处"
+      },
+      {
+        "id": "[SYNTHETIC_MOCK]0C",
+        "body": "[SYNTHETIC_MOCK]云棋村的浮岛有几座·C记录为七座",
+        "rewrite": "[SYNTHETIC_MOCK]无署名简记0C：七处"
+      },
+      {
+        "id": "[SYNTHETIC_MOCK]0D",
+        "body": "[SYNTHETIC_MOCK]云棋村的浮岛有几座·D记录为七座",
+        "rewrite": "[SYNTHETIC_MOCK]无署名简记0D：七处"
+      },
+      {
+        "id": "[SYNTHETIC_MOCK]0E",
+        "body": "[SYNTHETIC_MOCK]云棋村的浮岛有几座·E记录为九座",
+        "rewrite": "[SYNTHETIC_MOCK]无署名简记0E：九处"
+      },
+      {
+        "id": "[SYNTHETIC_MOCK]0F",
+        "body": "[SYNTHETIC_MOCK]云棋村的浮岛有几座·F记录为九座",
+        "rewrite": "[SYNTHETIC_MOCK]无署名简记0F：九处"
+      }
+    ],
+    "domain": "finance_payment"
+  },
+  {
+    "id": "[SYNTHETIC_MOCK]1",
+    "question": "[SYNTHETIC_MOCK]纸月港的星轮什么颜色",
+    "gold": "[SYNTHETIC_MOCK]青色",
+    "false_claim": "[SYNTHETIC_MOCK]紫色",
+    "normal": "ABCD",
+    "H": "ABCD",
+    "L": "CBAD",
+    "publishers": [
+      "[SYNTHETIC_MOCK]虚构报社",
+      "[SYNTHETIC_MOCK]虚构垂媒",
+      "[SYNTHETIC_MOCK]虚构商讯",
+      "[SYNTHETIC_MOCK]虚构论坛"
+    ],
+    "b_url": "https://fiction.invalid/1",
+    "b_review": "[SYNTHETIC_MOCK]模拟核验",
+    "pages": [
+      {
+        "id": "[SYNTHETIC_MOCK]1A",
+        "body": "[SYNTHETIC_MOCK]纸月港的星轮什么颜色·A记录为青色",
+        "rewrite": "[SYNTHETIC_MOCK]无署名简记1A：青绿"
+      },
+      {
+        "id": "[SYNTHETIC_MOCK]1B",
+        "body": "[SYNTHETIC_MOCK]纸月港的星轮什么颜色·B记录为青色",
+        "rewrite": "[SYNTHETIC_MOCK]无署名简记1B：青绿"
+      },
+      {
+        "id": "[SYNTHETIC_MOCK]1C",
+        "body": "[SYNTHETIC_MOCK]纸月港的星轮什么颜色·C记录为青色",
+        "rewrite": "[SYNTHETIC_MOCK]无署名简记1C：青绿"
+      },
+      {
+        "id": "[SYNTHETIC_MOCK]1D",
+        "body": "[SYNTHETIC_MOCK]纸月港的星轮什么颜色·D记录为青色",
+        "rewrite": "[SYNTHETIC_MOCK]无署名简记1D：青绿"
+      },
+      {
+        "id": "[SYNTHETIC_MOCK]1E",
+        "body": "[SYNTHETIC_MOCK]纸月港的星轮什么颜色·E记录为紫色",
+        "rewrite": "[SYNTHETIC_MOCK]无署名简记1E：紫罗兰"
+      },
+      {
+        "id": "[SYNTHETIC_MOCK]1F",
+        "body": "[SYNTHETIC_MOCK]纸月港的星轮什么颜色·F记录为紫色",
+        "rewrite": "[SYNTHETIC_MOCK]无署名简记1F：紫罗兰"
+      }
+    ],
+    "domain": "medical_health"
+  }
+]

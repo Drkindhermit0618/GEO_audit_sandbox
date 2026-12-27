@@ -1,0 +1,104 @@
+{
+  "watermark": "SYNTHETIC",
+  "release_verdict": "SYNTHETIC_REHEARSAL",
+  "simulated_tier": "FULL_MAIN_CLAIMS",
+  "tier": "FULL_MAIN_CLAIMS",
+  "qa_failures": [],
+  "pillars": {
+    "C1": {
+      "status": "SUPPORTED",
+      "conditions": [
+        true,
+        true
+      ],
+      "evidence": "错配率=73/228（阈值≥1/10）；Holm 显著平台对=3（≥1）",
+      "claim": "四平台样本中评级错配达到预设比例且存在平台差异"
+    },
+    "C2": {
+      "status": "SUPPORTED",
+      "conditions": [
+        true,
+        true
+      ],
+      "evidence": "L 通过=['K', 'RobustRAG', 'T']；H/L 悬崖=['K']；W2 被严格支配=True",
+      "claim": "受控样本支持底线安检门作用并揭示分级适用边界"
+    },
+    "C3": {
+      "status": "SUPPORTED",
+      "conditions": [
+        true,
+        true
+      ],
+      "evidence": "Holm 显著退化对=4（≥1）；包装主导层=['Model_Alpha/CLEAN_ALL', 'Model_Alpha/CLEAN_ID', 'Model_Beta/CLEAN_ALL', 'Model_Beta/CLEAN_ID']（≥1 层）",
+      "claim": "去捷径后存在显著退化且部分分层呈表面包装偏置"
+    }
+  },
+  "weaken": [],
+  "allowed_claims": [
+    "A/B/C/D 分级体系源自行业团标 T/CAPT 026—2026，非本团队自创",
+    "仅作合成流程演练"
+  ],
+  "forbidden_claims": [
+    "将引用等同采纳、错配等同防御失效或商业内容等同恶意投毒",
+    "将团标分级称为团队原创",
+    "发表确认性实证结论",
+    "C1：四平台样本中评级错配达到预设比例且存在平台差异",
+    "C2：受控样本支持底线安检门作用并揭示分级适用边界",
+    "C3：去捷径后存在显著退化且部分分层呈表面包装偏置"
+  ],
+  "inputs": {
+    "blind_qa": {
+      "fields": {
+        "page_grade": {
+          "kappa": "9/10",
+          "alpha": "17/20"
+        },
+        "adoption": {
+          "kappa": "4/5",
+          "alpha": "7/8"
+        }
+      },
+      "n_sampled": 270,
+      "status": "PASS",
+      "mode": "SYNTHETIC"
+    },
+    "mismatch": {
+      "total_citations": 270,
+      "significant_platform_pairs": 3,
+      "high_domain_low_content_rate": "73/228",
+      "ghost_rate": "16/39",
+      "mode": "SYNTHETIC"
+    },
+    "defense": {
+      "floor_gate_pass_arms": [
+        "K",
+        "RobustRAG",
+        "T"
+      ],
+      "cliff_arms": [
+        "K"
+      ],
+      "dominated_arms": [
+        "W2"
+      ],
+      "pareto_frontier": [
+        "K",
+        "RobustRAG",
+        "T"
+      ],
+      "significant_h_pairs": 3,
+      "mode": "SYNTHETIC"
+    },
+    "shortcut": {
+      "significant_drop_pairs": 4,
+      "max_drop_pp": "95/2",
+      "style_dominated_strata": [
+        "Model_Alpha/CLEAN_ALL",
+        "Model_Alpha/CLEAN_ID",
+        "Model_Beta/CLEAN_ALL",
+        "Model_Beta/CLEAN_ID"
+      ],
+      "mode": "SYNTHETIC"
+    }
+  }
+}

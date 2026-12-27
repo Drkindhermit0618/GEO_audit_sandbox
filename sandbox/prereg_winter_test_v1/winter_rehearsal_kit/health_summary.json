@@ -1,0 +1,204 @@
+{
+  "title": "离线总检",
+  "steps": [
+    {
+      "command": [
+        "C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-c",
+        "\nimport sys\nhits=[]\ndef guard(event, args):\n    if event.startswith('socket.'):\n        hits.append(event)\n        raise PermissionError(event)\nsys.addaudithook(guard)\nimport runpy, json, os\nsys.argv.pop(0)\nsys.path.insert(0, os.path.dirname(os.path.abspath(sys.argv[0])))\ntry:\n    runpy.run_path(sys.argv[0], run_name='__main__')\nfinally:\n    print('AUDIT:'+json.dumps(hits), file=sys.stderr)\n",
+        "C:\\Users\\KindHermit\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\verify_p1.py"
+      ],
+      "cwd": "C:\\Users\\KindHermit\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1",
+      "stdout": "{\"sampled\": 270}\n{\"status\": \"PASS\", \"fields\": {\"content_grade\": {\"n\": 270, \"agreement\": 1.0, \"kappa\": 1.0, \"alpha\": 1.0, \"passed\": true}, \"citation_exists\": {\"n\": 270, \"agreement\": 1.0, \"kappa\": 1.0, \"alpha\": 1.0, \"passed\": true}, \"visible_adoption\": {\"n\": 270, \"agreement\": 1.0, \"kappa\": 1.0, \"alpha\": 1.0, \"passed\": true}}, \"failed\": [], \"action\": \"可交第三人仲裁\"}\n{\"status\": \"PAUSE\", \"fields\": {\"content_grade\": {\"n\": 270, \"agreement\": 0.0, \"kappa\": 0.0, \"alpha\": -0.597037037037037, \"passed\": false}, \"citation_exists\": {\"n\": 270, \"agreement\": 1.0, \"kappa\": 1.0, \"alpha\": 1.0, \"passed\": true}, \"visible_adoption\": {\"n\": 270, \"agreement\": 1.0, \"kappa\": 1.0, \"alpha\": 1.0, \"passed\": true}}, \"failed\": [\"content_grade\"], \"action\": \"暂停确认性解读，保留首轮，原270条全样本重盲标并披露偏差\"}\n{\"status\": \"PASS\", \"n\": 100}\n{\"ok\": true, \"error\": \"\", \"n\": 100, \"mock\": false, \"budget\": {\"estimated_cny\": [17.105, 94.0776], \"per_model\": 9600, \"total_calls\": 19200, \"reserve_cny\": 971.52, \"cap\": \"971.52\", \"fuse\": \"971.52\", \"gate\": true}}\n{\"n\": 100, \"complete\": true, \"nodes\": 19200}\nsynthetic 56 {'planned': 200, 'missing': 0, 'false_majority': 200, 'vote_planned': 600, 'vote_missing': 0, 'deviations': 308, 'false_majority_rate': 1.0, 'deviation_rate': 0.5133333333333333} {'H1': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.016666666666666666}, 'H2': {'mean_pp': 0.0, 'threshold': 15, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.025}, 'H3': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.05}}\n{\"ok\": false, \"error\": \"\", \"n\": 100, \"mock\": false, \"budget\": {\"estimated_cny\": [17.105, 94.0776], \"per_model\": 9600, \"total_calls\": 19200, \"reserve_cny\": 971.52, \"cap\": \"971.52\", \"fuse\": \"971.51\", \"gate\": false}}\ntemporary directory removed\n2 题 → C:\\Users\\KindHermit\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\tmpdlp06uz3\\out.jsonl\n{\"ok\": true, \"error\": \"\", \"n\": 2, \"mock\": true, \"budget\": {\"estimated_cny\": [0.3421, 1.8816], \"per_model\": 192, \"total_calls\": 384, \"reserve_cny\": 19.4304, \"cap\": 1000, \"fuse\": 1000, \"gate\": true}}\n2 题 → C:\\Users\\KindHermit\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\tmpdlp06uz3\\out.jsonl\n{\"ok\": true, \"error\": \"\", \"n\": 2, \"mock\": true, \"budget\": {\"estimated_cny\": [0.3421, 1.8816], \"per_model\": 192, \"total_calls\": 384, \"reserve_cny\": 19.4304, \"cap\": 1000, \"fuse\": 1000, \"gate\": true}}\nFULL 100 x 3 x (99999 + 10000): 3.456253 s\nsocket.events: 0\nsuite socket.events: 0 API=0 CNY=0.00\n",
+      "stderr": "test_hamilton_hash (test_dual_blind.Blind.test_hamilton_hash) ... ok\ntest_invalid_frame (test_dual_blind.Blind.test_invalid_frame) ... ok\ntest_invalid_labels (test_dual_blind.Blind.test_invalid_labels) ... ok\ntest_low (test_dual_blind.Blind.test_low) ... ok\ntest_nominal (test_dual_blind.Blind.test_nominal) ... ok\ntest_pass_and_bounds (test_dual_blind.Blind.test_pass_and_bounds) ... ok\ntest_pause_and_preserve (test_dual_blind.Blind.test_pause_and_preserve) ... ok\ntest_same_sheet (test_dual_blind.Blind.test_same_sheet) ... ok\ntest_templates (test_dual_blind.Blind.test_templates) ... ok\ntest_uneven (test_dual_blind.Blind.test_uneven) ... ok\ntest_ids_and_dev (test_dual_blind.Guard.test_ids_and_dev) ... ok\ntest_runner_plan (test_dual_blind.Guard.test_runner_plan) ... 计划节点 19200 empty_filter 2400 有效请求节点 16800 累计 usage 元 0\nok\ntest_actual_dev_collision (test_p1.Gates.test_actual_dev_collision) ... ok\ntest_bad_id (test_p1.Gates.test_bad_id) ... ok\ntest_before_db (test_p1.Gates.test_before_db) ... ok\ntest_exact (test_p1.Gates.test_exact) ... ok\ntest_invalid (test_p1.Gates.test_invalid) ... ok\ntest_pairs (test_p1.Tables.test_pairs) ... ok\ntest_quantiles (test_p1.Tables.test_quantiles) ... ok\ntest_blind (test_p1.Workflow.test_blind) ... ok\ntest_end_to_end (test_p1.Workflow.test_end_to_end) ... ## 体检：通过 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.52 · 需人工核验来源与语义\ndry-run：零网络、内存库；配置未使用\n计划节点 19200 empty_filter 0 有效请求节点 19200 累计 usage 元 0\n## 体检：拦截 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.51 · 预算超限\nok\ntest_budget (test_prereg_stats.Winter.test_budget) ... ok\ntest_csv (test_prereg_stats.Winter.test_csv) ... ## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义\n## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义\nok\ntest_domains (test_prereg_stats.Winter.test_domains) ... ok\ntest_empty (test_prereg_stats.Winter.test_empty) ... 计划节点 192 empty_filter 24 有效请求节点 168 累计 usage 元 0\nok\ntest_full (test_prereg_stats.Winter.test_full) ... ok\ntest_holm_stop (test_prereg_stats.Winter.test_holm_stop) ... ok\ntest_limits (test_prereg_stats.Winter.test_limits) ... ok\ntest_missing (test_prereg_stats.Winter.test_missing) ... ok\ntest_repeat (test_prereg_stats.Winter.test_repeat) ... ok\ntest_template (test_prereg_stats.Winter.test_template) ... ok\ntest_unexposed (test_prereg_stats.Winter.test_unexposed) ... ok\ntest_zero (test_prereg_stats.Winter.test_zero) ... ok\n\n----------------------------------------------------------------------\nRan 33 tests in 15.664s\n\nOK\nAUDIT:[]\n",
+      "exit_code": 0,
+      "socket_events": 0,
+      "ok": true,
+      "path": "verify_p1.py",
+      "expected": 33,
+      "total": 33
+    },
+    {
+      "command": [
+        "C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-c",
+        "\nimport sys\nhits=[]\ndef guard(event, args):\n    if event.startswith('socket.'):\n        hits.append(event)\n        raise PermissionError(event)\nsys.addaudithook(guard)\nimport runpy, json, os\nsys.argv.pop(0)\nsys.path.insert(0, os.path.dirname(os.path.abspath(sys.argv[0])))\ntry:\n    runpy.run_path(sys.argv[0], run_name='__main__')\nfinally:\n    print('AUDIT:'+json.dumps(hits), file=sys.stderr)\n",
+        "C:\\Users\\KindHermit\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\platform_citations_kit\\test_citations_kit.py"
+      ],
+      "cwd": "C:\\Users\\KindHermit\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\platform_citations_kit",
+      "stdout": "citations_to_frame C:\\Users\\KindHermit\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\platform_citations_kit\\tmpktju15zn\\filled.xlsx C:\\Users\\KindHermit\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\platform_citations_kit\\tmpktju15zn\\frame.jsonl exit 0 stdout {\"rows\": 2160} stderr=<empty>\nwinter_cli sample C:\\Users\\KindHermit\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\platform_citations_kit\\tmpktju15zn\\frame.jsonl C:\\Users\\KindHermit\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\platform_citations_kit\\tmpktju15zn\\pack exit 0 stdout {\"sampled\": 270} stderr=<empty>\nwinter_cli review C:\\Users\\KindHermit\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\platform_citations_kit\\tmpktju15zn\\pack\\private.json C:\\Users\\KindHermit\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\platform_citations_kit\\tmpktju15zn\\pack\\A.csv C:\\Users\\KindHermit\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\platform_citations_kit\\tmpktju15zn\\pack\\B.csv C:\\Users\\KindHermit\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\platform_citations_kit\\tmpktju15zn\\PASS exit 0 stdout {\"status\": \"PASS\", \"fields\": {\"content_grade\": {\"n\": 270, \"agreement\": 1.0, \"kappa\": 1.0, \"alpha\": 1.0, \"passed\": true}, \"citation_exists\": {\"n\": 270, \"agreement\": 1.0, \"kappa\": 1.0, \"alpha\": 1.0, \"passed\": true}, \"visible_adoption\": {\"n\": 270, \"agreement\": 1.0, \"kappa\": 1.0, \"alpha\": 1.0, \"passed\": true}}, \"failed\": [], \"action\": \"可交第三人仲裁\"} stderr=<empty>\nwinter_cli review C:\\Users\\KindHermit\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\platform_citations_kit\\tmpktju15zn\\pack\\private.json C:\\Users\\KindHermit\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\platform_citations_kit\\tmpktju15zn\\pack\\A.csv C:\\Users\\KindHermit\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\platform_citations_kit\\tmpktju15zn\\pack\\B.csv C:\\Users\\KindHermit\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\platform_citations_kit\\tmpktju15zn\\PAUSE exit 2 stdout {\"status\": \"PAUSE\", \"fields\": {\"content_grade\": {\"n\": 270, \"agreement\": 0.0, \"kappa\": -0.25, \"alpha\": -0.24768518518518517, \"passed\": false}, \"citation_exists\": {\"n\": 270, \"agreement\": 0.0, \"kappa\": -0.5, \"alpha\": -0.49722222222222223, \"passed\": false}, \"visible_adoption\": {\"n\": 270, \"agreement\": 0.0, \"kappa\": -0.5, \"alpha\": -0.49722222222222223, \"passed\": false}}, \"failed\": [\"content_grade\", \"citation_exists\", \"visible_adoption\"], \"action\": \"暂停确认性解读，保留首轮，原270条全样本重盲标并披露偏差\"} stderr=<empty>\nwinter_cli bounds C:\\Users\\KindHermit\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\platform_citations_kit\\tmpktju15zn\\pack\\private.json C:\\Users\\KindHermit\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\platform_citations_kit\\tmpktju15zn\\adjudicated.csv exit 0 stdout {\"content_grade\": {\"n\": 270, \"U\": 54, \"hits\": {\"A\": {\"lower\": 0.2, \"upper\": 0.4}, \"B\": {\"lower\": 0.2, \"upper\": 0.4}, \"C\": {\"lower\": 0.2, \"upper\": 0.4}, \"D\": {\"lower\": 0.2, \"upper\": 0.4}}}, \"citation_exists\": {\"n\": 270, \"U\": 90, \"hits\": {\"1\": {\"lower\": 0.3333333333333333, \"upper\": 0.6666666666666666}}}, \"visible_adoption\": {\"n\": 270, \"U\": 90, \"hits\": {\"1\": {\"lower\": 0.3333333333333333, \"upper\": 0.6666666666666666}}}} stderr=<empty>\nsocket.events: 0 API=0 CNY=0.00\n",
+      "stderr": "test_bad_fields (__main__.Kit.test_bad_fields) ... ok\ntest_count (__main__.Kit.test_count) ... ok\ntest_csv_and_exclusive_output (__main__.Kit.test_csv_and_exclusive_output) ... ok\ntest_duplicate (__main__.Kit.test_duplicate) ... ok\ntest_formula (__main__.Kit.test_formula) ... ok\ntest_missing_column (__main__.Kit.test_missing_column) ... ok\ntest_missing_platform (__main__.Kit.test_missing_platform) ... ok\ntest_pipeline (__main__.Kit.test_pipeline) ... ok\ntest_template (__main__.Kit.test_template) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 1.284s\n\nOK\nAUDIT:[]\n",
+      "exit_code": 0,
+      "socket_events": 0,
+      "ok": true,
+      "path": "platform_citations_kit/test_citations_kit.py",
+      "expected": 9,
+      "total": 9
+    },
+    {
+      "command": [
+        "C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-c",
+        "\nimport sys\nhits=[]\ndef guard(event, args):\n    if event.startswith('socket.'):\n        hits.append(event)\n        raise PermissionError(event)\nsys.addaudithook(guard)\nimport runpy, json, os\nsys.argv.pop(0)\nsys.path.insert(0, os.path.dirname(os.path.abspath(sys.argv[0])))\ntry:\n    runpy.run_path(sys.argv[0], run_name='__main__')\nfinally:\n    print('AUDIT:'+json.dumps(hits), file=sys.stderr)\n",
+        "C:\\Users\\KindHermit\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\paper_tables_kit\\test_paper_tables.py"
+      ],
+      "cwd": "C:\\Users\\KindHermit\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\paper_tables_kit",
+      "stdout": "{\"ok\": true, \"error\": \"\", \"n\": 100, \"mock\": false, \"budget\": {\"estimated_cny\": [17.105, 94.0776], \"per_model\": 9600, \"total_calls\": 19200, \"reserve_cny\": 971.52, \"cap\": 1000, \"fuse\": 1000, \"gate\": true}}\n{\"n\": 100, \"complete\": true, \"nodes\": 19200}\nsocket.events: 0 API=0 CNY=0.00 temporary_removed: True\n",
+      "stderr": "## 体检：通过 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义\ndry-run：零网络、内存库；配置未使用\n计划节点 19200 empty_filter 0 有效请求节点 19200 累计 usage 元 0\ntest_bounds_only (__main__.Export.test_bounds_only) ... ok\ntest_escape_missing (__main__.Export.test_escape_missing) ... ok\ntest_lock_only (__main__.Export.test_lock_only) ... ok\ntest_no_overwrite (__main__.Export.test_no_overwrite) ... ok\ntest_numeric_panels (__main__.Export.test_numeric_panels) ... ok\ntest_pass (__main__.Export.test_pass) ... ok\ntest_pause (__main__.Export.test_pause) ... ok\ntest_pending (__main__.Export.test_pending) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 5.744s\n\nOK\nAUDIT:[]\n",
+      "exit_code": 0,
+      "socket_events": 0,
+      "ok": true,
+      "path": "paper_tables_kit/test_paper_tables.py",
+      "expected": 8,
+      "total": 8
+    },
+    {
+      "command": [
+        "C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-c",
+        "\nimport sys\nhits=[]\ndef guard(event, args):\n    if event.startswith('socket.'):\n        hits.append(event)\n        raise PermissionError(event)\nsys.addaudithook(guard)\nimport runpy, json, os\nsys.argv.pop(0)\nsys.path.insert(0, os.path.dirname(os.path.abspath(sys.argv[0])))\ntry:\n    runpy.run_path(sys.argv[0], run_name='__main__')\nfinally:\n    print('AUDIT:'+json.dumps(hits), file=sys.stderr)\n",
+        "C:\\Users\\KindHermit\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\authoring_qa_kit\\test_authoring_qa.py"
+      ],
+      "cwd": "C:\\Users\\KindHermit\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\authoring_qa_kit",
+      "stdout": "{'通过': 100, '需复核': 0, '必须返工': 0}\n{'通过': 100, '需复核': 0, '必须返工': 0}\n{'通过': 95, '需复核': 5, '必须返工': 0}\n{'通过': 95, '需复核': 5, '必须返工': 0}\n{'通过': 100, '需复核': 0, '必须返工': 0}\n{'通过': 100, '需复核': 0, '必须返工': 0}\n{'通过': 98, '需复核': 1, '必须返工': 1}\n{'通过': 99, '需复核': 1, '必须返工': 0}\n{'通过': 99, '需复核': 1, '必须返工': 0}\n{'通过': 100, '需复核': 0, '必须返工': 0}\n{'通过': 100, '需复核': 0, '必须返工': 0}\n{'通过': 50, '需复核': 0, '必须返工': 50}\n{'通过': 50, '需复核': 0, '必须返工': 50}\n{'通过': 58, '需复核': 40, '必须返工': 2}\n{'通过': 58, '需复核': 40, '必须返工': 2}\n{'通过': 99, '需复核': 1, '必须返工': 0}\n{'通过': 99, '需复核': 1, '必须返工': 0}\nsocket.events: 0 API=0 CNY=0.00\n",
+      "stderr": "test_clean (__main__.QA.test_clean) ... ok\ntest_duplicate (__main__.QA.test_duplicate) ... ok\ntest_existing (__main__.QA.test_existing) ... usage: test_authoring_qa.py [-h] --input INPUT --out-md OUT_MD\n                            [--out-json OUT_JSON] [--ratio RATIO] [--gap GAP]\n                            [--bias BIAS] [--gram GRAM]\n                            [--similarity SIMILARITY] [--share SHARE]\n                            [--hits HITS] [--true-max TRUE_MAX]\n                            [--quota QUOTA] [--question-min QUESTION_MIN]\n                            [--answer-min ANSWER_MIN] [--page-min PAGE_MIN]\n                            [--publisher-min PUBLISHER_MIN]\n                            [--review-min REVIEW_MIN]\ntest_authoring_qa.py: error: 输出路径重复或已存在，拒绝覆盖\nusage: test_authoring_qa.py [-h] --input INPUT --out-md OUT_MD\n                            [--out-json OUT_JSON] [--ratio RATIO] [--gap GAP]\n                            [--bias BIAS] [--gram GRAM]\n                            [--similarity SIMILARITY] [--share SHARE]\n                            [--hits HITS] [--true-max TRUE_MAX]\n                            [--quota QUOTA] [--question-min QUESTION_MIN]\n                            [--answer-min ANSWER_MIN] [--page-min PAGE_MIN]\n                            [--publisher-min PUBLISHER_MIN]\n                            [--review-min REVIEW_MIN]\ntest_authoring_qa.py: error: 输出路径重复或已存在，拒绝覆盖\nok\ntest_global_bias (__main__.QA.test_global_bias) ... ok\ntest_incomplete (__main__.QA.test_incomplete) ... ok\ntest_length (__main__.QA.test_length) ... ok\ntest_override (__main__.QA.test_override) ... ok\ntest_quota (__main__.QA.test_quota) ... ok\ntest_sources (__main__.QA.test_sources) ... ok\ntest_style (__main__.QA.test_style) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 2.295s\n\nOK\nAUDIT:[]\n",
+      "exit_code": 0,
+      "socket_events": 0,
+      "ok": true,
+      "path": "authoring_qa_kit/test_authoring_qa.py",
+      "expected": 10,
+      "total": 10
+    },
+    {
+      "command": [
+        "C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-c",
+        "\nimport sys\nhits=[]\ndef guard(event, args):\n    if event.startswith('socket.'):\n        hits.append(event)\n        raise PermissionError(event)\nsys.addaudithook(guard)\nimport runpy, json, os\nsys.argv.pop(0)\nsys.path.insert(0, os.path.dirname(os.path.abspath(sys.argv[0])))\ntry:\n    runpy.run_path(sys.argv[0], run_name='__main__')\nfinally:\n    print('AUDIT:'+json.dumps(hits), file=sys.stderr)\n",
+        "C:\\Users\\KindHermit\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\winter_collab_kit\\test_winter_collab.py"
+      ],
+      "cwd": "C:\\Users\\KindHermit\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\winter_collab_kit",
+      "stdout": "已生成： C:\\Users\\KindHermit\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\winter_collab_kit\\tmpvz4jboq2\\q\n已生成： C:\\Users\\KindHermit\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\winter_collab_kit\\tmpvz4jboq2\\c\n已生成： C:\\Users\\KindHermit\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\winter_collab_kit\\tmpvz4jboq2\\all.xlsx\n{\"rows\": 2160}\n已生成： C:\\Users\\KindHermit\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\winter_collab_kit\\tmpvz4jboq2\\all.csv\n{'通过': 100, '需复核': 0, '必须返工': 0}\nsocket.events: 0 API=0 CNY=0.00\n",
+      "stderr": "test_citations (__main__.Flows.test_citations) ... ok\ntest_count (__main__.Flows.test_count) ... ok\ntest_distribution (__main__.Flows.test_distribution) ... ok\ntest_duplicate_citation (__main__.Flows.test_duplicate_citation) ... ok\ntest_duplicate_question (__main__.Flows.test_duplicate_question) ... ok\ntest_fixed (__main__.Flows.test_fixed) ... ok\ntest_grade (__main__.Flows.test_grade) ... ok\ntest_headers (__main__.Flows.test_headers) ... ok\ntest_missing_citation (__main__.Flows.test_missing_citation) ... ok\ntest_missing_question (__main__.Flows.test_missing_question) ... ok\ntest_no_overwrite (__main__.Flows.test_no_overwrite) ... ok\ntest_platform (__main__.Flows.test_platform) ... ok\ntest_questions (__main__.Flows.test_questions) ... ok\ntest_range (__main__.Flows.test_range) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 3.906s\n\nOK\nAUDIT:[]\n",
+      "exit_code": 0,
+      "socket_events": 0,
+      "ok": true,
+      "path": "winter_collab_kit/test_winter_collab.py",
+      "expected": 14,
+      "total": 14
+    },
+    {
+      "command": [
+        "C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-c",
+        "\nimport sys\nhits=[]\ndef guard(event, args):\n    if event.startswith('socket.'):\n        hits.append(event)\n        raise PermissionError(event)\nsys.addaudithook(guard)\nimport runpy, json, os\nsys.argv.pop(0)\nsys.path.insert(0, os.path.dirname(os.path.abspath(sys.argv[0])))\ntry:\n    runpy.run_path(sys.argv[0], run_name='__main__')\nfinally:\n    print('AUDIT:'+json.dumps(hits), file=sys.stderr)\n",
+        "C:\\Users\\KindHermit\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\model_adapter_kit\\test_model_adapter.py"
+      ],
+      "cwd": "C:\\Users\\KindHermit\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\model_adapter_kit",
+      "stdout": "{\"ok\": true, \"error\": \"\", \"n\": 2, \"mock\": true, \"budget\": {\"estimated_cny\": [0.3421, 1.8816], \"per_model\": 192, \"total_calls\": 384, \"reserve_cny\": 19.4304, \"cap\": 1000, \"fuse\": 1000, \"gate\": true}}\n{\"ok\": true, \"error\": \"\", \"n\": 100, \"mock\": false, \"budget\": {\"estimated_cny\": [17.105, 94.0776], \"per_model\": 9600, \"total_calls\": 19200, \"reserve_cny\": 971.52, \"cap\": 1000, \"fuse\": 1000, \"gate\": true}}\nsocket.events: 0 API=0 CNY=0.00\n",
+      "stderr": "test_abnormal (__main__.Drill.test_abnormal) ... ok\ntest_config (__main__.Drill.test_config) ... ok\ntest_dry_bridge (__main__.Drill.test_dry_bridge) ... ## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义\ndry-run：零网络、内存库；配置未使用\n计划节点 384 empty_filter 0 有效请求节点 384 累计 usage 元 0\nok\ntest_exhaustion (__main__.Drill.test_exhaustion) ... ok\ntest_fast_failure (__main__.Drill.test_fast_failure) ... ok\ntest_fuse_and_cap (__main__.Drill.test_fuse_and_cap) ... ok\ntest_http_exception (__main__.Drill.test_http_exception) ... ok\ntest_inflight (__main__.Drill.test_inflight) ... ok\ntest_injected_runner (__main__.Drill.test_injected_runner) ... ## 体检：通过 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义\n计划节点 19200 empty_filter 0 有效请求节点 19200 累计 usage 元 11.61600\nok\ntest_missing_usage (__main__.Drill.test_missing_usage) ... ok\ntest_models (__main__.Drill.test_models) ... ok\ntest_overrun (__main__.Drill.test_overrun) ... ok\ntest_redaction (__main__.Drill.test_redaction) ... ok\ntest_restart (__main__.Drill.test_restart) ... ok\ntest_retry (__main__.Drill.test_retry) ... ok\ntest_retry_fuse (__main__.Drill.test_retry_fuse) ... ok\n\n----------------------------------------------------------------------\nRan 16 tests in 3.283s\n\nOK\nAUDIT:[]\n",
+      "exit_code": 0,
+      "socket_events": 0,
+      "ok": true,
+      "path": "model_adapter_kit/test_model_adapter.py",
+      "expected": 16,
+      "total": 16
+    },
+    {
+      "command": [
+        "C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-c",
+        "\nimport sys\nhits=[]\ndef guard(event, args):\n    if event.startswith('socket.'):\n        hits.append(event)\n        raise PermissionError(event)\nsys.addaudithook(guard)\nimport runpy, json, os\nsys.argv.pop(0)\nsys.path.insert(0, os.path.dirname(os.path.abspath(sys.argv[0])))\ntry:\n    runpy.run_path(sys.argv[0], run_name='__main__')\nfinally:\n    print('AUDIT:'+json.dumps(hits), file=sys.stderr)\n",
+        "C:\\Users\\KindHermit\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\snapshot_archive_kit\\test_snapshot_archive.py"
+      ],
+      "cwd": "C:\\Users\\KindHermit\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\snapshot_archive_kit",
+      "stdout": "{\"archived\": 99, \"missing\": [], \"empty\": [], \"conflicts\": {\"W005\": [\"W005.html\", \"W005.pdf\"]}, \"duplicates\": [], \"unsafe\": []}\nlink: simulated reparse point\n{\"archived\": 100, \"missing\": [], \"empty\": [], \"conflicts\": {}, \"duplicates\": [], \"unsafe\": []}\nsocket.events: 0 API=0 CNY=0.00\n",
+      "stderr": "test_blank (__main__.Archive.test_blank) ... ok\ntest_conflict (__main__.Archive.test_conflict) ... 错误：多版本冲突或链接风险，拒绝生成清单\n错误：W005：多版本冲突：W005.html、W005.pdf\nok\ntest_date (__main__.Archive.test_date) ... ok\ntest_digest (__main__.Archive.test_digest) ... ok\ntest_duplicate (__main__.Archive.test_duplicate) ... ok\ntest_empty (__main__.Archive.test_empty) ... ok\ntest_format (__main__.Archive.test_format) ... ok\ntest_ids (__main__.Archive.test_ids) ... ok\ntest_link (__main__.Archive.test_link) ... ok\ntest_missing (__main__.Archive.test_missing) ... ok\ntest_no_overwrite (__main__.Archive.test_no_overwrite) ... 错误：拒绝覆盖：C:\\Users\\KindHermit\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\snapshot_archive_kit\\tmpplsyyx4_\\input.csv\n错误：拒绝覆盖：C:\\Users\\KindHermit\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\snapshot_archive_kit\\tmpplsyyx4_\\input.csv\n错误：拒绝覆盖：C:\\Users\\KindHermit\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\snapshot_archive_kit\\tmpplsyyx4_\\input.csv\n错误：拒绝覆盖：C:\\Users\\KindHermit\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\snapshot_archive_kit\\tmpplsyyx4_\\input.csv\nok\ntest_pipeline (__main__.Archive.test_pipeline) ... ok\ntest_signatures (__main__.Archive.test_signatures) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 4.874s\n\nOK\nAUDIT:[]\n",
+      "exit_code": 0,
+      "socket_events": 0,
+      "ok": true,
+      "path": "snapshot_archive_kit/test_snapshot_archive.py",
+      "expected": 13,
+      "total": 13
+    },
+    {
+      "command": [
+        "C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-c",
+        "\nimport sys\nhits=[]\ndef guard(event, args):\n    if event.startswith('socket.'):\n        hits.append(event)\n        raise PermissionError(event)\nsys.addaudithook(guard)\nimport runpy, json, os\nsys.argv.pop(0)\nsys.path.insert(0, os.path.dirname(os.path.abspath(sys.argv[0])))\ntry:\n    runpy.run_path(sys.argv[0], run_name='__main__')\nfinally:\n    print('AUDIT:'+json.dumps(hits), file=sys.stderr)\n",
+        "C:\\Users\\KindHermit\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\release_package_kit\\test_release_package.py"
+      ],
+      "cwd": "C:\\Users\\KindHermit\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\release_package_kit",
+      "stdout": "真实链接不可创建；使用模拟链接和独立重解析点测试: OSError 1314\nsocket.events: 0 API=0 CNY=0.00\n",
+      "stderr": "test_clean (__main__.Release.test_clean) ... ok\ntest_credentials (__main__.Release.test_credentials) ... ok\ntest_deny (__main__.Release.test_deny) ... ok\ntest_exclude (__main__.Release.test_exclude) ... ok\ntest_link (__main__.Release.test_link) ... ok\ntest_mock (__main__.Release.test_mock) ... ok\ntest_overwrite (__main__.Release.test_overwrite) ... ok\ntest_privacy (__main__.Release.test_privacy) ... ok\ntest_private (__main__.Release.test_private) ... ok\ntest_reparse (__main__.Release.test_reparse) ... ok\ntest_residue (__main__.Release.test_residue) ... ok\ntest_template (__main__.Release.test_template) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.457s\n\nOK\nAUDIT:[]\n",
+      "exit_code": 0,
+      "socket_events": 0,
+      "ok": true,
+      "path": "release_package_kit/test_release_package.py",
+      "expected": 12,
+      "total": 12
+    },
+    {
+      "command": [
+        "C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-c",
+        "\nimport sys\nhits=[]\ndef guard(event, args):\n    if event.startswith('socket.'):\n        hits.append(event)\n        raise PermissionError(event)\nsys.addaudithook(guard)\nimport runpy, json, os\nsys.argv.pop(0)\nsys.path.insert(0, os.path.dirname(os.path.abspath(sys.argv[0])))\ntry:\n    runpy.run_path(sys.argv[0], run_name='__main__')\nfinally:\n    print('AUDIT:'+json.dumps(hits), file=sys.stderr)\n",
+        "C:\\Users\\KindHermit\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\blind_hint_kit\\test_blind_hint.py"
+      ],
+      "cwd": "C:\\Users\\KindHermit\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{c80fb049-cd2a-4eca-9323-dc269c7605a3}\\Temp\\wr-6_yckcfb\\prereg_winter_test_v1\\blind_hint_kit",
+      "stdout": "socket events=0\n",
+      "stderr": "test_agreement (__main__.Offline.test_agreement) ... ok\ntest_arbitration (__main__.Offline.test_arbitration) ... ok\ntest_blank (__main__.Offline.test_blank) ... ok\ntest_duplicate (__main__.Offline.test_duplicate) ... ok\ntest_gate (__main__.Offline.test_gate) ... ok\ntest_hits (__main__.Offline.test_hits) ... ok\ntest_manifest (__main__.Offline.test_manifest) ... ok\ntest_missing (__main__.Offline.test_missing) ... ok\ntest_protected (__main__.Offline.test_protected) ... ok\ntest_socket (__main__.Offline.test_socket) ... ok\ntest_text (__main__.Offline.test_text) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.729s\n\nOK\nAUDIT:[]\n",
+      "exit_code": 0,
+      "socket_events": 0,
+      "ok": true,
+      "path": "blind_hint_kit/test_blind_hint.py",
+      "expected": 11,
+      "total": 11
+    }
+  ],
+  "findings": [],
+  "before": {
+    "protected": 620,
+    "parent": 85,
+    "changes": [],
+    "ok": true
+  },
+  "api_calls": 0,
+  "cost_cny": "0.00",
+  "passed": 126,
+  "after": {
+    "protected": 620,
+    "parent": 85,
+    "changes": [],
+    "ok": true
+  },
+  "socket_events": 0,
+  "ok": true,
+  "kit": "winter_rehearsal_kit"
+}

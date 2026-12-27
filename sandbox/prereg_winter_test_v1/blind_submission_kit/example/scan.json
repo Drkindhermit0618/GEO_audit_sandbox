@@ -1,0 +1,281 @@
+{
+  "ERROR": 34,
+  "WARN": 4,
+  "counts": {
+    "AFFILIATION": 5,
+    "CONTACT": 3,
+    "GRANT_CONTEST": 4,
+    "LATEX_META": 7,
+    "LOCAL_PATH": 3,
+    "PERSON_NAME": 12,
+    "REPO_HANDLE": 4
+  },
+  "hits": [
+    {
+      "category": "CONTACT",
+      "context": "\"token\": \"[ANONYMIZED_CONTACT]\",",
+      "file": "config.json",
+      "line": 3,
+      "severity": "ERROR"
+    },
+    {
+      "category": "LOCAL_PATH",
+      "context": "\"home\": \"[ANONYMIZED_PATH]\",",
+      "file": "config.json",
+      "line": 4,
+      "severity": "ERROR"
+    },
+    {
+      "category": "REPO_HANDLE",
+      "context": "\"repo\": \"[ANONYMIZED_REPO]\"",
+      "file": "config.json",
+      "line": 5,
+      "severity": "ERROR"
+    },
+    {
+      "category": "LATEX_META",
+      "context": "…[ANONYMIZED_META]…",
+      "file": "main.tex",
+      "line": 4,
+      "severity": "ERROR"
+    },
+    {
+      "category": "PERSON_NAME",
+      "context": "…[ANONYMIZED_PERSON]…",
+      "file": "main.tex",
+      "line": 4,
+      "severity": "ERROR"
+    },
+    {
+      "category": "LATEX_META",
+      "context": "…[ANONYMIZED_META]…",
+      "file": "main.tex",
+      "line": 4,
+      "severity": "ERROR"
+    },
+    {
+      "category": "PERSON_NAME",
+      "context": "…[ANONYMIZED_PERSON]…",
+      "file": "main.tex",
+      "line": 4,
+      "severity": "ERROR"
+    },
+    {
+      "category": "PERSON_NAME",
+      "context": "…[ANONYMIZED_PERSON]…",
+      "file": "main.tex",
+      "line": 5,
+      "severity": "ERROR"
+    },
+    {
+      "category": "LATEX_META",
+      "context": "…[ANONYMIZED_META]…",
+      "file": "main.tex",
+      "line": 6,
+      "severity": "ERROR"
+    },
+    {
+      "category": "AFFILIATION",
+      "context": "…[ANONYMIZED_AFFILIATION]…",
+      "file": "main.tex",
+      "line": 6,
+      "severity": "ERROR"
+    },
+    {
+      "category": "LATEX_META",
+      "context": "…[ANONYMIZED_META]…",
+      "file": "main.tex",
+      "line": 7,
+      "severity": "ERROR"
+    },
+    {
+      "category": "AFFILIATION",
+      "context": "…[ANONYMIZED_AFFILIATION]…",
+      "file": "main.tex",
+      "line": 7,
+      "severity": "ERROR"
+    },
+    {
+      "category": "LATEX_META",
+      "context": "…[ANONYMIZED_META]…",
+      "file": "main.tex",
+      "line": 8,
+      "severity": "ERROR"
+    },
+    {
+      "category": "PERSON_NAME",
+      "context": "…[ANONYMIZED_PERSON]…",
+      "file": "main.tex",
+      "line": 8,
+      "severity": "ERROR"
+    },
+    {
+      "category": "LATEX_META",
+      "context": "…[ANONYMIZED_META]…",
+      "file": "main.tex",
+      "line": 8,
+      "severity": "ERROR"
+    },
+    {
+      "category": "PERSON_NAME",
+      "context": "…[ANONYMIZED_PERSON]…",
+      "file": "main.tex",
+      "line": 8,
+      "severity": "ERROR"
+    },
+    {
+      "category": "LATEX_META",
+      "context": "…[ANONYMIZED_META]…",
+      "file": "main.tex",
+      "line": 12,
+      "severity": "ERROR"
+    },
+    {
+      "category": "PERSON_NAME",
+      "context": "…[ANONYMIZED_PERSON]…",
+      "file": "main.tex",
+      "line": 13,
+      "severity": "ERROR"
+    },
+    {
+      "category": "GRANT_CONTEST",
+      "context": "…[ANONYMIZED_GRANT]…",
+      "file": "main.tex",
+      "line": 13,
+      "severity": "WARN"
+    },
+    {
+      "category": "GRANT_CONTEST",
+      "context": "…[ANONYMIZED_GRANT]…",
+      "file": "main.tex",
+      "line": 13,
+      "severity": "WARN"
+    },
+    {
+      "category": "PERSON_NAME",
+      "context": "[ANONYMIZED_PERSON] / [ANONYMIZED_PERSON]",
+      "file": "notes.txt",
+      "line": 2,
+      "severity": "ERROR"
+    },
+    {
+      "category": "PERSON_NAME",
+      "context": "[ANONYMIZED_PERSON] / [ANONYMIZED_PERSON]",
+      "file": "notes.txt",
+      "line": 2,
+      "severity": "ERROR"
+    },
+    {
+      "category": "PERSON_NAME",
+      "context": "[ANONYMIZED_PERSON] / [ANONYMIZED_PERSON]",
+      "file": "notes.txt",
+      "line": 2,
+      "severity": "ERROR"
+    },
+    {
+      "category": "CONTACT",
+      "context": "Phone: [ANONYMIZED_CONTACT]",
+      "file": "notes.txt",
+      "line": 3,
+      "severity": "ERROR"
+    },
+    {
+      "category": "LOCAL_PATH",
+      "context": "Archive: [ANONYMIZED_PATH]",
+      "file": "notes.txt",
+      "line": 4,
+      "severity": "ERROR"
+    },
+    {
+      "category": "REPO_HANDLE",
+      "context": "Repo: [ANONYMIZED_REPO]",
+      "file": "notes.txt",
+      "line": 5,
+      "severity": "ERROR"
+    },
+    {
+      "category": "AFFILIATION",
+      "context": "[ANONYMIZED_AFFILIATION] [ANONYMIZED_AFFILIATI",
+      "file": "README.md",
+      "line": 2,
+      "severity": "ERROR"
+    },
+    {
+      "category": "AFFILIATION",
+      "context": "[ANONYMIZED_AFFILIATION] [ANONYMIZED_AFFILIATI",
+      "file": "README.md",
+      "line": 2,
+      "severity": "ERROR"
+    },
+    {
+      "category": "PERSON_NAME",
+      "context": "YMIZED_AFFILIATION] · [ANONYMIZED_PERSON]",
+      "file": "README.md",
+      "line": 2,
+      "severity": "ERROR"
+    },
+    {
+      "category": "CONTACT",
+      "context": "Contact: [ANONYMIZED_CONTACT]",
+      "file": "README.md",
+      "line": 3,
+      "severity": "ERROR"
+    },
+    {
+      "category": "REPO_HANDLE",
+      "context": "Mirror: [ANONYMIZED_REPO]",
+      "file": "README.md",
+      "line": 4,
+      "severity": "ERROR"
+    },
+    {
+      "category": "GRANT_CONTEST",
+      "context": "Funding: [ANONYMIZED_GRANT] / [ANONYMIZED_GRANT]",
+      "file": "README.md",
+      "line": 5,
+      "severity": "WARN"
+    },
+    {
+      "category": "GRANT_CONTEST",
+      "context": "Funding: [ANONYMIZED_GRANT] / [ANONYMIZED_GRANT]",
+      "file": "README.md",
+      "line": 5,
+      "severity": "WARN"
+    },
+    {
+      "category": "PERSON_NAME",
+      "context": "report{audit, author={[ANONYMIZED_PERSON] and [ANONYMIZED_PERSO",
+      "file": "refs.bib",
+      "line": 2,
+      "severity": "ERROR"
+    },
+    {
+      "category": "PERSON_NAME",
+      "context": "report{audit, author={[ANONYMIZED_PERSON] and [ANONYMIZED_PERSO",
+      "file": "refs.bib",
+      "line": 2,
+      "severity": "ERROR"
+    },
+    {
+      "category": "AFFILIATION",
+      "context": "institution={[ANONYMIZED_AFFILIATION]},year={2026}}",
+      "file": "refs.bib",
+      "line": 3,
+      "severity": "ERROR"
+    },
+    {
+      "category": "LOCAL_PATH",
+      "context": "ROOT = Path(r\"[ANONYMIZED_PATH]\")",
+      "file": "run_eval.py",
+      "line": 3,
+      "severity": "ERROR"
+    },
+    {
+      "category": "REPO_HANDLE",
+      "context": "…[ANONYMIZED_REPO]…",
+      "file": "run_eval.py",
+      "line": 3,
+      "severity": "ERROR"
+    }
+  ]
+}

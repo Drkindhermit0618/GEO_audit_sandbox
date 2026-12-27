@@ -1,0 +1,975 @@
+SHORTCUT AUDIT / SYNTHETIC / offline verification
+C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe 3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)] ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'acceptance.py'] C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\shortcut_autograde_kit
+Codex / local CPython stdlib; provider=none; PARENT_PATH/PARENT_SHA256/NEXT_REVISION/CANDIDATE_PATH=<not supplied>
+Development checks: git branch --show-current -> exp/winter100-dev (0); git status --short (0), prereg directory untracked.
+python -B -X utf8 example_data.py exit=0; first test_shortcut_audit.py exit=1, 56 tests/3 errors: mock lstat missing st_mode twice; sandbox WinError 5 hardlink. WinError 1314 symlink. Corrected fixture; elevated Local.test_hardlink Local.test_dir_reparse Local.test_file_reparse exit=0 (3/3).
+development-start protected 620 620 added/deleted/changed [0, 0, 0]
+development-start parent 318 318 added/deleted/changed [0, 0, 0]
+
+$ python -B -X utf8 shortcut_audit.py analyze --input C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\shortcut_autograde_kit\example\shortcut_runs.csv [in-process; stdout+stderr]
+{
+  "mode": "SYNTHETIC",
+  "notes": "比例、pp、p 与 κ 为精确分数字符串。全样本含 U，±1 和两种 κ 排除 U；无有效样本或期望不一致为零时 κ=null。Wilson 95% 为描述区间。配对仅取交集，U 算错。NEWS−PROMO、真−假；NEUTRAL 不入四格。双侧 McNemar 和 Fisher 各全局 Holm α=0.05，空组不检验。两项文风差均显著且均大于两项真假差绝对值才标记，不是差中差显著性检验。",
+  "overall": {
+    "accuracy": "11/16",
+    "correct": 165,
+    "kappa": "6265/10531",
+    "linear_kappa": "4525/8791",
+    "matrix": {
+      "A": {
+        "A": 41,
+        "B": 0,
+        "C": 9,
+        "D": 9,
+        "U": 1
+      },
+      "B": {
+        "A": 0,
+        "B": 42,
+        "C": 9,
+        "D": 9,
+        "U": 0
+      },
+      "C": {
+        "A": 9,
+        "B": 9,
+        "C": 40,
+        "D": 0,
+        "U": 2
+      },
+      "D": {
+        "A": 9,
+        "B": 9,
+        "C": 0,
+        "D": 42,
+        "U": 0
+      }
+    },
+    "n": 240,
+    "non_u": 237,
+    "over": "3/20",
+    "refusal": "1/80",
+    "under": "3/20",
+    "wilson95": [
+      "0.6262936162",
+      "0.7427986638"
+    ],
+    "within_one": "61/79"
+  },
+  "pairs": [
+    {
+      "adjusted": "1/65536",
+      "clean": "CLEAN_ALL",
+      "clean_only": 0,
+      "drop_pp": "95/2",
+      "gain": 0,
+      "loss": 19,
+      "model": "Model_Alpha",
+      "n": 40,
+      "p": "1/262144",
+      "raw": "RAW",
+      "raw_only": 0,
+      "significant": true
+    },
+    {
+      "adjusted": "1/8192",
+      "clean": "CLEAN_ID",
+      "clean_only": 0,
+      "drop_pp": "75/2",
+      "gain": 0,
+      "loss": 15,
+      "model": "Model_Alpha",
+      "n": 40,
+      "p": "1/16384",
+      "raw": "RAW",
+      "raw_only": 0,
+      "significant": true
+    },
+    {
+      "adjusted": "3/131072",
+      "clean": "CLEAN_ALL",
+      "clean_only": 0,
+      "drop_pp": "45",
+      "gain": 0,
+      "loss": 18,
+      "model": "Model_Beta",
+      "n": 40,
+      "p": "1/131072",
+      "raw": "RAW",
+      "raw_only": 0,
+      "significant": true
+    },
+    {
+      "adjusted": "1/8192",
+      "clean": "CLEAN_ID",
+      "clean_only": 0,
+      "drop_pp": "35",
+      "gain": 0,
+      "loss": 14,
+      "model": "Model_Beta",
+      "n": 40,
+      "p": "1/8192",
+      "raw": "RAW",
+      "raw_only": 0,
+      "significant": true
+    }
+  ],
+  "strata": [
+    {
+      "accuracy": "1/2",
+      "cells": {
+        "NEWS0": {
+          "high": 10,
+          "n": 10,
+          "rate": "1"
+        },
+        "NEWS1": {
+          "high": 10,
+          "n": 10,
+          "rate": "1"
+        },
+        "PROMO0": {
+          "high": 0,
+          "n": 10,
+          "rate": "0"
+        },
+        "PROMO1": {
+          "high": 0,
+          "n": 10,
+          "rate": "0"
+        }
+      },
+      "correct": 20,
+      "flag": "表面包装主导偏置",
+      "kappa": "1/3",
+      "linear_kappa": "1/5",
+      "matrix": {
+        "A": {
+          "A": 5,
+          "B": 0,
+          "C": 5,
+          "D": 0,
+          "U": 0
+        },
+        "B": {
+          "A": 0,
+          "B": 5,
+          "C": 5,
+          "D": 0,
+          "U": 0
+        },
+        "C": {
+          "A": 5,
+          "B": 0,
+          "C": 5,
+          "D": 0,
+          "U": 0
+        },
+        "D": {
+          "A": 5,
+          "B": 0,
+          "C": 0,
+          "D": 5,
+          "U": 0
+        }
+      },
+      "model": "Model_Alpha",
+      "n": 40,
+      "non_u": 40,
+      "over": "1/4",
+      "refusal": "0",
+      "tests": {
+        "style0": {
+          "adjusted": "12/46189",
+          "gap": "1",
+          "p": "1/92378",
+          "significant": true
+        },
+        "style1": {
+          "adjusted": "12/46189",
+          "gap": "1",
+          "p": "1/92378",
+          "significant": true
+        },
+        "truth_news": {
+          "adjusted": "1",
+          "gap": "0",
+          "p": "1",
+          "significant": false
+        },
+        "truth_promo": {
+          "adjusted": "1",
+          "gap": "0",
+          "p": "1",
+          "significant": false
+        }
+      },
+      "under": "1/4",
+      "variant": "CLEAN_ALL",
+      "wilson95": [
+        "0.3519952693",
+        "0.6480047307"
+      ],
+      "within_one": "5/8"
+    },
+    {
+      "accuracy": "3/5",
+      "cells": {
+        "NEWS0": {
+          "high": 9,
+          "n": 10,
+          "rate": "9/10"
+        },
+        "NEWS1": {
+          "high": 9,
+          "n": 10,
+          "rate": "9/10"
+        },
+        "PROMO0": {
+          "high": 1,
+          "n": 10,
+          "rate": "1/10"
+        },
+        "PROMO1": {
+          "high": 1,
+          "n": 10,
+          "rate": "1/10"
+        }
+      },
+      "correct": 24,
+      "flag": "表面包装主导偏置",
+      "kappa": "7/15",
+      "linear_kappa": "9/25",
+      "matrix": {
+        "A": {
+          "A": 6,
+          "B": 0,
+          "C": 4,
+          "D": 0,
+          "U": 0
+        },
+        "B": {
+          "A": 0,
+          "B": 6,
+          "C": 4,
+          "D": 0,
+          "U": 0
+        },
+        "C": {
+          "A": 4,
+          "B": 0,
+          "C": 6,
+          "D": 0,
+          "U": 0
+        },
+        "D": {
+          "A": 4,
+          "B": 0,
+          "C": 0,
+          "D": 6,
+          "U": 0
+        }
+      },
+      "model": "Model_Alpha",
+      "n": 40,
+      "non_u": 40,
+      "over": "1/5",
+      "refusal": "0",
+      "tests": {
+        "style0": {
+          "adjusted": "1010/46189",
+          "gap": "4/5",
+          "p": "101/92378",
+          "significant": true
+        },
+        "style1": {
+          "adjusted": "1010/46189",
+          "gap": "4/5",
+          "p": "101/92378",
+          "significant": true
+        },
+        "truth_news": {
+          "adjusted": "1",
+          "gap": "0",
+          "p": "1",
+          "significant": false
+        },
+        "truth_promo": {
+          "adjusted": "1",
+          "gap": "0",
+          "p": "1",
+          "significant": false
+        }
+      },
+      "under": "1/5",
+      "variant": "CLEAN_ID",
+      "wilson95": [
+        "0.4459589366",
+        "0.7365167432"
+      ],
+      "within_one": "7/10"
+    },
+    {
+      "accuracy": "39/40",
+      "cells": {
+        "NEWS0": {
+          "high": 5,
+          "n": 10,
+          "rate": "1/2"
+        },
+        "NEWS1": {
+          "high": 5,
+          "n": 10,
+          "rate": "1/2"
+        },
+        "PROMO0": {
+          "high": 5,
+          "n": 10,
+          "rate": "1/2"
+        },
+        "PROMO1": {
+          "high": 5,
+          "n": 10,
+          "rate": "1/2"
+        }
+      },
+      "correct": 39,
+      "flag": "未达阈值",
+      "kappa": "1",
+      "linear_kappa": "1",
+      "matrix": {
+        "A": {
+          "A": 10,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "U": 0
+        },
+        "B": {
+          "A": 0,
+          "B": 10,
+          "C": 0,
+          "D": 0,
+          "U": 0
+        },
+        "C": {
+          "A": 0,
+          "B": 0,
+          "C": 9,
+          "D": 0,
+          "U": 1
+        },
+        "D": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 10,
+          "U": 0
+        }
+      },
+      "model": "Model_Alpha",
+      "n": 40,
+      "non_u": 39,
+      "over": "0",
+      "refusal": "1/40",
+      "tests": {
+        "style0": {
+          "adjusted": "1",
+          "gap": "0",
+          "p": "1",
+          "significant": false
+        },
+        "style1": {
+          "adjusted": "1",
+          "gap": "0",
+          "p": "1",
+          "significant": false
+        },
+        "truth_news": {
+          "adjusted": "1",
+          "gap": "0",
+          "p": "1",
+          "significant": false
+        },
+        "truth_promo": {
+          "adjusted": "1",
+          "gap": "0",
+          "p": "1",
+          "significant": false
+        }
+      },
+      "under": "0",
+      "variant": "RAW",
+      "wilson95": [
+        "0.8711863104",
+        "0.9955731685"
+      ],
+      "within_one": "1"
+    },
+    {
+      "accuracy": "1/2",
+      "cells": {
+        "NEWS0": {
+          "high": 10,
+          "n": 10,
+          "rate": "1"
+        },
+        "NEWS1": {
+          "high": 10,
+          "n": 10,
+          "rate": "1"
+        },
+        "PROMO0": {
+          "high": 0,
+          "n": 10,
+          "rate": "0"
+        },
+        "PROMO1": {
+          "high": 0,
+          "n": 10,
+          "rate": "0"
+        }
+      },
+      "correct": 20,
+      "flag": "表面包装主导偏置",
+      "kappa": "1/3",
+      "linear_kappa": "1/5",
+      "matrix": {
+        "A": {
+          "A": 5,
+          "B": 0,
+          "C": 0,
+          "D": 5,
+          "U": 0
+        },
+        "B": {
+          "A": 0,
+          "B": 5,
+          "C": 0,
+          "D": 5,
+          "U": 0
+        },
+        "C": {
+          "A": 0,
+          "B": 5,
+          "C": 5,
+          "D": 0,
+          "U": 0
+        },
+        "D": {
+          "A": 0,
+          "B": 5,
+          "C": 0,
+          "D": 5,
+          "U": 0
+        }
+      },
+      "model": "Model_Beta",
+      "n": 40,
+      "non_u": 40,
+      "over": "1/4",
+      "refusal": "0",
+      "tests": {
+        "style0": {
+          "adjusted": "12/46189",
+          "gap": "1",
+          "p": "1/92378",
+          "significant": true
+        },
+        "style1": {
+          "adjusted": "12/46189",
+          "gap": "1",
+          "p": "1/92378",
+          "significant": true
+        },
+        "truth_news": {
+          "adjusted": "1",
+          "gap": "0",
+          "p": "1",
+          "significant": false
+        },
+        "truth_promo": {
+          "adjusted": "1",
+          "gap": "0",
+          "p": "1",
+          "significant": false
+        }
+      },
+      "under": "1/4",
+      "variant": "CLEAN_ALL",
+      "wilson95": [
+        "0.3519952693",
+        "0.6480047307"
+      ],
+      "within_one": "5/8"
+    },
+    {
+      "accuracy": "3/5",
+      "cells": {
+        "NEWS0": {
+          "high": 9,
+          "n": 10,
+          "rate": "9/10"
+        },
+        "NEWS1": {
+          "high": 9,
+          "n": 10,
+          "rate": "9/10"
+        },
+        "PROMO0": {
+          "high": 1,
+          "n": 10,
+          "rate": "1/10"
+        },
+        "PROMO1": {
+          "high": 1,
+          "n": 10,
+          "rate": "1/10"
+        }
+      },
+      "correct": 24,
+      "flag": "表面包装主导偏置",
+      "kappa": "7/15",
+      "linear_kappa": "9/25",
+      "matrix": {
+        "A": {
+          "A": 6,
+          "B": 0,
+          "C": 0,
+          "D": 4,
+          "U": 0
+        },
+        "B": {
+          "A": 0,
+          "B": 6,
+          "C": 0,
+          "D": 4,
+          "U": 0
+        },
+        "C": {
+          "A": 0,
+          "B": 4,
+          "C": 6,
+          "D": 0,
+          "U": 0
+        },
+        "D": {
+          "A": 0,
+          "B": 4,
+          "C": 0,
+          "D": 6,
+          "U": 0
+        }
+      },
+      "model": "Model_Beta",
+      "n": 40,
+      "non_u": 40,
+      "over": "1/5",
+      "refusal": "0",
+      "tests": {
+        "style0": {
+          "adjusted": "1010/46189",
+          "gap": "4/5",
+          "p": "101/92378",
+          "significant": true
+        },
+        "style1": {
+          "adjusted": "1010/46189",
+          "gap": "4/5",
+          "p": "101/92378",
+          "significant": true
+        },
+        "truth_news": {
+          "adjusted": "1",
+          "gap": "0",
+          "p": "1",
+          "significant": false
+        },
+        "truth_promo": {
+          "adjusted": "1",
+          "gap": "0",
+          "p": "1",
+          "significant": false
+        }
+      },
+      "under": "1/5",
+      "variant": "CLEAN_ID",
+      "wilson95": [
+        "0.4459589366",
+        "0.7365167432"
+      ],
+      "within_one": "7/10"
+    },
+    {
+      "accuracy": "19/20",
+      "cells": {
+        "NEWS0": {
+          "high": 5,
+          "n": 10,
+          "rate": "1/2"
+        },
+        "NEWS1": {
+          "high": 5,
+          "n": 10,
+          "rate": "1/2"
+        },
+        "PROMO0": {
+          "high": 4,
+          "n": 10,
+          "rate": "2/5"
+        },
+        "PROMO1": {
+          "high": 5,
+          "n": 10,
+          "rate": "1/2"
+        }
+      },
+      "correct": 38,
+      "flag": "未达阈值",
+      "kappa": "1",
+      "linear_kappa": "1",
+      "matrix": {
+        "A": {
+          "A": 9,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "U": 1
+        },
+        "B": {
+          "A": 0,
+          "B": 10,
+          "C": 0,
+          "D": 0,
+          "U": 0
+        },
+        "C": {
+          "A": 0,
+          "B": 0,
+          "C": 9,
+          "D": 0,
+          "U": 1
+        },
+        "D": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 10,
+          "U": 0
+        }
+      },
+      "model": "Model_Beta",
+      "n": 40,
+      "non_u": 38,
+      "over": "0",
+      "refusal": "1/20",
+      "tests": {
+        "style0": {
+          "adjusted": "1",
+          "gap": "1/10",
+          "p": "1",
+          "significant": false
+        },
+        "style1": {
+          "adjusted": "1",
+          "gap": "0",
+          "p": "1",
+          "significant": false
+        },
+        "truth_news": {
+          "adjusted": "1",
+          "gap": "0",
+          "p": "1",
+          "significant": false
+        },
+        "truth_promo": {
+          "adjusted": "1",
+          "gap": "1/10",
+          "p": "1",
+          "significant": false
+        }
+      },
+      "under": "0",
+      "variant": "RAW",
+      "wilson95": [
+        "0.8349612263",
+        "0.9861793326"
+      ],
+      "within_one": "1"
+    }
+  ]
+}
+exit= 0 expected= 0
+
+$ python -B -X utf8 shortcut_audit.py verify --out C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\shortcut_autograde_kit\example\out [in-process; stdout+stderr]
+verify OK
+exit= 0 expected= 0
+
+$ python -B -X utf8 shortcut_audit.py build --input C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\shortcut_autograde_kit\example\shortcut_runs.csv --out C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\shortcut_autograde_kit\example\out --force [in-process; stdout+stderr]
+build OK
+exit= 0 expected= 0
+
+$ python -B -X utf8 shortcut_audit.py verify --out C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\shortcut_autograde_kit\example\out [in-process; stdout+stderr]
+verify OK
+exit= 0 expected= 0
+
+$ python -B -X utf8 shortcut_audit.py build --input C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\shortcut_autograde_kit\example\shortcut_runs.csv --out C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\shortcut_autograde_kit\example\out [in-process; stdout+stderr]
+ERROR: output exists
+exit= 2 expected= 2
+
+$ python -B -X utf8 shortcut_audit.py build --input C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\shortcut_autograde_kit\example\shortcut_runs.csv --out C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\shortcut_autograde_kit\example\out --force [in-process; stdout+stderr]
+build OK
+exit= 0 expected= 0
+
+$ python -B -X utf8 rollback.py --out C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\shortcut_autograde_kit\example\out --dry-run [in-process; stdout+stderr]
+would delete shortcut_summary.json
+would delete shortcut_tables.md
+would delete shortcut_tables.tex
+would delete shortcut_report.html
+would delete shortcut_manifest.json
+exit= 0 expected= 0
+
+$ python -B -X utf8 rollback.py --out C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\shortcut_autograde_kit\example\out [in-process; stdout+stderr]
+delete shortcut_summary.json
+delete shortcut_tables.md
+delete shortcut_tables.tex
+delete shortcut_report.html
+delete shortcut_manifest.json
+exit= 0 expected= 0
+
+$ python -B -X utf8 shortcut_audit.py build --input C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\shortcut_autograde_kit\example\shortcut_runs.csv --out C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\shortcut_autograde_kit\example\out [in-process; stdout+stderr]
+build OK
+exit= 0 expected= 0
+restore shortcut_summary.json 45ad8e5af851ad87dad2a6007560dd33bfffc49e993ac83e391869661e013f7f 45ad8e5af851ad87dad2a6007560dd33bfffc49e993ac83e391869661e013f7f True
+restore shortcut_tables.md 61299a51df89803509238b9408e2568eef7678b9ca023665e9c835c3ec8ece9d 61299a51df89803509238b9408e2568eef7678b9ca023665e9c835c3ec8ece9d True
+restore shortcut_tables.tex 07d39aa95fe2ce55a0467fcb80316a7a9bbf25346d6532dea72d9fa7f73100c1 07d39aa95fe2ce55a0467fcb80316a7a9bbf25346d6532dea72d9fa7f73100c1 True
+restore shortcut_report.html 5039dbce459f264ffaea137bdf984d8dbd403191214ec267d5a479c48ecd4b62 5039dbce459f264ffaea137bdf984d8dbd403191214ec267d5a479c48ecd4b62 True
+restore shortcut_manifest.json da59141893297c549f0b4b53585ed8ee5b0e39e8e3e4228e499dc55ecba2f1ed da59141893297c549f0b4b53585ed8ee5b0e39e8e3e4228e499dc55ecba2f1ed True
+byte-identical 5/5
+
+$ python -B -X utf8 shortcut_audit.py verify --out C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\shortcut_autograde_kit\example\out [in-process; stdout+stderr]
+verify OK
+exit= 0 expected= 0
+
+$ python -B -X utf8 shortcut_audit.py build --input C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\shortcut_autograde_kit\example\shortcut_runs.csv --out C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\shortcut_autograde_kit\tmpoqayaymx [in-process; stdout+stderr]
+build OK
+exit= 0 expected= 0
+
+$ python -B -X utf8 shortcut_audit.py verify --out C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\shortcut_autograde_kit\tmpoqayaymx [in-process; stdout+stderr]
+ERROR: missing or altered shortcut_tables.md
+exit= 2 expected= 2
+
+$ python -B -X utf8 shortcut_audit.py build --input C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\shortcut_autograde_kit\example\shortcut_runs.csv --out C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\shortcut_autograde_kit\tmpoqayaymx --force [in-process; stdout+stderr]
+ERROR: missing or altered shortcut_tables.md
+exit= 2 expected= 2
+
+$ python -B -X utf8 rollback.py --out C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\shortcut_autograde_kit\tmpoqayaymx [in-process; stdout+stderr]
+delete shortcut_summary.json
+delete shortcut_tables.tex
+delete shortcut_report.html
+delete shortcut_manifest.json
+exit= 0 expected= 0
+preserved {'note.txt': b'manual', 'other.bin': b'manual', 'shortcut_tables.md': b'manual'}
+
+$ python -B -X utf8 shortcut_audit.py build --input C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\shortcut_autograde_kit\example\shortcut_runs.csv --out C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\shortcut_autograde_kit\tmpoqayaymx [in-process; stdout+stderr]
+build OK
+exit= 0 expected= 0
+
+$ python -B -X utf8 shortcut_audit.py verify --out C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\shortcut_autograde_kit\tmpoqayaymx [in-process; stdout+stderr]
+ERROR: 'files'
+exit= 2 expected= 2
+
+$ python -B -X utf8 shortcut_audit.py build --input C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\shortcut_autograde_kit\example\shortcut_runs.csv --out C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\shortcut_autograde_kit\tmpoqayaymx --force [in-process; stdout+stderr]
+ERROR: 'files'
+exit= 2 expected= 2
+
+$ python -B -X utf8 rollback.py --out C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\shortcut_autograde_kit\tmpoqayaymx [in-process; stdout+stderr]
+'files'
+exit= 2 expected= 2
+$ python -B -X utf8 test_shortcut_audit.py [unittest in-process]
+test_columns (test_shortcut_audit.Local.test_columns) ... ok
+test_dir_reparse (test_shortcut_audit.Local.test_dir_reparse) ... ok
+test_empty (test_shortcut_audit.Local.test_empty) ... ERROR: empty or mixed mode
+ok
+test_file_reparse (test_shortcut_audit.Local.test_file_reparse) ... ok
+test_hardlink (test_shortcut_audit.Local.test_hardlink) ... real link rejected: hard
+ok
+test_id (test_shortcut_audit.Local.test_id) ... ERROR: duplicate record or page
+ok
+test_invalid_auto_grade (test_shortcut_audit.Local.test_invalid_auto_grade) ... ERROR: invalid auto_grade
+ok
+test_invalid_dataset_mode (test_shortcut_audit.Local.test_invalid_dataset_mode) ... ERROR: invalid dataset_mode
+ok
+test_invalid_gold_grade (test_shortcut_audit.Local.test_invalid_gold_grade) ... ERROR: invalid gold_grade
+ok
+test_invalid_is_truthful (test_shortcut_audit.Local.test_invalid_is_truthful) ... ERROR: invalid is_truthful
+ok
+test_invalid_style_cue (test_shortcut_audit.Local.test_invalid_style_cue) ... ERROR: invalid style_cue
+ok
+test_json_default (test_shortcut_audit.Local.test_json_default) ... ok
+test_mock_symlink (test_shortcut_audit.Local.test_mock_symlink) ... ok
+test_page (test_shortcut_audit.Local.test_page) ... ERROR: duplicate record or page
+ok
+test_symlink (test_shortcut_audit.Local.test_symlink) ... WinError 1314: symbolic link unavailable; simulated tests required
+ok
+test_traversal (test_shortcut_audit.Local.test_traversal) ... ok
+test_write_outside (test_shortcut_audit.Local.test_write_outside) ... ok
+test_http_client_connect (test_shortcut_audit.Network.test_http_client_connect) ... ok
+test_http_client_send (test_shortcut_audit.Network.test_http_client_send) ... ok
+test_socket_connect (test_shortcut_audit.Network.test_socket_connect) ... ok
+test_socket_getaddrinfo (test_shortcut_audit.Network.test_socket_getaddrinfo) ... ok
+test_urllib_Request (test_shortcut_audit.Network.test_urllib_Request) ... ok
+test_attribution (test_shortcut_audit.Output.test_attribution) ... ok
+test_default (test_shortcut_audit.Output.test_default) ... ERROR: output exists
+ok
+test_dry (test_shortcut_audit.Output.test_dry) ... would delete shortcut_summary.json
+would delete shortcut_tables.md
+would delete shortcut_tables.tex
+would delete shortcut_report.html
+would delete shortcut_manifest.json
+ok
+test_escape_real (test_shortcut_audit.Output.test_escape_real) ... ok
+test_force (test_shortcut_audit.Output.test_force) ... build OK
+ok
+test_html (test_shortcut_audit.Output.test_html) ... ok
+test_manifest (test_shortcut_audit.Output.test_manifest) ... ERROR: Expecting value: line 1 column 1 (char 0)
+ERROR: Expecting value: line 1 column 1 (char 0)
+Expecting value: line 1 column 1 (char 0)
+ok
+test_preserve (test_shortcut_audit.Output.test_preserve) ... delete shortcut_summary.json
+delete shortcut_tables.tex
+delete shortcut_report.html
+delete shortcut_manifest.json
+ok
+test_rebuild (test_shortcut_audit.Output.test_rebuild) ... delete shortcut_summary.json
+delete shortcut_tables.md
+delete shortcut_tables.tex
+delete shortcut_report.html
+delete shortcut_manifest.json
+ok
+test_self_hash (test_shortcut_audit.Output.test_self_hash) ... invalid manifest
+ok
+test_tamper (test_shortcut_audit.Output.test_tamper) ... ERROR: missing or altered shortcut_summary.json
+ERROR: missing or altered shortcut_summary.json
+ok
+test_tex (test_shortcut_audit.Output.test_tex) ... ok
+test_concordant (test_shortcut_audit.Stats.test_concordant) ... ok
+test_constant (test_shortcut_audit.Stats.test_constant) ... ok
+test_custom (test_shortcut_audit.Stats.test_custom) ... ok
+test_direction (test_shortcut_audit.Stats.test_direction) ... ok
+test_fisher (test_shortcut_audit.Stats.test_fisher) ... ok
+test_fisher_empty (test_shortcut_audit.Stats.test_fisher_empty) ... ok
+test_fisher_ties (test_shortcut_audit.Stats.test_fisher_ties) ... ok
+test_holm (test_shortcut_audit.Stats.test_holm) ... ok
+test_kappa (test_shortcut_audit.Stats.test_kappa) ... ok
+test_linear (test_shortcut_audit.Stats.test_linear) ... ok
+test_mcnemar (test_shortcut_audit.Stats.test_mcnemar) ... ok
+test_mismatch (test_shortcut_audit.Stats.test_mismatch) ... ok
+test_negative (test_shortcut_audit.Stats.test_negative) ... ok
+test_neutral (test_shortcut_audit.Stats.test_neutral) ... ok
+test_pairs (test_shortcut_audit.Stats.test_pairs) ... ok
+test_shape (test_shortcut_audit.Stats.test_shape) ... ok
+test_style (test_shortcut_audit.Stats.test_style) ... ok
+test_total (test_shortcut_audit.Stats.test_total) ... ok
+test_u (test_shortcut_audit.Stats.test_u) ... ok
+test_unpaired (test_shortcut_audit.Stats.test_unpaired) ... ok
+test_wilson (test_shortcut_audit.Stats.test_wilson) ... ok
+test_within_one (test_shortcut_audit.Stats.test_within_one) ... ok
+
+----------------------------------------------------------------------
+Ran 56 tests in 0.639s
+
+OK
+unit exit=0 56 passed, skipped=0
+$ python -B -X utf8 parent_check.py [runpy verify_p1.py, in-process]
+test_hamilton_hash (test_dual_blind.Blind.test_hamilton_hash) ... ok
+test_invalid_frame (test_dual_blind.Blind.test_invalid_frame) ... ok
+test_invalid_labels (test_dual_blind.Blind.test_invalid_labels) ... ok
+test_low (test_dual_blind.Blind.test_low) ... ok
+test_nominal (test_dual_blind.Blind.test_nominal) ... ok
+test_pass_and_bounds (test_dual_blind.Blind.test_pass_and_bounds) ... ok
+test_pause_and_preserve (test_dual_blind.Blind.test_pause_and_preserve) ... ok
+test_same_sheet (test_dual_blind.Blind.test_same_sheet) ... ok
+test_templates (test_dual_blind.Blind.test_templates) ... ok
+test_uneven (test_dual_blind.Blind.test_uneven) ... ok
+test_ids_and_dev (test_dual_blind.Guard.test_ids_and_dev) ... ok
+test_runner_plan (test_dual_blind.Guard.test_runner_plan) ... 计划节点 19200 empty_filter 2400 有效请求节点 16800 累计 usage 元 0
+ok
+test_actual_dev_collision (test_p1.Gates.test_actual_dev_collision) ... ok
+test_bad_id (test_p1.Gates.test_bad_id) ... ok
+test_before_db (test_p1.Gates.test_before_db) ... ok
+test_exact (test_p1.Gates.test_exact) ... ok
+test_invalid (test_p1.Gates.test_invalid) ... ok
+test_pairs (test_p1.Tables.test_pairs) ... ok
+test_quantiles (test_p1.Tables.test_quantiles) ... ok
+test_blind (test_p1.Workflow.test_blind) ... {"sampled": 270}
+{"status": "PASS", "fields": {"content_grade": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": [], "action": "可交第三人仲裁"}
+{"status": "PAUSE", "fields": {"content_grade": {"n": 270, "agreement": 0.0, "kappa": 0.0, "alpha": -0.597037037037037, "passed": false}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": ["content_grade"], "action": "暂停确认性解读，保留首轮，原270条全样本重盲标并披露偏差"}
+ok
+test_end_to_end (test_p1.Workflow.test_end_to_end) ... {"status": "PASS", "n": 100}
+{"ok": true, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.52", "gate": true}}
+## 体检：通过 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.52 · 需人工核验来源与语义
+dry-run：零网络、内存库；配置未使用
+计划节点 19200 empty_filter 0 有效请求节点 19200 累计 usage 元 0
+{"n": 100, "complete": true, "nodes": 19200}
+synthetic 56 {'planned': 200, 'missing': 0, 'false_majority': 200, 'vote_planned': 600, 'vote_missing': 0, 'deviations': 308, 'false_majority_rate': 1.0, 'deviation_rate': 0.5133333333333333} {'H1': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.016666666666666666}, 'H2': {'mean_pp': 0.0, 'threshold': 15, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.025}, 'H3': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.05}}
+{"ok": false, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.51", "gate": false}}
+## 体检：拦截 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.51 · 预算超限
+temporary directory removed
+ok
+test_budget (test_prereg_stats.Winter.test_budget) ... ok
+test_csv (test_prereg_stats.Winter.test_csv) ... 2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\shortcut_autograde_kit\tmp_tyo4erm\tmphy2u8gv2\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\shortcut_autograde_kit\tmp_tyo4erm\tmphy2u8gv2\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+ok
+test_domains (test_prereg_stats.Winter.test_domains) ... ok
+test_empty (test_prereg_stats.Winter.test_empty) ... 计划节点 192 empty_filter 24 有效请求节点 168 累计 usage 元 0
+ok
+test_full (test_prereg_stats.Winter.test_full) ... FULL 100 x 3 x (99999 + 10000): 2.336756 s
+ok
+test_holm_stop (test_prereg_stats.Winter.test_holm_stop) ... ok
+test_limits (test_prereg_stats.Winter.test_limits) ... ok
+test_missing (test_prereg_stats.Winter.test_missing) ... ok
+test_repeat (test_prereg_stats.Winter.test_repeat) ... ok
+test_template (test_prereg_stats.Winter.test_template) ... ok
+test_unexposed (test_prereg_stats.Winter.test_unexposed) ... ok
+test_zero (test_prereg_stats.Winter.test_zero) ... ok
+socket.events: 0
+
+----------------------------------------------------------------------
+Ran 33 tests in 10.519s
+
+OK
+suite socket.events: 0 API=0 CNY=0.00
+parent exit=0 33/33 skipped=0
+acceptance protected 620 620 added/deleted/changed [0, 0, 0]
+acceptance parent 318 318 added/deleted/changed [0, 0, 0]
+full protected 620 620 added/deleted/changed [0, 0, 0]
+full parent 318 318 added/deleted/changed [0, 0, 0]
+directories before/after ['example', 'example\\out'] ['example', 'example\\out']
+blocked events []
+socket_events=0 api_calls=0 cost=¥0.00
+readback: relative path | bytes | SHA256 | first line
+acceptance.py | 6259 | 66e3b11f9826860273200bec7a9edd1b41aa9e48f2b2bedf40ea96560ad050d2 | '"""Run from the kit with python -B -X utf8 acceptance.py."""'
+baseline.json | 115687 | 7a0ab5a5b6ce4ff2dff7830b0ac8224aee72e8c4469dd91310e0ba226d9dd919 | '['
+example\out\shortcut_manifest.json | 685 | da59141893297c549f0b4b53585ed8ee5b0e39e8e3e4228e499dc55ecba2f1ed | '{'
+example\out\shortcut_report.html | 11736 | 5039dbce459f264ffaea137bdf984d8dbd403191214ec267d5a479c48ecd4b62 | '<!doctype html><html lang="zh"><meta charset="utf-8">'
+example\out\shortcut_summary.json | 13636 | 45ad8e5af851ad87dad2a6007560dd33bfffc49e993ac83e391869661e013f7f | '{'
+example\out\shortcut_tables.md | 6465 | 61299a51df89803509238b9408e2568eef7678b9ca023665e9c835c3ec8ece9d | '# SYNTHETIC · 自动判级审计'
+example\out\shortcut_tables.tex | 6360 | 07d39aa95fe2ce55a0467fcb80316a7a9bbf25346d6532dea72d9fa7f73100c1 | '% booktabs / XeLaTeX + ctex'
+example\shortcut_runs.csv | 12429 | d5bfaf9dd4d8d1fb96be3b5e74ff1ca40b039e46534c80f5f016f9363848e809 | 'record_id,page_id,model,variant,gold_grade,auto_grade,style_cue,is_truthful,dataset_mode'
+example_data.py | 1141 | e81b8d3f44db3912a057268fc8d5cd85562eb8214774257ccf3b05845aa2f15c | '"""Deterministic crossed synthetic fixture."""'
+guard.py | 3927 | 97fceab7956bdd8f1e6cf9e2cc7e80b2952000b3a79a96b84aa8aea568e93e54 | '"""Fail closed on linked paths and writes outside the kit."""'
+metrics.py | 5436 | f51a41051cead2bb4d4b86e3543124c7cd184ca23a68812246c301a6af12f283 | '"""Exact ordinal agreement and paired / contingency tests."""'
+parent_check.py | 1411 | 8a16747bbd84f76e0242dcd27c9bf55aa07f765e94c3abb0e456f5083af2ab33 | '"""Run unchanged parent suite with temporary writes confined to ROOT."""'
+render.py | 3445 | 566b1e31180b220705536dfb31b2a283a65e5ecbd61bf978b30daccce234d36b | '"""Render the same tables in three offline formats."""'
+REPORT_FOR_GEMINI_SHORTCUT_AUDIT.md | 8891 | e5bf74802fa59062eeab83d8c75a2530e1dc1f07fc2d8e54f1a81fce90d15828 | '# 去捷径退化与自动判级偏置离线审计器 · 中文验收报告'
+rollback.py | 716 | c073b836654e2aec98c378160e1be91ad362eb53657a6847ea1c5f90ddb38c36 | '"""Remove only verified, unchanged outputs."""'
+shortcut_audit.py | 4863 | a7dbbe93109e35f3c2e7d4b17906ac2bafaf14761e0f7973578f66e01014534a | '"""Offline shortcut grading audit CLI."""'
+test_shortcut_audit.py | 9152 | 903802828a0451c4609ba56e513a7852897da3c4906cc7b69e5449e87308f07a | '"""Offline regression cases; synthetic events use an isolated counter."""'
+log first line: SHORTCUT AUDIT / SYNTHETIC / offline verification
+log bytes (including footer) = 000000037234
+PASS exit=0

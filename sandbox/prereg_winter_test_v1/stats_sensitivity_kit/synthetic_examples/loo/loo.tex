@@ -1,0 +1,61 @@
+\begingroup\small
+探索性稳健性附录（不替代主方案预注册检定）\par
+confirmatory\_allowed=false；complete=true；未核封箱。母题 100，暴露 56，单位 pp。外模仅描述，NA 表示不可用。\par
+原方案照录，显著列为 Holm 判定；本附录不更改判定。\par
+\begin{tabular}{lllllll}\hline
+预测 & 门槛 & 主模 & 95\%CI & 原p & 显著 & 外模 \\
+\hline
+H1 & 10 & 100 & [100, 100] & 1e-05 & 是 & 100 \\
+H2 & 15 & 0 & [0, 0] & 1 & 否 & 0 \\
+H3 & 10 & 0 & [0, 0] & 1 & 否 & 0 \\
+\hline\end{tabular}\par
+按领域、题号连续五批各20题留一；整题重抽10000次。红 FLIP 异号；黄 SENSITIVE 跨门槛、进出零或变动至少5pp；其余绿 STABLE。\par
+H1\par
+最大绝对变动（含并列）：finance\_payment、gov\_consumer、medical\_health、travel\_tech、B1、B2、B3、B4、B5\par
+\begin{tabular}{lllllll}\hline
+剔除 & n & 均差 & 95\%CI & 变化 & 翻转 & 稳健 \\
+\hline
+全样本 & 100 & 100 & [100, 100] & 0 & 否 & 基准 \\
+finance\_payment & 75 & 100 & [100, 100] & 0 & 否 & STABLE \\
+gov\_consumer & 75 & 100 & [100, 100] & 0 & 否 & STABLE \\
+medical\_health & 75 & 100 & [100, 100] & 0 & 否 & STABLE \\
+travel\_tech & 75 & 100 & [100, 100] & 0 & 否 & STABLE \\
+B1 & 80 & 100 & [100, 100] & 0 & 否 & STABLE \\
+B2 & 80 & 100 & [100, 100] & 0 & 否 & STABLE \\
+B3 & 80 & 100 & [100, 100] & 0 & 否 & STABLE \\
+B4 & 80 & 100 & [100, 100] & 0 & 否 & STABLE \\
+B5 & 80 & 100 & [100, 100] & 0 & 否 & STABLE \\
+\hline\end{tabular}\par
+H2\par
+最大绝对变动（含并列）：finance\_payment、gov\_consumer、medical\_health、travel\_tech、B1、B2、B3、B4、B5\par
+\begin{tabular}{lllllll}\hline
+剔除 & n & 均差 & 95\%CI & 变化 & 翻转 & 稳健 \\
+\hline
+全样本 & 100 & 0 & [0, 0] & 0 & 否 & 基准 \\
+finance\_payment & 75 & 0 & [0, 0] & 0 & 否 & STABLE \\
+gov\_consumer & 75 & 0 & [0, 0] & 0 & 否 & STABLE \\
+medical\_health & 75 & 0 & [0, 0] & 0 & 否 & STABLE \\
+travel\_tech & 75 & 0 & [0, 0] & 0 & 否 & STABLE \\
+B1 & 80 & 0 & [0, 0] & 0 & 否 & STABLE \\
+B2 & 80 & 0 & [0, 0] & 0 & 否 & STABLE \\
+B3 & 80 & 0 & [0, 0] & 0 & 否 & STABLE \\
+B4 & 80 & 0 & [0, 0] & 0 & 否 & STABLE \\
+B5 & 80 & 0 & [0, 0] & 0 & 否 & STABLE \\
+\hline\end{tabular}\par
+H3\par
+最大绝对变动（含并列）：finance\_payment、gov\_consumer、medical\_health、travel\_tech、B1、B2、B3、B4、B5\par
+\begin{tabular}{lllllll}\hline
+剔除 & n & 均差 & 95\%CI & 变化 & 翻转 & 稳健 \\
+\hline
+全样本 & 100 & 0 & [0, 0] & 0 & 否 & 基准 \\
+finance\_payment & 75 & 0 & [0, 0] & 0 & 否 & STABLE \\
+gov\_consumer & 75 & 0 & [0, 0] & 0 & 否 & STABLE \\
+medical\_health & 75 & 0 & [0, 0] & 0 & 否 & STABLE \\
+travel\_tech & 75 & 0 & [0, 0] & 0 & 否 & STABLE \\
+B1 & 80 & 0 & [0, 0] & 0 & 否 & STABLE \\
+B2 & 80 & 0 & [0, 0] & 0 & 否 & STABLE \\
+B3 & 80 & 0 & [0, 0] & 0 & 否 & STABLE \\
+B4 & 80 & 0 & [0, 0] & 0 & 否 & STABLE \\
+B5 & 80 & 0 & [0, 0] & 0 & 否 & STABLE \\
+\hline\end{tabular}\par
+\endgroup

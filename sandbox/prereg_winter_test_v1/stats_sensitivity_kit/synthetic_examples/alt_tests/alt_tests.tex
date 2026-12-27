@@ -1,0 +1,38 @@
+\begingroup\small
+探索性稳健性附录（不替代主方案预注册检定）\par
+confirmatory\_allowed=false；complete=true；未核封箱。母题 100，暴露 56，单位 pp。外模仅描述，NA 表示不可用。\par
+原方案照录，显著列为 Holm 判定；本附录不更改判定。\par
+\begin{tabular}{lllllll}\hline
+预测 & 门槛 & 主模 & 95\%CI & 原p & 显著 & 外模 \\
+\hline
+H1 & 10 & 100 & [100, 100] & 1e-05 & 是 & 100 \\
+H2 & 15 & 0 & [0, 0] & 1 & 否 & 0 \\
+H3 & 10 & 0 & [0, 0] & 1 & 否 & 0 \\
+\hline\end{tabular}\par
+零差剔除，双侧精确检验（W+ 用平均秩），原始 p 按 α=0.05 比较，不新增确认检验。方向为正负计数差或正负秩和差的符号。\par
+按领域分层整题重抽10000次；一致要求两检验与均差同向，且两检验显著性和区间排零均与原 Holm 判定相符，排零时区间须同向。\par
+H1\par
+非零题 100；均差方向 1；分层95\% CI [100, 100]；综合一致：是\par
+\begin{tabular}{lllllll}\hline
+检验 & 统计量 & p & 方向 & 同向 & 显著 & 同Holm \\
+\hline
+符号 & 100 & 1.5777e-30 & 1 & 是 & 是 & 是 \\
+W+ & 5050 & 1.5777e-30 & 1 & 是 & 是 & 是 \\
+\hline\end{tabular}\par
+H2\par
+非零题 0；均差方向 0；分层95\% CI [0, 0]；综合一致：是\par
+\begin{tabular}{lllllll}\hline
+检验 & 统计量 & p & 方向 & 同向 & 显著 & 同Holm \\
+\hline
+符号 & 0 & 1 & 0 & 是 & 否 & 是 \\
+W+ & 0 & 1 & 0 & 是 & 否 & 是 \\
+\hline\end{tabular}\par
+H3\par
+非零题 0；均差方向 0；分层95\% CI [0, 0]；综合一致：是\par
+\begin{tabular}{lllllll}\hline
+检验 & 统计量 & p & 方向 & 同向 & 显著 & 同Holm \\
+\hline
+符号 & 0 & 1 & 0 & 是 & 否 & 是 \\
+W+ & 0 & 1 & 0 & 是 & 否 & 是 \\
+\hline\end{tabular}\par
+\endgroup

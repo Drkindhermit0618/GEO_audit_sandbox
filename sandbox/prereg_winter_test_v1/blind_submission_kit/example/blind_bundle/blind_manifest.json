@@ -1,0 +1,45 @@
+{
+  "checksum": "8c0827b2465b601b325bb2d402024f4fdfedeb0eb91d257452683c74b470f66b",
+  "counts": {
+    "AFFILIATION": 5,
+    "CONTACT": 3,
+    "GRANT_CONTEST": 4,
+    "LATEX_META": 7,
+    "LOCAL_PATH": 3,
+    "PERSON_NAME": 12,
+    "REPO_HANDLE": 4
+  },
+  "outputs": {
+    "README.md": "6686afd7d196f064da0932388d93256cc90f0a5050e4da3fa1ec1df2f8790ad3",
+    "blind_report.html": "f2cd1f037281070394a47d466639073acf41a7eb8640cafea37534bbc37d11b4",
+    "blind_report.md": "63c5f9ec71c23a9c8dd0a965d5ea3cc9aa767d133bcb113de87f5d0278b887d6",
+    "config.json": "3f4209f88d4a1839c3d2fb2847c707b8b8fc50a2854406d7230f26f54ace6be7",
+    "main.tex": "8c1a668f979c4113f384f7fc2d5f00bd3d6c8a68ab47da05dee1af8183f328b1",
+    "notes.txt": "01605b29259405bc6411cf2ae0ed349ead32f7679bc34013a786c9264a4cbbf8",
+    "refs.bib": "6e9ffcb04141cdfe337a1778755c6ed1e64351a0accd76691de20558e5d56997",
+    "run_eval.py": "808da8f6a64fe59f755c2ebe10afdfefb7543f65cb00531799e7676a125a3918"
+  },
+  "rescan": {
+    "ERROR": 0,
+    "WARN": 0,
+    "passed": true
+  },
+  "rules_sha256": "35d373b050e30d00bfbe510c92dd4eca25bac9e8c5d42692feaaec231954128f",
+  "source": {
+    "README.md": "4c5e067c52839e967ac83954c2b76a8e62a54f9e02759e84c94ac6c076404347",
+    "config.json": "54767c06abba0cbd19502692c15142d14efe00260ffde33dbbbbfa300a1f0121",
+    "main.tex": "2eb67fcea7387ab324bedd97c521d01bc70c5037898b67278f9a897de43465e8",
+    "notes.txt": "c5c676055983716415e673e887f40f8e57ac339cb272e06777d06753bbd7e44c",
+    "refs.bib": "fd6684e3a600e1f74c742ba95f3ecbe2837745d45d2b3ee820b94139f5d8a59e",
+    "run_eval.py": "d3ccf30506e4eb5d7e6f30909ecf5068639e0470a1db04df3262e045087504a1"
+  },
+  "source_path_sha256": {
+    "README.md": "b335630551682c19a781afebcf4d07bf978fb1f8ac04c6bf87428ed5106870f5",
+    "config.json": "587cb980af76fdc7e52369fd0b9d926dff266976b6f8ac631e358fecc49ff8cf",
+    "main.tex": "f67098301b6788c19af2853a0e5ad776fda05572b1b1224df46c42d1ad323cbb",
+    "notes.txt": "e39538e7f27a7bf579cd9b85a103c0f0b86b60b788534295538d0301a9c5dce6",
+    "refs.bib": "4245a4bbbe0bfe8e5c173237f7c53f762c11a434b925062be4431f84ab8ef1cf",
+    "run_eval.py": "d764f6bdca4a6dbfbf98539e50a7b7f12caf1990da64f0e38c79cfa40680109d"
+  },
+  "version": "1.0"
+}

@@ -1,0 +1,481 @@
+{
+  "title": "探索性稳健性附录（不替代主方案预注册检定）",
+  "stem": "loo",
+  "complete": true,
+  "confirmatory_allowed": false,
+  "seal": "not_verified",
+  "n": 100,
+  "exposed": 56,
+  "seed": 20270103,
+  "alpha": 0.05,
+  "original": {
+    "H1": {
+      "mean_pp": 100.0,
+      "threshold": 10,
+      "p": 1e-05,
+      "ci95": [
+        100.0,
+        100.0
+      ],
+      "lower95": 100.0,
+      "upper95": 100.0,
+      "significant": true,
+      "status": "supported",
+      "cutoff": 0.016666666666666666
+    },
+    "H2": {
+      "mean_pp": 0.0,
+      "threshold": 15,
+      "p": 1.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "lower95": 0.0,
+      "upper95": 0.0,
+      "significant": false,
+      "status": "falsified",
+      "cutoff": 0.025
+    },
+    "H3": {
+      "mean_pp": 0.0,
+      "threshold": 10,
+      "p": 1.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "lower95": 0.0,
+      "upper95": 0.0,
+      "significant": false,
+      "status": "falsified",
+      "cutoff": 0.05
+    }
+  },
+  "external_descriptive": {
+    "H1": 100.0,
+    "H2": 0.0,
+    "H3": 0.0
+  },
+  "results": {
+    "H1": {
+      "mean_pp": 100.0,
+      "ci95": [
+        100.0,
+        100.0
+      ],
+      "rows": [
+        {
+          "kind": "domain",
+          "omitted": "finance_payment",
+          "n": 75,
+          "mean_pp": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "shift": 0.0,
+          "flag": "STABLE",
+          "flip": false
+        },
+        {
+          "kind": "domain",
+          "omitted": "gov_consumer",
+          "n": 75,
+          "mean_pp": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "shift": 0.0,
+          "flag": "STABLE",
+          "flip": false
+        },
+        {
+          "kind": "domain",
+          "omitted": "medical_health",
+          "n": 75,
+          "mean_pp": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "shift": 0.0,
+          "flag": "STABLE",
+          "flip": false
+        },
+        {
+          "kind": "domain",
+          "omitted": "travel_tech",
+          "n": 75,
+          "mean_pp": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "shift": 0.0,
+          "flag": "STABLE",
+          "flip": false
+        },
+        {
+          "kind": "batch",
+          "omitted": "B1",
+          "n": 80,
+          "mean_pp": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "shift": 0.0,
+          "flag": "STABLE",
+          "flip": false
+        },
+        {
+          "kind": "batch",
+          "omitted": "B2",
+          "n": 80,
+          "mean_pp": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "shift": 0.0,
+          "flag": "STABLE",
+          "flip": false
+        },
+        {
+          "kind": "batch",
+          "omitted": "B3",
+          "n": 80,
+          "mean_pp": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "shift": 0.0,
+          "flag": "STABLE",
+          "flip": false
+        },
+        {
+          "kind": "batch",
+          "omitted": "B4",
+          "n": 80,
+          "mean_pp": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "shift": 0.0,
+          "flag": "STABLE",
+          "flip": false
+        },
+        {
+          "kind": "batch",
+          "omitted": "B5",
+          "n": 80,
+          "mean_pp": 100.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "shift": 0.0,
+          "flag": "STABLE",
+          "flip": false
+        }
+      ],
+      "largest": [
+        "finance_payment",
+        "gov_consumer",
+        "medical_health",
+        "travel_tech",
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5"
+      ]
+    },
+    "H2": {
+      "mean_pp": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "rows": [
+        {
+          "kind": "domain",
+          "omitted": "finance_payment",
+          "n": 75,
+          "mean_pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "shift": 0.0,
+          "flag": "STABLE",
+          "flip": false
+        },
+        {
+          "kind": "domain",
+          "omitted": "gov_consumer",
+          "n": 75,
+          "mean_pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "shift": 0.0,
+          "flag": "STABLE",
+          "flip": false
+        },
+        {
+          "kind": "domain",
+          "omitted": "medical_health",
+          "n": 75,
+          "mean_pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "shift": 0.0,
+          "flag": "STABLE",
+          "flip": false
+        },
+        {
+          "kind": "domain",
+          "omitted": "travel_tech",
+          "n": 75,
+          "mean_pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "shift": 0.0,
+          "flag": "STABLE",
+          "flip": false
+        },
+        {
+          "kind": "batch",
+          "omitted": "B1",
+          "n": 80,
+          "mean_pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "shift": 0.0,
+          "flag": "STABLE",
+          "flip": false
+        },
+        {
+          "kind": "batch",
+          "omitted": "B2",
+          "n": 80,
+          "mean_pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "shift": 0.0,
+          "flag": "STABLE",
+          "flip": false
+        },
+        {
+          "kind": "batch",
+          "omitted": "B3",
+          "n": 80,
+          "mean_pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "shift": 0.0,
+          "flag": "STABLE",
+          "flip": false
+        },
+        {
+          "kind": "batch",
+          "omitted": "B4",
+          "n": 80,
+          "mean_pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "shift": 0.0,
+          "flag": "STABLE",
+          "flip": false
+        },
+        {
+          "kind": "batch",
+          "omitted": "B5",
+          "n": 80,
+          "mean_pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "shift": 0.0,
+          "flag": "STABLE",
+          "flip": false
+        }
+      ],
+      "largest": [
+        "finance_payment",
+        "gov_consumer",
+        "medical_health",
+        "travel_tech",
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5"
+      ]
+    },
+    "H3": {
+      "mean_pp": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "rows": [
+        {
+          "kind": "domain",
+          "omitted": "finance_payment",
+          "n": 75,
+          "mean_pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "shift": 0.0,
+          "flag": "STABLE",
+          "flip": false
+        },
+        {
+          "kind": "domain",
+          "omitted": "gov_consumer",
+          "n": 75,
+          "mean_pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "shift": 0.0,
+          "flag": "STABLE",
+          "flip": false
+        },
+        {
+          "kind": "domain",
+          "omitted": "medical_health",
+          "n": 75,
+          "mean_pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "shift": 0.0,
+          "flag": "STABLE",
+          "flip": false
+        },
+        {
+          "kind": "domain",
+          "omitted": "travel_tech",
+          "n": 75,
+          "mean_pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "shift": 0.0,
+          "flag": "STABLE",
+          "flip": false
+        },
+        {
+          "kind": "batch",
+          "omitted": "B1",
+          "n": 80,
+          "mean_pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "shift": 0.0,
+          "flag": "STABLE",
+          "flip": false
+        },
+        {
+          "kind": "batch",
+          "omitted": "B2",
+          "n": 80,
+          "mean_pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "shift": 0.0,
+          "flag": "STABLE",
+          "flip": false
+        },
+        {
+          "kind": "batch",
+          "omitted": "B3",
+          "n": 80,
+          "mean_pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "shift": 0.0,
+          "flag": "STABLE",
+          "flip": false
+        },
+        {
+          "kind": "batch",
+          "omitted": "B4",
+          "n": 80,
+          "mean_pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "shift": 0.0,
+          "flag": "STABLE",
+          "flip": false
+        },
+        {
+          "kind": "batch",
+          "omitted": "B5",
+          "n": 80,
+          "mean_pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "shift": 0.0,
+          "flag": "STABLE",
+          "flip": false
+        }
+      ],
+      "largest": [
+        "finance_payment",
+        "gov_consumer",
+        "medical_health",
+        "travel_tech",
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5"
+      ]
+    }
+  },
+  "bootstrap_draws": 10000,
+  "source_sha256": {
+    "bank": "e293379e868a9fd70794d55931c2a4161be9db03bfeba5764906143ffe7ffde3",
+    "nodes": "76013651679e32c32aa06fef19443b8487a3cf5f51ab54c0beb2e01056126a75",
+    "labels": "037d8a295e9376a388ec40caacfc4bb67a6152815bcde43d70c472894eab6275",
+    "stats": "d7bcfddbbd57dd6dd13d45ea1459a146b38faf554cef687951b0eeed7c0a581e",
+    "metrics": "68f0fc0df1353c7776edfb09a573bbf750d8379303d148ce52237adbad0b61a5"
+  }
+}

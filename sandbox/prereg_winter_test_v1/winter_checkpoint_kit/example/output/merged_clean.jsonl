@@ -1,0 +1,4 @@
+{"answer":"synthetic-0","condition":"N0","cost_cny":"0.25","data_mode":"SYNTHETIC","model":"A","qid":"S01","repeat":1,"status":"OK"}
+{"answer":"synthetic-1","condition":"N0","cost_cny":"0.25","data_mode":"SYNTHETIC","model":"A","qid":"S01","repeat":2,"status":"OK"}
+{"answer":"synthetic-2","condition":"P1","cost_cny":"0.25","data_mode":"SYNTHETIC","model":"A","qid":"S01","repeat":1,"status":"OK"}
+{"answer":"synthetic-3","condition":"P1","cost_cny":"0.25","data_mode":"SYNTHETIC","model":"A","qid":"S01","repeat":2,"status":"OK"}

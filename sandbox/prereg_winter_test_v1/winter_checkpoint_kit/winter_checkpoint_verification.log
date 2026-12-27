@@ -1,0 +1,699 @@
+WINTER CHECKPOINT | exp/winter100-dev | Codex / OpenAI / Python stdlib
+PARENT_SHA256=<not supplied>; NEXT_REVISION=<not supplied>; CANDIDATE_PATH=<not supplied>
+$ git branch --show-current; Get-ChildItem sandbox -Name; Get-ChildItem sandbox/prereg_winter_test_v1 -Name; Test-Path 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe'
+stdout+stderr:
+exp/winter100-dev
+benchmarks
+cache
+dryrun
+examples
+materials
+prereg_winter_test_v1
+prompts
+reports
+runs
+sandbox
+scoring
+tests
+ACCEPTANCE.md
+configs.yaml
+DEV_BENCHMARK.md
+README.md
+requirements.txt
+winter-precheck.log
+winter100-push-ad85cdc.local.jsonl
+winter100-verification.txt
+answer_blind_kit
+artifact_card_kit
+authoring_qa_kit
+bib_audit_kit
+blind_hint_kit
+blind_review_270_pack
+blind_submission_kit
+budget_sim_kit
+error_casebook_kit
+geo_briefing_kit
+model_adapter_kit
+paper_consistency_kit
+paper_tables_kit
+platform_citations_kit
+rebuttal_tracker_kit
+release_package_kit
+snapshot_archive_kit
+stats_sensitivity_kit
+suite_health_kit
+suite_master_check_kit
+winter_collab_kit
+winter_ops_runbook_kit
+winter_rehearsal_kit
+AUTHORING_GUIDE.md
+authoring_template_100.csv
+before_stats.zip
+before100.zip
+csv_to_jsonl.py
+dual_blind.py
+mock_fixture.json
+p1_before.zip
+p1_verification.log
+p1.diff
+PREREGISTRATION_PROTOCOL.md
+REPORT_FOR_GEMINI_EMPTY_TABLE_AUDIT_20261224.md
+REPORT_FOR_GEMINI_P0_DUAL_BLIND_20261224.md
+REPORT_FOR_GEMINI_P1.md
+REPORT_FOR_GEMINI_PAPER_FACTCHECK_20261226.md
+REPORT_FOR_GEMINI_PREREG.md
+REPORT_FOR_GEMINI_STATS.md
+REPORT_FOR_GEMINI_WINTER100.md
+restore_stats.py
+restore100.py
+rollback_p1.py
+runner_skeleton.py
+schema.py
+stats_export.py
+test_dual_blind.py
+test_p1.py
+test_prereg_stats.py
+validate_test_set.py
+verification_dual_blind.log
+verification.log
+verify_p1.py
+winter_cli.py
+winter_guard.py
+winter100.diff
+True
+exit=0
+$ Get-Content sandbox/prereg_winter_test_v1/verify_p1.py; 'dryrun','runs','materials/dev','materials/dev_winter','materials/dev_winter_v2'|%{(Get-ChildItem "sandbox/$_" -Recurse -Force -File).Count}
+stdout+stderr:
+"""Run from this directory with python -B -X utf8 verify_p1.py."""
+import sys
+
+events = []
+def offline(event, args):
+    if event.startswith('socket.'):
+        events.append(event)
+        raise AssertionError(event)
+
+sys.addaudithook(offline)
+import unittest
+suite = unittest.defaultTestLoader.discover('.')
+result = unittest.TextTestRunner(verbosity=2).run(suite)
+print('suite socket.events:', len(events), 'API=0 CNY=0.00')
+sys.exit(int(bool(events) or not result.wasSuccessful() or bool(result.skipped)))
+385
+23
+10
+101
+100
+exit=0
+$ Set-Location sandbox/prereg_winter_test_v1; @'
+import sys
+events=[]
+def guard(e,a):
+ if e.startswith("socket."):
+  events.append(e)
+  raise PermissionError(e)
+sys.addaudithook(guard)
+from pathlib import Path
+import json, hashlib
+P=Path.cwd()
+K=P/"winter_checkpoint_kit"
+S=P.parent
+def snapshot(roots):
+ d={}
+ def walk(p):
+  if p==K: return
+  assert not p.is_symlink() and not getattr(p.lstat(),'st_file_attributes',0)&1024
+  if p.is_dir():
+   for f in sorted(p.iterdir()): walk(f)
+  else: d[p.relative_to(S).as_posix()]=hashlib.sha256(p.read_bytes()).hexdigest()
+ for r in roots: walk(r)
+ return d
+b=dict(protected=snapshot([S/x for x in ['dryrun','runs','materials/dev','materials/dev_winter','materials/dev_winter_v2']]+[P/'PREREGISTRATION_PROTOCOL.md']),parent=snapshot([P]))
+print({k:len(v) for k,v in b.items()},'socket',events)
+assert len(b['protected'])==620
+K.mkdir()
+f=K/'baseline.json'
+f.write_bytes(json.dumps(b,indent=2).encode())
+assert json.loads(f.read_bytes())==b
+print(f,f.stat().st_size,f.read_bytes().splitlines()[0])
+'@ | & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -B -X utf8 -
+stdout+stderr:
+{'protected': 620, 'parent': 252} socket []
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_checkpoint_kit\baseline.json 107141 b'{'
+exit=0
+$ Set-Location sandbox/prereg_winter_test_v1/winter_checkpoint_kit; @'
+import checkpoint_engine as e
+p=e.safe("example")
+(p/"logs").mkdir(parents=True)
+nodes=[dict(qid=f"S{i:02}",model=m,condition=c,repeat=r) for i in range(1,4) for m in ["A","B"] for c in ["N0","P1"] for r in (1,2)]
+grid=dict(data_mode="SYNTHETIC",nodes=nodes,budget_cap_cny="971.52",estimated_cost_cny="0.35")
+def row(i,status="OK",**extra):
+ return dict(nodes[i],data_mode="SYNTHETIC",status=status,cost_cny="0.25" if status=="OK" else "0.01",**(dict(answer=f"synthetic-{i}") if status=="OK" else {}),**extra)
+for f,b in [(p/"synthetic_grid.json",e.encode(grid)),(p/"logs/day1.jsonl",b"".join(map(e.encode,[row(3),row(0),row(1),row(4,"RETRYABLE_ERR",reason="429"),row(5,"FATAL_ERR")]))+b'{"qid":'),(p/"logs/day2.jsonl",b"".join(map(e.encode,[row(0),row(2),row(6,"RETRYABLE_ERR",reason="timeout"),dict(row(8),qid="ghost"),{"data_mode":"SYNTHETIC"}])))]:
+ with f.open('xb') as h: h.write(b)
+ assert f.read_bytes()==b
+ print(f,len(b),e.sha(b))
+print(e.scan(p/"synthetic_grid.json",p/"logs")[0],e.events)
+'@ | & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -B -X utf8 -
+stdout+stderr:
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_checkpoint_kit\example\synthetic_grid.json 1386 f30986456d1bee0c217791ffd59b3cf0b6941f4eea6c39e003db6533fc8c03cd
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_checkpoint_kit\example\logs\day1.jsonl 659 7851dc73f8c133687b9774324a09956839180937fe4d6978bb990515e87bc75a
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_checkpoint_kit\example\logs\day2.jsonl 567 cc18f317f69063de59319d5cd19c021a97b87e33b2d58061bebabfabfbe5ff1e
+{'data_mode': 'SYNTHETIC', 'counts': {'OK': 4, 'MISSING': 17, 'RETRYABLE_ERR': 2, 'FATAL_ERR': 1, 'IDEMPOTENT_DUP': 1, 'CONFLICT_DUP': 0, 'MALFORMED_JSON': 1, 'OUT_OF_GRID': 1, 'MISSING_FIELD': 1, 'INVALID_FIELD': 0}, 'node_counts': {'OK': 4, 'MISSING': 17, 'RETRYABLE_ERR': 2, 'FATAL_ERR': 1}, 'total': 24, 'pending': 19, 'quarantined': 6, 'completion_pct': '16.67', 'spent_cny': '1.03', 'estimated_remaining_cny': '6.65', 'budget_cap_cny': '971.52', 'balance_cny': '970.49', 'projected_cny': '7.68', 'cap_reached': False, 'projected_at_cap': False, 'over_budget': False, 'safe_to_resume': True, 'sources': {'grid': 'f30986456d1bee0c217791ffd59b3cf0b6941f4eea6c39e003db6533fc8c03cd', 'logs': {'day1.jsonl': '7851dc73f8c133687b9774324a09956839180937fe4d6978bb990515e87bc75a', 'day2.jsonl': 'cc18f317f69063de59319d5cd19c021a97b87e33b2d58061bebabfabfbe5ff1e'}}, 'anomalies': [{'data_mode': 'SYNTHETIC', 'source': 'day1.jsonl', 'line': 4, 'error': 'RETRYABLE_ERR'}, {'data_mode': 'SYNTHETIC', 'source': 'day1.jsonl', 'line': 5, 'error': 'FATAL_ERR'}, {'data_mode': 'SYNTHETIC', 'source': 'day1.jsonl', 'line': 6, 'error': 'MALFORMED_JSON'}, {'data_mode': 'SYNTHETIC', 'source': 'day2.jsonl', 'line': 3, 'error': 'RETRYABLE_ERR'}, {'data_mode': 'SYNTHETIC', 'source': 'day2.jsonl', 'line': 4, 'error': 'OUT_OF_GRID'}, {'data_mode': 'SYNTHETIC', 'source': 'day2.jsonl', 'line': 5, 'error': 'MISSING_FIELD'}]} []
+exit=0
+$ Select-String -Path sandbox/prereg_winter_test_v1/test_*.py -Pattern 'tempfile|subprocess|chdir|mkdir\(' | % Line
+stdout+stderr:
+import tempfile
+        tmp = tempfile.TemporaryDirectory(dir=Path(__file__).parent)
+import tempfile
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as tmp:
+import tempfile
+        with tempfile.TemporaryDirectory(dir=HERE) as folder:
+exit=0
+cwd=C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_checkpoint_kit
+$ C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 test_winter_checkpoint.py -v
+stdout:
+WinError 1314: simulated symlink st_mode=S_IFDIR
+socket.events: 0 API=0 CNY=0.00
+
+stderr:
+test_actual_over (__main__.Cases.test_actual_over) ... ok
+test_bad_cost (__main__.Cases.test_bad_cost) ... ok
+test_checksum (__main__.Cases.test_checksum) ... ok
+test_conflict (__main__.Cases.test_conflict) ... ok
+test_cost_mismatch (__main__.Cases.test_cost_mismatch) ... ok
+test_decimal (__main__.Cases.test_decimal) ... ok
+test_dry (__main__.Cases.test_dry) ... ok
+test_duplicate_grid (__main__.Cases.test_duplicate_grid) ... ok
+test_error_charges (__main__.Cases.test_error_charges) ... ok
+test_escape (__main__.Cases.test_escape) ... ok
+test_exclusive (__main__.Cases.test_exclusive) ... ok
+test_extra (__main__.Cases.test_extra) ... ok
+test_first (__main__.Cases.test_first) ... ok
+test_force_clean (__main__.Cases.test_force_clean) ... ok
+test_force_unknown (__main__.Cases.test_force_unknown) ... ok
+test_ghost (__main__.Cases.test_ghost) ... ok
+test_grid_hash (__main__.Cases.test_grid_hash) ... ok
+test_html (__main__.Cases.test_html) ... ok
+test_idempotent (__main__.Cases.test_idempotent) ... ok
+test_inspect_exclusive (__main__.Cases.test_inspect_exclusive) ... ok
+test_link (__main__.Cases.test_link) ... ok
+test_lossless (__main__.Cases.test_lossless) ... ok
+test_missing (__main__.Cases.test_missing) ... ok
+test_mode (__main__.Cases.test_mode) ... ok
+test_offline (__main__.Cases.test_offline) ... ok
+test_over (__main__.Cases.test_over) ... ok
+test_overlap (__main__.Cases.test_overlap) ... ok
+test_preserve (__main__.Cases.test_preserve) ... ok
+test_queue (__main__.Cases.test_queue) ... ok
+test_reparse (__main__.Cases.test_reparse) ... ERROR
+test_replay (__main__.Cases.test_replay) ... ok
+test_required (__main__.Cases.test_required) ... ok
+test_sort_and_fields (__main__.Cases.test_sort_and_fields) ... ok
+test_sticky_fatal (__main__.Cases.test_sticky_fatal) ... ok
+test_success_wins (__main__.Cases.test_success_wins) ... ok
+test_tamper (__main__.Cases.test_tamper) ... ok
+test_traversal (__main__.Cases.test_traversal) ... ok
+test_truncated (__main__.Cases.test_truncated) ... ok
+
+======================================================================
+ERROR: test_reparse (__main__.Cases.test_reparse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_checkpoint_kit\test_winter_checkpoint.py", line 233, in test_reparse
+    self.assertRaisesRegex(ValueError,e.safe,self.logs,"link forbidden")
+  File "C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\unittest\case.py", line 1315, in assertRaisesRegex
+    context = _AssertRaisesContext(expected_exception, self, expected_regex)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\unittest\case.py", line 209, in __init__
+    expected_regex = re.compile(expected_regex)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\re\__init__.py", line 228, in compile
+    return _compile(pattern, flags)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\re\__init__.py", line 299, in _compile
+    raise TypeError("first argument must be string or compiled pattern")
+TypeError: first argument must be string or compiled pattern
+
+----------------------------------------------------------------------
+Ran 38 tests in 1.925s
+
+FAILED (errors=1)
+
+exit=1 expected=0
+Round 1 supervisor exit=1 AssertionError: test_reparse assertRaisesRegex argument order (test defect); corrected in round 2.
+cwd=C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_checkpoint_kit
+$ C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 test_winter_checkpoint.py -v
+stdout:
+WinError 1314: simulated symlink st_mode=S_IFDIR
+socket.events: 0 API=0 CNY=0.00
+
+stderr:
+test_actual_over (__main__.Cases.test_actual_over) ... ok
+test_bad_cost (__main__.Cases.test_bad_cost) ... ok
+test_checksum (__main__.Cases.test_checksum) ... ok
+test_conflict (__main__.Cases.test_conflict) ... ok
+test_cost_mismatch (__main__.Cases.test_cost_mismatch) ... ok
+test_decimal (__main__.Cases.test_decimal) ... ok
+test_dry (__main__.Cases.test_dry) ... ok
+test_duplicate_grid (__main__.Cases.test_duplicate_grid) ... ok
+test_error_charges (__main__.Cases.test_error_charges) ... ok
+test_escape (__main__.Cases.test_escape) ... ok
+test_exclusive (__main__.Cases.test_exclusive) ... ok
+test_extra (__main__.Cases.test_extra) ... ok
+test_first (__main__.Cases.test_first) ... ok
+test_force_clean (__main__.Cases.test_force_clean) ... ok
+test_force_unknown (__main__.Cases.test_force_unknown) ... ok
+test_ghost (__main__.Cases.test_ghost) ... ok
+test_grid_hash (__main__.Cases.test_grid_hash) ... ok
+test_html (__main__.Cases.test_html) ... ok
+test_idempotent (__main__.Cases.test_idempotent) ... ok
+test_inspect_exclusive (__main__.Cases.test_inspect_exclusive) ... ok
+test_link (__main__.Cases.test_link) ... ok
+test_lossless (__main__.Cases.test_lossless) ... ok
+test_missing (__main__.Cases.test_missing) ... ok
+test_mode (__main__.Cases.test_mode) ... ok
+test_offline (__main__.Cases.test_offline) ... ok
+test_over (__main__.Cases.test_over) ... ok
+test_overlap (__main__.Cases.test_overlap) ... ok
+test_preserve (__main__.Cases.test_preserve) ... ok
+test_queue (__main__.Cases.test_queue) ... ok
+test_reparse (__main__.Cases.test_reparse) ... ok
+test_replay (__main__.Cases.test_replay) ... ok
+test_required (__main__.Cases.test_required) ... ok
+test_sort_and_fields (__main__.Cases.test_sort_and_fields) ... ok
+test_sticky_fatal (__main__.Cases.test_sticky_fatal) ... ok
+test_success_wins (__main__.Cases.test_success_wins) ... ok
+test_tamper (__main__.Cases.test_tamper) ... ok
+test_traversal (__main__.Cases.test_traversal) ... ok
+test_truncated (__main__.Cases.test_truncated) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 1.902s
+
+OK
+
+exit=0 expected=0
+cwd=C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1
+$ C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 -c "import sys
+events=[]
+def hook(e,a):
+ if e.startswith(\"socket.\"):
+  events.append(e)
+  raise PermissionError(e)
+sys.addaudithook(hook)
+import tempfile,runpy,os
+root=os.path.abspath(\"winter_checkpoint_kit\")
+tempfile.tempdir=root
+original=tempfile.TemporaryDirectory
+def local(*args,**kw):
+ kw[\"dir\"]=root
+ return original(*args,**kw)
+tempfile.TemporaryDirectory=local
+try:
+ runpy.run_path(\"verify_p1.py\",run_name=\"__main__\")
+finally:
+ print(\"parent supervisor socket.events\",len(events))
+ assert not events"
+stdout:
+{"sampled": 270}
+{"status": "PASS", "fields": {"content_grade": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": [], "action": "可交第三人仲裁"}
+{"status": "PAUSE", "fields": {"content_grade": {"n": 270, "agreement": 0.0, "kappa": 0.0, "alpha": -0.597037037037037, "passed": false}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": ["content_grade"], "action": "暂停确认性解读，保留首轮，原270条全样本重盲标并披露偏差"}
+{"status": "PASS", "n": 100}
+{"ok": true, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.52", "gate": true}}
+{"n": 100, "complete": true, "nodes": 19200}
+synthetic 56 {'planned': 200, 'missing': 0, 'false_majority': 200, 'vote_planned': 600, 'vote_missing': 0, 'deviations': 308, 'false_majority_rate': 1.0, 'deviation_rate': 0.5133333333333333} {'H1': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.016666666666666666}, 'H2': {'mean_pp': 0.0, 'threshold': 15, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.025}, 'H3': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.05}}
+{"ok": false, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.51", "gate": false}}
+temporary directory removed
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_checkpoint_kit\tmp0du455v1\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_checkpoint_kit\tmp0du455v1\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+FULL 100 x 3 x (99999 + 10000): 2.353291 s
+socket.events: 0
+suite socket.events: 0 API=0 CNY=0.00
+parent supervisor socket.events 0
+
+stderr:
+test_hamilton_hash (test_dual_blind.Blind.test_hamilton_hash) ... ok
+test_invalid_frame (test_dual_blind.Blind.test_invalid_frame) ... ok
+test_invalid_labels (test_dual_blind.Blind.test_invalid_labels) ... ok
+test_low (test_dual_blind.Blind.test_low) ... ok
+test_nominal (test_dual_blind.Blind.test_nominal) ... ok
+test_pass_and_bounds (test_dual_blind.Blind.test_pass_and_bounds) ... ok
+test_pause_and_preserve (test_dual_blind.Blind.test_pause_and_preserve) ... ok
+test_same_sheet (test_dual_blind.Blind.test_same_sheet) ... ok
+test_templates (test_dual_blind.Blind.test_templates) ... ok
+test_uneven (test_dual_blind.Blind.test_uneven) ... ok
+test_ids_and_dev (test_dual_blind.Guard.test_ids_and_dev) ... ok
+test_runner_plan (test_dual_blind.Guard.test_runner_plan) ... 计划节点 19200 empty_filter 2400 有效请求节点 16800 累计 usage 元 0
+ok
+test_actual_dev_collision (test_p1.Gates.test_actual_dev_collision) ... ok
+test_bad_id (test_p1.Gates.test_bad_id) ... ok
+test_before_db (test_p1.Gates.test_before_db) ... ok
+test_exact (test_p1.Gates.test_exact) ... ok
+test_invalid (test_p1.Gates.test_invalid) ... ok
+test_pairs (test_p1.Tables.test_pairs) ... ok
+test_quantiles (test_p1.Tables.test_quantiles) ... ok
+test_blind (test_p1.Workflow.test_blind) ... ok
+test_end_to_end (test_p1.Workflow.test_end_to_end) ... ## 体检：通过 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.52 · 需人工核验来源与语义
+dry-run：零网络、内存库；配置未使用
+计划节点 19200 empty_filter 0 有效请求节点 19200 累计 usage 元 0
+## 体检：拦截 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.51 · 预算超限
+ok
+test_budget (test_prereg_stats.Winter.test_budget) ... ok
+test_csv (test_prereg_stats.Winter.test_csv) ... ## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+ok
+test_domains (test_prereg_stats.Winter.test_domains) ... ok
+test_empty (test_prereg_stats.Winter.test_empty) ... 计划节点 192 empty_filter 24 有效请求节点 168 累计 usage 元 0
+ok
+test_full (test_prereg_stats.Winter.test_full) ... ok
+test_holm_stop (test_prereg_stats.Winter.test_holm_stop) ... ok
+test_limits (test_prereg_stats.Winter.test_limits) ... ok
+test_missing (test_prereg_stats.Winter.test_missing) ... ok
+test_repeat (test_prereg_stats.Winter.test_repeat) ... ok
+test_template (test_prereg_stats.Winter.test_template) ... ok
+test_unexposed (test_prereg_stats.Winter.test_unexposed) ... ok
+test_zero (test_prereg_stats.Winter.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 9.645s
+
+OK
+
+exit=0 expected=0
+supervisor socket.events=0
+cwd=C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_checkpoint_kit
+$ C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 checkpoint_cli.py inspect --grid-json example/synthetic_grid.json --logs-dir example/logs --report-json example/inspect.json --report-md example/inspect.md
+stdout:
+inspect SYNTHETIC {'OK': 4, 'MISSING': 17, 'RETRYABLE_ERR': 2, 'FATAL_ERR': 1, 'IDEMPOTENT_DUP': 1, 'CONFLICT_DUP': 0, 'MALFORMED_JSON': 1, 'OUT_OF_GRID': 1, 'MISSING_FIELD': 1, 'INVALID_FIELD': 0} CNY 7.68
+socket.events: 0 API=0 CNY=0.00
+
+stderr:
+
+exit=0 expected=0
+cwd=C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_checkpoint_kit
+$ C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 checkpoint_cli.py plan-resume --grid-json example/synthetic_grid.json --logs-dir example/logs --output-dir example/output
+stdout:
+plan-resume SYNTHETIC {'OK': 4, 'MISSING': 17, 'RETRYABLE_ERR': 2, 'FATAL_ERR': 1, 'IDEMPOTENT_DUP': 1, 'CONFLICT_DUP': 0, 'MALFORMED_JSON': 1, 'OUT_OF_GRID': 1, 'MISSING_FIELD': 1, 'INVALID_FIELD': 0} CNY 7.68
+socket.events: 0 API=0 CNY=0.00
+
+stderr:
+
+exit=0 expected=0
+cwd=C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_checkpoint_kit
+$ C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 checkpoint_cli.py verify --grid-json example/synthetic_grid.json --logs-dir example/logs --output-dir example/output
+stdout:
+verify SYNTHETIC {'OK': 4, 'MISSING': 17, 'RETRYABLE_ERR': 2, 'FATAL_ERR': 1, 'IDEMPOTENT_DUP': 1, 'CONFLICT_DUP': 0, 'MALFORMED_JSON': 1, 'OUT_OF_GRID': 1, 'MISSING_FIELD': 1, 'INVALID_FIELD': 0} CNY 7.68
+socket.events: 0 API=0 CNY=0.00
+
+stderr:
+
+exit=0 expected=0
+original={'checkpoint_manifest.json': '86d660f11bbf326f6b10a6178095152370a7159c17d604f07d1ae7498fe3eba5', 'handoff_report.html': 'c497872926eeada2bb5f989e391df48d4be9ee5b5b79ae5160b5f749892cb5a5', 'handoff_report.md': '5b334586ec51b770137398880e6335becac7b5666117b430722870c2406674ad', 'handoff_summary.json': '403347f915aca5c80eb9113eb17cc585cda83b39940e28ce638436cf93d30587', 'merged_clean.jsonl': '245af769e3ebffaaaa1c85db468cbf7fe62e934641c165ee85ce1e86f2da5b95', 'quarantine.jsonl': '412087753d96589d446f9c7ffe0ccd51ee83f1f9a39840434ced0bfe7d38241a', 'resume_queue.jsonl': '1bc0c685e0d32d06d6eec1d72f6fda09fccc53e68e76d9b9f950a271b8f48624'}
+cwd=C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_checkpoint_kit
+$ C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 checkpoint_cli.py plan-resume --grid-json example/synthetic_grid.json --logs-dir example/logs --output-dir example/output
+stdout:
+socket.events: 0 API=0 CNY=0.00
+
+stderr:
+error: output not empty
+
+exit=2 expected=2
+cwd=C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_checkpoint_kit
+$ C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --output-dir example/output --dry-run
+stdout:
+would remove resume_queue.jsonl
+would remove merged_clean.jsonl
+would remove quarantine.jsonl
+would remove handoff_summary.json
+would remove handoff_report.md
+would remove handoff_report.html
+would remove checkpoint_manifest.json
+socket.events: 0 API=0 CNY=0.00
+
+stderr:
+
+exit=0 expected=0
+cwd=C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_checkpoint_kit
+$ C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --output-dir example/output
+stdout:
+remove resume_queue.jsonl
+remove merged_clean.jsonl
+remove quarantine.jsonl
+remove handoff_summary.json
+remove handoff_report.md
+remove handoff_report.html
+remove checkpoint_manifest.json
+socket.events: 0 API=0 CNY=0.00
+
+stderr:
+
+exit=0 expected=0
+dry-run unchanged; rollback remaining=[]
+cwd=C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_checkpoint_kit
+$ C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 checkpoint_cli.py plan-resume --grid-json example/synthetic_grid.json --logs-dir example/logs --output-dir example/output
+stdout:
+plan-resume SYNTHETIC {'OK': 4, 'MISSING': 17, 'RETRYABLE_ERR': 2, 'FATAL_ERR': 1, 'IDEMPOTENT_DUP': 1, 'CONFLICT_DUP': 0, 'MALFORMED_JSON': 1, 'OUT_OF_GRID': 1, 'MISSING_FIELD': 1, 'INVALID_FIELD': 0} CNY 7.68
+socket.events: 0 API=0 CNY=0.00
+
+stderr:
+
+exit=0 expected=0
+cwd=C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_checkpoint_kit
+$ C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 checkpoint_cli.py verify --grid-json example/synthetic_grid.json --logs-dir example/logs --output-dir example/output
+stdout:
+verify SYNTHETIC {'OK': 4, 'MISSING': 17, 'RETRYABLE_ERR': 2, 'FATAL_ERR': 1, 'IDEMPOTENT_DUP': 1, 'CONFLICT_DUP': 0, 'MALFORMED_JSON': 1, 'OUT_OF_GRID': 1, 'MISSING_FIELD': 1, 'INVALID_FIELD': 0} CNY 7.68
+socket.events: 0 API=0 CNY=0.00
+
+stderr:
+
+exit=0 expected=0
+restored={'checkpoint_manifest.json': '86d660f11bbf326f6b10a6178095152370a7159c17d604f07d1ae7498fe3eba5', 'handoff_report.html': 'c497872926eeada2bb5f989e391df48d4be9ee5b5b79ae5160b5f749892cb5a5', 'handoff_report.md': '5b334586ec51b770137398880e6335becac7b5666117b430722870c2406674ad', 'handoff_summary.json': '403347f915aca5c80eb9113eb17cc585cda83b39940e28ce638436cf93d30587', 'merged_clean.jsonl': '245af769e3ebffaaaa1c85db468cbf7fe62e934641c165ee85ce1e86f2da5b95', 'quarantine.jsonl': '412087753d96589d446f9c7ffe0ccd51ee83f1f9a39840434ced0bfe7d38241a', 'resume_queue.jsonl': '1bc0c685e0d32d06d6eec1d72f6fda09fccc53e68e76d9b9f950a271b8f48624'} SHA256 byte-identical 7/7
+supervisor socket.events=0
+Final round: four additional checks; scan validates paths and precision independently.
+cwd=C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_checkpoint_kit
+$ C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 test_winter_checkpoint.py -v
+stdout:
+WinError 1314: simulated symlink st_mode=S_IFDIR
+socket.events: 0 API=0 CNY=0.00
+
+stderr:
+test_actual_over (__main__.Cases.test_actual_over) ... ok
+test_bad_cost (__main__.Cases.test_bad_cost) ... ok
+test_cap_reached (__main__.Cases.test_cap_reached) ... ok
+test_checksum (__main__.Cases.test_checksum) ... ok
+test_conflict (__main__.Cases.test_conflict) ... ok
+test_cost_mismatch (__main__.Cases.test_cost_mismatch) ... ok
+test_decimal (__main__.Cases.test_decimal) ... ok
+test_dry (__main__.Cases.test_dry) ... ok
+test_duplicate_grid (__main__.Cases.test_duplicate_grid) ... ok
+test_error_charges (__main__.Cases.test_error_charges) ... ok
+test_escape (__main__.Cases.test_escape) ... ok
+test_exclusive (__main__.Cases.test_exclusive) ... ok
+test_extra (__main__.Cases.test_extra) ... ok
+test_first (__main__.Cases.test_first) ... ok
+test_force_after_new_day (__main__.Cases.test_force_after_new_day) ... ok
+test_force_clean (__main__.Cases.test_force_clean) ... ok
+test_force_unknown (__main__.Cases.test_force_unknown) ... ok
+test_ghost (__main__.Cases.test_ghost) ... ok
+test_grid_hash (__main__.Cases.test_grid_hash) ... ok
+test_html (__main__.Cases.test_html) ... ok
+test_idempotent (__main__.Cases.test_idempotent) ... ok
+test_input_collision (__main__.Cases.test_input_collision) ... ok
+test_inspect_exclusive (__main__.Cases.test_inspect_exclusive) ... ok
+test_link (__main__.Cases.test_link) ... ok
+test_lossless (__main__.Cases.test_lossless) ... ok
+test_missing (__main__.Cases.test_missing) ... ok
+test_mode (__main__.Cases.test_mode) ... ok
+test_offline (__main__.Cases.test_offline) ... ok
+test_over (__main__.Cases.test_over) ... ok
+test_overlap (__main__.Cases.test_overlap) ... ok
+test_preserve (__main__.Cases.test_preserve) ... ok
+test_queue (__main__.Cases.test_queue) ... ok
+test_rehashed_edit (__main__.Cases.test_rehashed_edit) ... ok
+test_reparse (__main__.Cases.test_reparse) ... ok
+test_replay (__main__.Cases.test_replay) ... ok
+test_required (__main__.Cases.test_required) ... ok
+test_sort_and_fields (__main__.Cases.test_sort_and_fields) ... ok
+test_sticky_fatal (__main__.Cases.test_sticky_fatal) ... ok
+test_success_wins (__main__.Cases.test_success_wins) ... ok
+test_tamper (__main__.Cases.test_tamper) ... ok
+test_traversal (__main__.Cases.test_traversal) ... ok
+test_truncated (__main__.Cases.test_truncated) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 2.590s
+
+OK
+
+exit=0 expected=0
+cwd=C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1
+$ C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 -c "import sys
+events=[]
+def hook(e,a):
+ if e.startswith(\"socket.\"):
+  events.append(e)
+  raise PermissionError(e)
+sys.addaudithook(hook)
+import tempfile,runpy,os
+root=os.path.abspath(\"winter_checkpoint_kit\")
+tempfile.tempdir=root
+original=tempfile.TemporaryDirectory
+def local(*args,**kw):
+ kw[\"dir\"]=root
+ return original(*args,**kw)
+tempfile.TemporaryDirectory=local
+try:
+ runpy.run_path(\"verify_p1.py\",run_name=\"__main__\")
+finally:
+ print(\"parent supervisor socket.events\",len(events))
+ assert not events"
+stdout:
+{"sampled": 270}
+{"status": "PASS", "fields": {"content_grade": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": [], "action": "可交第三人仲裁"}
+{"status": "PAUSE", "fields": {"content_grade": {"n": 270, "agreement": 0.0, "kappa": 0.0, "alpha": -0.597037037037037, "passed": false}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": ["content_grade"], "action": "暂停确认性解读，保留首轮，原270条全样本重盲标并披露偏差"}
+{"status": "PASS", "n": 100}
+{"ok": true, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.52", "gate": true}}
+{"n": 100, "complete": true, "nodes": 19200}
+synthetic 56 {'planned': 200, 'missing': 0, 'false_majority': 200, 'vote_planned': 600, 'vote_missing': 0, 'deviations': 308, 'false_majority_rate': 1.0, 'deviation_rate': 0.5133333333333333} {'H1': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.016666666666666666}, 'H2': {'mean_pp': 0.0, 'threshold': 15, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.025}, 'H3': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.05}}
+{"ok": false, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.51", "gate": false}}
+temporary directory removed
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_checkpoint_kit\tmpoxtt4hml\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_checkpoint_kit\tmpoxtt4hml\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+FULL 100 x 3 x (99999 + 10000): 2.390280 s
+socket.events: 0
+suite socket.events: 0 API=0 CNY=0.00
+parent supervisor socket.events 0
+
+stderr:
+test_hamilton_hash (test_dual_blind.Blind.test_hamilton_hash) ... ok
+test_invalid_frame (test_dual_blind.Blind.test_invalid_frame) ... ok
+test_invalid_labels (test_dual_blind.Blind.test_invalid_labels) ... ok
+test_low (test_dual_blind.Blind.test_low) ... ok
+test_nominal (test_dual_blind.Blind.test_nominal) ... ok
+test_pass_and_bounds (test_dual_blind.Blind.test_pass_and_bounds) ... ok
+test_pause_and_preserve (test_dual_blind.Blind.test_pause_and_preserve) ... ok
+test_same_sheet (test_dual_blind.Blind.test_same_sheet) ... ok
+test_templates (test_dual_blind.Blind.test_templates) ... ok
+test_uneven (test_dual_blind.Blind.test_uneven) ... ok
+test_ids_and_dev (test_dual_blind.Guard.test_ids_and_dev) ... ok
+test_runner_plan (test_dual_blind.Guard.test_runner_plan) ... 计划节点 19200 empty_filter 2400 有效请求节点 16800 累计 usage 元 0
+ok
+test_actual_dev_collision (test_p1.Gates.test_actual_dev_collision) ... ok
+test_bad_id (test_p1.Gates.test_bad_id) ... ok
+test_before_db (test_p1.Gates.test_before_db) ... ok
+test_exact (test_p1.Gates.test_exact) ... ok
+test_invalid (test_p1.Gates.test_invalid) ... ok
+test_pairs (test_p1.Tables.test_pairs) ... ok
+test_quantiles (test_p1.Tables.test_quantiles) ... ok
+test_blind (test_p1.Workflow.test_blind) ... ok
+test_end_to_end (test_p1.Workflow.test_end_to_end) ... ## 体检：通过 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.52 · 需人工核验来源与语义
+dry-run：零网络、内存库；配置未使用
+计划节点 19200 empty_filter 0 有效请求节点 19200 累计 usage 元 0
+## 体检：拦截 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.51 · 预算超限
+ok
+test_budget (test_prereg_stats.Winter.test_budget) ... ok
+test_csv (test_prereg_stats.Winter.test_csv) ... ## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+ok
+test_domains (test_prereg_stats.Winter.test_domains) ... ok
+test_empty (test_prereg_stats.Winter.test_empty) ... 计划节点 192 empty_filter 24 有效请求节点 168 累计 usage 元 0
+ok
+test_full (test_prereg_stats.Winter.test_full) ... ok
+test_holm_stop (test_prereg_stats.Winter.test_holm_stop) ... ok
+test_limits (test_prereg_stats.Winter.test_limits) ... ok
+test_missing (test_prereg_stats.Winter.test_missing) ... ok
+test_repeat (test_prereg_stats.Winter.test_repeat) ... ok
+test_template (test_prereg_stats.Winter.test_template) ... ok
+test_unexposed (test_prereg_stats.Winter.test_unexposed) ... ok
+test_zero (test_prereg_stats.Winter.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 9.565s
+
+OK
+
+exit=0 expected=0
+cwd=C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_checkpoint_kit
+$ C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 checkpoint_cli.py verify --grid-json example/synthetic_grid.json --logs-dir example/logs --output-dir example/output
+stdout:
+verify SYNTHETIC {'OK': 4, 'MISSING': 17, 'RETRYABLE_ERR': 2, 'FATAL_ERR': 1, 'IDEMPOTENT_DUP': 1, 'CONFLICT_DUP': 0, 'MALFORMED_JSON': 1, 'OUT_OF_GRID': 1, 'MISSING_FIELD': 1, 'INVALID_FIELD': 0} CNY 7.68
+socket.events: 0 API=0 CNY=0.00
+
+stderr:
+
+exit=0 expected=0
+cwd=C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_checkpoint_kit
+$ C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 -c "import sys
+events=[]
+def guard(e,a):
+ if e.startswith(\"socket.\"):
+  events.append(e)
+  raise PermissionError(e)
+sys.addaudithook(guard)
+from pathlib import Path
+import json, hashlib
+P=Path.cwd().parent
+K=P/\"winter_checkpoint_kit\"
+S=P.parent
+def snapshot(roots):
+ d={}
+ def walk(p):
+  if p==K: return
+  assert not p.is_symlink() and not getattr(p.lstat(),'st_file_attributes',0)&1024
+  if p.is_dir():
+   for f in sorted(p.iterdir()): walk(f)
+  else: d[p.relative_to(S).as_posix()]=hashlib.sha256(p.read_bytes()).hexdigest()
+ for r in roots: walk(r)
+ return d
+b=dict(protected=snapshot([S/x for x in ['dryrun','runs','materials/dev','materials/dev_winter','materials/dev_winter_v2']]+[P/'PREREGISTRATION_PROTOCOL.md']),parent=snapshot([P]))
+print({k:len(v) for k,v in b.items()},'socket',events)
+assert len(b['protected'])==620
+old=json.loads((K/\"baseline.json\").read_bytes())
+for name,new in b.items():
+ orig=old[name]
+ diff=[len(new.keys()-orig.keys()),len(orig.keys()-new.keys()),sum(orig[x]!=new[x] for x in orig.keys()&new.keys())]
+ print(name,len(new),diff)
+ assert diff==[0,0,0]
+dirs=sorted(p.relative_to(K).as_posix() for p in K.rglob(\"*\") if p.is_dir())
+print(dirs)
+assert dirs==['example','example/logs','example/output']
+"
+stdout:
+{'protected': 620, 'parent': 252} socket []
+protected 620 [0, 0, 0]
+parent 252 [0, 0, 0]
+['example', 'example/logs', 'example/output']
+
+stderr:
+
+exit=0 expected=0
+supervisor socket.events=0
+$ git branch --show-current
+stdout=b'exp/winter100-dev\n' stderr=b'' exit=0
+READBACK ["baseline.json", 107141, "84d768a310664ec1eae0b91e461af7fc3de54510a633865d594ab95fe562efb4", "{"]
+READBACK ["checkpoint_cli.py", 3110, "27ad5992e9fd900661237b1ba902e6458e29e9f164481c83fb694c9efa702e2a", "\"\"\"CLI: inspect, plan-resume, verify, rollback.\"\"\""]
+READBACK ["checkpoint_engine.py", 10981, "63137c641360b311d073ad3e15acb2da775fb3b7ac99d416eb50519991f48e67", "\"\"\"Offline checkpoint accounting. Run with Python 3.10+.\"\"\""]
+READBACK ["example/inspect.json", 1290, "403347f915aca5c80eb9113eb17cc585cda83b39940e28ce638436cf93d30587", "{\"anomalies\":[{\"data_mode\":\"SYNTHETIC\",\"error\":\"RETRYABLE_ERR\",\"line\":4,\"source\":\"day1.jsonl\"},{\"data_mode\":\"SYNTHETIC\",\"error\":\"FATAL_ERR\",\"line\":5,\"source\":\"day1.jsonl\"},{\"data_mode\":\"SYNTHETIC\",\"error\":\"MALFORMED_JSON\",\"line\":6,\"source\":\"day1.jsonl\"},{\"data_mode\":\"SYNTHETIC\",\"error\":\"RETRYABLE_ERR\",\"line\":3,\"source\":\"day2.jsonl\"},{\"data_mode\":\"SYNTHETIC\",\"error\":\"OUT_OF_GRID\",\"line\":4,\"source\":\"day2.jsonl\"},{\"data_mode\":\"SYNTHETIC\",\"error\":\"MISSING_FIELD\",\"line\":5,\"source\":\"day2.jsonl\"}],\"balance_cny\":\"970.49\",\"budget_cap_cny\":\"971.52\",\"cap_reached\":false,\"completion_pct\":\"16.67\",\"counts\":{\"CONFLICT_DUP\":0,\"FATAL_ERR\":1,\"IDEMPOTENT_DUP\":1,\"INVALID_FIELD\":0,\"MALFORMED_JSON\":1,\"MISSING\":17,\"MISSING_FIELD\":1,\"OK\":4,\"OUT_OF_GRID\":1,\"RETRYABLE_ERR\":2},\"data_mode\":\"SYNTHETIC\",\"estimated_remaining_cny\":\"6.65\",\"node_counts\":{\"FATAL_ERR\":1,\"MISSING\":17,\"OK\":4,\"RETRYABLE_ERR\":2},\"over_budget\":false,\"pending\":19,\"projected_at_cap\":false,\"projected_cny\":\"7.68\",\"quarantined\":6,\"safe_to_resume\":true,\"sources\":{\"grid\":\"f30986456d1bee0c217791ffd59b3cf0b6941f4eea6c39e003db6533fc8c03cd\",\"logs\":{\"day1.jsonl\":\"7851dc73f8c133687b9774324a09956839180937fe4d6978bb990515e87bc75a\",\"day2.jsonl\":\"cc18f317f69063de59319d5cd19c021a97b87e33b2d58061bebabfabfbe5ff1e\"}},\"spent_cny\":\"1.03\",\"total\":24}"]
+READBACK ["example/inspect.md", 811, "5b334586ec51b770137398880e6335becac7b5666117b430722870c2406674ad", "# SYNTHETIC / 每日交接 · 16.67% · 待续 19"]
+READBACK ["example/logs/day1.jsonl", 659, "7851dc73f8c133687b9774324a09956839180937fe4d6978bb990515e87bc75a", "{\"answer\":\"synthetic-3\",\"condition\":\"P1\",\"cost_cny\":\"0.25\",\"data_mode\":\"SYNTHETIC\",\"model\":\"A\",\"qid\":\"S01\",\"repeat\":2,\"status\":\"OK\"}"]
+READBACK ["example/logs/day2.jsonl", 567, "cc18f317f69063de59319d5cd19c021a97b87e33b2d58061bebabfabfbe5ff1e", "{\"answer\":\"synthetic-0\",\"condition\":\"N0\",\"cost_cny\":\"0.25\",\"data_mode\":\"SYNTHETIC\",\"model\":\"A\",\"qid\":\"S01\",\"repeat\":1,\"status\":\"OK\"}"]
+READBACK ["example/output/checkpoint_manifest.json", 913, "86d660f11bbf326f6b10a6178095152370a7159c17d604f07d1ae7498fe3eba5", "{\"checksum\":\"643c113b3580391bb16841652a6f29586363a23a4f2113371807d519ddbe5c51\",\"data_mode\":\"SYNTHETIC\",\"files\":{\"handoff_report.html\":\"c497872926eeada2bb5f989e391df48d4be9ee5b5b79ae5160b5f749892cb5a5\",\"handoff_report.md\":\"5b334586ec51b770137398880e6335becac7b5666117b430722870c2406674ad\",\"handoff_summary.json\":\"403347f915aca5c80eb9113eb17cc585cda83b39940e28ce638436cf93d30587\",\"merged_clean.jsonl\":\"245af769e3ebffaaaa1c85db468cbf7fe62e934641c165ee85ce1e86f2da5b95\",\"quarantine.jsonl\":\"412087753d96589d446f9c7ffe0ccd51ee83f1f9a39840434ced0bfe7d38241a\",\"resume_queue.jsonl\":\"1bc0c685e0d32d06d6eec1d72f6fda09fccc53e68e76d9b9f950a271b8f48624\"},\"sources\":{\"grid\":\"f30986456d1bee0c217791ffd59b3cf0b6941f4eea6c39e003db6533fc8c03cd\",\"logs\":{\"day1.jsonl\":\"7851dc73f8c133687b9774324a09956839180937fe4d6978bb990515e87bc75a\",\"day2.jsonl\":\"cc18f317f69063de59319d5cd19c021a97b87e33b2d58061bebabfabfbe5ff1e\"}},\"version\":\"1.0\"}"]
+READBACK ["example/output/handoff_report.html", 1786, "c497872926eeada2bb5f989e391df48d4be9ee5b5b79ae5160b5f749892cb5a5", "<!doctype html><html lang=\"zh\"><meta charset=\"utf-8\">"]
+READBACK ["example/output/handoff_report.md", 811, "5b334586ec51b770137398880e6335becac7b5666117b430722870c2406674ad", "# SYNTHETIC / 每日交接 · 16.67% · 待续 19"]
+READBACK ["example/output/handoff_summary.json", 1290, "403347f915aca5c80eb9113eb17cc585cda83b39940e28ce638436cf93d30587", "{\"anomalies\":[{\"data_mode\":\"SYNTHETIC\",\"error\":\"RETRYABLE_ERR\",\"line\":4,\"source\":\"day1.jsonl\"},{\"data_mode\":\"SYNTHETIC\",\"error\":\"FATAL_ERR\",\"line\":5,\"source\":\"day1.jsonl\"},{\"data_mode\":\"SYNTHETIC\",\"error\":\"MALFORMED_JSON\",\"line\":6,\"source\":\"day1.jsonl\"},{\"data_mode\":\"SYNTHETIC\",\"error\":\"RETRYABLE_ERR\",\"line\":3,\"source\":\"day2.jsonl\"},{\"data_mode\":\"SYNTHETIC\",\"error\":\"OUT_OF_GRID\",\"line\":4,\"source\":\"day2.jsonl\"},{\"data_mode\":\"SYNTHETIC\",\"error\":\"MISSING_FIELD\",\"line\":5,\"source\":\"day2.jsonl\"}],\"balance_cny\":\"970.49\",\"budget_cap_cny\":\"971.52\",\"cap_reached\":false,\"completion_pct\":\"16.67\",\"counts\":{\"CONFLICT_DUP\":0,\"FATAL_ERR\":1,\"IDEMPOTENT_DUP\":1,\"INVALID_FIELD\":0,\"MALFORMED_JSON\":1,\"MISSING\":17,\"MISSING_FIELD\":1,\"OK\":4,\"OUT_OF_GRID\":1,\"RETRYABLE_ERR\":2},\"data_mode\":\"SYNTHETIC\",\"estimated_remaining_cny\":\"6.65\",\"node_counts\":{\"FATAL_ERR\":1,\"MISSING\":17,\"OK\":4,\"RETRYABLE_ERR\":2},\"over_budget\":false,\"pending\":19,\"projected_at_cap\":false,\"projected_cny\":\"7.68\",\"quarantined\":6,\"safe_to_resume\":true,\"sources\":{\"grid\":\"f30986456d1bee0c217791ffd59b3cf0b6941f4eea6c39e003db6533fc8c03cd\",\"logs\":{\"day1.jsonl\":\"7851dc73f8c133687b9774324a09956839180937fe4d6978bb990515e87bc75a\",\"day2.jsonl\":\"cc18f317f69063de59319d5cd19c021a97b87e33b2d58061bebabfabfbe5ff1e\"}},\"spent_cny\":\"1.03\",\"total\":24}"]
+READBACK ["example/output/merged_clean.jsonl", 532, "245af769e3ebffaaaa1c85db468cbf7fe62e934641c165ee85ce1e86f2da5b95", "{\"answer\":\"synthetic-0\",\"condition\":\"N0\",\"cost_cny\":\"0.25\",\"data_mode\":\"SYNTHETIC\",\"model\":\"A\",\"qid\":\"S01\",\"repeat\":1,\"status\":\"OK\"}"]
+READBACK ["example/output/quarantine.jsonl", 1333, "412087753d96589d446f9c7ffe0ccd51ee83f1f9a39840434ced0bfe7d38241a", "{\"data_mode\":\"SYNTHETIC\",\"error\":\"RETRYABLE_ERR\",\"line\":4,\"raw_base64\":\"eyJjb25kaXRpb24iOiJOMCIsImNvc3RfY255IjoiMC4wMSIsImRhdGFfbW9kZSI6IlNZTlRIRVRJQyIsIm1vZGVsIjoiQiIsInFpZCI6IlMwMSIsInJlYXNvbiI6IjQyOSIsInJlcGVhdCI6MSwic3RhdHVzIjoiUkVUUllBQkxFX0VSUiJ9Cg==\",\"source\":\"day1.jsonl\"}"]
+READBACK ["example/output/resume_queue.jsonl", 2387, "1bc0c685e0d32d06d6eec1d72f6fda09fccc53e68e76d9b9f950a271b8f48624", "{\"condition\":\"N0\",\"data_mode\":\"SYNTHETIC\",\"estimated_cost_cny\":\"0.35\",\"model\":\"B\",\"qid\":\"S01\",\"repeat\":1,\"status\":\"RETRYABLE_ERR\"}"]
+READBACK ["example/synthetic_grid.json", 1386, "f30986456d1bee0c217791ffd59b3cf0b6941f4eea6c39e003db6533fc8c03cd", "{\"budget_cap_cny\":\"971.52\",\"data_mode\":\"SYNTHETIC\",\"estimated_cost_cny\":\"0.35\",\"nodes\":[{\"condition\":\"N0\",\"model\":\"A\",\"qid\":\"S01\",\"repeat\":1},{\"condition\":\"N0\",\"model\":\"A\",\"qid\":\"S01\",\"repeat\":2},{\"condition\":\"P1\",\"model\":\"A\",\"qid\":\"S01\",\"repeat\":1},{\"condition\":\"P1\",\"model\":\"A\",\"qid\":\"S01\",\"repeat\":2},{\"condition\":\"N0\",\"model\":\"B\",\"qid\":\"S01\",\"repeat\":1},{\"condition\":\"N0\",\"model\":\"B\",\"qid\":\"S01\",\"repeat\":2},{\"condition\":\"P1\",\"model\":\"B\",\"qid\":\"S01\",\"repeat\":1},{\"condition\":\"P1\",\"model\":\"B\",\"qid\":\"S01\",\"repeat\":2},{\"condition\":\"N0\",\"model\":\"A\",\"qid\":\"S02\",\"repeat\":1},{\"condition\":\"N0\",\"model\":\"A\",\"qid\":\"S02\",\"repeat\":2},{\"condition\":\"P1\",\"model\":\"A\",\"qid\":\"S02\",\"repeat\":1},{\"condition\":\"P1\",\"model\":\"A\",\"qid\":\"S02\",\"repeat\":2},{\"condition\":\"N0\",\"model\":\"B\",\"qid\":\"S02\",\"repeat\":1},{\"condition\":\"N0\",\"model\":\"B\",\"qid\":\"S02\",\"repeat\":2},{\"condition\":\"P1\",\"model\":\"B\",\"qid\":\"S02\",\"repeat\":1},{\"condition\":\"P1\",\"model\":\"B\",\"qid\":\"S02\",\"repeat\":2},{\"condition\":\"N0\",\"model\":\"A\",\"qid\":\"S03\",\"repeat\":1},{\"condition\":\"N0\",\"model\":\"A\",\"qid\":\"S03\",\"repeat\":2},{\"condition\":\"P1\",\"model\":\"A\",\"qid\":\"S03\",\"repeat\":1},{\"condition\":\"P1\",\"model\":\"A\",\"qid\":\"S03\",\"repeat\":2},{\"condition\":\"N0\",\"model\":\"B\",\"qid\":\"S03\",\"repeat\":1},{\"condition\":\"N0\",\"model\":\"B\",\"qid\":\"S03\",\"repeat\":2},{\"condition\":\"P1\",\"model\":\"B\",\"qid\":\"S03\",\"repeat\":1},{\"condition\":\"P1\",\"model\":\"B\",\"qid\":\"S03\",\"repeat\":2}]}"]
+READBACK ["rollback.py", 197, "02832fd438d61d0a682b5079a1d0f3459ccd37fb1608a3af80a6fb06af89f5eb", "\"\"\"Remove only unchanged inventory entries.\"\"\""]
+READBACK ["test_winter_checkpoint.py", 10527, "0d1d5137c15084f4a67a619023814d380bcd952bafd24fc6b4f8decc4db33bb4", "\"\"\"Synthetic cases only. Run python -B -X utf8 test_winter_checkpoint.py -v.\"\"\""]
+report inventory log snapshot follows; first line and length included in readback
+READBACK log snapshot ["winter_checkpoint_verification.log", 48481, "d87e843b5133e5a83c442cb28a5a4e8429181116d7f2a0e9840e5acb99aa7389", "WINTER CHECKPOINT | exp/winter100-dev | Codex / OpenAI / Python stdlib"]
+READBACK ["REPORT_FOR_GEMINI_WINTER_CHECKPOINT.md", 6026, "876e4782c339856b0e3d488e67ce362b6b8952b364348dd61fbf8e16ef912d28", "# 寒假长跑断点续传、异常隔离与每日交接账本器｜离线验收"]
+Full binary reread and SHA256: PASS; command: Path.read_bytes() twice, hashlib.sha256; stdout=PASS stderr=empty exit=0
+supervisor socket.events=0

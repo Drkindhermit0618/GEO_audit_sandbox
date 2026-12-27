@@ -1,0 +1,33 @@
+{
+  "ERROR": 2,
+  "WARN": 1,
+  "drafts": 1,
+  "entries": 3,
+  "issues": [
+    {
+      "detail": "",
+      "file": "sandbox/prereg_winter_test_v1/bib_audit_kit/example/draft.tex",
+      "key": "missing",
+      "level": "ERROR",
+      "line": 3,
+      "rule": "dangling"
+    },
+    {
+      "detail": "",
+      "file": "sandbox/prereg_winter_test_v1/bib_audit_kit/example/draft.tex",
+      "key": "capt",
+      "level": "ERROR",
+      "line": 4,
+      "rule": "geo_claim"
+    },
+    {
+      "detail": "",
+      "file": "sandbox/prereg_winter_test_v1/bib_audit_kit/example/sample.bib",
+      "key": "unused",
+      "level": "WARN",
+      "line": 7,
+      "rule": "orphan"
+    }
+  ],
+  "label": "合成演练数据（SYNTHETIC）"
+}

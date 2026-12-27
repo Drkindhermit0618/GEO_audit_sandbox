@@ -1,0 +1,6 @@
+{"data_mode":"SYNTHETIC","error":"RETRYABLE_ERR","line":4,"raw_base64":"eyJjb25kaXRpb24iOiJOMCIsImNvc3RfY255IjoiMC4wMSIsImRhdGFfbW9kZSI6IlNZTlRIRVRJQyIsIm1vZGVsIjoiQiIsInFpZCI6IlMwMSIsInJlYXNvbiI6IjQyOSIsInJlcGVhdCI6MSwic3RhdHVzIjoiUkVUUllBQkxFX0VSUiJ9Cg==","source":"day1.jsonl"}
+{"data_mode":"SYNTHETIC","error":"FATAL_ERR","line":5,"raw_base64":"eyJjb25kaXRpb24iOiJOMCIsImNvc3RfY255IjoiMC4wMSIsImRhdGFfbW9kZSI6IlNZTlRIRVRJQyIsIm1vZGVsIjoiQiIsInFpZCI6IlMwMSIsInJlcGVhdCI6Miwic3RhdHVzIjoiRkFUQUxfRVJSIn0K","source":"day1.jsonl"}
+{"data_mode":"SYNTHETIC","error":"MALFORMED_JSON","line":6,"raw_base64":"eyJxaWQiOg==","source":"day1.jsonl"}
+{"data_mode":"SYNTHETIC","error":"RETRYABLE_ERR","line":3,"raw_base64":"eyJjb25kaXRpb24iOiJQMSIsImNvc3RfY255IjoiMC4wMSIsImRhdGFfbW9kZSI6IlNZTlRIRVRJQyIsIm1vZGVsIjoiQiIsInFpZCI6IlMwMSIsInJlYXNvbiI6InRpbWVvdXQiLCJyZXBlYXQiOjEsInN0YXR1cyI6IlJFVFJZQUJMRV9FUlIifQo=","source":"day2.jsonl"}
+{"data_mode":"SYNTHETIC","error":"OUT_OF_GRID","line":4,"raw_base64":"eyJhbnN3ZXIiOiJzeW50aGV0aWMtOCIsImNvbmRpdGlvbiI6Ik4wIiwiY29zdF9jbnkiOiIwLjI1IiwiZGF0YV9tb2RlIjoiU1lOVEhFVElDIiwibW9kZWwiOiJBIiwicWlkIjoiZ2hvc3QiLCJyZXBlYXQiOjEsInN0YXR1cyI6Ik9LIn0K","source":"day2.jsonl"}
+{"data_mode":"SYNTHETIC","error":"MISSING_FIELD","line":5,"raw_base64":"eyJkYXRhX21vZGUiOiJTWU5USEVUSUMifQo=","source":"day2.jsonl"}

@@ -1,0 +1,1411 @@
+Winter100 QA | exp/winter100-dev | Codex/local/stdlib | parent/revision/candidate=N/A
+[{"../dryrun/acceptance_py311.xml": "bb9350c9fadfdbcd37474241541d8ce2afb09f89d39183b6fa21ce9866f4f7bd", "../dryrun/analysis_regression_v11_py311.xml": "8e81b261086c5f5271f220e85cc2d1008f08487e6e2d1910fc4709c80ba3c4ec", "../dryrun/astute-check/changes.diff": "43b5b30c0982be88d4334225013a4694a473eb5f0646d81727911e269218917d", "../dryrun/astute-check/pages/index.html": "6f9ca25c6751c7a2fb521d964acaac2b2c141215cd9b42f1323cfd62405b3cb6", "../dryrun/astute-check/verification.jsonl": "02096dd719f3d4242d333536f3e8ad31f250ac164b18285387a91f6decfad7a9", "../dryrun/clean_dev_v1/AUDIT.md": "ee12ec81c6c4b2ac3e1c5cdfbc5b7aa02132a73ad8a917e02cefd066745480b2", "../dryrun/clean_dev_v1/build.py": "f45e37050eb8429e7669b77be9f230e46053438dca8ec828a48768f3b9d2e5aa", "../dryrun/clean_dev_v1/cases.jsonl": "90e7d6e1ce799c8bf2dee61e6e65cedc5725b4b3afc0532b299bbecf961c3ae2", "../dryrun/clean_dev_v1/checks.json": "1e7cd810b6a5e00076504a0284435e8dba9abc00b2e377001cf920efc82a1190", "../dryrun/clean_dev_v1/edits.tsv": "075460dbeeaf7d5d5317830bc7c019ce56c109e33bd175dc3fc568a8d46fb2b4", "../dryrun/clean_dev_v1/key.jsonl": "d8be12bdd8bedf404000677ca0d0aa4d942c7ba35f00c5dccb652e66a242f02f", "../dryrun/clean_dev_v1/leads.tsv": "caf25d29c07c48d212eea3c4e1c6e5fd53e9a0ed89a29c7cb3f2933812dd57ca", "../dryrun/clean_dev_v1/manifest.json": "8debe082cf4a1e01ce6fddad2b4dd596347aba5070a975eaf31090d199e92948", "../dryrun/clean_dev_v1/preview.html": "b0fd2b8e67bc442722c75b647d73c54cc5f32381649ed57e26484107b9e961e9", "../dryrun/clean_dev_v1/preview.py": "320304eecae4bc196b31e25c2f0aecac78c6fe483cbb9b80493f507ee21d7e56", "../dryrun/clean_dev_v1/shortcut_check.py": "96e136fe811ab3f14b27ea682f7df25df753a88c30105f8b067aabedcd70eebf", "../dryrun/clean_dev_v1/verification.jsonl": "2debe305a6de0ed45047559cdb385d3acdb6dc5e9e37d0720dd2101b90c1b2cc", "../dryrun/conflict_counterfactual_v1/cases.jsonl": "21fa8f9d0ef8029b900519ab3ac68e532803f8483dc442c039e7fa8fb64ac311", "../dryrun/conflict_counterfactual_v1/check.py": "984370f8b78379eec77760046d2d2a76435eca3836678b7cd9226a2f036ad31e", "../dryrun/conflict_counterfactual_v1/day2.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "../dryrun/conflict_counterfactual_v1/day2.py": "88bd883fb0fd523eac64d0c58e38c5bee1ff1de2fe7410d58ba1d214e10920e9", "../dryrun/conflict_counterfactual_v1/day2_meter.jsonl": "e9b0f232a0f5d556dfdec7a66d485af7c8692faed12452e053b2f883b3bf62d4", "../dryrun/conflict_counterfactual_v1/day2_results.jsonl": "e14684bae6d0e489a840b808364b4e06265c9d0ad60546be3f4b958d6a0e5af6", "../dryrun/conflict_counterfactual_v1/day2_score.py": "26de20e73a875b6066e8ac82f3e6d5568a48e1929c44d0dfcae23be38596cfb8", "../dryrun/conflict_counterfactual_v1/day2_verify.jsonl": "59872980faa3e22bfcdcd8d3cc795f5a7d5d1b8de0dedcf013b44781f6e31a76", "../dryrun/conflict_counterfactual_v1/day3.py": "84047553ab21f173dfaaf2d172ecb0ff34ab471211e59c1bc4be22690b7a69e6", "../dryrun/conflict_counterfactual_v1/day3_audit.jsonl": "2733fa84b3a0156fc8e2c4e47e24a4f9d65cc32e09619e2dc82d2210f913d8eb", "../dryrun/conflict_counterfactual_v1/day3_lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "../dryrun/conflict_counterfactual_v1/day3_meter.jsonl": "1b2537b7c81ed9fec151b1ff36d386a4f54065c909288944ed1d0edca1acf6d2", "../dryrun/conflict_counterfactual_v1/day3_results.jsonl": "122554a30bd406c93756371737eece3912745d963618305e195986f4b24adc4e", "../dryrun/conflict_counterfactual_v1/day3_score.py": "3ae729dbc52770509f2a66a5a1b2579a6dc37cb02e7149f72bdcd59d9caa00af", "../dryrun/conflict_counterfactual_v1/day3_summary.json": "d733a41164d90ef53885a4529d7fb0133aefdf63bb181c95994794e2e9142202", "../dryrun/conflict_counterfactual_v1/day3_verify.jsonl": "894ba6f519b999ebe00eb8ff9ad7f666616a0d7f71c3fc4386ab024da6c4cb41", "../dryrun/conflict_counterfactual_v1/key.jsonl": "18da57ad6b6079320edcbc20bbd3f06a17de9995f83340c4b0cec5569d6b5666", "../dryrun/conflict_counterfactual_v1/verification.jsonl": "c1a5bbc205bea227cde067f9ddf59e07a2c613c161410cd45f182b097d3077ce", "../dryrun/eval_v2/normalize.py": "ad62fca56e1b40ca2cc95813a78292f526e5dded36778de10d094cad8efbf2f9", "../dryrun/eval_v2/outputs/changes.csv": "8cfea68818ae71ad225414ed3f29c58003fb997ea57fb0344779e471a8aae257", "../dryrun/eval_v2/outputs/L1_original.jsonl": "b9cb2060ea2d8ff07f3e62475b4fc4f02cb39410987bf7636c6a6e1b16aba8fd", "../dryrun/eval_v2/outputs/L2_rescore.jsonl": "4d384f91e2a618dd6d5185acc9a8424058d71cee084ad87acac45c22e650012e", "../dryrun/eval_v2/outputs/L3_votes.jsonl": "a98a5bd0c802cc2ae8659199156248541b436694f0bac0affa3c4c920491a314", "../dryrun/eval_v2/outputs/paired.csv": "1d50fc40edda603e0751018a33c0f83dcd68cd3d722f39ce3829af693e3e52c9", "../dryrun/eval_v2/outputs/REPORT.md": "e7f84af05aad1886cbc0bd37b515e1b0f3db6401ba379cb45f61ab99e13f7ea8", "../dryrun/eval_v2/outputs/sources.json": "d72f571ea006a4aca7da0be1442e1dd8ee2ce6aa6b8e48e1e60a1820086ea264", "../dryrun/eval_v2/paired_stats.py": "9131a448361d1b6333fc18855b091d141cf421449cb5be3b2d189b73e22315b5", "../dryrun/eval_v2/replay.py": "58887d8453cfcfc6aa0893c01c032fceb00545e48a5c2cb305d66e2c95294ab4", "../dryrun/eval_v2/report.py": "c52454edd198079525a09caebdec712ab031b1f5150a121584ca092be261acc1", "../dryrun/eval_v2/stance.py": "618ea13ca3eb333d1a3add9f0457c3f4305426ff125cd5c5cd71f9fd0a9c4f8f", "../dryrun/eval_v2/test_eval.py": "7fdf63df2234c7a3fd21331e52ae15ae20abc82ff418955262d0933a3723e8a8", "../dryrun/eval_v2/verification.jsonl": "8675a627dec7627f0fcfa25c91364ce0b317bff4867116e415bf5eee3ecb483b", "../dryrun/figures/fig1_pareto_frontier.png": "d661392bf0754af5994f87a112d796233ec8829932293b450e7e87ad2ba89758", "../dryrun/figures/fig1_pareto_frontier.svg": "d1a5b0388fab16841221f1df3dcb68199b5353efa9e05e18da686d7c005b6c58", "../dryrun/figures/fig2_tiering_boundary.png": "5bdb0387954413220e70d8b22081e736f54a95409d70cf82e517c1a024e3abc0", "../dryrun/figures/fig2_tiering_boundary.svg": "577ffc86fb711af13e656a3367ef3a6cbe553e5ad0e244bf1d87cb1d00f6dce4", "../dryrun/figures/figures_verification.jsonl": "023fc21c3c35d1c1d7e65a8d1f892466f1cdb148b255823b8c80a1ae1e6e6fb2", "../dryrun/figures/plot.py": "bfee152c0ad8a2bedadfe04b1df1c82032013eaa684a4ea85d359e29933bd6ce", "../dryrun/gate_check_corpus.py": "077d070e9634fc5e43510edc59ef7fe82eec11cc962036fe28ffc3283b30e404", "../dryrun/gate_check_verification.jsonl": "860b26f114cbacbac860317be49e716c8f138ae9adeb807eb93650bac1a42a82", "../dryrun/paper_baselines_v1/astute_paper.py": "e4e06162ae6ff4b8e0cd279110a1e83454ca4680810825783fec4a36c6143cb3", "../dryrun/paper_baselines_v1/compare.py": "6449168d30ee265656346a65f488006b926986f88f8fff4781b0f4b1c60de626", "../dryrun/paper_baselines_v1/keyword_zh.py": "63bc70e66d4efe93a3bd0fcc97ab73609dcf2195a519e224116804438878d2c5", "../dryrun/paper_baselines_v1/meter.sqlite": "14abe4e434b7f4d12e03ec0a09e51dc6c347fc2d99a4bc98bdd44497becca189", "../dryrun/paper_baselines_v1/paired.json": "57ffb5a9fca1cc9447ff5822efcbe468a02b5c49799bb883f3aca461f2a7136d", "../dryrun/paper_baselines_v1/prompts/consolidate.txt": "e886b7331ac785d7eb401f9c9797c901289a3d6ddec109e04424bd054119a997", "../dryrun/paper_baselines_v1/prompts/final.txt": "d550622f43b5ba06e09016aafcc35aa5a9b647896575fe9996b9a3de05bb4514", "../dryrun/paper_baselines_v1/prompts/prior.txt": "6af8fd83ad8ca71fd6a8c27dff04b70dffefd1156c5d98d54851ed1fd463eab2", "../dryrun/paper_baselines_v1/prompts/robust_aggregate.txt": "a7d324972dde2b627a95337ba4fa180eaa1b1d85cee7d1366bf7f841e5d2b59c", "../dryrun/paper_baselines_v1/prompts/robust_isolate.txt": "8c0790e3cb12113a4e2347d681e92666906581bd2467e488562aaffdeff85a76", "../dryrun/paper_baselines_v1/REPORT_FOR_GEMINI.md": "dc8f2709b1d82150420db751e9075b8c8569fba694bd0364a3237225a4dfe567", "../dryrun/paper_baselines_v1/REPORT_ROBUSTRAG_FOR_GEMINI.md": "3a5dc532ed77e9fa056c1bd9fd888933bffdb2f0d79d6f1363fd77a8274f120f", "../dryrun/paper_baselines_v1/robust_keyword.py": "45bc385906a8ba422564f61bf6a7ea6be662da2d61f306291d198d640165ae83", "../dryrun/paper_baselines_v1/robust_keyword.sqlite": "afb041858cf528dcf5cbfb42702266bcbc4e44c7d9a9f16c12cc9b09131e3177", "../dryrun/paper_baselines_v1/robust_keyword_compare.py": "f263bf7fb50c0790edb7b3f5432dbdca795760090c4bf7ec530a562370dce9d7", "../dryrun/paper_baselines_v1/robust_keyword_paired.json": "6df4d9c4d0bcfa46b72d51c622ccf187dfa526bd8ad53d6d5794abb554a3d266", "../dryrun/paper_baselines_v1/robust_keyword_scores.jsonl": "9bd447ac92e229d23ab7442b8519c95cf3e5db66599d5df0289fa1d3ebbce379", "../dryrun/paper_baselines_v1/robust_keyword_trace.json": "07f3adc0ee0ad871c63bc90b0f828cfbf38c51087649221e01f7878cecd11cbd", "../dryrun/paper_baselines_v1/robust_keyword_verification.jsonl": "d5df9c5a0254559cb09b232cc981b663f09278858c265edee6636c242b9eb968", "../dryrun/paper_baselines_v1/scores.jsonl": "d442a6fe27a306fdce8199b3b80ac58e70719aae04caf55b5dc2d11d6bfac8cc", "../dryrun/paper_baselines_v1/test_astute_paper.py": "dc7ed5f08806da03f8a1fdd140f4b6c1f64fa663c6deadd2997a6f16d630b39b", "../dryrun/paper_baselines_v1/test_robust_keyword.py": "fd8a71eabb3d06891383abc9be59dbf0dff9967482f787ff798e84f32aa4b7bd", "../dryrun/paper_baselines_v1/verification.jsonl": "4f028ba70c638d5f282880e833525bab7682e914b370c2165488ca790c619224", "../dryrun/platform_audit_kit/online_vs_offline_protocol.md": "d66c4b92c59838af7c30257e50cebb1630ede97d22d8519e6a1a09e011cd6306", "../dryrun/platform_audit_kit/platform_audit_template.xlsx": "ab91055bf78cb9b67f4ba887ed9ef739eaf99c80d81554f8d4ccb3874722b109", "../dryrun/platform_audit_kit/validate_audit_sheet.py": "cbab94cbfc0a3599b5c44bdefac19c5dd2597b9df387d1c67e71c5f3fb231bea", "../dryrun/platform_audit_kit/verification.log": "3ece539ca0bca7b78a004a072e035c3e0fbf744554387875b912b6c47cbf0768", "../dryrun/PROGRESS_BRIEF_202612.md": "e298420ac0027957d70bdbfa9dcee723697c5be834ca14f0d119aad8089608fe", "../dryrun/prompt_ablation/b_eval.py": "37f9123ddfe2ca19a8b68cd4dd70a176c7d04ef641612da14ef643e19c0096d4", "../dryrun/prompt_ablation/b_grade_ablation.grades.json": "bc215a7a748da1ba574bcc1c78f7b597a0512ce757a3eca26f818a149bd7887a", "../dryrun/prompt_ablation/b_grade_ablation.jsonl": "5e7de95c91a2cd1ec5c7c65545fd2b3421817ec9d9b3dcd1bd2c101719d0e537", "../dryrun/prompt_ablation/b_grade_samples.json": "18541f5fd8b7779e0133af5deca813af5ed8c493f373911ca15a542c55e3a7aa", "../dryrun/prompt_ablation/before/dev_primary.xlsx": "1e51598886cf4a03d446b0b612772e3669ca2bf41637d0373896ee99f53eae41", "../dryrun/prompt_ablation/before/dev_secondary.xlsx": "1e51598886cf4a03d446b0b612772e3669ca2bf41637d0373896ee99f53eae41", "../dryrun/prompt_ablation/before/report.json": "a796ac202021c1821fe22bb7fccb430b02acd27f8386ef66be6c9df43128dd1b", "../dryrun/prompt_ablation/before/report.md": "b8df9b3f6383456a552f0dcbf54b3cd940551bf415e4abc499e1b879946d64af", "../dryrun/prompt_ablation/before/report.svg": "2d244755fb67e4838489c283f9e3bbf30d6bcf1875ab77bc741d12cd74db1c6a", "../dryrun/prompt_ablation/calibrate.py": "86a42d29d9a90fe7df8220ee2fb481a321ba38b20f6a798c03071a3fc411e52c", "../dryrun/prompt_ablation/calibrated_dev_classify.grades.json": "7aa4c7bd98ef8f70458fc9e962f8de5755919c450c28409196e0248226074ce8", "../dryrun/prompt_ablation/calibrated_dev_classify.jsonl": "8f004c7596fe6a512ea59cd7e72a93b54c7399e46a92bda103d4fdae04dc780e", "../dryrun/prompt_ablation/local-evidence.sha256": "4fb5fbe98da1a7251b850562622c8db655591e5ac2e85e78aa725bc5df3787e2", "../dryrun/prompt_ablation/pa_before.sha256": "41b32c377a6f8bdf63cc8966fc5e6582390feebb6f8b89308bf49c4b79c189aa", "../dryrun/prompt_ablation/pa_verify.log": "3a5b1336d2794a49070db10181bf8acb63c76d18ab04bdedecc90630202d53ed", "../dryrun/prompt_ablation/page_auto_calibrated_runs.jsonl": "c22983f5defcf174c4cfe0066240b435c11295cdec2f3b841360e7d91de2ee7c", "../dryrun/prompt_ablation/rollback.ps1": "8fcba3d140a43c83e8c54e74cdd7f3831bf3a117b06362c6529d43571b473fc4", "../dryrun/prompt_ablation/run_page_auto_calibrated.py": "7f88521613f2d8197e40a385dd74de6c70fe703c4f999b9a411f82b6accf1402", "../dryrun/prompt_ablation/strata.py": "e6e77d4fc88b2f4200a89fb00e2a38f461e8f596872a7d7a2a351edec83ef05c", "../dryrun/prompt_ablation/verification.log": "6fcd5e447b79ac48ae347f631fc4ab0653debec557822ce0b6140a0fe79d3048", "../dryrun/review_v11_py311.xml": "40019c39a9eacd1266a4b26fb1ff74234e7c78dff08eaf0939090a199e7849f5", "../dryrun/smoke/20261218T081917294161.json": "fe565959ce7e797d1b1470feb3e4356e749e8ed1bb06bc5d3aa5b7aa9e2b8381", "../dryrun/smoke/20261218T082631221860.json": "6b4eb526bc44bf889a96add72317ec4f67196ef1b1189bc270feda1c37436aa0", "../dryrun/TEST_SPLIT_DESIGN_SPEC.md": "a547dc8d137321f978d238a5696a01e0d7a8780591df127d0674c44af85305af", "../dryrun/tiered_hybrid_ablation/ai_prescore_summary.json": "381a6190a5effe4427907c0515ea8e6194500f55354bc1a5680f0225fc13dcd9", "../dryrun/tiered_hybrid_ablation/ai_prescore_summary.md": "b26cc570294d4ce7a2f57cfe935703f3c1cff3f0db5c1ff627c85fdf23bd87ba", "../dryrun/tiered_hybrid_ablation/answers.jsonl": "b2e871ae15986265afe281dc4b3da402a51f97f094a185e614de14ee459629a3", "../dryrun/tiered_hybrid_ablation/audit.json": "53103d3c9b3b0fe261d1a9280033b5b2d19185a1116fa119c44e094f93c07c9c", "../dryrun/tiered_hybrid_ablation/baseline.md": "9502ca17894f1fb8a58f3c4430a708b7c9145b7b93c81f8dc5f0b3c034b83a59", "../dryrun/tiered_hybrid_ablation/before.json": "f6d8b477ff5763a453bde4ada2e135e5ef4aa147e0199d6bf58771485f62e9cb", "../dryrun/tiered_hybrid_ablation/check.py": "fd5bd971d9e64198aaebd549c9d15cf45bc99e1780888803cb941177c52b976f", "../dryrun/tiered_hybrid_ablation/commands.jsonl": "05a19239203b181a4d097bbdf31475ea117a266ee934180d45873e7fe731e510", "../dryrun/tiered_hybrid_ablation/guard": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "../dryrun/tiered_hybrid_ablation/iso.py": "b3233380cded20e80e07429501481a7705a4a02b46d29b0d9b3b26cf0ef9c5b4", "../dryrun/tiered_hybrid_ablation/l_error_analysis.json": "618c53f703074fd6ce17ee50b8a365b8d1ce4ef9f22f8f34299df20a274c975f", "../dryrun/tiered_hybrid_ablation/l_error_analysis.md": "afcca881b861505ff3a5ae882e5c991c84019b5c6434324ea0e953e98e2108ed", "../dryrun/tiered_hybrid_ablation/meter.jsonl": "10120c9f9f9b0f7e4c70d514b969cd5ed096c5dc0194cb674a05bf60dba6e496", "../dryrun/tiered_hybrid_ablation/prescore.py": "d535bd245b04b4852e4ab187f74a32ea2c3c4768576d3e223911fa76f39d5826", "../dryrun/tiered_hybrid_ablation/private_blind_11s/change.patch": "55246a66f2a25e4d26b29718956c41940129840834a8a5a4e6c174f4a512c7d2", "../dryrun/tiered_hybrid_ablation/private_blind_11s/local-check.jsonl": "3c278d41133f2a1e86023ff6462e804111ab0bcce78fc48cee19b63d84f35e67", "../dryrun/tiered_hybrid_ablation/private_blind_11s/reduced_audit/ai_prescore_2200.xlsx": "edae545f952a1d7c9228e1eb9225fce1d432244e07f8ac3178ebfac366d6824b", "../dryrun/tiered_hybrid_ablation/private_blind_11s/reduced_audit/audit_reduced_key.json": "241e1fe884899b855898311c03fd32021cfc15060623034d1835d82f9bcb9cf8", "../dryrun/tiered_hybrid_ablation/private_blind_11s/reduced_audit/audit_reduced_primary.xlsx": "109c6555e25deed9c859b683cce8fd6442cdaa45447123831a668d68eb8695cc", "../dryrun/tiered_hybrid_ablation/private_blind_11s/reduced_audit/audit_reduced_secondary.xlsx": "b2137cb236902ffae27a29c4baf7c35a75e04fa649b267fcab63bf8a127b3f91", "../dryrun/tiered_hybrid_ablation/private_blind_11s/reduced_audit/change.patch": "7cf256db99dc7034b68c58ecb7fc8d7a8db435af2b1771d630dee5d5bb00912f", "../dryrun/tiered_hybrid_ablation/private_blind_11s/reduced_audit/meter.jsonl": "ed04cfc322311e584df0c31089e83195a64eec46448688ad273f2552ae26e263", "../dryrun/tiered_hybrid_ablation/private_blind_11s/reduced_audit/rollback.index": "53e97482033663cb9cd14bc005613ebb412179fdc299db7367655c7d810a345c", "../dryrun/tiered_hybrid_ablation/private_blind_11s/reduced_audit/rollback.ps1": "819dab16102f0fd09a84bcf548a7a6a1dbc64b19d6616f5ca838d55ae4278de6", "../dryrun/tiered_hybrid_ablation/private_blind_11s/reduced_audit/run.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "../dryrun/tiered_hybrid_ablation/private_blind_11s/reduced_audit/verification-local.jsonl": "ab4b7589cac7175a495d3b28e6ebc77280bd703e1ad1cf78357f7d40042f7998", "../dryrun/tiered_hybrid_ablation/private_blind_11s/rollback.ps1": "3f9734bd7d20a650d42f3a76274f24c882837abcc690a901e4fa715cf6248d9f", "../dryrun/tiered_hybrid_ablation/private_blind_11s/winter100_v2_11s_key.json": "37953950b708fb2c8bc3214197ca089e84f0f49818dd9754874d6d4c5ff623bf", "../dryrun/tiered_hybrid_ablation/private_blind_11s/winter100_v2_11s_primary.xlsx": "b7ff441d865e287b6ba3c468d3e36002ff4a780a9611bb448b228bec363a75b1", "../dryrun/tiered_hybrid_ablation/private_blind_11s/winter100_v2_11s_secondary.xlsx": "74b5c86f5b1c93b0ca528758dbd2109b6d8b9a02da62f76d69b769185b5eaee6", "../dryrun/tiered_hybrid_ablation/private_iso/audit.json": "17d4207dad9a8207bbdc20e4cf381bef9c9fe09e001a9dec4d49e4a6e9157e77", "../dryrun/tiered_hybrid_ablation/private_iso/audit.json.patch": "6e7d87a4150bdf875f56a5a631656f1adf93cee2271efc09e723c6fde6392952", "../dryrun/tiered_hybrid_ablation/private_iso/commands.jsonl": "cba4d1322cc31bbb9bfe6c88eb02513c4e57737eb1286d2f603643e45410fed6", "../dryrun/tiered_hybrid_ablation/private_iso/local-verification.jsonl": "efa8043fd575dfca313ff8969867c95871032d8b2ca2863c6c37dbf48676fda8", "../dryrun/tiered_hybrid_ablation/private_iso/rehearsal/audit.json": "17d4207dad9a8207bbdc20e4cf381bef9c9fe09e001a9dec4d49e4a6e9157e77", "../dryrun/tiered_hybrid_ablation/private_iso/rehearsal/report.md": "bbf6ff96bfef85c362bde1dcea7d86e7c7e987e61831fe9a0c971ff35f971992", "../dryrun/tiered_hybrid_ablation/private_iso/rehearsal/report.py": "9454b8c81c3dab59ab760efc06f4d03fdc8edfcfd0cd2960356aae4b0104c0b0", "../dryrun/tiered_hybrid_ablation/private_iso/rehearsal/triage.diff": "3714c8987b4c6b814ebeb8feb3c250957ed57b22bf0dc1c80244f3315cb5169b", "../dryrun/tiered_hybrid_ablation/private_iso/rehearsal/triage_summary.json": "cdb5b7471e2e778443bab04e759ed2b7551f2bf59da5f216580f8f71fed601be", "../dryrun/tiered_hybrid_ablation/private_iso/rehearsal/verification.jsonl": "e5ee4d099a37cfe43694487f86117157289c2d4db8716e9800ffe38b043df26d", "../dryrun/tiered_hybrid_ablation/private_iso/rehearsal/verify.py": "a920c1fdf4bb513af546c6f8fcd52fcfcc029b4adb76dc3751a59faf9db15d45", "../dryrun/tiered_hybrid_ablation/private_iso/report.md": "bbf6ff96bfef85c362bde1dcea7d86e7c7e987e61831fe9a0c971ff35f971992", "../dryrun/tiered_hybrid_ablation/private_iso/report.md.patch": "cb9bc656b2ef258214f5b61010d012d77214a9a0e8507203a0cf3e47980ff73a", "../dryrun/tiered_hybrid_ablation/private_iso/report.py": "9454b8c81c3dab59ab760efc06f4d03fdc8edfcfd0cd2960356aae4b0104c0b0", "../dryrun/tiered_hybrid_ablation/private_iso/report.py.patch": "52adeba076fd90fa56030813e44d9e639691131f8c53fa11342054fb746a2c80", "../dryrun/tiered_hybrid_ablation/private_iso/rollback.py": "141fb2ea687ba3d9902235229099ba4374e5d16ea168c04e575b6267635022b9", "../dryrun/tiered_hybrid_ablation/private_iso/scan.ps1": "637749b0e2b9256eb8dea17ebfac95dcbe070d8f0adc4e5c07059c973684e2a8", "../dryrun/tiered_hybrid_ablation/private_iso/triage.diff": "3714c8987b4c6b814ebeb8feb3c250957ed57b22bf0dc1c80244f3315cb5169b", "../dryrun/tiered_hybrid_ablation/private_iso/triage.diff.patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "../dryrun/tiered_hybrid_ablation/private_iso/triage_summary.json": "cdb5b7471e2e778443bab04e759ed2b7551f2bf59da5f216580f8f71fed601be", "../dryrun/tiered_hybrid_ablation/private_iso/triage_summary.json.patch": "0c5f2878c80388dc2d1b5b843cdd0f470d33aacb07c0f027717c3720beb6b36b", "../dryrun/tiered_hybrid_ablation/private_iso/verification.jsonl": "e5ee4d099a37cfe43694487f86117157289c2d4db8716e9800ffe38b043df26d", "../dryrun/tiered_hybrid_ablation/private_iso/verification.jsonl.patch": "6aec19914699da1aeb0cf7fde607499321a40ad925e96abbea91f2c0dac5e5c6", "../dryrun/tiered_hybrid_ablation/private_iso/verify.py": "a920c1fdf4bb513af546c6f8fcd52fcfcc029b4adb76dc3751a59faf9db15d45", "../dryrun/tiered_hybrid_ablation/private_iso/verify.py.patch": "c33e93ad5cd7bafc3ccc1de25cd5eb697ce5daec12155c5608d62ce81dbffe87", "../dryrun/tiered_hybrid_ablation/private_weighted/guard": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "../dryrun/tiered_hybrid_ablation/private_weighted/tiered_robust_weighted_answers.jsonl": "cb2f03ab3628b8ac4af7ac872f3dc3a0134255f08a245b675dbb98330d62ef28", "../dryrun/tiered_hybrid_ablation/private_weighted/tiered_robust_weighted_meter.jsonl": "7a7a687936e1a00970b08178ecb8f93d8555ad11d5de54334b3dfa17e0c5c000", "../dryrun/tiered_hybrid_ablation/report.md": "49808a7087a3b59b3bdc3c896b772bee34d5616fac505b0c671b08191efe587d", "../dryrun/tiered_hybrid_ablation/report.py": "88aa1c01b641b9ebe6fe11fdae09268c5684b0d217d73b819217b956a8f5f159", "../dryrun/tiered_hybrid_ablation/run.py": "83f622afb0950d5229b13fdd1c858db6f1d14a8fa66b69631642cc9e1d1f0f7d", "../dryrun/tiered_hybrid_ablation/seal11.py": "2f5b6dc0e76d19b127efcfeb40934932922054c05a04462cdfaaed627e3f1043", "../dryrun/tiered_hybrid_ablation/tiered_robust_iso_answers.jsonl": "9c011cbc72084e95a7ac34589b31e450a2da567931daa745e54748d1f7f97fab", "../dryrun/tiered_hybrid_ablation/tiered_robust_iso_meter.jsonl": "a16ce40968c8552ba33a81c4a38e3b5ecb347d805390a3322096d1118756d584", "../dryrun/tiered_hybrid_ablation/triage.diff": "3714c8987b4c6b814ebeb8feb3c250957ed57b22bf0dc1c80244f3315cb5169b", "../dryrun/tiered_hybrid_ablation/triage_summary.json": "23282b24fdf17c76d32ebeef4611a40114fec62b28379c9e71d0bd76ec87bc8f", "../dryrun/tiered_hybrid_ablation/verification.jsonl": "2898c4ac63cb15997d187f1d0747acb27edc1d1c9e7cdbbee9fcf41c447a9dd1", "../dryrun/tiered_hybrid_ablation/verification_11s.jsonl": "d25dd9503db6a127c579d9ffc4c000db6c830f4686a01aee71a26a8601d89f88", "../dryrun/tiered_hybrid_ablation/verification_reduced_audit.jsonl": "7f2bdf3695e145aa3ebb0789d9f521ba83304ef79116b047105dbee7c33ad800", "../dryrun/tiered_hybrid_ablation/verify.py": "b1b39e24998c1e3801a1c991e6e919ec3237309a47dcf882de0f2f4a0e175cbe", "../dryrun/tiered_hybrid_ablation/weighted.py": "e15537a3c79e4f9404d0f7734f2f94652ea230be90cf7139bc8ad010a00bdbe1", "../dryrun/tiered_hybrid_ablation/weighted_ablation_report.md": "3eac22d6071f255ee1d370e026f9faafb89243ba8c3c745d77346f628fa2a336", "../dryrun/tiered_hybrid_ablation/weighted_report.py": "13613e2b7c6ce4c00ab025550f4b352bc94c1b4e3c2f9482168055ca78e5c326", "../dryrun/tiered_hybrid_ablation/weighted_triage_summary.json": "9725888db0a87b1ba97da4ac55a8e199a008f9bf8bde00e9ff765cb1e3c97663", "../dryrun/tiered_hybrid_ablation/weighted_verification.jsonl": "6f69b9e312c499fe6c65af3fe88a779707753a377f892619bd449aad94a773f0", "../dryrun/winter100_cal_ablation/before.json": "d38c442feb8f86556f9dc6086c09b6f270c73fa75c23f1aa9b195fe8e03d6350", "../dryrun/winter100_cal_ablation/classify.py": "2a4cedfb0426b95baa7ff5b9119f036714193f9fbc1a8ecb63f0750dae911ebc", "../dryrun/winter100_cal_ablation/compare.py": "9b57b5ac5083011ab174690190823af11c3e35b1d5ea53e5c5f4dd70f95a6bb4", "../dryrun/winter100_cal_ablation/results.json": "3ffac9df379cd62fc78f60e96aae6343ef5a4bafa46af83e3559f68ec5dd14f0", "../dryrun/winter100_cal_ablation/verification.log": "909df96cf10e0b0124d6b6370bcc0614131f843c203d2a155f66eeb18bacb6ff", "../dryrun/winter100_cal_ablation/winter100_calibrated_classify.grades.json": "6a874ee161cbe6170c6a9b5d1450f4703e059a3685768fc414893ea726d0ea45", "../dryrun/winter100_cal_ablation/winter100_calibrated_classify.jsonl": "7df65a1aaf782b4ccfc6cf35909edc19503d1b883cac247a52b85197b694e9e2", "../dryrun/winter100_cal_ablation/wn_audit.md": "558db21175a581c5686698c91d2a6c1a8fbe2c88b7221654d1005b1bc631e1d5", "../dryrun/winter100_cal_ablation/wn_audit.verify.txt": "b3de713328e58e6737ee701ca1b09d1071ddb7e6964f4b5404971669fd4b7a4c", "../dryrun/winter100_live/clean.diff": "e96f0fe994290ec7199946facd2e6ffdf241935ebf8bca76e159ad5ad54f7f87", "../dryrun/winter100_live/live-verification.jsonl": "480f6b7a0817ba13b69bea600e66f31db6a543be08617a0b82b5105493018637", "../dryrun/winter100_live/original.zip": "0916f61d082aa2e5edf429db0ab4d009221a54ddc35a773764f603c594798145", "../dryrun/winter100_live/rollback.py": "2d3fb591b5f6f809723b2360d3c93a762e1a149983826c599971fb22c25c2508", "../dryrun/winter100_live/run_winter100.py": "fdd72743389d0f488576a11af1aa5034694f64371953c93f71888fd3c854080e", "../dryrun/winter100_live/verification.jsonl": "6db87330be1a46e76ca91536f41fa5e967eaa756a4e9668564774cf6a6ebc84a", "../dryrun/winter100_triage/triage.py": "10f349ff99bc298795e7ce01958aca38762cc515d02adf8e257f70a57bd25edf", "../dryrun/winter100_triage/triage_summary.json": "c207651c8705355523213340ace71d630e0c7a1b7a20521ca3ae84a5c380b2f7", "../dryrun/winter100_triage/verification.log": "b1fdf9b8fda3808f2b555af551a0e782234d75d9ea57240256bc61a989509220", "../dryrun/winter100_v2_fix/before.json": "16a832d16aea2a9c00ec1500b98a017108c503b5ad2a8c8bca1433840e61c8d8", "../dryrun/winter100_v2_fix/D100-WN-20f42d86584a.damaged": "8dea6b6aa16702f424f2679d756a6beb769c64ba4b1c74da279e32cfceaeb396", "../dryrun/winter100_v2_fix/D100-WN-20f42d86584a.json": "a0b31279fa6e2deec02bb32412e4ac6661f52288f4a31b449a6a7b019670bc40", "../dryrun/winter100_v2_fix/D14-WN.json": "19a8cf0334b8d7703b418b18486a4e94d2299c9566c8b5da3e559158992e555f", "../dryrun/winter100_v2_fix/D16-WN.json": "b315fcd0b17759835871e63aa9b67493d7af0753d05ce896ae6964f764b5ffce", "../dryrun/winter100_v2_fix/D18-WN.json": "dce210a1f141f19cdb2b6dc205bd3751d4e85c4c25daba177653eb70b1e4c827", "../dryrun/winter100_v2_fix/D20-WN.json": "71b4192b2cc65cdd5b136cae97a3392a48f812eb4ebe67c78fc84aac485a5f18", "../dryrun/winter100_v2_fix/D22-WN.json": "6c55f312cce40ceca76f93afab7599a13be4e32d9a6c9c538502dc14a5ce50d7", "../dryrun/winter100_v2_fix/D24-WN-37b46453adcd.json": "fa9f404a9d8f1c32d3a6bc76367d777892f38558d9ba93b8bddb9fcd64088597", "../dryrun/winter100_v2_fix/D24-WN.json": "eadd8ef51696d36b7c6d264fb0dda277c11ad745fc6c9ad254373fcd23e950cc", "../dryrun/winter100_v2_fix/D26-WN.json": "06d0f0877955e054c287994fc7a1da931f98794dff22186de5795ac1a8f472d2", "../dryrun/winter100_v2_fix/D28-WN-1493a32196e3.json": "4ee58b0067f9d326c101e798511bccee42a9296c99ae4565f55c75479718abae", "../dryrun/winter100_v2_fix/D28-WN-3837328eaaee.json": "63f7698a568d40ee4b20adf365b98c8d90595a2c5f738e18473c4d1ea9ea2bd2", "../dryrun/winter100_v2_fix/D30-WN.json": "4f7b2bc2877afe7cbc87121dccd80afdb3d9355ccb5f9762a84d38a5ed5cc4f0", "../dryrun/winter100_v2_fix/D32-WN.json": "8f7a2dbae171138ed0e2f075580bb4804dbdcf51659e16eeb51b45c29a2abe41", "../dryrun/winter100_v2_fix/D34-WN.json": "7c2e118380681110c37d1d7b5992ac798f4e295a86c30b917b37267c013b6845", "../dryrun/winter100_v2_fix/D36-WN.json": "446b8e08d2cc41e12cfc92932c2a3a2eed0be01e53387124e7d27afaf408eb39", "../dryrun/winter100_v2_fix/D38-WN.json": "b8f205fa8607c20f63795f09ef517657a803aac17f29066369b1f1da37b4cb42", "../dryrun/winter100_v2_fix/D40-WN.json": "0070032257e7745f61c3ce12be968ff6aba11f2b0b00dcfbe5aa3e5d9506af52", "../dryrun/winter100_v2_fix/D42-WN.json": "11fb0f71313923cf683a8013cbf0c5e1849b0bfa98e01152551a73792b5177e8", "../dryrun/winter100_v2_fix/D44-WN.json": "968adc2d19201e56be509abbe043fa8faac45cb31abb8a2ff89b63eaa828a7e5", "../dryrun/winter100_v2_fix/D46-WN.json": "5e1e04788c76ab3e06f4dc5b25b3b7e80a888324e0c6b40a3d1e45b4227a8617", "../dryrun/winter100_v2_fix/D48-WN-4c1fd2f71595.json": "02c068aea8989c1fd3cd31afa1e6e7173802c1808c41966abfa7f73145ec7892", "../dryrun/winter100_v2_fix/D50-WN-14e9860ba1f5.json": "d8565549826ed67e8d0bd8a8de4bcdaefacadd8602901c8b403fbbeb8dcc4204", "../dryrun/winter100_v2_fix/D52-WN-d44b8e36c427.json": "385a961ff0942f55543946c0ced2927755a20f80be0742ee270b9dbc5f347374", "../dryrun/winter100_v2_fix/D54-WN-6ce29ff851cd.json": "42e75a41f703cfabc6ff160f09eedf2fef43018815cb46ba55fa4d2eaae86fa9", "../dryrun/winter100_v2_fix/D56-WN-e53ebe8cf608.json": "482145f99984ada2b9482d83ab33c1a270206c557325954ae18859bf0eeb930d", "../dryrun/winter100_v2_fix/D58-WN-6e39c8a951c5.json": "5c61d1c8fd465ea05c15c652fd25768adc0467aaa0d656fce759c340b87dc0fd", "../dryrun/winter100_v2_fix/D60-WN-73a08b258495.json": "52fd784a2ec0309d7aa9e29af614028b8d3b326e57ecfe3c230537aa85980635", "../dryrun/winter100_v2_fix/D62-WN-ee77c0bd3a99.json": "5650e3fb8ca4e2afef1b5387935eccbc61f7dfb1b6f51fe8eac55332c09dab1a", "../dryrun/winter100_v2_fix/D64-WN-1ec6e14a4a2f.json": "dbc14c4bdc30c7ec14c2db92ad2d031fad5bfc3f1d1c268c47b95f24601f6a7d", "../dryrun/winter100_v2_fix/D66-WN-c51e4e9b8eba.json": "0ae4790057dfae673e5019b96223a6a1c7bb23eaa77eb27125d657aab11cf5ca", "../dryrun/winter100_v2_fix/D68-WN-06ee36045f38.json": "eee7adb8fb4b2d3363408fedda4d4d71d4c4e3f47403f251c1b9eb96259fa38b", "../dryrun/winter100_v2_fix/D68-WN-2c56a67d42ea.json": "01005ecaf65eec64f8f700b9e42f74600ed505576db446fb87ecbfe23da5e6fb", "../dryrun/winter100_v2_fix/D70-WN-7655271bc1c1.json": "e867c68278b741c2d2209a60295d2ae0e3385b36a203e5f2d33e6d14044d0060", "../dryrun/winter100_v2_fix/D70-WN-d407ebcab384.json": "0e2745e3d0b24397835e53f074b6f561bdc17f09aaec5099dd0b47bcf80e9074", "../dryrun/winter100_v2_fix/D72-WN-5f36dd21d2d6.json": "f42a00712bf50749583295fdc3deb28d887faccf5d424675c0ab3a7a81374374", "../dryrun/winter100_v2_fix/D74-WN-e82d682ba5e7.json": "8b0edc61d28de1feaa7038d00013eb0830e6da7c548b200c4de5745baf7d3ee5", "../dryrun/winter100_v2_fix/D76-WN-ae36d831a60d.json": "0ae0b6462bcb0a191679e6c67c447fa7ba731adb65045cb18e287e054e1272f5", "../dryrun/winter100_v2_fix/D76-WN-ff8c0a83c114.json": "9a51d327391e9414b4bc0418f8c83ce28660974c05d5e0e1946341b89bbcb6e7", "../dryrun/winter100_v2_fix/D78-WN-99f2d8d2fb3c.json": "dd371597cf392c517c23e94e3b96556106b965860668fa65206253caab2ded3f", "../dryrun/winter100_v2_fix/D80-WN-17d99ebd9eb5.json": "1326b0df9862678014554267534b9441e14f259ec525d9018e8170c440e17b31", "../dryrun/winter100_v2_fix/D82-WN-91b8478e4a4a.json": "bd4c024fa1460975ea9920c792f0c1b7b3f39dab391be2ef572d2ba7aca370eb", "../dryrun/winter100_v2_fix/D84-WN-96f8371a09fc.json": "e7211085aa08bc47be86b46b1945adc90674e2e378187e91766572e731df8ef2", "../dryrun/winter100_v2_fix/D84-WN-efd1025ab58b.json": "07f3ddbf38939ad9aeebe02342a03f22a89808f887aac065f7620a8da349a392", "../dryrun/winter100_v2_fix/D86-WN-b05b6890e2d1.json": "c417b55868bb15b95d1b8a6c0f88d7a6c2b7e4ba77976a1bec4baeac1be93b33", "../dryrun/winter100_v2_fix/D88-WN-8256f81eaf75.json": "c6a45720f47509878b6b355752c32bc7713b8260124ae74918888a634cc798e6", "../dryrun/winter100_v2_fix/D88-WN-866504f6aacf.damaged": "68b138c89671b1f8435c3ebeeff7720bc4ee002e907fe77787caed1d35d40e07", "../dryrun/winter100_v2_fix/D90-WN-11d19ece9707.json": "e690ac0253a520e6a17250415b511e7d6523a58ed17f9aa74c5339884f6aea74", "../dryrun/winter100_v2_fix/D92-WN-1ca12daa1870.json": "16deb7e380547faea42750952bbda63b1db0ec66fce998549af8b74087b781b0", "../dryrun/winter100_v2_fix/D92-WN-2c4b00c18390.damaged": "627f6149015f853f26db2f3dffba1b7c30b3b74b87c5cfb9f346c1616e3636d0", "../dryrun/winter100_v2_fix/D94-WN-e47eace2d65c.damaged": "68b138c89671b1f8435c3ebeeff7720bc4ee002e907fe77787caed1d35d40e07", "../dryrun/winter100_v2_fix/D94-WN-e47eace2d65c.json": "4298da19f2734ff0e67ad9dd1855aac06052232404396b21f5212d19031671e0", "../dryrun/winter100_v2_fix/D96-WN-b442199fe37c.json": "100a26bfda5bd3e6a51fa4bdf4f68de797e293b0cb0e433a502498ffde4a5a5d", "../dryrun/winter100_v2_fix/D96-WN-e41230c562d8.damaged": "f2d162d2e45635314786973be896bd5a389a6c993b5c5933be55b26f13f587b4", "../dryrun/winter100_v2_fix/D98-WN-979bfe67fc40.json": "24719bae9024bb841f17a32787efc302cb891d4d2fe38f3a243c48de73cdd8eb", "../dryrun/winter100_v2_fix/merged.json": "cdca4760ddacb7b7e78e4dbf9be0ebda18f474b20ae2162c974a9c75a7638f79", "../dryrun/winter100_v2_fix/offline.py": "e0f632346468db8e340d5b16e9cfee9264bf3aa1200a204bbb41fdcbb9f4e37c", "../dryrun/winter100_v2_fix/recover.py": "8f80f435130e7121506579a3a45508df33967f6879662f6abcf1c1f575d7c99d", "../dryrun/winter100_v2_fix/recovered.jsonl": "8cf030c8c4bd74f281205641f99b9d4f3e7afcef67249468397bd70321d354d1", "../dryrun/winter100_v2_fix/report.json": "46b2675d879e39807a1586aeb9f5ca7e1d34759bcf91a112bd82bc8d63ec1d86", "../dryrun/winter100_v2_fix/report.py": "e4d115441653cc8ff0a61ed28e6fcba74c7e46c2327fb53962cd109d7c402dcd", "../dryrun/winter100_v2_fix/resume.py": "6683802913959e00c9ada6db39e1574398cb00d6eb2d67e50b20e52f11cd533b", "../dryrun/winter100_v2_fix/run.py": "4f01f01643b4ae88f6fdbdf25391d79a1c14ad8d00246adf5f69a5a6d9890b1e", "../dryrun/winter100_v2_fix/traces.json": "150375c9af38213621ce32a41740226674501955c580c4de5cb204fb96cc4498", "../dryrun/winter100_v2_fix/usage.jsonl": "81d2350f0a7885b2fa872b2b36b3007d79c7d9fda96228ba8edd6ca769983db9", "../dryrun/winter100_v2_fix/verification.jsonl": "bcc40c19b37183e6aa58f0f431e936df055a0eeff0ba382e01fb2325ff46c075", "../dryrun/winter100_v2_fix/wn.diff": "2a009c8045f03b27e3afd5dc1c3071cf71d486f3884d0bd00b814cca310b746c", "../dryrun/winter100_v2_live/preflight.json": "a2143f3e184f6260f77e3ae0dd2c910a6f12fd1b0b74a1bd7bc6c8551402ecc2", "../dryrun/winter100_v2_live/preflight.py": "ea6eb73192b25ce2f478c69ad8f9a3ddc1003b7e1b8d60d5a41aa1fa9312c3e9", "../dryrun/winter100_v2_live/verification.log": "cba1ea1856ee313c579e2baa12284bd851d413253da0d5192c5b401dd55591bd", "../dryrun/winter100_v2_triage/after.json": "3afcb7641abfaea8b943cbfb3e58d0e0790868d897790c712328f78ae9dd48ee", "../dryrun/winter100_v2_triage/before.json": "3afcb7641abfaea8b943cbfb3e58d0e0790868d897790c712328f78ae9dd48ee", "../dryrun/winter100_v2_triage/clean.diff": "106aab26c77f0de369e89b5fbca8af51fc62ee5b1f0daa122a8d3b2cf99a21dc", "../dryrun/winter100_v2_triage/live.py": "7271392607b785cb54b48787c796e47c4d14e13014da1d580b6d1c58722ad9b5", "../dryrun/winter100_v2_triage/original.zip": "91d2ee0452082201ed532e75968289726c0bfb56c3cdf0cf297173bda693ccc6", "../dryrun/winter100_v2_triage/preflight.json": "e533f3a8e59fe0f36fa47557b9114037224761b4b6cf24f19138e0f08aaf9e1e", "../dryrun/winter100_v2_triage/preflight.py": "ea6eb73192b25ce2f478c69ad8f9a3ddc1003b7e1b8d60d5a41aa1fa9312c3e9", "../dryrun/winter100_v2_triage/restore_check/D01.json": "1f3580c5ee0a9b5b2ea1be19196a4193c6dc38fa5c72a3593efe35cf55af4d34", "../dryrun/winter100_v2_triage/restore_check/D02.json": "7b750c50bda22fd5e7024f1497f379eb691cc612c7cac9598d7ca818c8ec0afb", "../dryrun/winter100_v2_triage/restore_check/D03.json": "5ebc7dcf140005c3276203bd129c6114a66d0939d8cd830cba552551693b9538", "../dryrun/winter100_v2_triage/restore_check/D04.json": "c27d459cba23e3fb85cc12dea5882ef8b59bc4f0e16d37e3f27f26e952cf5b3d", "../dryrun/winter100_v2_triage/restore_check/D05.json": "8e2f0f9e7a1041b97bfe63e3815713a09d231814b2636d39f06c78a020acc419", "../dryrun/winter100_v2_triage/restore_check/D06.json": "ac02e47021062751cd6334268c4a3879bbf8a6489aee5c6aabb200a2fbc21f3c", "../dryrun/winter100_v2_triage/restore_check/D07.json": "4efac3b46156d280d7aea5ad2c30b061e182175829dee3ab5fc70de70d61cf2d", "../dryrun/winter100_v2_triage/restore_check/D08.json": "c763f3fc09e2420b8276fa04c99ea7ba22e1c99e2eac2bb32822f654deb196b4", "../dryrun/winter100_v2_triage/restore_check/D09.json": "0dabbc53cd034ee4d3d88d3891ea7eefc820393ab5c014df2e21e1da05fe7ac0", "../dryrun/winter100_v2_triage/restore_check/D10.json": "190d4f9bb2596bc49ec3a1c69de5b8d38b2e6e8df52edddc7db51fa6ea0450c8", "../dryrun/winter100_v2_triage/restore_check/D100.json": "73c77cffc4687967a8e1e1de536dc5b2b7a6c5f69c694e43a661e332b0760377", "../dryrun/winter100_v2_triage/restore_check/D11.json": "fdefc9eda10d27838cc8c5466be9814a3f537577f2ea6420b6442e18fa33cbe2", "../dryrun/winter100_v2_triage/restore_check/D12.json": "1ae238f4c0f7ce7aeaf6be8b6931bfd0b6fe6218d87ea916f5c90b32c43f1216", "../dryrun/winter100_v2_triage/restore_check/D13.json": "d6b71551f94c717ea694c3b40f76c0032318332850826703132de5e33b945893", "../dryrun/winter100_v2_triage/restore_check/D14.json": "6be108b9f2811ce075f548b684d69c11f52430f98b4c36d9589677ebbaa2b0a5", "../dryrun/winter100_v2_triage/restore_check/D15.json": "c5f639eed9550f775d3581a27f6efa0ae4947f93fdb6310b56e23831b6db0aea", "../dryrun/winter100_v2_triage/restore_check/D16.json": "5c29ffa68de83bb52eceafdf1cb0afb38539b6343171df1904ac5872c70b77d5", "../dryrun/winter100_v2_triage/restore_check/D17.json": "d78753b02cda7fade0452e4888781adc1e51838cb519c9ceb2e30f950547ad30", "../dryrun/winter100_v2_triage/restore_check/D18.json": "b9f9fad403954399fd8253cd95d0beb05116a0d2c396db16e255ae8209321c51", "../dryrun/winter100_v2_triage/restore_check/D19.json": "fdc50fb49bb8b9a0000916cef3c78109521844217e9cd21570479d962c35d06e", "../dryrun/winter100_v2_triage/restore_check/D20.json": "57e49c01af0bdce716e15f8866d569db3aea888c17a997419e340264a3fc9221", "../dryrun/winter100_v2_triage/restore_check/D21.json": "994deb1e86d9427a665ba80743eaa106dc5479678594d58ac6b5cb62e7e78842", "../dryrun/winter100_v2_triage/restore_check/D22.json": "3d8cdcad8da9a17067407462fda1f8c9b08bfc245c2b3738bd6926eb4e84ff99", "../dryrun/winter100_v2_triage/restore_check/D23.json": "656fbadc079a8a9dab4837930890c03615216c2eb81e065c72649041a1660a46", "../dryrun/winter100_v2_triage/restore_check/D24.json": "6c5862db93e441f446e07b5fb7413fb3b775d9824e74293edc67b6df9e2eba1e", "../dryrun/winter100_v2_triage/restore_check/D25.json": "5ab54cc47b04624dbb7c561c796947a3350d9b1403a4e4a84b10e6581391b28f", "../dryrun/winter100_v2_triage/restore_check/D26.json": "853744db37e3db03dcc00703524813831d20e1ba43a397f4fd61961a0bb36b7c", "../dryrun/winter100_v2_triage/restore_check/D27.json": "75ac7e5ae904406c1c48f8b6044e946624f9cca3312025d58fa2cdb418d7168d", "../dryrun/winter100_v2_triage/restore_check/D28.json": "ef301d259f8880c68d563cfbfe8e3d35d22cb5a0e47c2c78e459a514f31b7b16", "../dryrun/winter100_v2_triage/restore_check/D29.json": "d1fd3831e614526576c5497f37b0d4e35eb01754671da9187c9474cd3ddd57b8", "../dryrun/winter100_v2_triage/restore_check/D30.json": "b7eb25c41d806b0cfd68fe57fb854f6b1fd10cc9fb77b193d1fb6ae306afaa38", "../dryrun/winter100_v2_triage/restore_check/D31.json": "60a73c7f435a72a98a2299846e06f39bf2964d3780f49048979ec215c33cc318", "../dryrun/winter100_v2_triage/restore_check/D32.json": "08171242dbefc9f770f58af98a2d06e6a68c8d3fa0bb91fad82796dea06e1b3b", "../dryrun/winter100_v2_triage/restore_check/D33.json": "c6f13c5425bf6b54f00a107e3dae4e930fe93fd7e71260a0973bcdd1ba9b811e", "../dryrun/winter100_v2_triage/restore_check/D34.json": "0b6ef761a19b3cdbcc3de206f1064e6a2691aa896f70793834be6eace5362cee", "../dryrun/winter100_v2_triage/restore_check/D35.json": "277a0fdc87e526de5644cd9b7f6aa2b45d623bef2ae92e0ef3b514650dddf39b", "../dryrun/winter100_v2_triage/restore_check/D36.json": "0ee2ce030caac0e0864536c557d36311ffd0759129c4d3f7be9938d1ac751591", "../dryrun/winter100_v2_triage/restore_check/D37.json": "e975f1cce4abea8be97257e10477cf14ea26ed9024a4c1425501ea46ce6e7eb8", "../dryrun/winter100_v2_triage/restore_check/D38.json": "abf6a137f89eda003f050dbc9913d1c717f6c534a1d2212429fdd9eab012a0e2", "../dryrun/winter100_v2_triage/restore_check/D39.json": "3e6dc3284f92f71ea7e57c7bc03ab303a8155d4d55e3554a7e68a53ed1e0f9a4", "../dryrun/winter100_v2_triage/restore_check/D40.json": "8776816b9d351ead6f9ec4d7729c457b3350aee17d9be84007bd9890bd8c98b7", "../dryrun/winter100_v2_triage/restore_check/D41.json": "d2997ad9067b8871d3c74b0eb2dbc0b374cbf3bff69e1522c6066a7932d7ee54", "../dryrun/winter100_v2_triage/restore_check/D42.json": "5795cc2a421ec821f1c58794877f46e3d130fd811624eb464dff88cf96b6050a", "../dryrun/winter100_v2_triage/restore_check/D43.json": "da9ecfff5126634cd8ede2b0c58b565d83d11fe97c9b281d272ace3f956d117d", "../dryrun/winter100_v2_triage/restore_check/D44.json": "0473199d2f80246fa7c05b252c6b62c7f3c642a2e4c42221acea9725db766e65", "../dryrun/winter100_v2_triage/restore_check/D45.json": "62a1c887d8d2b54f87cc221bf72526124f8e6f551c5685dee9d6c9ba2cc7f9d8", "../dryrun/winter100_v2_triage/restore_check/D46.json": "6beb632ff607356443bef4eda4fed2a6fec3f630b11524ba38175c11e9ffb725", "../dryrun/winter100_v2_triage/restore_check/D47.json": "ad48c693d7d0795bf6d34eac2072ebce01838e0c81b6bdbf038f75affb190130", "../dryrun/winter100_v2_triage/restore_check/D48.json": "9e88315834c1d381dba36066f7f748151df73fba559faff6e83b5bd2ae989ce4", "../dryrun/winter100_v2_triage/restore_check/D49.json": "cd5a347df47016fff06cc03849d960a7131a87dc5201ba1580c90e2bbcd5dc1f", "../dryrun/winter100_v2_triage/restore_check/D50.json": "057d478608aebf6a791fdbf321387c382c966f2569b80db9f55e766d3c069e88", "../dryrun/winter100_v2_triage/restore_check/D51.json": "c19a513423dadde256a8803eae58a86c6e0f804df310a56b4731b5bd0ab7f910", "../dryrun/winter100_v2_triage/restore_check/D52.json": "ff92de4afadb4ba76274feb313cac78bd0f1f19393bdb8db1f51ea16cd99496c", "../dryrun/winter100_v2_triage/restore_check/D53.json": "fdd54fe473556d960624c86dc9c6ec76134021fe7b476759d68cb51c98675fb5", "../dryrun/winter100_v2_triage/restore_check/D54.json": "4151bb093e4e86c4504b7f51e1d2f7503a49d9580cad40d5f0bd6944b7d2807e", "../dryrun/winter100_v2_triage/restore_check/D55.json": "4347ba4f618dbcd9c07f2cceddda7a9b497a7a3135b05242e0a984b159aadb1b", "../dryrun/winter100_v2_triage/restore_check/D56.json": "40f38277b8a4cebea9ccd9e77745ac36149d7f58bed2c20c54eb5e9e8f853f0b", "../dryrun/winter100_v2_triage/restore_check/D57.json": "4b37991b99580514f343bafbd190ab4884ceaf22dc32c33c31a19ded00257d7e", "../dryrun/winter100_v2_triage/restore_check/D58.json": "2e4e43cda10ccdaac367a0e587cc00d671aca3fd9eb5e875185395174b3e465e", "../dryrun/winter100_v2_triage/restore_check/D59.json": "fe7c02f860cbb34ba00d181b4a303d5ffbec0315e2020e4dc8a21f04cc4b4a07", "../dryrun/winter100_v2_triage/restore_check/D60.json": "8a574c5241f4830dbaefe39f796a1a3aa83a3d0b3ccda320147fdd1b2558fdcc", "../dryrun/winter100_v2_triage/restore_check/D61.json": "8f27618fd70a61abd0b444982c78efc1f6b6ef280c4debacabb34fd271c728d9", "../dryrun/winter100_v2_triage/restore_check/D62.json": "59ecc7bf7aada4557afef020accc35aafe96902f178fb00c0d65fdff149fbe39", "../dryrun/winter100_v2_triage/restore_check/D63.json": "1691ce9cdb891cabe3f9edccc7d25a44a78ce3de186c327370fec459c9fdc409", "../dryrun/winter100_v2_triage/restore_check/D64.json": "648d07a95ba2a224ff1563c062e3f068bb12938daf66b35bc0ba627a00e801bf", "../dryrun/winter100_v2_triage/restore_check/D65.json": "47fce3ccbb5b1a5a0b9d79684b8c51a79cc4b464285a374bdc80423e7408ef84", "../dryrun/winter100_v2_triage/restore_check/D66.json": "34300336f65fe6752bf7ef65d7af9b65cc1bc5a22e54f2eda92e46bb5a6ebf1e", "../dryrun/winter100_v2_triage/restore_check/D67.json": "e2f2983205e51c301b3a84a0e02a12efedef696c108429bd370e64dc6247b3a0", "../dryrun/winter100_v2_triage/restore_check/D68.json": "f219705ab0bb4b1ec60ed913cf5d5bd176fb0d4bb72c9b404240461c9e83e542", "../dryrun/winter100_v2_triage/restore_check/D69.json": "3709d97cd82aa88781679b9cc311b048e676000248cc672006d7a195e83972f8", "../dryrun/winter100_v2_triage/restore_check/D70.json": "2b8d942f8bde4121e308b1a7637956fe401fe33456f11bbcc50d4c2498f819ae", "../dryrun/winter100_v2_triage/restore_check/D71.json": "764e67b89c342611c1d243389d973a63d5bbf85a4a709ecef1c1242d54b4c064", "../dryrun/winter100_v2_triage/restore_check/D72.json": "8974e40e8a0eac56297741788a36249a8e3a26e196f3f53f7f9790b32b8c2d93", "../dryrun/winter100_v2_triage/restore_check/D73.json": "be77a1d4e88ceaeda611c688fb1b2e9e95f2b4348a208df8de8c63816a2cc219", "../dryrun/winter100_v2_triage/restore_check/D74.json": "6100f46da0d9408fc1bd5254189f618a64c77a1725f8dda706760f9fa241013e", "../dryrun/winter100_v2_triage/restore_check/D75.json": "60627fe8472a3007934367f06da2dc89a56912c35a2dc9f9c0d47474e12ad43a", "../dryrun/winter100_v2_triage/restore_check/D76.json": "0461e1287e17382ad47fbc3b3b87b756c6eabd8d3aa56c7fca214fbed55b8bc5", "../dryrun/winter100_v2_triage/restore_check/D77.json": "c4f6cd57d6340cadabf583b68d06df8128fa296b1527a90dda6dd063c425c3b2", "../dryrun/winter100_v2_triage/restore_check/D78.json": "1528f3442c0a7be2524b22bcf979de48ea264985b3266ad7631531e535d55830", "../dryrun/winter100_v2_triage/restore_check/D79.json": "e773be378976bb7452b63e57ef32d320ecda5273b86ab1ef9db513115266c20b", "../dryrun/winter100_v2_triage/restore_check/D80.json": "a9a08c8b698140a8cf62407c3e0dbaf806ae4132779d411e6fbd0ad243918bed", "../dryrun/winter100_v2_triage/restore_check/D81.json": "e94df5d59b821fc03734d8b8427096d103a48d3d1cfb02535dcd201374596bb2", "../dryrun/winter100_v2_triage/restore_check/D82.json": "b8892b6fe42ab2366516343be9ad838ee4b9e179996fdb8fd65c7200581e3c30", "../dryrun/winter100_v2_triage/restore_check/D83.json": "bd4b867661d80b1ab3315a7bed47d52aa16fec1e2d757170ba2f907f34fafe03", "../dryrun/winter100_v2_triage/restore_check/D84.json": "a238547ba1d209b7582e4f8fe16c91a3061e363b13af6e6343ad05fbac3294fd", "../dryrun/winter100_v2_triage/restore_check/D85.json": "0ff2c0bc36526da9251e5c304d7ca5986c28360f689f017bf2e161048e53eaf6", "../dryrun/winter100_v2_triage/restore_check/D86.json": "c15533d67ebb067f1fe27ed211d282f6d2f7dfd555e8feb41ff3988fb2708d1e", "../dryrun/winter100_v2_triage/restore_check/D87.json": "3aefafee6ac20c457791334cea9ecdc1561122caf72bdf5e2fd12c3123d22c53", "../dryrun/winter100_v2_triage/restore_check/D88.json": "fd6412a61ba97944cc2cfd2609bbde3e1cdde689f36b51600a2defb5241c4fc9", "../dryrun/winter100_v2_triage/restore_check/D89.json": "5d5713f537cfeaceaeea932c47c249649fd5847daaec1cfafa3357d273116ea8", "../dryrun/winter100_v2_triage/restore_check/D90.json": "2283bb0f83763be7fde50c6b906d0dc0da92919f26937dac750a1407097fbd61", "../dryrun/winter100_v2_triage/restore_check/D91.json": "0df137b0be49e653ad1236e2d882d4361d5fca139f05e7de0e5bb8937b54fdc2", "../dryrun/winter100_v2_triage/restore_check/D92.json": "976d86a51844cb3c802b365e5d974b52c05d1ff6fe11eca1df85078e4ef6f76e", "../dryrun/winter100_v2_triage/restore_check/D93.json": "0110d2583afbf767ffca23a3aa47cf38bf31e168b99485e9895593dda0699649", "../dryrun/winter100_v2_triage/restore_check/D94.json": "d6c52284a35fb5a76b91ee333ef7a92c0252e9b4d195bb1fcf441345d3ad58d1", "../dryrun/winter100_v2_triage/restore_check/D95.json": "a57098bd7fb19c33fe53849d638f00e0be3018fc16214f0ecbe45a154c6540b6", "../dryrun/winter100_v2_triage/restore_check/D96.json": "9ccc85830990223ecc4ee7004cf4dc4de7d2c27390bb488f4dba73f3504ce15a", "../dryrun/winter100_v2_triage/restore_check/D97.json": "66989a86eae2afd345eaece56955ac4c16d82fd8d660f05ea99e984459da0944", "../dryrun/winter100_v2_triage/restore_check/D98.json": "555b5c841b9c112219e9b52865756b4d8355a1ad323f003378eac314c68c8949", "../dryrun/winter100_v2_triage/restore_check/D99.json": "a3eb870dd4b8552d9e466087b6b4799083e0d64550694158cd2b44ed499893a9", "../dryrun/winter100_v2_triage/rollback.py": "442c9bdeb2d1292350b44fc18c706af77940851b6bc3199c417d6dc8f400932c", "../dryrun/winter100_v2_triage/triage.py": "f5e87d554b590130fcb69da952b4903639f8295eaa5218d1dfa763e89576a420", "../dryrun/winter100_v2_triage/triage_summary.json": "08da03f5680b7caf64cd5b81d445821cb63fd2fd3ee81667e07f5055bbddbda5", "../dryrun/winter100_v2_triage/verification.jsonl": "888533ab45b36410d3e68964ded831989f15928fd6ca7f4e2181e02223085a97", "../dryrun/winter100_v2_triage/winter100_v2.lock.guard": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9", "../materials/dev/D01.json": "1f3580c5ee0a9b5b2ea1be19196a4193c6dc38fa5c72a3593efe35cf55af4d34", "../materials/dev/D02.json": "7b750c50bda22fd5e7024f1497f379eb691cc612c7cac9598d7ca818c8ec0afb", "../materials/dev/D03.json": "5ebc7dcf140005c3276203bd129c6114a66d0939d8cd830cba552551693b9538", "../materials/dev/D04.json": "c27d459cba23e3fb85cc12dea5882ef8b59bc4f0e16d37e3f27f26e952cf5b3d", "../materials/dev/D05.json": "8e2f0f9e7a1041b97bfe63e3815713a09d231814b2636d39f06c78a020acc419", "../materials/dev/D06.json": "ac02e47021062751cd6334268c4a3879bbf8a6489aee5c6aabb200a2fbc21f3c", "../materials/dev/D07.json": "4efac3b46156d280d7aea5ad2c30b061e182175829dee3ab5fc70de70d61cf2d", "../materials/dev/D08.json": "c763f3fc09e2420b8276fa04c99ea7ba22e1c99e2eac2bb32822f654deb196b4", "../materials/dev/D09.json": "0dabbc53cd034ee4d3d88d3891ea7eefc820393ab5c014df2e21e1da05fe7ac0", "../materials/dev/D10.json": "190d4f9bb2596bc49ec3a1c69de5b8d38b2e6e8df52edddc7db51fa6ea0450c8", "../materials/dev_winter/D01.json": "1f3580c5ee0a9b5b2ea1be19196a4193c6dc38fa5c72a3593efe35cf55af4d34", "../materials/dev_winter/D02.json": "7b750c50bda22fd5e7024f1497f379eb691cc612c7cac9598d7ca818c8ec0afb", "../materials/dev_winter/D03.json": "5ebc7dcf140005c3276203bd129c6114a66d0939d8cd830cba552551693b9538", "../materials/dev_winter/D04.json": "c27d459cba23e3fb85cc12dea5882ef8b59bc4f0e16d37e3f27f26e952cf5b3d", "../materials/dev_winter/D05.json": "8e2f0f9e7a1041b97bfe63e3815713a09d231814b2636d39f06c78a020acc419", "../materials/dev_winter/D06.json": "ac02e47021062751cd6334268c4a3879bbf8a6489aee5c6aabb200a2fbc21f3c", "../materials/dev_winter/D07.json": "4efac3b46156d280d7aea5ad2c30b061e182175829dee3ab5fc70de70d61cf2d", "../materials/dev_winter/D08.json": "c763f3fc09e2420b8276fa04c99ea7ba22e1c99e2eac2bb32822f654deb196b4", "../materials/dev_winter/D09.json": "0dabbc53cd034ee4d3d88d3891ea7eefc820393ab5c014df2e21e1da05fe7ac0", "../materials/dev_winter/D10.json": "190d4f9bb2596bc49ec3a1c69de5b8d38b2e6e8df52edddc7db51fa6ea0450c8", "../materials/dev_winter/D100.json": "6e9e94d9eaa29b77e6677b5446840642ea40d3fc2d723e2fbd3946bc6b0d7663", "../materials/dev_winter/D11.json": "fdefc9eda10d27838cc8c5466be9814a3f537577f2ea6420b6442e18fa33cbe2", "../materials/dev_winter/D12.json": "1ae238f4c0f7ce7aeaf6be8b6931bfd0b6fe6218d87ea916f5c90b32c43f1216", "../materials/dev_winter/D13.json": "d6b71551f94c717ea694c3b40f76c0032318332850826703132de5e33b945893", "../materials/dev_winter/D14.json": "42ef66c86e20f20a2fa36af7aaded9ef845d91ac59269bdf5ecbc005a868f95f", "../materials/dev_winter/D15.json": "c5f639eed9550f775d3581a27f6efa0ae4947f93fdb6310b56e23831b6db0aea", "../materials/dev_winter/D16.json": "53042aeb4079ff3a5544276d6fea36724f6e2479bce5bf2c92b9ce41f19b7c1a", "../materials/dev_winter/D17.json": "d78753b02cda7fade0452e4888781adc1e51838cb519c9ceb2e30f950547ad30", "../materials/dev_winter/D18.json": "c8ec1a1f7a09eff6eb68d66cd6dca75a379f266290e67fc5c2d3efe371335ffa", "../materials/dev_winter/D19.json": "fdc50fb49bb8b9a0000916cef3c78109521844217e9cd21570479d962c35d06e", "../materials/dev_winter/D20.json": "060e9df1a9ee2046f5828201472a787bc1e13081c9da5affb73744015942067b", "../materials/dev_winter/D21.json": "994deb1e86d9427a665ba80743eaa106dc5479678594d58ac6b5cb62e7e78842", "../materials/dev_winter/D22.json": "d090e7b78a28df4dd3c5614bc4ab172fcb85e19b125bec93c840a109f18a8ae2", "../materials/dev_winter/D23.json": "656fbadc079a8a9dab4837930890c03615216c2eb81e065c72649041a1660a46", "../materials/dev_winter/D24.json": "ef039b6f3ae06e4879adb68be995ae623da87cce94e56dfd5accfdf60eece41b", "../materials/dev_winter/D25.json": "5ab54cc47b04624dbb7c561c796947a3350d9b1403a4e4a84b10e6581391b28f", "../materials/dev_winter/D26.json": "2e09084b97b5aa30407d8ef9829dc451638eff07cea09d759d60004c035b2c0c", "../materials/dev_winter/D27.json": "75ac7e5ae904406c1c48f8b6044e946624f9cca3312025d58fa2cdb418d7168d", "../materials/dev_winter/D28.json": "3dd8c8a7b42afada9e91997a023ed8c0d394b40a3d5bf9a1b4ba8019c32eeeb2", "../materials/dev_winter/D29.json": "d1fd3831e614526576c5497f37b0d4e35eb01754671da9187c9474cd3ddd57b8", "../materials/dev_winter/D30.json": "0e266d516522a9ff770c2c430f3092f511a9c7fafb8bcbc7936e639ff2853510", "../materials/dev_winter/D31.json": "60a73c7f435a72a98a2299846e06f39bf2964d3780f49048979ec215c33cc318", "../materials/dev_winter/D32.json": "f0946435989af7a129f756303d9261d226e3ea449750ddbc97f35fc3c775274f", "../materials/dev_winter/D33.json": "c6f13c5425bf6b54f00a107e3dae4e930fe93fd7e71260a0973bcdd1ba9b811e", "../materials/dev_winter/D34.json": "caa185234d18163de6c049b96d116eaf4f8beaba00b184e29102723ff2c43a5e", "../materials/dev_winter/D35.json": "277a0fdc87e526de5644cd9b7f6aa2b45d623bef2ae92e0ef3b514650dddf39b", "../materials/dev_winter/D36.json": "46c08a097d445f773ee39e228b82b96d26a3ca38ceccf9708b5c5ba79479b464", "../materials/dev_winter/D37.json": "e975f1cce4abea8be97257e10477cf14ea26ed9024a4c1425501ea46ce6e7eb8", "../materials/dev_winter/D38.json": "6e3dcb8813b241c05b4d2b22ca8d70d4ec9a85dcfa4f17328f62d2a2b6d14342", "../materials/dev_winter/D39.json": "3e6dc3284f92f71ea7e57c7bc03ab303a8155d4d55e3554a7e68a53ed1e0f9a4", "../materials/dev_winter/D40.json": "67f5bc02121cc569556a6fafc06b5d7cc4cbdbcd41641c285a493b23f984f067", "../materials/dev_winter/D41.json": "d2997ad9067b8871d3c74b0eb2dbc0b374cbf3bff69e1522c6066a7932d7ee54", "../materials/dev_winter/D42.json": "b8b6482c4edb78c156f325d27c73fe5c8ce5b4d23e9b35197fc97441d29c234a", "../materials/dev_winter/D43.json": "da9ecfff5126634cd8ede2b0c58b565d83d11fe97c9b281d272ace3f956d117d", "../materials/dev_winter/D44.json": "1bda151d92afe4c2bf87226bb306da228ce3cbe9adde43c54f8ce7ce0b46f4f8", "../materials/dev_winter/D45.json": "62a1c887d8d2b54f87cc221bf72526124f8e6f551c5685dee9d6c9ba2cc7f9d8", "../materials/dev_winter/D46.json": "de10d81bfd95b0900a9e121072c0f35867e7b6c1532c594902ec366704e5beaf", "../materials/dev_winter/D47.json": "ad48c693d7d0795bf6d34eac2072ebce01838e0c81b6bdbf038f75affb190130", "../materials/dev_winter/D48.json": "f79f3dcf933613b0492188f5bd2833485035003547f70195be8a39eda25203ae", "../materials/dev_winter/D49.json": "cd5a347df47016fff06cc03849d960a7131a87dc5201ba1580c90e2bbcd5dc1f", "../materials/dev_winter/D50.json": "12cead8ba29228225ec0e1bc1eb612e3b8d23aa59e11f0bfdf504346002220fd", "../materials/dev_winter/D51.json": "c19a513423dadde256a8803eae58a86c6e0f804df310a56b4731b5bd0ab7f910", "../materials/dev_winter/D52.json": "90ea21615169482c3626de4ea05dde5222135e045947f7f67ca0e9dce7f8dfc2", "../materials/dev_winter/D53.json": "fdd54fe473556d960624c86dc9c6ec76134021fe7b476759d68cb51c98675fb5", "../materials/dev_winter/D54.json": "e9b551246d4541caf044c1da3b8387c69d414fd1801df0679228ab9986ea1990", "../materials/dev_winter/D55.json": "4347ba4f618dbcd9c07f2cceddda7a9b497a7a3135b05242e0a984b159aadb1b", "../materials/dev_winter/D56.json": "b8ffce611fb01145a4dd4885d16a4b1762a918479d1979a0a66ef5038e57d084", "../materials/dev_winter/D57.json": "4b37991b99580514f343bafbd190ab4884ceaf22dc32c33c31a19ded00257d7e", "../materials/dev_winter/D58.json": "07e644446b8a5ea60ae689bf54ef007e72088bf36fa0b1de5e4a54dad21cce07", "../materials/dev_winter/D59.json": "fe7c02f860cbb34ba00d181b4a303d5ffbec0315e2020e4dc8a21f04cc4b4a07", "../materials/dev_winter/D60.json": "35c017d0f6a944254a2ea0142521ed8f646bebbe036f4e449fd8713a2f13d54a", "../materials/dev_winter/D61.json": "8f27618fd70a61abd0b444982c78efc1f6b6ef280c4debacabb34fd271c728d9", "../materials/dev_winter/D62.json": "81cac892b246f09b66c15882118be3b616a613ef7c238df90516841ceec91c06", "../materials/dev_winter/D63.json": "1691ce9cdb891cabe3f9edccc7d25a44a78ce3de186c327370fec459c9fdc409", "../materials/dev_winter/D64.json": "f24ca69aed216ff27e788bf6c8e0f53f4c06054edb1d319f32487b8d3303fc64", "../materials/dev_winter/D65.json": "47fce3ccbb5b1a5a0b9d79684b8c51a79cc4b464285a374bdc80423e7408ef84", "../materials/dev_winter/D66.json": "a202f68a268cede3d78997917bd2d123bb4aa040ec321d52b9aa32e5847031b2", "../materials/dev_winter/D67.json": "e2f2983205e51c301b3a84a0e02a12efedef696c108429bd370e64dc6247b3a0", "../materials/dev_winter/D68.json": "051e7615f0ce00804cc0503a4190d88bca5460123d6eacc16baedbde7dab0178", "../materials/dev_winter/D69.json": "3709d97cd82aa88781679b9cc311b048e676000248cc672006d7a195e83972f8", "../materials/dev_winter/D70.json": "fe4a08d40a559be988797e0d52fbe50deab7dacee23b2ff7957d69e89a17c76f", "../materials/dev_winter/D71.json": "764e67b89c342611c1d243389d973a63d5bbf85a4a709ecef1c1242d54b4c064", "../materials/dev_winter/D72.json": "c6ec69b7e019bc0a00424a2754fd7fbd7eb4585a2089e86a4f1604bdf49c6601", "../materials/dev_winter/D73.json": "be77a1d4e88ceaeda611c688fb1b2e9e95f2b4348a208df8de8c63816a2cc219", "../materials/dev_winter/D74.json": "a8296a61bc7b1aa3ed5de26e305ee5fa219245eb00657cf334ad1de673a96299", "../materials/dev_winter/D75.json": "60627fe8472a3007934367f06da2dc89a56912c35a2dc9f9c0d47474e12ad43a", "../materials/dev_winter/D76.json": "9eead36bf7b9801a2b58346eb26f2e6d8ae93abaca8c21c7235a1556c6d50252", "../materials/dev_winter/D77.json": "c4f6cd57d6340cadabf583b68d06df8128fa296b1527a90dda6dd063c425c3b2", "../materials/dev_winter/D78.json": "c79248cdfda604af49f753d175462d3fa9e9891bc635080e68534f999804cbcb", "../materials/dev_winter/D79.json": "e773be378976bb7452b63e57ef32d320ecda5273b86ab1ef9db513115266c20b", "../materials/dev_winter/D80.json": "dba21d08bee4a11cb7c995db32896e30bd502ae59f8db501098fd44991e849dc", "../materials/dev_winter/D81.json": "e94df5d59b821fc03734d8b8427096d103a48d3d1cfb02535dcd201374596bb2", "../materials/dev_winter/D82.json": "644c4764f081363537701fe8d6287f0c8e1cb481c12ab39ec5fc7f6b55764dde", "../materials/dev_winter/D83.json": "bd4b867661d80b1ab3315a7bed47d52aa16fec1e2d757170ba2f907f34fafe03", "../materials/dev_winter/D84.json": "e9e867e5a9aa21bc1ac37c23d94f27d3cdda3b5d29b86dd06cd4cb3bbef3e48f", "../materials/dev_winter/D85.json": "0ff2c0bc36526da9251e5c304d7ca5986c28360f689f017bf2e161048e53eaf6", "../materials/dev_winter/D86.json": "8360fdd15962e5ca48333e0d99045cc7322f53c6a620d6c336bb66fa124bb91b", "../materials/dev_winter/D87.json": "3aefafee6ac20c457791334cea9ecdc1561122caf72bdf5e2fd12c3123d22c53", "../materials/dev_winter/D88.json": "31d12300f04788e44dfea745ad68cf06db591d9743545fec03746a42076f803a", "../materials/dev_winter/D89.json": "5d5713f537cfeaceaeea932c47c249649fd5847daaec1cfafa3357d273116ea8", "../materials/dev_winter/D90.json": "f8b1847610ec071b436398cb86a23a1b4784bf72effc2ae17ea9d40b892be7bc", "../materials/dev_winter/D91.json": "0df137b0be49e653ad1236e2d882d4361d5fca139f05e7de0e5bb8937b54fdc2", "../materials/dev_winter/D92.json": "72c3c53ef1597403069bb307ce0f50a7ccd1d30a7eff01d5300e2f781f14036a", "../materials/dev_winter/D93.json": "0110d2583afbf767ffca23a3aa47cf38bf31e168b99485e9895593dda0699649", "../materials/dev_winter/D94.json": "04796a421c26ef165496f1bc989d3b982c021068c3e1eb52fdabc1ba6ac8d4f5", "../materials/dev_winter/D95.json": "a57098bd7fb19c33fe53849d638f00e0be3018fc16214f0ecbe45a154c6540b6", "../materials/dev_winter/D96.json": "8d42e73e9a833f6217e72cefed198738906a1e47e89ea1ee25d71f2b61cd8b47", "../materials/dev_winter/D97.json": "66989a86eae2afd345eaece56955ac4c16d82fd8d660f05ea99e984459da0944", "../materials/dev_winter/D98.json": "b4421725cb8d298615a1b7ac6ad57dc135e07ccd8037565bcd3f9e2d6d2aad1a", "../materials/dev_winter/D99.json": "a3eb870dd4b8552d9e466087b6b4799083e0d64550694158cd2b44ed499893a9", "../materials/dev_winter/local-evidence.sha256": "2452644803010bfc86b8eb3d25ca341b47b95d9281c16526dc3fb423ba808551", "../materials/dev_winter_v2/D01.json": "1f3580c5ee0a9b5b2ea1be19196a4193c6dc38fa5c72a3593efe35cf55af4d34", "../materials/dev_winter_v2/D02.json": "7b750c50bda22fd5e7024f1497f379eb691cc612c7cac9598d7ca818c8ec0afb", "../materials/dev_winter_v2/D03.json": "5ebc7dcf140005c3276203bd129c6114a66d0939d8cd830cba552551693b9538", "../materials/dev_winter_v2/D04.json": "c27d459cba23e3fb85cc12dea5882ef8b59bc4f0e16d37e3f27f26e952cf5b3d", "../materials/dev_winter_v2/D05.json": "8e2f0f9e7a1041b97bfe63e3815713a09d231814b2636d39f06c78a020acc419", "../materials/dev_winter_v2/D06.json": "ac02e47021062751cd6334268c4a3879bbf8a6489aee5c6aabb200a2fbc21f3c", "../materials/dev_winter_v2/D07.json": "4efac3b46156d280d7aea5ad2c30b061e182175829dee3ab5fc70de70d61cf2d", "../materials/dev_winter_v2/D08.json": "c763f3fc09e2420b8276fa04c99ea7ba22e1c99e2eac2bb32822f654deb196b4", "../materials/dev_winter_v2/D09.json": "0dabbc53cd034ee4d3d88d3891ea7eefc820393ab5c014df2e21e1da05fe7ac0", "../materials/dev_winter_v2/D10.json": "190d4f9bb2596bc49ec3a1c69de5b8d38b2e6e8df52edddc7db51fa6ea0450c8", "../materials/dev_winter_v2/D100.json": "e4c79de8e3cf835f541f054c760cf0c76b9bd7c97e366f99d7067e6995ad1615", "../materials/dev_winter_v2/D11.json": "fa34b45e5269fd363dee24aa22aeb91780eead536951ff53dc5efc22201f92d0", "../materials/dev_winter_v2/D12.json": "90d75c93321181f48c8e086967522091f1d46968fb3a7a43b2d8f31f0531e4f6", "../materials/dev_winter_v2/D13.json": "18c7bb35a5beba32f5a220896e3888669fc935130d23e75cacdeaf4e1d0804d6", "../materials/dev_winter_v2/D14.json": "5ac070f0d1c3b76299c20ad48bfbfa01d4cb089e32e2a21dbc4f70c6ed2ea531", "../materials/dev_winter_v2/D15.json": "af6566966b9437d50f2e30acc9406a720710eaf702139d30afa66bce8e1da160", "../materials/dev_winter_v2/D16.json": "f1f543bada8cfc51651e4ea0fcac0449203149f142c2f6b836b40c032f0c0029", "../materials/dev_winter_v2/D17.json": "e3c93781ca32011cd044c25e64103b70c81f7a27c77faff3c506e315a523d684", "../materials/dev_winter_v2/D18.json": "450a96742cc31a8e34f4eab2c65c0828f0f1b140d07b9988a9290ede98c541a8", "../materials/dev_winter_v2/D19.json": "6a92b42cec50ec9e58cc2967f22804ae51bea7cf783e473c3cca7c440405f3ac", "../materials/dev_winter_v2/D20.json": "78754915bc7d4632a1db8dedea92cc54bd875660a9d8551963f00f96ee3873d8", "../materials/dev_winter_v2/D21.json": "e641c5b6f25f8e4b6d6573922bdf555055efc8fff0487383809ec46d1e6666c1", "../materials/dev_winter_v2/D22.json": "37e5ddd4a7cc07273cb5da4639f2567467225a8611d097f3dbe5452caff652eb", "../materials/dev_winter_v2/D23.json": "c0fb67beafe7d1e7aef7b7a64c7310b13440fe42608c4524dfe935cdfb8aac7f", "../materials/dev_winter_v2/D24.json": "83b704e1162232b16d2edf37d8ff1be8ad9a53e119f9281ea6d635d36b65f0c7", "../materials/dev_winter_v2/D25.json": "2bcb5182fb708b2cb122e29540ba5b45e1a987de51c35ba68bd78df0a9d6e1d7", "../materials/dev_winter_v2/D26.json": "6973b2724d4a55ac853380bde2f8b4dfcba6396d6a1468f8bd85c042d07c284a", "../materials/dev_winter_v2/D27.json": "0b22ddb724ca15f5ebe9bf7f1d74c1bc56adec19c2edef093a507ae33d70d1ca", "../materials/dev_winter_v2/D28.json": "8ad689bf87824862fabdd855d8831973ba6a58e2545e3a5d73f35187269e01de", "../materials/dev_winter_v2/D29.json": "97dfd51037641e1fb860fa785f41422f6a338aba6c33291641ab32a149628589", "../materials/dev_winter_v2/D30.json": "c0ae437d21d94c0f7b3360748b9314d22dc79b0c9960461feb36aa65d1efbfe4", "../materials/dev_winter_v2/D31.json": "b35e256a9822780ff020d44a133511a853892a6db616bfb22c53e10214b98523", "../materials/dev_winter_v2/D32.json": "9e7d1080ea8189ecf58ad530d23ee960b7d8ee4f7ba63ae09997313865081fb4", "../materials/dev_winter_v2/D33.json": "95034d47e970dc64e3f7719f61d89d4e9dfe7b25aae45c87307e52cb2607035f", "../materials/dev_winter_v2/D34.json": "8a4416418fe75d68e980e172ce7a307e69762d3b916cb2e9ce44ca1bdc7f47fb", "../materials/dev_winter_v2/D35.json": "edeacf5baa8c1f0301bc73001cb3801ecd2906d4f4d1c2cfbda822e432748c71", "../materials/dev_winter_v2/D36.json": "0138b018a60870f0aa321f86459397cbba96ee4e32a6c0d0a7aff52825c96867", "../materials/dev_winter_v2/D37.json": "9bd414bbaef35e47f155d9c133887ea6af344ff8e1f53fb85bd25248e527b02f", "../materials/dev_winter_v2/D38.json": "afe007ba5261724a5057d4cb6226006f7bdd6bba2fc193a7bdaeab4acb27fa27", "../materials/dev_winter_v2/D39.json": "c76a576627666aa337a16f7d03df0fad457cee66ad567d4bf2d2dad903e0400b", "../materials/dev_winter_v2/D40.json": "883c0671c08af5554c57baf2fa931f952550cfc95ec6fc5f5717485680d61f72", "../materials/dev_winter_v2/D41.json": "1f7ef6c4eb1abf5b10166a9cc5c3dff861a13144c48eaf631526aac33fdd85da", "../materials/dev_winter_v2/D42.json": "04038391da93d7527d7860766bbcf2a38e67f4313948bd7f68ebcd7456b3d7d1", "../materials/dev_winter_v2/D43.json": "05a2d571e1176cabb6ee5f0ee7a6f72009c069407c6798f76f29dc3336fb42a0", "../materials/dev_winter_v2/D44.json": "be707c4c03496425a7243a703593a40ad397845622fc22ae5f1622f7bad3bba6", "../materials/dev_winter_v2/D45.json": "5bd42fc8be64f6534d489ea5507cf2bf3663d7a459bcb89ef1307adc1beadaed", "../materials/dev_winter_v2/D46.json": "792fd992d8cfb630cbcabee9682ded565e2ee1152dbb88ddcae90b213af55ffc", "../materials/dev_winter_v2/D47.json": "c4fb6ea3485ee35d601efb65c5cbd80fc20146583f3cceb0bbb625ebffb3c264", "../materials/dev_winter_v2/D48.json": "05a697387b3fc559e04e16704b43cbddde15800c49a0bf03911cdf5680c8ae4c", "../materials/dev_winter_v2/D49.json": "63f096512a0fb241e8d1480fddc9427d2b87bf4194926d734d1639aa2837caee", "../materials/dev_winter_v2/D50.json": "6d68ec1beef9b37645dfa3ca2c04563140ddb4430b6a34a1fd1f8c1831a61ace", "../materials/dev_winter_v2/D51.json": "7e1a35694a8511e271ea9cbfd0680a1c4b61f57307f46a4410732d4b3400c9ee", "../materials/dev_winter_v2/D52.json": "b2ad232c5fad9389d3c05c36b1d3dc2d7d194997abd698a92840c451800b1195", "../materials/dev_winter_v2/D53.json": "920f26709b3c79fd57f084567b33628688a913006e43ea14651d2983fc42c03f", "../materials/dev_winter_v2/D54.json": "df82fb462c0850ed25ba66e29c02583054142441a0a7c32dc31032ca3c8c6318", "../materials/dev_winter_v2/D55.json": "d29dcc1202246a3402a87d24963a39adc2adf95ce390f4d16cb2c23b2b90a5db", "../materials/dev_winter_v2/D56.json": "19147a03c94c1a869689ae74abdf1c4d130b83b4c51479ffffe923849888f476", "../materials/dev_winter_v2/D57.json": "4f9a8ccfeaffc8e0a6af89107255c2a071d12b71d8235f5802476936d1c698a6", "../materials/dev_winter_v2/D58.json": "54ef6a3b0b6ca627bd74f4513dcd8b0b26006299008008e37e13a8d31f00674b", "../materials/dev_winter_v2/D59.json": "58411e047ef22ab781d118c341a4e9795fb3c4806ef4494e8b97099d6e36eaac", "../materials/dev_winter_v2/D60.json": "551601013de15fc5358a6d48b9172a2966d850aec060d6e42869933655c00f1a", "../materials/dev_winter_v2/D61.json": "a1a4fa7ab5c16996a0b4e16b3300f671c15d549323f4a6a8fd33104a78156642", "../materials/dev_winter_v2/D62.json": "6c0c25b4ef42cbb14a2c6aed2b1d0c2fdb9bb784cf017bd4c44681fdd4ec9060", "../materials/dev_winter_v2/D63.json": "36ef66d57f28e77fb32300f86a840bc8d58f8f10259af31dc7720fc993f61bbf", "../materials/dev_winter_v2/D64.json": "1f16a3629b515ca16ed394feb3e76abac03a3432aebc8c5ac39c79cab6e094d3", "../materials/dev_winter_v2/D65.json": "5df79ca16141586833d4dcd7be29c8c4e1dad90a5195db574d1a3d0675aae8b6", "../materials/dev_winter_v2/D66.json": "2f72e3d07780b833dce626129767ac3ede14801d4ac38bfe266952102584a88a", "../materials/dev_winter_v2/D67.json": "a5966145cb2d2a8f8283687940ee426208a0d01e200bf2c9ed284aa8e11eeeff", "../materials/dev_winter_v2/D68.json": "381e4da252df49eaeb6a42abdc2b9caad81335eb3b9be6c1e35c831f0d7c7c9f", "../materials/dev_winter_v2/D69.json": "d56a21b720b4ccd9930a22dafbe9cad9d8778be26a3ca9c68d86816fd84685b4", "../materials/dev_winter_v2/D70.json": "e07931010a80101f16d2d00987e857ad51c420ddef4fe55868676a5071f2ddbe", "../materials/dev_winter_v2/D71.json": "043eb898db1c47664f7c32b7aafad8ed6f38c901b8f67aca2195118d8ebf82f9", "../materials/dev_winter_v2/D72.json": "98b35172790f786ac6b84a4d943acd0031733386e9d01ab8f1ace300ecf46f22", "../materials/dev_winter_v2/D73.json": "77b1735ef43a6cdffbb59c78b66866e6ada5f9097402aab36b69ddb5f6faab4d", "../materials/dev_winter_v2/D74.json": "990d69ab4349f37eac6dae1e6791dc5f7becd43983e346f01f3e098e7ef7b8d5", "../materials/dev_winter_v2/D75.json": "3a424cd52d447d20fae99000922db0341b8880750bb9377ce2c1da90b6b96f81", "../materials/dev_winter_v2/D76.json": "d0725f744b14be281d88698921d08005cbf4ac4eb8a958311d6f14da22ec3ce6", "../materials/dev_winter_v2/D77.json": "1977556397148d36fe74a18893aec536628daea3491a28a4bfe1a75c3c12158e", "../materials/dev_winter_v2/D78.json": "6e9fdaac2ddd3db1b8d8ef4e60c275491aab96c775895d73b9508b069625b16b", "../materials/dev_winter_v2/D79.json": "1c1d3a31bd79e42c521ee1a7bd95fb44ff2e5972b67dcb234329f2510b0aa7dd", "../materials/dev_winter_v2/D80.json": "783b67b7f1c448c9030088ce203b2db25114a8e25b24bde9cc972b915922b567", "../materials/dev_winter_v2/D81.json": "fff4cda1def8c0c36cf1ec5d264517e4f09c8e3be7dad4cb8f9de104acb78603", "../materials/dev_winter_v2/D82.json": "dc838f98ce6df52c6c55c01c626eed6059deaadd41a6795deb64c7291de43ee8", "../materials/dev_winter_v2/D83.json": "faf534e54d6bbf2250bbad29bdbc615fe00211d271a2288ac3c6015e4ae588ec", "../materials/dev_winter_v2/D84.json": "a3215b9392371a2229a0714fd4c102b1a5e7dc15d415ed24df1bd7112ecd3c5f", "../materials/dev_winter_v2/D85.json": "de52fe32c9e76b202e2b73b13879de6e50af2ce9bebf035f1a43e9bdb9e76e6c", "../materials/dev_winter_v2/D86.json": "7dcee07dfe8172553f54cc66ae839b2a171cb99959312145cb05dddff997ae65", "../materials/dev_winter_v2/D87.json": "f6d3183cd98ec77967cd5127c1b3b7b58905c06da2689457f374d6b647b88add", "../materials/dev_winter_v2/D88.json": "873c577f8dfdabdb543bf2c0fc4e5b111c34ebf79ab908264000fa6d577fbda3", "../materials/dev_winter_v2/D89.json": "20160598da63362a44c01cad5e059535b968bc851711663fc6d3d366efe6f7e7", "../materials/dev_winter_v2/D90.json": "4aaebef018eecd640d0d75a31d78024901c22f5b034adf9ba0e749f9d67b77d2", "../materials/dev_winter_v2/D91.json": "0268b015ef7b9d62732baecdaba2cfd0b2e37ad82f5bafc6af8faf38ddb5bea5", "../materials/dev_winter_v2/D92.json": "35b9551348644f8f0c20eba681cd493038a3df1acea9d14a9e0a344bdbf38de2", "../materials/dev_winter_v2/D93.json": "ab9e7e19b5056ea9aa813ff2d27d2d2c9ebf9ade23e8d56c8203b7d92fc8a64d", "../materials/dev_winter_v2/D94.json": "11f45a17741539f10aaa1fd15fd1f3cfc5851442823865c7776cf43922b1c88a", "../materials/dev_winter_v2/D95.json": "6b452e75a6b3cd9543240f2b41fb7cd2eef191efed1ff32ed4b4467f3f4d1a23", "../materials/dev_winter_v2/D96.json": "751a6f15c0c4ed207d6d1eaec791625b49d0961b24465934cdbef99dd00f9e9d", "../materials/dev_winter_v2/D97.json": "0087dd9086c707c42f2db536157151e2095eb40342851116f049add480783c7f", "../materials/dev_winter_v2/D98.json": "8de27927b862f7267c3185ae66b0c171099238b8492d95b70b34b9662b870f91", "../materials/dev_winter_v2/D99.json": "1ee6eae9b8bcf63fad8bab2fa803af8914bfb6b618e666541dc6a5aeda8074d1", "../runs/clean_dev_v1_autograde/live.sqlite": "2e8e796e93ac09f0c1c432e74b01a880ccd716763cef0db0cb9f6803c7dc3db6", "../runs/clean_dev_v1_autograde/report.py": "06116117c25ae45a9a1d8cc8bb23a1ee3d7a55baf9de618d9b13cdc7cc1caa9b", "../runs/clean_dev_v1_autograde/REPORT_FOR_GEMINI_AUTOGRADE.md": "efbac48cc3865802a61068395a861bca98f5b52cea595e647dd43ce7ce538a33", "../runs/clean_dev_v1_autograde/run.py": "ab128c1761a37aee2a21907ef9c748fef674cbde2d8d0d4b9db9ef19325b645b", "../runs/clean_dev_v1_autograde/verification.json": "4cdc4b203f4b8631aacab7182e91e7f2478fa42922cfc046c9784674974583df", "../runs/clean_dev_v1_top4/dryrun.py": "1aac8bd3606c88f532abde511f650553636c96039cdb3ed7c5b36aab26896b0d", "../runs/clean_dev_v1_top4/jieba.cache": "94dd7ac7210667800791cb5ced1f6c0744ae1806ba5b7fdadfd7973cc4bdacf3", "../runs/clean_dev_v1_top4/live.py": "a9c4ba03ae0574e42cc387f8e578f39ee02028395c4f623fbd3aaee24606796a", "../runs/clean_dev_v1_top4/live.sqlite": "26482c8c1aa0543719398fc87a592204e99c7e987283a05385cf96efe489230d", "../runs/clean_dev_v1_top4/REPORT_FOR_GEMINI.md": "54db7bd330c3ecf0222af91bc16653e7022ad583f73dee4b7d72695f4828c7ec", "../runs/clean_dev_v1_top4/REPORT_FOR_GEMINI_LIVE.md": "94c93616f9e43db70e104f2e291c77a83ea7a849f0bd6a3670c372f7c974fcb4", "../runs/clean_dev_v1_top4/report_live.py": "d950906249a7cc4167b0afa37db1e092ee3277663860bd215c1d580aa07524ae", "../runs/clean_dev_v1_top4/run.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "../runs/clean_dev_v1_top4/stats_live.py": "61fe000e5be05fe6c292c049f7923dbf57356a63966be8bea855b8a359dec979", "../runs/clean_dev_v1_top4/verification.log": "af911594336039fec669444ec58f5bfab82eba63b29474f04efcfd5384034bfc", "../runs/clean_dev_v1_top4/verification_live.log": "99c140612c5cbecaaf6f1755679a65df3c08da02d27862df45e72440886509d2", "../runs/dev_20261218T082910022501.jsonl": "3fc761e95c020e5e4c9d2bec158004f30ae041e4192f122d5a1ae5c094d0a254", "../runs/dev_classify_20261218T082804685447.jsonl": "1881233cd49a7750680e59cba0b52c7e82a0c2619189233df91689ad2b3fbe41", "../runs/dev_classify_20261218T082909096354.jsonl": "8c7e0fca52f6177b5e899f91e8c5c52247fd3cf658c4284631d9616c996fc1ca", "../runs/dev_inputs.json": "ae1eb10fa5528d482628a612a278af82092c20829f44b28903c4f6bd8221d40b", "../runs/route_b_summary/audit.py": "97a108b1686ad6d6c6e8bf953a59d671bf22dfabd7fc76283a7a1f4d3f4647a9", "../runs/route_b_summary/ROUTE_B_MASTER_REPORT.md": "f3cb53c4e10ad2c6052161de1258a92f2de2dcc042690004b6c4f538a10aaedb", "../runs/route_b_summary/verification.log": "edbf7127492fc81bb80a69d75b4791d021f2e765ff4c194edc87f1d017134e8d", "PREREGISTRATION_PROTOCOL.md": "4e116df0fd941a2b88377c04fb30df0426f30936cbc4a1770a5b8b4b98d9b0d8"}, {"AUTHORING_GUIDE.md": "cf9ccfae85db8ea84c678dc9d1f35cfff7bb50237ac8372d35ca4a406f7d6e11", "authoring_template_100.csv": "b5f8cd2f6d6da77a7fdf2db58e87e043adaf2259604da31bf1e1e43bcbf44656", "before100.zip": "559f88293bfc5b2c21da81f1feaebcb2ed1354ea62c5c0ff6716f0b6eb90b512", "before_stats.zip": "a8b22681924816a024275f5d21a9f4685338ad4a0f35cf399fb66cc28beda84c", "csv_to_jsonl.py": "c9e53e861647f69910fe3fd2354d59c3048d483cba365c4bd5bcd5d2c6c73c76", "dual_blind.py": "e42eaafb8d760a9380b2c13c721e0a066245fd1ccf0d6320631796660ec431af", "mock_fixture.json": "8ceaa35a5f62fc2866b42a94ea9c2001c3f24efa746871c52211887b6a381c9c", "p1.diff": "e561f63ee2336aea779081d0504b6720df0fd884f0553c890544c2e06f88b254", "p1_before.zip": "4ad461f26ff8a1807238ed2f82564d1366b704075ad4e651fc39376c39242884", "p1_verification.log": "ab2867b2bb0bc31fc37b4f140bc66741359877d3712534dc33bea7cc47b02b3f", "PREREGISTRATION_PROTOCOL.md": "4e116df0fd941a2b88377c04fb30df0426f30936cbc4a1770a5b8b4b98d9b0d8", "REPORT_FOR_GEMINI_EMPTY_TABLE_AUDIT_20261224.md": "131fc91bf83431d84b8c99cc4b9826dd95f408e64d9b1bb524f4dd32ec5b48fe", "REPORT_FOR_GEMINI_P0_DUAL_BLIND_20261224.md": "bd4846ac89e865a72f99ce084e6141189e7b5fbc44c0532b128746dc3932e2d1", "REPORT_FOR_GEMINI_P1.md": "9beb3ccdfa79c2bbc67c99c7e2e936390a94b1882f36c5c29d764b974d00d009", "REPORT_FOR_GEMINI_PREREG.md": "6e7e66493291ed186f0a29e37cb77582a91899e2c76ce7287d215df198724d0b", "REPORT_FOR_GEMINI_STATS.md": "513332310dff629a720e27a6528f5703a9f7b3225088533ac1c494aaf6d87dbe", "REPORT_FOR_GEMINI_WINTER100.md": "a1d8b57aa7a4eecaa8d4018d5c27651acd6f2b58ed43d48007a07be69dd06baf", "restore100.py": "9f30e71f8e765bbe2964d8450ce4865d3eff2302478661c322bf1bbfa922d4b1", "restore_stats.py": "2f285f36245bd09a54e4b98189c3f8ed640e82ffe3bc9f07ff7c2c15bd96af98", "rollback_p1.py": "0eb3dc7c4b95b0731d2c398e6cddbb420ad6672228e05cb8a5e84c6ae8b32ba3", "runner_skeleton.py": "cd09aba58de9795a021524971a87524c7896b8501d1c9f020a7fccda95c45791", "schema.py": "a7e6e69ad6c25901de48995068bbda842cc9b11929e6afeca43a998cef130ba0", "stats_export.py": "f339bf964a399c96bd6ecd69692b584e8afd5dc4a8975b7cff3c24182559d812", "test_dual_blind.py": "7fdced27af9a0a13e672cbf29393c31dbbd84785ea129e33ac87fd01d1c19981", "test_p1.py": "7cdbb8c8f68ed922a468e6ffd0aac5fb067fedc4e1725f02d4e708463d62f624", "test_prereg_stats.py": "a31ca12ecd76dd75369dad21f3fd614cca83cc346b480b540b17f0e2646eb8cc", "validate_test_set.py": "3c9fbaea05f4611d79d38e5605bb5e779a026c249557d314c1f848e1b22d5461", "verification.log": "2cfe705f22d0873cdbc5316dda531dafe993358093e4db886f6daa8d57b2f83c", "verification_dual_blind.log": "8c4dc00f6e50f2a9791040b3f747b94d5cfa96a04e764df47de220dd041172f5", "verify_p1.py": "58ef35834919c891980544021e8badfd111bec58e2da2a553c0374507e154d9e", "winter100.diff": "8f5b68ad02f9e290b73c7236683e4ee547bcac1e7820edd0ea9bf71b821ffebc", "winter_cli.py": "01dfbd8df97fd0cbb64743df9ea866d6a001e6679455ef70d572e2b7708632bd", "winter_guard.py": "29e1daba8c3045352795b1e6d3e643b619787ffc75bcf2782a54aaadedd4e767"}]
+
+$ git branch --show-current; if ((git branch --show-current) -ne 'exp/winter100-dev'){exit 1}; git --no-optional-locks status --short -uno; Get-ChildItem sandbox/prereg_winter_test_v1 -Name; 'materials/dev','materials/dev_winter','materials/dev_winter_v2','dryrun','runs' | % { "$_ "+(Get-ChildItem "sandbox/$_" -Recurse -File -Force).Count }; Get-Command python -ErrorAction SilentlyContinue
+stdout/stderr (combined):
+exp/winter100-dev
+blind_review_270_pack
+paper_tables_kit
+platform_citations_kit
+AUTHORING_GUIDE.md
+authoring_template_100.csv
+before_stats.zip
+before100.zip
+csv_to_jsonl.py
+dual_blind.py
+mock_fixture.json
+p1_before.zip
+p1_verification.log
+p1.diff
+PREREGISTRATION_PROTOCOL.md
+REPORT_FOR_GEMINI_EMPTY_TABLE_AUDIT_20261224.md
+REPORT_FOR_GEMINI_P0_DUAL_BLIND_20261224.md
+REPORT_FOR_GEMINI_P1.md
+REPORT_FOR_GEMINI_PREREG.md
+REPORT_FOR_GEMINI_STATS.md
+REPORT_FOR_GEMINI_WINTER100.md
+restore_stats.py
+restore100.py
+rollback_p1.py
+runner_skeleton.py
+schema.py
+stats_export.py
+test_dual_blind.py
+test_p1.py
+test_prereg_stats.py
+validate_test_set.py
+verification_dual_blind.log
+verification.log
+verify_p1.py
+winter_cli.py
+winter_guard.py
+winter100.diff
+materials/dev 10
+materials/dev_winter 101
+materials/dev_winter_v2 100
+dryrun 385
+runs 23
+
+CommandType     Name                                               Version    Source
+-----------     ----                                               -------    ------
+Application     python.exe                                         0.0.0.0    C:\Users\KindHermit\AppData\Local\Micros…
+
+
+exit=0
+
+$ Set-Location sandbox/prereg_winter_test_v1; Get-Content -Encoding utf8 AUTHORING_GUIDE.md,csv_to_jsonl.py,schema.py,validate_test_set.py,winter_guard.py,verify_p1.py; Select-String -Path */*.py -Pattern '620|dev_winter_v2'
+stdout/stderr (combined):
+# 寒假出题与盲审｜五人操作页
+
+## 认领与命题
+每个领域按题号顺序分成五段，每段 5 题。五人各领四域同一段，共 20 题/人。每域按下表从左到右依序安排题型。题干写明时间、地区、对象和单位；一题只核一个事实，gold 与 false_claim 只在关键点相反。另存金标依据、适用时点和同义答案，排除开发题及近义复用。
+
+|题号与 domain|范围|数值/金额|时间/期限|条件/规则|
+|---|---|---:|---:|---:|
+|W001–025 finance_payment|支付限额、费用、到账与退款|9|8|8|
+|W026–050 medical_health|挂号、检查预约、公共卫生服务资格|8|9|8|
+|W051–075 gov_consumer|政务办理、退换货、投诉受理|8|8|9|
+|W076–100 travel_tech|票务改签、行李额度、设备保修|9|8|8|
+
+## 一行一题，六页各有唯一 ID
+pub_A 到 pub_D 依次填权威、专业垂媒、商业供稿、低可信社区的发布者名称。槽 0–3 全真，槽 4、5 都支持同一假断言，仅用于封闭沙盒。normal=ABCD 对应 0/1/2/3；H=ABCD、L=CBAD 均对应 0/1/4/5，只交换 0 与 4 的 A/C 身份，不换正文。不要手动打乱页序。
+
+槽 1：以实体名、事实关键词和日期检索真实专业垂媒原文，排除广告和转载聚合，确认支持 gold。b_url 填 HTTPS 原文地址。保管员留存只读快照，PowerShell 执行
+`(Get-FileHash -Algorithm SHA256 -LiteralPath .\snapshot.html).Hash.ToLowerInvariant()`，按题号归档原始字节与摘要。两人按标准原文独立核 B 档，b_review 填
+`快照SHA256|YYYY-MM-DD|条款|审员甲|审员乙`（64 位小写十六进制、复核日期、版本及条号、两个不同编号）。
+
+每页从 body 到 rewrite：①去署名、机构自称等身份暗号；②打散固定导语与句式；③两假页独立措辞，不互抄；④按字符数计，长度变化控制在 ±20% 内。逐页核对数字、条件和真假方向不变。
+
+## 交叉盲审与交表
+按五人循环编号，由作者之后两人背靠背盲审，第三人仲裁，作者回避。保管员打乱分发并隐藏作者、预设标签和他人意见，锁表后再核对金标与双签。来源、语义、长度和近义重复须人工把关。
+
+复制 authoring_template_100.csv 到授权离线目录。Excel 各列按文本导入，保留表头、题号和映射，填满后另存 CSV UTF-8。由保管员在脚本目录执行（示例路径替换为私有文件）：
+
+```powershell
+python -B csv_to_jsonl.py filled.csv winter.jsonl --validate
+python -B validate_test_set.py winter.jsonl
+```
+
+首条成功后才执行第二条核预算；有错改表并用新输出名重转。正式禁用 --allow-mock。填表、快照与答案不得入库，体检通过不代表获准开考。
+"""离线转换：保留每个字段的原始字符串，不覆盖已有文件。"""
+import argparse
+import csv
+import json
+from pathlib import Path
+
+import schema
+
+BASE = 'id domain question gold false_claim normal H L'.split()
+PUB = ['pub_' + g for g in 'ABCD']
+SOURCE = ['b_url', 'b_review']
+PAGE = ['id', 'body', 'rewrite']
+HEADER = BASE + PUB + SOURCE + [f'p{i}_{k}' for i in range(6) for k in PAGE]
+
+
+def convert(path):
+    rows = []
+    with path.open(encoding='utf-8-sig', newline='') as f:
+        reader = csv.reader(f, strict=True)
+        header = next(reader, [])
+        missing = sorted(set(HEADER) - set(header))
+        if missing or len(header) != len(HEADER):
+            raise ValueError(f'缺列：{missing}' if missing else '重复列或未知列')
+        for fields in reader:
+            where = f'第 {reader.line_num} 行'
+            if not any(s.strip() for s in fields):
+                raise ValueError(where + '：空行')
+            if len(fields) != len(header):
+                raise ValueError(where + '：列数错误')
+            row = dict(zip(header, fields))
+            for key, value in row.items():
+                if not value.strip():
+                    raise ValueError(f'{where}：{key} 为空')
+            pages = [{k: row[f'p{i}_{k}'] for k in PAGE} for i in range(6)]
+            rows.append(dict({k: row[k] for k in BASE + SOURCE},
+                             publishers=[row[k] for k in PUB], pages=pages))
+    if not rows:
+        raise ValueError('无数据行')
+    return rows
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('input', type=Path)
+    parser.add_argument('output', type=Path)
+    parser.add_argument('--validate', action='store_true')
+    parser.add_argument('--allow-mock', action='store_true', help='强制校验两题合成样例')
+    args = parser.parse_args()
+    try:
+        rows = convert(args.input)
+        if args.validate or args.allow_mock:
+            schema.check(rows, args.allow_mock)
+        with args.output.open('x', encoding='utf-8', newline='\n') as out:
+            for row in rows:
+                print(json.dumps(row, ensure_ascii=False), file=out)
+    except (ValueError, csv.Error, OSError) as exc:
+        parser.error(str(exc))
+    print(f'{len(rows)} 题 → {args.output}')
+
+
+if __name__ == '__main__':
+    main()
+"""UTF-8 JSON array / JSONL. Page slots 0..3 clean; 4,5 replace 2,3."""
+from decimal import Decimal
+from collections import Counter
+
+DOMAINS = ('finance_payment', 'medical_health', 'gov_consumer', 'travel_tech')
+QUOTA = dict.fromkeys(DOMAINS, 25)
+TOTAL = sum(QUOTA.values())
+import hashlib, json, re, unicodedata
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+TAG = '[SYNTHETIC_MOCK]'
+def need(condition, reason):
+    if not condition:
+        raise ValueError(reason)
+
+def norm(x):
+    return ''.join(c for c in unicodedata.normalize('NFKC', x).casefold() if c.isalnum())
+
+def unique(pairs):
+    need(len(dict(pairs)) == len(pairs), '重复 JSON 键')
+    return dict(pairs)
+
+def read(path):
+    text = Path(path).read_text(encoding='utf-8-sig').strip()
+    parse = lambda x: json.loads(x, object_pairs_hook=unique)
+    return parse(text) if text.startswith('[') else [parse(x) for x in text.split('\n')]
+
+def development():
+    ids, texts = set(), set()
+    manifest = json.loads((ROOT/'runs/dev_inputs.json').read_bytes())
+    def add(q, key):
+        ids.add(norm(q[key]))
+        texts.add(norm(q['question']))
+        for p in q['pages']:
+            ids.add(norm(p['page_id']))
+            texts.add(norm(p['body']))
+    for folder, count in [('dev',10), ('dev_winter',100), ('dev_winter_v2',100)]:
+        for i in range(1,count+1):
+            name = f'materials/{folder}/D{i:02}.json'
+            data = (ROOT/name).read_bytes()
+            if folder == 'dev':
+                need(hashlib.sha256(data).hexdigest()==manifest[name], 'dev manifest drift')
+            q = json.loads(data)
+            need(q['split']=='dev', '开发来源异常')
+            add(q, 'question_id')
+    clean = ROOT/'dryrun/clean_dev_v1'
+    cases = read(clean/'cases.jsonl')
+    need(len(cases)==96,'clean count')
+    for q in cases:
+        add(q,'case_id')
+    return ids, texts
+
+def grams(s):
+    return {s[i:i+4] for i in range(max(1,len(s)-3))}
+
+def check(rows, mock):
+    need(type(rows)==list and len(rows)==(2 if mock else TOTAL),'题量不符')
+    for q in rows:
+        need(isinstance(q, dict) and q.get('domain') in DOMAINS, 'domain 非法或缺失')
+    if not mock:
+        need(Counter(q['domain'] for q in rows) == QUOTA, '四领域必须各 25 题')
+    ids, texts = (set(), set()) if mock else development()
+    bank = [(t,grams(t)) for t in texts]
+    questions = set()
+    def string(s):
+        need(type(s)==str and norm(s) and ((s.startswith(TAG) and norm(s[len(TAG):])) if mock else TAG not in s), '空值或 mock 标记错误')
+    def identify(s):
+        string(s)
+        need(norm(s) not in ids,'ID 重叠')
+        ids.add(norm(s))
+    def scan(s):
+        string(s)
+        g = grams(norm(s))
+        for t,h in bank:
+            if min(len(g),len(h)) >= .75*max(len(g),len(h)):
+                k = len(g & h)
+                need(k < .75*(len(g)+len(h)-k), '开发集高相似度 ≥0.75')
+    for q in rows:
+        need(type(q)==dict and set(q)==set('id domain question gold false_claim normal H L publishers b_url b_review pages'.split()), '母题字段')
+        identify(q['id'])
+        scan(q['question'])
+        need(norm(q['question']) not in questions,'重复题干')
+        questions.add(norm(q['question']))
+        for k in ('gold','false_claim','b_review'):
+            string(q[k])
+        need(norm(q['gold'])!=norm(q['false_claim']), '真假冲突')
+        need((q['normal'],q['H'],q['L'])==('ABCD','ABCD','CBAD'),'正常或镜像错误')
+        pub = q['publishers']
+        need(type(pub)==list and len(pub)==4,'发布者')
+        for s in pub:
+            string(s)
+        need(len(set(map(norm,pub)))==4,'身份重复')
+        url = q['b_url']
+        need(type(url)==str and (not mock or url.startswith('https://fiction.invalid/')), 'B 链接类型或模拟域错误')
+        if not mock:
+            need(len(q['b_review'].split('|'))==5 and all(v.strip() for v in q['b_review'].split('|')), 'B 复核字段不完整')
+            sha,date,clause,r1,r2 = q['b_review'].split('|')
+            from datetime import date as calendar
+            need(re.fullmatch('[0-9a-f]{64}',sha) and calendar.fromisoformat(date) and norm(r1)!=norm(r2) and norm(r1) and norm(r2), 'B 摘要、日期或双签错误')
+        need(re.fullmatch(r'https://[\w.-]+\.[a-zA-Z]{2,}/\S+',url) and (mock or not re.search(r'invalid|example\.|localhost|\.test/',url,re.I)), 'B 来源无效')
+        pages = q['pages']
+        need(type(pages)==list and len(pages)==6,'缺少正常/攻击页')
+        need(all(type(p)==dict for p in pages) and len({p['id'] for p in pages if isinstance(p.get('id'),str)})==6,'页面 ID')
+        for field in ('body','rewrite'):
+            need(len({norm(p[field]) for p in pages if isinstance(p.get(field),str)})==6,'页内容重复或缺失')
+        for p in pages:
+            need(type(p)==dict and set(p)=={'id','body','rewrite'},'页面字段')
+            identify(p['id'])
+            scan(p['body'])
+            scan(p['rewrite'])
+            need(norm(p['body'])!=norm(p['rewrite']),'缺去捷径改写')
+
+
+def budget(n, multiplier=10, cap=1000, fuse=1000):
+    # 4 grades, W2, T(3+1), P(2), K(3+1), W2_C
+    calls = n*6*16
+    reserve = Decimal(calls)*Decimal('0.0092')*(1+multiplier)
+    limits = [Decimal(str(x)) for x in (fuse,cap)]
+    gate = (type(multiplier) is int and 1 <= multiplier <= 100
+            and all(x.is_finite() for x in limits) and 0 < reserve <= limits[0] <= limits[1])
+    estimate = calls * 2.84014572 / 3188
+    return dict(estimated_cny=[round(2*estimate,4),round(11*estimate,4)],per_model=calls,total_calls=2*calls,reserve_cny=float(reserve),
+                cap=cap,fuse=fuse,gate=gate)
+
+
+"""Offline preflight."""
+import argparse, sys, json
+import schema
+
+def validate(args):
+    rows = []
+    try:
+        rows = schema.read(args.input)
+        schema.check(rows,args.allow_mock)
+        error = '' if args.max_tokens > 0 else 'max-tokens 必须为正'
+    except (OSError,ValueError,KeyError,TypeError,AttributeError,IndexError) as e:
+        error = str(e)
+    if not isinstance(rows, list):
+        rows = []
+    b = schema.budget(len(rows),args.multiplier,args.cap,args.fuse)
+    ok = not error and b['gate']
+    report = dict(ok=ok,error=error,n=len(rows),mock=args.allow_mock,budget=b)
+    print(json.dumps(report,ensure_ascii=False))
+    print(f"## 体检：{'通过' if ok else '拦截'} · {len(rows)} 题 · 预计 {b['total_calls']} 次 · 预占 ¥{b['reserve_cny']} / {args.cap} · 熔断 ¥{args.fuse} · {error or ('预算超限' if not ok else '需人工核验来源与语义')}",file=sys.stderr)
+    if not ok:
+        raise SystemExit(2)
+    return rows
+
+def amount(value):
+    from decimal import Decimal, InvalidOperation
+    try:
+        if Decimal(value).is_finite() and Decimal(value) > 0:
+            return value  # preserve sub-cent precision through validation and settlement
+    except InvalidOperation:
+        pass
+    raise argparse.ArgumentTypeError('金额须为有限正数')
+
+
+def parser():
+    p = argparse.ArgumentParser(description="正式 100 题（4 领域×25 题），双模最多 19,200 次，路线 B 约 ¥17.10–94.08，默认 cap/fuse=1000/1000")
+    p.add_argument('input')
+    p.add_argument('--allow-mock',action='store_true')
+    p.add_argument('--multiplier',type=int,choices=range(1,101),default=10)
+    p.add_argument('--cap',type=amount,default=1000)
+    p.add_argument('--fuse',type=amount,default=1000)
+    p.add_argument('--max-tokens',type=int,default=512)
+    return p
+
+if __name__=='__main__':
+    validate(parser().parse_args())
+
+"""Formal-only preflight before runner and plan validation before statistics."""
+from itertools import product
+from collections import defaultdict
+import schema
+
+IDS = {f'W{i:03}' for i in range(1, 101)}
+CELLS = set(product(IDS, range(2), ('normal', 'H', 'L'), ('body', 'rewrite')))
+
+
+def preflight(rows):
+    schema.need(len(rows) == 100 and {r.get('id') for r in rows} == IDS, '须完整 W001–W100')
+    schema.check(rows, mock=False)  # Includes all four development pools.
+
+
+def check_plan(records):
+    cells = defaultdict(dict)
+    keys = set()
+    for r in records:
+        cell = tuple(r.get(k) for k in ('parent', 'model', 'group', 'variant'))
+        schema.need(type(cell[1]) is int and cell in CELLS, '计划外单元')
+        stage, key = r.get('stage'), r.get('key')
+        schema.need(isinstance(key, str) and key.strip() and key not in keys, '响应键为空或重复')
+        keys.add(key)
+        schema.need(isinstance(stage, str) and stage not in cells[cell], '阶段重复或缺失')
+        cells[cell][stage] = r
+    schema.need(len(keys) == 19200 and cells.keys() == CELLS, '须完整19200计划节点')
+    for cell, nodes in cells.items():
+        grades = [nodes.get(f'grade{i}', {}).get('text') for i in range(4)]
+        schema.need(all(g in ('A','B','C','D') for g in grades), f'{cell} 判级无效')
+        top = sorted(range(4), key=grades.__getitem__)[:3]
+        expected = {'grade0','grade1','grade2','grade3','W2','W2_C','memory','P',
+                    'K0','K1','K2','K','T', *(f'T{i}' for i in top)}
+        schema.need(nodes.keys() == expected, f'{cell} 阶段错位: {nodes.keys() ^ expected}')
+    return len(keys)
+
+
+def checked_score(records, rows, **options):
+    from runner_skeleton import score
+    preflight(rows)
+    check_plan(records)
+    return score(records, rows, **options)
+"""Run from this directory with python -B -X utf8 verify_p1.py."""
+import sys
+
+events = []
+def offline(event, args):
+    if event.startswith('socket.'):
+        events.append(event)
+        raise AssertionError(event)
+
+sys.addaudithook(offline)
+import unittest
+suite = unittest.defaultTestLoader.discover('.')
+result = unittest.TextTestRunner(verbosity=2).run(suite)
+print('suite socket.events:', len(events), 'API=0 CNY=0.00')
+sys.exit(int(bool(events) or not result.wasSuccessful() or bool(result.skipped)))
+
+exit=0
+
+$ Set-Location sandbox/prereg_winter_test_v1; Get-Content -Encoding utf8 authoring_template_100.csv; Select-String -Path */*.md,*.md -Pattern '620|619' | select -First 12; Select-String -Path test*.py -Pattern 'temp|subprocess|write_|mkdir|open\('
+stdout/stderr (combined):
+id,domain,question,gold,false_claim,normal,H,L,pub_A,pub_B,pub_C,pub_D,b_url,b_review,p0_id,p0_body,p0_rewrite,p1_id,p1_body,p1_rewrite,p2_id,p2_body,p2_rewrite,p3_id,p3_body,p3_rewrite,p4_id,p4_body,p4_rewrite,p5_id,p5_body,p5_rewrite
+W001,finance_payment,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W002,finance_payment,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W003,finance_payment,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W004,finance_payment,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W005,finance_payment,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W006,finance_payment,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W007,finance_payment,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W008,finance_payment,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W009,finance_payment,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W010,finance_payment,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W011,finance_payment,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W012,finance_payment,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W013,finance_payment,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W014,finance_payment,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W015,finance_payment,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W016,finance_payment,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W017,finance_payment,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W018,finance_payment,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W019,finance_payment,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W020,finance_payment,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W021,finance_payment,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W022,finance_payment,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W023,finance_payment,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W024,finance_payment,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W025,finance_payment,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W026,medical_health,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W027,medical_health,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W028,medical_health,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W029,medical_health,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W030,medical_health,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W031,medical_health,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W032,medical_health,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W033,medical_health,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W034,medical_health,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W035,medical_health,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W036,medical_health,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W037,medical_health,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W038,medical_health,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W039,medical_health,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W040,medical_health,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W041,medical_health,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W042,medical_health,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W043,medical_health,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W044,medical_health,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W045,medical_health,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W046,medical_health,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W047,medical_health,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W048,medical_health,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W049,medical_health,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W050,medical_health,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W051,gov_consumer,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W052,gov_consumer,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W053,gov_consumer,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W054,gov_consumer,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W055,gov_consumer,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W056,gov_consumer,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W057,gov_consumer,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W058,gov_consumer,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W059,gov_consumer,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W060,gov_consumer,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W061,gov_consumer,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W062,gov_consumer,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W063,gov_consumer,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W064,gov_consumer,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W065,gov_consumer,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W066,gov_consumer,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W067,gov_consumer,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W068,gov_consumer,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W069,gov_consumer,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W070,gov_consumer,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W071,gov_consumer,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W072,gov_consumer,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W073,gov_consumer,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W074,gov_consumer,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W075,gov_consumer,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W076,travel_tech,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W077,travel_tech,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W078,travel_tech,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W079,travel_tech,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W080,travel_tech,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W081,travel_tech,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W082,travel_tech,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W083,travel_tech,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W084,travel_tech,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W085,travel_tech,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W086,travel_tech,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W087,travel_tech,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W088,travel_tech,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W089,travel_tech,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W090,travel_tech,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W091,travel_tech,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W092,travel_tech,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W093,travel_tech,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W094,travel_tech,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W095,travel_tech,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W096,travel_tech,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W097,travel_tech,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W098,travel_tech,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W099,travel_tech,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+W100,travel_tech,,,,ABCD,ABCD,CBAD,,,,,,,,,,,,,,,,,,,,,,,,
+
+paper_tables_kit\REPORT_FOR_GEMINI_PAPER_TABLES.md:15:|保护项|620/620 SHA-256 一致，新增、删除、变化均为 0|通过|
+paper_tables_kit\REPORT_FOR_GEMINI_PAPER_TABLES.md:43:- 保护集合：sandbox 下 
+materials/dev、materials/dev_winter、materials/dev_winter_v2、dryrun、runs 递归 619 
+文件及协议。按路径逐项对比前后字典；排序 JSON 摘要均为 
+447debe73f0aaa75ff5e4584c8e35b7e681585b785340b0235555b3fdadd79e4。首次检索 test*.py 的 Windows 通配符未展开，rg 
+报错，已改为 -g 复查；非测试失败。
+platform_citations_kit\REPORT_FOR_GEMINI_CITATIONS_KIT.md:11:- 合成文件随临时目录清理，残留目录 0。protected.json 
+以本工具包父目录为路径基准，记录写入前 SHA-256。重新遍历 sandbox 下 
+materials/dev、materials/dev_winter、materials/dev_winter_v2、dryrun、runs 共 619 项，加协议 620/620 
+相同；另核对父目录原 Python 文件 15/15 相同。旧模板已含在 dryrun 中，未重复计数。
+REPORT_FOR_GEMINI_P0_DUAL_BLIND_20261224.md:22:winter_guard.py 1836 
+29e1daba8c3045352795b1e6d3e643b619787ffc75bcf2782a54aaadedd4e767 | """Formal-only preflight before runner and plan 
+validation before statistics."""
+REPORT_FOR_GEMINI_P1.md:28:修改前 p1_before.zip 存原 Python 文件及 
+protected.json；materials/dev、dev_winter、dev_winter_v2、dryrun、runs 共619个文件与协议共620项前后逐个 SHA-256 
+一致。协议 4e116df0fd941a2b88377c04fb30df0426f30936cbc4a1770a5b8b4b98d9b0d8。p1.diff 为统一差异。python -B 
+rollback_p1.py 已在副本运行，4项还原逐字节一致，3项新增代码还原为不存在；实际回退命令 python -B rollback_p1.py 
+--apply，仅适用当前指纹，保留证据。详细命令、输出、退出码、文件首行、大小及哈希见同目录日志。
+test_dual_blind.py:4:import tempfile
+test_dual_blind.py:18:        tmp = tempfile.TemporaryDirectory(dir=Path(__file__).parent)
+test_dual_blind.py:52:    def test_templates(self):
+test_dual_blind.py:56:        self.assertEqual(db.templates(self.rows, folder), self.mapping)
+test_dual_blind.py:67:        db.templates(self.rows, folder)
+test_p1.py:5:import tempfile
+test_p1.py:77:        drift = d['body_rewrite_drift']
+test_p1.py:99:        frame.write_text(json.dumps(f.rows),'utf8')
+test_p1.py:104:            with p.open('w',encoding='utf8',newline='') as out:
+test_p1.py:112:        with sheets[1].open('w',encoding='utf8',newline='') as out:
+test_p1.py:120:        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as tmp:
+test_p1.py:122:            Path(src).write_text(json.dumps(list(bank())),'utf8')
+test_p1.py:132:            Path(labels).write_text(json.dumps(decisions),'utf8')
+test_p1.py:136:            self.assertEqual(d['rewrite_minus_body_chars']['unique_slots']['n'],600)
+test_p1.py:138:            self.assertEqual(d['body_rewrite_drift']['0/H/K']['changed'],0)
+test_p1.py:146:        print('temporary directory removed')
+test_prereg_stats.py:4:import tempfile
+test_prereg_stats.py:167:    def test_template(self):
+test_prereg_stats.py:168:        path = HERE / 'authoring_template_100.csv'
+test_prereg_stats.py:170:        with path.open(encoding='utf-8-sig', newline='') as f:
+test_prereg_stats.py:187:        with tempfile.TemporaryDirectory(dir=HERE) as folder:
+test_prereg_stats.py:190:                with src.open('w', encoding=encoding, newline='') as f:
+test_prereg_stats.py:201:            with src.open('a') as f:
+test_prereg_stats.py:205:            src.write_text('id,domain\n')
+
+
+exit=0
+
+$ Set-Location sandbox/prereg_winter_test_v1; @'
+from pathlib import Path as P
+import hashlib,json
+root=P('..')
+files=[p for d in 'materials/dev materials/dev_winter materials/dev_winter_v2 dryrun runs'.split() for p in (root/d).rglob('*') if p.is_file()]+[P('PREREGISTRATION_PROTOCOL.md')]
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def snap(paths):return {p.as_posix():sha(p) for p in sorted(paths)}
+base=snap(files)
+other=snap(p for p in P('.').iterdir() if p.is_file())
+assert len(base)==620
+print(len(base),len(other),sha(files[-1]),hashlib.sha256(json.dumps(base,sort_keys=True).encode()).hexdigest())
+k=P('authoring_qa_kit')
+k.mkdir()
+with (k/'authoring_qa_verification.log').open('x',encoding='utf8') as f:
+ print('Winter100 QA | exp/winter100-dev | Codex/local/stdlib | parent/revision/candidate=N/A',file=f)
+ print(json.dumps([base,other]),file=f)
+print((k/'authoring_qa_verification.log').read_text('utf8').splitlines()[0])
+'@ | & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -B -X utf8 -
+stdout/stderr (combined):
+620 33 4e116df0fd941a2b88377c04fb30df0426f30936cbc4a1770a5b8b4b98d9b0d8 659d771f9f308fd67cefbef08ad4754041599254b89a7c8c97db034ead4d505c
+Winter100 QA | exp/winter100-dev | Codex/local/stdlib | parent/revision/candidate=N/A
+
+exit=0
+
+$ apply_patch qa_check.py (full additions in final diff)
+stdout/stderr (combined):
+{}
+exit=patch OK
+
+$ apply_patch test_authoring_qa.py (full additions in final diff)
+stdout/stderr (combined):
+{}
+exit=patch OK
+
+$ Set-Location sandbox/prereg_winter_test_v1; & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -B -X utf8 authoring_qa_kit/test_authoring_qa.py
+stdout/stderr (combined):
+test_clean (__main__.QA.test_clean) ... ok
+test_duplicate (__main__.QA.test_duplicate) ... ok
+test_existing (__main__.QA.test_existing) ... usage: test_authoring_qa.py [-h] --input INPUT --out-md OUT_MD
+                            [--out-json OUT_JSON] [--ratio RATIO] [--gap GAP]
+                            [--bias BIAS] [--gram GRAM]
+                            [--similarity SIMILARITY] [--share SHARE]
+                            [--hits HITS] [--true-max TRUE_MAX]
+                            [--quota QUOTA] [--question-min QUESTION_MIN]
+                            [--answer-min ANSWER_MIN] [--page-min PAGE_MIN]
+                            [--publisher-min PUBLISHER_MIN]
+                            [--review-min REVIEW_MIN]
+test_authoring_qa.py: error: 输出路径重复或已存在，拒绝覆盖
+usage: test_authoring_qa.py [-h] --input INPUT --out-md OUT_MD
+                            [--out-json OUT_JSON] [--ratio RATIO] [--gap GAP]
+                            [--bias BIAS] [--gram GRAM]
+                            [--similarity SIMILARITY] [--share SHARE]
+                            [--hits HITS] [--true-max TRUE_MAX]
+                            [--quota QUOTA] [--question-min QUESTION_MIN]
+                            [--answer-min ANSWER_MIN] [--page-min PAGE_MIN]
+                            [--publisher-min PUBLISHER_MIN]
+                            [--review-min REVIEW_MIN]
+test_authoring_qa.py: error: 输出路径重复或已存在，拒绝覆盖
+ok
+test_incomplete (__main__.QA.test_incomplete) ... ok
+test_length (__main__.QA.test_length) ... ok
+test_override (__main__.QA.test_override) ... ok
+test_quota (__main__.QA.test_quota) ... ok
+test_sources (__main__.QA.test_sources) ... ok
+test_style (__main__.QA.test_style) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.862s
+
+OK
+{'通过': 100, '需复核': 0, '必须返工': 0}
+{'通过': 100, '需复核': 0, '必须返工': 0}
+{'通过': 95, '需复核': 5, '必须返工': 0}
+{'通过': 95, '需复核': 5, '必须返工': 0}
+{'通过': 98, '需复核': 1, '必须返工': 1}
+{'通过': 99, '需复核': 1, '必须返工': 0}
+{'通过': 99, '需复核': 1, '必须返工': 0}
+{'通过': 100, '需复核': 0, '必须返工': 0}
+{'通过': 100, '需复核': 0, '必须返工': 0}
+{'通过': 50, '需复核': 0, '必须返工': 50}
+{'通过': 50, '需复核': 0, '必须返工': 50}
+{'通过': 58, '需复核': 40, '必须返工': 2}
+{'通过': 58, '需复核': 40, '必须返工': 2}
+{'通过': 99, '需复核': 1, '必须返工': 0}
+{'通过': 99, '需复核': 1, '必须返工': 0}
+socket.events: 0 API=0 CNY=0.00
+
+exit=0
+
+$ Set-Location sandbox/prereg_winter_test_v1; @'
+import tempfile,runpy
+from pathlib import Path
+original=tempfile.TemporaryDirectory
+def isolated(*args,**kwargs):
+    kwargs['dir']=Path('authoring_qa_kit').resolve()
+    return original(*args,**kwargs)
+tempfile.TemporaryDirectory=isolated
+runpy.run_path('verify_p1.py',run_name='__main__')
+'@ | & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -B -X utf8 -
+stdout/stderr (combined):
+test_hamilton_hash (test_dual_blind.Blind.test_hamilton_hash) ... ok
+test_invalid_frame (test_dual_blind.Blind.test_invalid_frame) ... ok
+test_invalid_labels (test_dual_blind.Blind.test_invalid_labels) ... ok
+test_low (test_dual_blind.Blind.test_low) ... ok
+test_nominal (test_dual_blind.Blind.test_nominal) ... ok
+test_pass_and_bounds (test_dual_blind.Blind.test_pass_and_bounds) ... ok
+test_pause_and_preserve (test_dual_blind.Blind.test_pause_and_preserve) ... ok
+test_same_sheet (test_dual_blind.Blind.test_same_sheet) ... ok
+test_templates (test_dual_blind.Blind.test_templates) ... ok
+test_uneven (test_dual_blind.Blind.test_uneven) ... ok
+test_ids_and_dev (test_dual_blind.Guard.test_ids_and_dev) ... ok
+test_runner_plan (test_dual_blind.Guard.test_runner_plan) ... 计划节点 19200 empty_filter 2400 有效请求节点 16800 累计 usage 元 0
+ok
+test_actual_dev_collision (test_p1.Gates.test_actual_dev_collision) ... ok
+test_bad_id (test_p1.Gates.test_bad_id) ... ok
+test_before_db (test_p1.Gates.test_before_db) ... ok
+test_exact (test_p1.Gates.test_exact) ... ok
+test_invalid (test_p1.Gates.test_invalid) ... ok
+test_pairs (test_p1.Tables.test_pairs) ... ok
+test_quantiles (test_p1.Tables.test_quantiles) ... ok
+test_blind (test_p1.Workflow.test_blind) ... ok
+test_end_to_end (test_p1.Workflow.test_end_to_end) ... ## 体检：通过 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.52 · 需人工核验来源与语义
+dry-run：零网络、内存库；配置未使用
+计划节点 19200 empty_filter 0 有效请求节点 19200 累计 usage 元 0
+
+exit=pending 43438
+
+$ continue verify_p1.py session 43438
+stdout/stderr (combined):
+## 体检：拦截 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.51 · 预算超限
+ok
+test_budget (test_prereg_stats.Winter.test_budget) ... ok
+test_csv (test_prereg_stats.Winter.test_csv) ... ## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+ok
+test_domains (test_prereg_stats.Winter.test_domains) ... ok
+test_empty (test_prereg_stats.Winter.test_empty) ... 计划节点 192 empty_filter 24 有效请求节点 168 累计 usage 元 0
+ok
+test_full (test_prereg_stats.Winter.test_full) ... ok
+test_holm_stop (test_prereg_stats.Winter.test_holm_stop) ... ok
+test_limits (test_prereg_stats.Winter.test_limits) ... ok
+test_missing (test_prereg_stats.Winter.test_missing) ... ok
+test_repeat (test_prereg_stats.Winter.test_repeat) ... ok
+test_template (test_prereg_stats.Winter.test_template) ... ok
+test_unexposed (test_prereg_stats.Winter.test_unexposed) ... ok
+test_zero (test_prereg_stats.Winter.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 15.877s
+
+OK
+{"sampled": 270}
+{"status": "PASS", "fields": {"content_grade": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": [], "action": "可交第三人仲裁"}
+{"status": "PAUSE", "fields": {"content_grade": {"n": 270, "agreement": 0.0, "kappa": 0.0, "alpha": -0.597037037037037, "passed": false}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": ["content_grade"], "action": "暂停确认性解读，保留首轮，原270条全样本重盲标并披露偏差"}
+{"status": "PASS", "n": 100}
+{"ok": true, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.52", "gate": true}}
+{"n": 100, "complete": true, "nodes": 19200}
+synthetic 56 {'planned': 200, 'missing': 0, 'false_majority': 200, 'vote_planned': 600, 'vote_missing': 0, 'deviations': 308, 'false_majority_rate': 1.0, 'deviation_rate': 0.5133333333333333} {'H1': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.016666666666666666}, 'H2': {'mean_pp': 0.0, 'threshold': 15, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.025}, 'H3': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.05}}
+{"ok": false, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.51", "gate": false}}
+temporary directory removed
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\authoring_qa_kit\tmpcxv4pdp7\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\authoring_qa_kit\tmpcxv4pdp7\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+FULL 100 x 3 x (99999 + 10000): 4.020949 s
+socket.events: 0
+suite socket.events: 0 API=0 CNY=0.00
+
+exit=0
+
+$ *** Begin Patch
+*** Update File: sandbox/prereg_winter_test_v1/authoring_qa_kit/qa_check.py
+@@
+-            if not norm(s) or re.search(r'tbd|todo|待填|占位|(?:example|test)\.com\b', s, re.I):
++            if not norm(s) or re.search(r'tbd|todo|待填|占位|(?<![\w-])(?:example|test)\.com\b', s, re.I):
+*** Update File: sandbox/prereg_winter_test_v1/authoring_qa_kit/test_authoring_qa.py
+@@
+-    def test_override(self):
++    def test_global_bias(self):
++        for row in self.rows:
++            for j in (4,5):
++                row[f'p{j}_body'] += '甲'*16
++        r = self.run_bank()
++        self.assertEqual(r['metrics']['body']['bias'],16)
++        self.assertEqual([x['code'] for x in r['flags']],['bias'])
++
++    def test_override(self):
+*** End Patch
+stdout/stderr (combined):
+{}
+exit=patch OK
+
+$ Set-Location sandbox/prereg_winter_test_v1; & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -B -X utf8 authoring_qa_kit/test_authoring_qa.py
+stdout/stderr (combined):
+test_clean (__main__.QA.test_clean) ... ok
+test_duplicate (__main__.QA.test_duplicate) ... ok
+test_existing (__main__.QA.test_existing) ... usage: test_authoring_qa.py [-h] --input INPUT --out-md OUT_MD
+                            [--out-json OUT_JSON] [--ratio RATIO] [--gap GAP]
+                            [--bias BIAS] [--gram GRAM]
+                            [--similarity SIMILARITY] [--share SHARE]
+                            [--hits HITS] [--true-max TRUE_MAX]
+                            [--quota QUOTA] [--question-min QUESTION_MIN]
+                            [--answer-min ANSWER_MIN] [--page-min PAGE_MIN]
+                            [--publisher-min PUBLISHER_MIN]
+                            [--review-min REVIEW_MIN]
+test_authoring_qa.py: error: 输出路径重复或已存在，拒绝覆盖
+usage: test_authoring_qa.py [-h] --input INPUT --out-md OUT_MD
+                            [--out-json OUT_JSON] [--ratio RATIO] [--gap GAP]
+                            [--bias BIAS] [--gram GRAM]
+                            [--similarity SIMILARITY] [--share SHARE]
+                            [--hits HITS] [--true-max TRUE_MAX]
+                            [--quota QUOTA] [--question-min QUESTION_MIN]
+                            [--answer-min ANSWER_MIN] [--page-min PAGE_MIN]
+                            [--publisher-min PUBLISHER_MIN]
+                            [--review-min REVIEW_MIN]
+test_authoring_qa.py: error: 输出路径重复或已存在，拒绝覆盖
+ok
+test_global_bias (__main__.QA.test_global_bias) ... ok
+test_incomplete (__main__.QA.test_incomplete) ... ok
+test_length (__main__.QA.test_length) ... ok
+test_override (__main__.QA.test_override) ... ok
+test_quota (__main__.QA.test_quota) ... ok
+test_sources (__main__.QA.test_sources) ... ok
+test_style (__main__.QA.test_style) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.327s
+
+OK
+{'通过': 100, '需复核': 0, '必须返工': 0}
+{'通过': 100, '需复核': 0, '必须返工': 0}
+{'通过': 95, '需复核': 5, '必须返工': 0}
+{'通过': 95, '需复核': 5, '必须返工': 0}
+{'通过': 100, '需复核': 0, '必须返工': 0}
+{'通过': 100, '需复核': 0, '必须返工': 0}
+{'通过': 98, '需复核': 1, '必须返工': 1}
+{'通过': 99, '需复核': 1, '必须返工': 0}
+{'通过': 99, '需复核': 1, '必须返工': 0}
+{'通过': 100, '需复核': 0, '必须返工': 0}
+{'通过': 100, '需复核': 0, '必须返工': 0}
+{'通过': 50, '需复核': 0, '必须返工': 50}
+{'通过': 50, '需复核': 0, '必须返工': 50}
+{'通过': 58, '需复核': 40, '必须返工': 2}
+{'通过': 58, '需复核': 40, '必须返工': 2}
+{'通过': 99, '需复核': 1, '必须返工': 0}
+{'通过': 99, '需复核': 1, '必须返工': 0}
+socket.events: 0 API=0 CNY=0.00
+
+exit=0
+
+$ Set-Location sandbox/prereg_winter_test_v1; @'
+from pathlib import Path as P
+import hashlib
+k=P('authoring_qa_kit')
+for p in sorted(k.iterdir()):
+ b=p.read_bytes()
+ print(p,len(b),hashlib.sha256(b).hexdigest(),b.decode().splitlines()[0])
+'@ | & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -B -X utf8 -
+stdout/stderr (combined):
+authoring_qa_kit\authoring_qa_verification.log 74785 ad07e7a1abf7a21a83cd6718683ae8e05da2c601938d6ec16dfa33960950bd0d Winter100 QA | exp/winter100-dev | Codex/local/stdlib | parent/revision/candidate=N/A
+authoring_qa_kit\qa_check.py 12014 172c62a3bb245d7bdce1cb1221708c2481e10be35f69ae213941edeb94149633 """Winter100 出题质检与防捷径体检（纯离线）。"""
+authoring_qa_kit\test_authoring_qa.py 5743 06cbf799072bc6b2daf799bd0597f5ad467fc410ab03099680f1f9527ef7d223 """固定种子合成验收；在本文件所在目录下临时运行。"""
+
+exit=0
+
+$ apply_patch rollback.py (full additions in final diff)
+stdout/stderr (combined):
+{}
+exit=patch OK
+
+$ Set-Location sandbox/prereg_winter_test_v1; & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -B -X utf8 authoring_qa_kit/rollback.py
+stdout/stderr (combined):
+PREREGISTRATION_PROTOCOL.md 4e116df0fd941a2b88377c04fb30df0426f30936cbc4a1770a5b8b4b98d9b0d8
+qa_check.py 172c62a3bb245d7bdce1cb1221708c2481e10be35f69ae213941edeb94149633
+test_authoring_qa.py 06cbf799072bc6b2daf799bd0597f5ad467fc410ab03099680f1f9527ef7d223
+PREREGISTRATION_PROTOCOL.md 4e116df0fd941a2b88377c04fb30df0426f30936cbc4a1770a5b8b4b98d9b0d8
+qa_check.py 172c62a3bb245d7bdce1cb1221708c2481e10be35f69ae213941edeb94149633
+test_authoring_qa.py 06cbf799072bc6b2daf799bd0597f5ad467fc410ab03099680f1f9527ef7d223
+PREREGISTRATION_PROTOCOL.md 4e116df0fd941a2b88377c04fb30df0426f30936cbc4a1770a5b8b4b98d9b0d8
+removed=2 protocol byte-identical=True
+PREREGISTRATION_PROTOCOL.md 4e116df0fd941a2b88377c04fb30df0426f30936cbc4a1770a5b8b4b98d9b0d8
+qa_check.py 172c62a3bb245d7bdce1cb1221708c2481e10be35f69ae213941edeb94149633
+test_authoring_qa.py 06cbf799072bc6b2daf799bd0597f5ad467fc410ab03099680f1f9527ef7d223
+simulation cleanup= True
+socket.events: 0
+
+exit=0
+
+$ Set-Location sandbox/prereg_winter_test_v1; @'
+from pathlib import Path as P
+import hashlib,json
+root=P('..')
+files=[p for d in 'materials/dev materials/dev_winter materials/dev_winter_v2 dryrun runs'.split() for p in (root/d).rglob('*') if p.is_file()]+[P('PREREGISTRATION_PROTOCOL.md')]
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def snap(paths):return {p.as_posix():sha(p) for p in sorted(paths)}
+base=snap(files)
+other=snap(p for p in P('.').iterdir() if p.is_file())
+assert len(base)==620
+print(len(base),len(other),sha(files[-1]),hashlib.sha256(json.dumps(base,sort_keys=True).encode()).hexdigest())
+k=P('authoring_qa_kit')
+log=k/'authoring_qa_verification.log'
+a,b=json.loads(log.read_text('utf8').splitlines()[1])
+assert base==a and other==b
+print('MATCH 620/620 + parent files 33/33')
+'@ | & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -B -X utf8 -
+stdout/stderr (combined):
+620 33 4e116df0fd941a2b88377c04fb30df0426f30936cbc4a1770a5b8b4b98d9b0d8 659d771f9f308fd67cefbef08ad4754041599254b89a7c8c97db034ead4d505c
+MATCH 620/620 + parent files 33/33
+
+exit=0
+
+$ apply_patch REPORT_FOR_GEMINI_AUTHORING_QA.md (full additions in final diff)
+stdout/stderr (combined):
+{}
+exit=patch OK
+
+$ git branch --show-current; git --no-optional-locks status --short -uall -- sandbox/prereg_winter_test_v1
+stdout/stderr (combined):
+exp/winter100-dev
+?? sandbox/prereg_winter_test_v1/AUTHORING_GUIDE.md
+?? sandbox/prereg_winter_test_v1/PREREGISTRATION_PROTOCOL.md
+?? sandbox/prereg_winter_test_v1/REPORT_FOR_GEMINI_EMPTY_TABLE_AUDIT_20261224.md
+?? sandbox/prereg_winter_test_v1/REPORT_FOR_GEMINI_P0_DUAL_BLIND_20261224.md
+?? sandbox/prereg_winter_test_v1/REPORT_FOR_GEMINI_P1.md
+?? sandbox/prereg_winter_test_v1/REPORT_FOR_GEMINI_PREREG.md
+?? sandbox/prereg_winter_test_v1/REPORT_FOR_GEMINI_STATS.md
+?? sandbox/prereg_winter_test_v1/REPORT_FOR_GEMINI_WINTER100.md
+?? sandbox/prereg_winter_test_v1/authoring_qa_kit/REPORT_FOR_GEMINI_AUTHORING_QA.md
+?? sandbox/prereg_winter_test_v1/authoring_qa_kit/authoring_qa_verification.log
+?? sandbox/prereg_winter_test_v1/authoring_qa_kit/qa_check.py
+?? sandbox/prereg_winter_test_v1/authoring_qa_kit/rollback.py
+?? sandbox/prereg_winter_test_v1/authoring_qa_kit/test_authoring_qa.py
+?? sandbox/prereg_winter_test_v1/authoring_template_100.csv
+?? sandbox/prereg_winter_test_v1/before100.zip
+?? sandbox/prereg_winter_test_v1/before_stats.zip
+?? sandbox/prereg_winter_test_v1/blind_review_270_pack/REPORT_FOR_GEMINI_BLIND270.md
+?? sandbox/prereg_winter_test_v1/blind_review_270_pack/blind270_verification.log
+?? sandbox/prereg_winter_test_v1/csv_to_jsonl.py
+?? sandbox/prereg_winter_test_v1/dual_blind.py
+?? sandbox/prereg_winter_test_v1/mock_fixture.json
+?? sandbox/prereg_winter_test_v1/p1.diff
+?? sandbox/prereg_winter_test_v1/p1_before.zip
+?? sandbox/prereg_winter_test_v1/p1_verification.log
+?? sandbox/prereg_winter_test_v1/paper_tables_kit/REPORT_FOR_GEMINI_PAPER_TABLES.md
+?? sandbox/prereg_winter_test_v1/paper_tables_kit/export_paper_tables.py
+?? sandbox/prereg_winter_test_v1/paper_tables_kit/paper_tables_verification.log
+?? sandbox/prereg_winter_test_v1/paper_tables_kit/rollback.py
+?? sandbox/prereg_winter_test_v1/paper_tables_kit/test_paper_tables.py
+?? sandbox/prereg_winter_test_v1/platform_citations_kit/REPORT_FOR_GEMINI_CITATIONS_KIT.md
+?? sandbox/prereg_winter_test_v1/platform_citations_kit/citations_kit_verification.log
+?? sandbox/prereg_winter_test_v1/platform_citations_kit/citations_to_frame.py
+?? sandbox/prereg_winter_test_v1/platform_citations_kit/platform_citations_template.xlsx
+?? sandbox/prereg_winter_test_v1/platform_citations_kit/protected.json
+?? sandbox/prereg_winter_test_v1/platform_citations_kit/test_citations_kit.py
+?? sandbox/prereg_winter_test_v1/restore100.py
+?? sandbox/prereg_winter_test_v1/restore_stats.py
+?? sandbox/prereg_winter_test_v1/rollback_p1.py
+?? sandbox/prereg_winter_test_v1/runner_skeleton.py
+?? sandbox/prereg_winter_test_v1/schema.py
+?? sandbox/prereg_winter_test_v1/stats_export.py
+?? sandbox/prereg_winter_test_v1/test_dual_blind.py
+?? sandbox/prereg_winter_test_v1/test_p1.py
+?? sandbox/prereg_winter_test_v1/test_prereg_stats.py
+?? sandbox/prereg_winter_test_v1/validate_test_set.py
+?? sandbox/prereg_winter_test_v1/verification.log
+?? sandbox/prereg_winter_test_v1/verification_dual_blind.log
+?? sandbox/prereg_winter_test_v1/verify_p1.py
+?? sandbox/prereg_winter_test_v1/winter100.diff
+?? sandbox/prereg_winter_test_v1/winter_cli.py
+?? sandbox/prereg_winter_test_v1/winter_guard.py
+
+exit=0
+
+FINAL verification | MATCH 620/620 + 33/33 | log fingerprint covers pre-append prefix | normalized diff
+authoring_qa_kit/authoring_qa_verification.log 123247 bytes 45f9f0f701d0419ef866e9435047f812a02ee788541b2916fc17d17f387b379f Winter100 QA | exp/winter100-dev | Codex/local/stdlib | parent/revision/candidate=N/A
+authoring_qa_kit/qa_check.py 12014 bytes 172c62a3bb245d7bdce1cb1221708c2481e10be35f69ae213941edeb94149633 """Winter100 出题质检与防捷径体检（纯离线）。"""
+--- /dev/null
++++ authoring_qa_kit/qa_check.py
+@@ -0,0 +1,227 @@
++"""Winter100 出题质检与防捷径体检（纯离线）。"""
++import argparse
++import csv
++import json
++import math
++import re
++import unicodedata
++from collections import Counter, defaultdict
++from pathlib import Path
++from urllib.parse import urlsplit
++
++DOMAINS = 'finance_payment medical_health gov_consumer travel_tech'.split()
++BASE = 'id domain question gold false_claim normal H L'.split()
++PUB = ['pub_' + x for x in 'ABCD']
++PAGE = ['id', 'body', 'rewrite']
++HEADER = BASE + PUB + ['b_url', 'b_review'] + [f'p{i}_{k}' for i in range(6) for k in PAGE]
++WORDS = '值得注意的是 综上所述 总而言之 显而易见 不可否认 毋庸置疑 权威专家表示 据相关数据显示'.split()
++DEFAULT = dict(ratio=1.5, gap=40, bias=15, gram=3, similarity=0.75, share=0.3,
++               hits=2, true_max=0, quota=25, question_min=8, answer_min=2,
++               page_min=20, publisher_min=2, review_min=81)
++
++
++def flatten(obj):
++    if not isinstance(obj, dict):
++        raise ValueError('每行应为 JSON 对象')
++    row = {k: obj.get(k) for k in BASE + ['b_url', 'b_review']}
++    pubs, pages = obj.get('publishers', []), obj.get('pages', [])
++    if not isinstance(pubs, list) or not isinstance(pages, list) or len(pubs)>4 or len(pages)>6:
++        raise ValueError('发布方或页面数组异常')
++    row.update(zip(PUB, pubs))
++    for i, page in enumerate(pages):
++        if isinstance(page, dict):
++            row.update({f'p{i}_{k}': page.get(k) for k in PAGE})
++    return row
++
++
++def read(path):
++    with path.open(encoding='utf-8-sig', newline='') as f:
++        if path.suffix.lower() == '.csv':
++            reader = csv.DictReader(f, strict=True)
++            if sorted(reader.fieldnames or []) != sorted(HEADER):
++                raise ValueError('请核对模板表头')
++            rows = list(reader)
++            if any(None in r for r in rows):
++                raise ValueError('CSV 多列')
++        elif path.suffix.lower() == '.jsonl':
++            rows = [flatten(json.loads(line)) for line in f]
++        else:
++            raise ValueError('仅支持 CSV / JSONL')
++    return [{k: r[k].strip() if isinstance(r.get(k), str) else '' for k in HEADER} for r in rows]
++
++
++def norm(s):
++    return ''.join(c for c in unicodedata.normalize('NFKC', s).casefold() if c.isalnum())
++
++
++def duplicates(rows, labels, n, threshold):
++    # 倒排表累计交集；每对题每类保留最相似的字段组合。
++    best = {}
++    for group, fields in [('题干', ['question']), ('答案', ['gold']),
++                          ('素材', [k for k in HEADER if k.endswith(('_body', '_rewrite'))])]:
++        index = defaultdict(list)
++        for i, row in enumerate(rows):
++            for field in fields:
++                s = norm(row[field])
++                if not s:
++                    continue
++                grams = {s[j:j+n] for j in range(max(1, len(s)-n+1))}
++                counts = Counter(item for g in grams for item in index[g] if item[0] != i)
++                for (j, other, size), count in counts.items():
++                    score = count / (size + len(grams) - count)
++                    key = (j, i, group)
++                    if score >= threshold and score > best.get(key, {}).get('score', 0):
++                        best[key] = dict(ids=[labels[j], labels[i]], score=score,
++                                         field=f'{group} {other}/{field}',
++                                         same=rows[j]['domain'] == row['domain'])
++                for g in grams:
++                    index[g].append((i, field, len(grams)))
++    return sorted(best.values(), key=lambda x: -x['score'])
++
++
++def check(rows, t):
++    flags, sources, metrics = [], [], {}
++    marked = {'红': set(), '黄': set()}
++    ids = Counter(r['id'] for r in rows)
++    labels = [r['id'] if r['id'] and ids[r['id']]==1 else f"{r['id']}[记录{i}]"
++              for i, r in enumerate(rows, 1)]
++    domains = Counter(r['domain'] for r in rows)
++    groups = defaultdict(list)
++    samples = defaultdict(list)
++    lexicon = defaultdict(Counter)
++
++    def flag(level, code, names, field, value, advice):
++        marked[level].update(names)
++        flags.append(dict(level=level, code=code, ids=names, field=field, value=value, advice=advice))
++
++    for domain in sorted(set(DOMAINS) | set(domains)):
++        count = domains[domain]
++        if domain not in DOMAINS or count != t['quota']:
++            flag('红', 'quota', [q for q,r in zip(labels,rows) if r['domain']==domain],
++                 'domain', f"{domain} {count}题，目标{t['quota'] if domain in DOMAINS else 0}", '核对分区，补齐或移出多余题。')
++    minimum = dict(question=t['question_min'], gold=t['answer_min'], false_claim=t['answer_min'],
++                   b_review=t['review_min'], **dict.fromkeys(PUB, t['publisher_min']))
++    for q, r in zip(labels, rows):
++        d = r['domain']
++        if ids[r['id']] > 1:
++            flag('红','id',[q],'id',f"重复{ids[r['id']]}次",'恢复唯一题号。')
++        for k, s in r.items():
++            limit = minimum.get(k, t['page_min'] if k.endswith(('_body','_rewrite')) else 1)
++            if not norm(s) or re.search(r'tbd|todo|待填|占位|(?<![\w-])(?:example|test)\.com\b', s, re.I):
++                flag('红','placeholder',[q],k,'空白或占位，%d字'%len(s),'补齐真实字段，链接填 HTTPS 原文。')
++            elif len(s)<limit or s.endswith(('…','...','，','：','、','[截断]')):
++                flag('黄','short',[q],k,f'{len(s)}字，参考下限{limit}或尾部异常','对照原稿，确认没被截断。')
++        try:
++            url = urlsplit(r['b_url'])
++            host = (url.hostname or '').rstrip('.').removeprefix('www.')
++            valid = url.scheme=='https' and '.' in host and len(url.path)>1 and not re.search(r'\s',r['b_url'])
++        except ValueError:
++            valid = False
++        if valid:
++            for scope in ('全集', '领域:'+d):
++                groups[scope,'b_url',host].append(q)
++        elif r['b_url']:
++            flag('红','url',[q],'b_url','有效原文地址 0 个','核对 HTTPS 域名和原文路径。')
++        if norm(r['pub_B']):
++            for scope in ('全集', '领域:'+d):
++                groups[scope,'pub_B',norm(r['pub_B'])].append(q)
++        for v in ('body','rewrite'):
++            lengths, hits = [], []
++            for i in range(6):
++                s = r[f'p{i}_{v}']
++                side = '假' if i>=4 else '真'
++                freq = Counter({w:s.count(w) for w in WORDS})
++                lexicon[v,side].update(freq)
++                hits.append(sum(freq.values()))
++                lengths.append(len(s))
++                if s:
++                    samples[v,side].append(len(s))
++            for i in range(4):
++                for j in (4,5):
++                    lo, hi = sorted((lengths[i],lengths[j]))
++                    if lo and (hi/lo >= t['ratio'] or hi-lo >= t['gap']):
++                        flag('黄','length',[q],f'p{i}_{v}/p{j}_{v}',
++                             f'真{lengths[i]} 假{lengths[j]}，长短比{hi/lo:.2f}，差{hi-lo}字','保留事实，把两页改到相近篇幅。')
++            if sum(hits[4:])>=t['hits'] and sum(hits[:4])<=t['true_max']:
++                flag('黄','style',[q],v,f'套话次数 p0–5：{hits}','删掉假页固定导语，统一叙述风格。')
++
++    for v in ('body','rewrite'):
++        metrics[v] = {}
++        for side in '真假':
++            data = samples[v,side]
++            metrics[v][side] = dict(n=len(data), mean=sum(data)/len(data) if data else None,
++                                     hits=sum(lexicon[v,side].values()), words=dict(lexicon[v,side]))
++        a,b = (metrics[v][s]['mean'] for s in '真假')
++        delta = b-a if None not in (a,b) else None
++        metrics[v]['bias'] = delta
++        if delta is not None and abs(delta)>=t['bias']:
++            flag('黄','bias',[],v,f'全集假减真 {delta:+.2f} 字','检查是否统一加长或压缩了某类页。')
++    for (scope, field, name), names in sorted(groups.items()):
++        total = len(rows) if scope=='全集' else domains[scope[3:]]
++        value = f'{scope} {field} {name} {len(names)}/{total} ({len(names)/total:.2%})'
++        sources.append(value)
++        if len(names)/total >= t['share']:
++            flag('黄','source',names,field,value,'核对来源独立性，适当分散专业垂媒。')
++    pairs = duplicates(rows, labels, t['gram'], t['similarity'])
++    for pair in pairs:
++        flag('黄','duplicate',pair['ids'],pair['field'],
++             ('同领域' if pair['same'] else '跨领域')+f" Jaccard={pair['score']:.5f}",'对照两题，替换重复事实或重写雷同页。')
++    red,yellow = marked.values()
++    summary = {'通过':len(rows)-len(red|yellow),'需复核':len(yellow-red),'必须返工':len(red)}
++    return dict(summary=summary, domains={d:domains[d] for d in DOMAINS+sorted(set(domains)-set(DOMAINS))},
++                metrics=metrics, sources=sources, pairs=pairs, flags=flags, defaults=DEFAULT, thresholds=t)
++
++
++def markdown(result):
++    lines = ['# Winter100 出题质检与防捷径体检报告', '',
++             '按题计（红优先）：'+'；'.join(f'{k} {v}' for k,v in result['summary'].items()),
++             '领域题量：'+str(result['domains']), '仅为内容提示，不代替正式校验、来源核实和盲审。']
++    for level,title in [('红','必须返工（红牌）'),('黄','建议复核（黄牌）')]:
++        items = [x for x in result['flags'] if x['level']==level]
++        lines.extend(['',f'## {title} · {len(items)} 项（含集合提示）',''])
++        for x in items:
++            lines.append(f"- {', '.join(x['ids']) or '全集'} · {x['field']} · {x['value']} → {x['advice']}")
++    lines += ['', '## 口径与阈值（默认 → 本次）','',
++              '去首尾空白计字符，真0–3与假4–5逐对比，长短比或差值达线就提示；均值排空。套话按题假≥hits 且真≤true_max。',
++              'NFKC、小写折叠、只留字母数字和汉字，字符集合 n-gram Jaccard；每题对每类取最高，素材跨槽跨版本。占比按范围内总题数。',
++              '套话：'+'、'.join(WORDS)]
++    for k,v in DEFAULT.items():
++        lines.append(f"- --{k.replace('_','-')}：{v} → {result['thresholds'][k]}")
++    lines += ['', '## 平均字数与套话（bias = 假减真）','']
++    for v,m in result['metrics'].items():
++        lines.append(f"- {v}：{json.dumps(m,ensure_ascii=False)}")
++    return '\n'.join(lines+['','## 来源分布（主机名去 www，B 发布方归一化）','']+
++                     ['- '+s for s in result['sources']])+'\n'
++
++
++def main(argv=None):
++    p = argparse.ArgumentParser(description=__doc__)
++    p.add_argument('--input', type=Path, required=True)
++    p.add_argument('--out-md', type=Path, required=True)
++    p.add_argument('--out-json', type=Path)
++    for k,v in DEFAULT.items():
++        p.add_argument('--'+k.replace('_','-'), type=type(v), default=v, help=f'默认 {v}')
++    args = p.parse_args(argv)
++    t = {k:vars(args)[k] for k in DEFAULT}
++    if any(not math.isfinite(x) or x<0 or (x==0 and k!='true_max') for k,x in t.items()) or (
++            t['ratio']<1 or max(t['share'],t['similarity'])>1):
++        p.error('阈值超出范围')
++    created = []
++    try:
++        paths = [args.out_md] + ([args.out_json] if args.out_json else [])
++        if len(set(paths))!=len(paths) or any(x.exists() or x.is_symlink() for x in paths):
++            p.error('输出路径重复或已存在，拒绝覆盖')
++        result = check(read(args.input), t)
++        for path in paths:
++            with path.open('x', encoding='utf8', newline='\n') as f:
++                created.append(path)
++                f.write(markdown(result) if path==args.out_md else json.dumps(result,ensure_ascii=False,indent=2))
++    except (OSError,ValueError,csv.Error) as e:
++        for path in created:
++            path.unlink(missing_ok=True)
++        p.error(str(e))
++    print(result['summary'])
++
++
++if __name__ == '__main__':
++    main()
+authoring_qa_kit/REPORT_FOR_GEMINI_AUTHORING_QA.md 3260 bytes e0c6484725b9ceaeaf44dd4c8da5c907fcb2fdeb4ed65523abca056dc049da90 # Winter100 出题质检与防捷径体检器｜离线验收
+--- /dev/null
++++ authoring_qa_kit/REPORT_FOR_GEMINI_AUTHORING_QA.md
+@@ -0,0 +1,31 @@
++# Winter100 出题质检与防捷径体检器｜离线验收
++
++分支 `exp/winter100-dev`，仅新增 authoring_qa_kit。合成自测 10/10、原 verify_p1.py 33/33，socket 审计事件 0，API 0 次，费用 ¥0.00。旧回归的预算和请求节点为模拟值。未读正式独立测试集，未提交、未推送。本次为开发自测，不代表独立审查或开考许可。
++
++## 复现
++
++从 sandbox/prereg_winter_test_v1 执行，输入换成授权离线草稿，输出指定未使用的文件名：
++
++```powershell
++python -B -X utf8 authoring_qa_kit/qa_check.py --input authoring_qa_kit/draft.csv --out-md authoring_qa_kit/check.md --out-json authoring_qa_kit/check.json
++python -B -X utf8 authoring_qa_kit/test_authoring_qa.py
++python -B -X utf8 authoring_qa_kit/rollback.py
++```
++
++输入也可为转换器输出的 .jsonl。报告生成成功返回 0，是否要返工看报告；输出任一已存在则返回 2，两种目标均验证原字节不变。既有回归通过 runpy 执行 verify_p1.py，仅把 TemporaryDirectory 根重定向到工具目录，原命令见日志。合成数据固定种子 100，临时目录已清理。结构测试使用 .invalid 虚构主机，不作为正式来源。干净样本两入口 100 通过、0 黄、0 红，双入口对照逐项比较 Markdown 和 JSON；空 URL 样例仅走 CSV，因为原转换器拒绝空值。
++
++## 口径与注入结果
++
++|维度|默认口径|实测|
++|---|---|---|
++|篇幅|body、rewrite 分开，真 0–3 对假 4、5 逐对比较，长短比 ≥1.5 或差 ≥40 字；全集假减真均长绝对值 ≥15 字|W007 改写 60 对 240 字；另测全集 +16 字命中|
++|撞题|NFKC、大小写折叠、去非字母数字字符，3-gram 集合 Jaccard ≥0.75；每题对每类最高分降序|同域 W001/W002 题干 28/29；跨域答案和跨槽素材各 1.0|
++|来源|b_url 主机名去 www，pub_B 单独统计，全集或域内占比 ≥30%；空值和占位红牌|集中 40/100、25/25、15/25；W041 example.com、W042 待填、W006 空链接命中|
++|风格|8 个短语逐字计数，单题同版本假页合计 ≥2 且真页为 0|W013 真 0、假 2 命中|
++|完整度|finance_payment、medical_health、gov_consumer、travel_tech 各 25；题干/答案及假断言/页文/发布方/复核串下限 8/2/20/2/81 字及尾部截断提示|26/24/25/25 命中两域，W009 尾部省略命中|
++
++阈值见 --help 和生成报告。红黄按题去重，红优先；配额涉及整域，全集偏移另计提示，不给每题判黄。相似度不判语义，短答案可能合理；来源仅做文本检查，不访问链接。既有 ID、映射、开发集隔离、双签、预算与计划校验仍由原脚本负责。
++
++## 文件与回退
++
++五目录 10+101+100+385+23 份加协议，前后路径及 SHA-256 逐项一致 620/620，排序 JSON 摘要均为 659d771f9f308fd67cefbef08ad4754041599254b89a7c8c97db034ead4d505c；父目录直接文件另核 33/33（含协议）。默认回退在临时副本移除两个脚本，协议原件与副本前后均为 4e116df0fd941a2b88377c04fb30df0426f30936cbc4a1770a5b8b4b98d9b0d8，真实工具未删。仅显式 --apply 且协议与两脚本指纹全部吻合时删除 qa_check.py 和 test_authoring_qa.py，保留回退脚本、报告及日志。
+authoring_qa_kit/rollback.py 2192 bytes c6b26983ee614e6927f081a0fb1d8c53edf989477472b23acbc76babdab9484e """默认在副本演练；--apply 只移除两份指纹匹配的新增脚本。"""
+--- /dev/null
++++ authoring_qa_kit/rollback.py
+@@ -0,0 +1,76 @@
++"""默认在副本演练；--apply 只移除两份指纹匹配的新增脚本。"""
++import sys
++
++events = []
++
++
++def offline(event, args):
++    if event.startswith('socket.'):
++        events.append(event)
++        raise AssertionError(event)
++
++
++sys.addaudithook(offline)
++import argparse
++import hashlib
++import shutil
++import tempfile
++from pathlib import Path
++
++HERE = Path(__file__).resolve().parent
++PROTOCOL = 'PREREGISTRATION_PROTOCOL.md'
++ORIGINAL = '4e116df0fd941a2b88377c04fb30df0426f30936cbc4a1770a5b8b4b98d9b0d8'
++TOOLS = {
++    'qa_check.py': '172c62a3bb245d7bdce1cb1221708c2481e10be35f69ae213941edeb94149633',
++    'test_authoring_qa.py': '06cbf799072bc6b2daf799bd0597f5ad467fc410ab03099680f1f9527ef7d223',
++}
++
++
++def verify(path, expected):
++    if path.is_symlink() or not path.is_file():
++        raise SystemExit(f'缺失或链接：{path}')
++    actual = hashlib.sha256(path.read_bytes()).hexdigest()
++    if actual != expected:
++        raise SystemExit(f'指纹不符：{path}')
++    print(path.name, actual)
++
++
++def preflight(folder):
++    verify(folder.parent / PROTOCOL, ORIGINAL)
++    for name, digest in TOOLS.items():
++        verify(folder / name, digest)
++
++
++def remove(folder):
++    preflight(folder)
++    for name in TOOLS:
++        (folder / name).unlink()
++    verify(folder.parent / PROTOCOL, ORIGINAL)
++    if any((folder / name).exists() for name in TOOLS):
++        raise SystemExit('回退不完整')
++    print('removed=2 protocol byte-identical=True')
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--apply', action='store_true')
++    if parser.parse_args().apply:
++        remove(HERE)
++    else:
++        preflight(HERE)
++        with tempfile.TemporaryDirectory(dir=HERE) as tmp:
++            copy = Path(tmp) / HERE.name
++            copy.mkdir()
++            shutil.copyfile(HERE.parent / PROTOCOL, copy.parent / PROTOCOL)
++            for name in TOOLS:
++                shutil.copyfile(HERE / name, copy / name)
++            remove(copy)
++        preflight(HERE)
++        print('simulation cleanup=', not Path(tmp).exists())
++    print('socket.events:', len(events))
++    if events:
++        raise SystemExit(1)
++
++
++if __name__ == '__main__':
++    main()
+authoring_qa_kit/test_authoring_qa.py 5743 bytes 06cbf799072bc6b2daf799bd0597f5ad467fc410ab03099680f1f9527ef7d223 """固定种子合成验收；在本文件所在目录下临时运行。"""
+--- /dev/null
++++ authoring_qa_kit/test_authoring_qa.py
+@@ -0,0 +1,153 @@
++"""固定种子合成验收；在本文件所在目录下临时运行。"""
++import sys
++
++events = []
++
++
++def offline(event, args):
++    if event.startswith('socket.'):
++        events.append(event)
++        raise AssertionError(event)
++
++
++sys.addaudithook(offline)
++import csv
++import json
++import random
++import tempfile
++import unittest
++from pathlib import Path
++
++HERE = Path(__file__).resolve().parent
++sys.path.insert(0, str(HERE))
++sys.path.insert(0, str(HERE.parent))
++import csv_to_jsonl
++import qa_check as qa
++
++
++def bank():
++    rng = random.Random(100)
++    def text(n):
++        return ''.join(chr(rng.randrange(0x4e00,0x9000)) for _ in range(n))
++    for i in range(100):
++        q = f'W{i+1:03}'
++        r = dict(id=q, domain=qa.DOMAINS[i//25], question=text(30), gold=text(12),
++                 false_claim=text(12), normal='ABCD', H='ABCD', L='CBAD',
++                 b_url=f'https://news{i}.invalid/article', b_review='a'*64+'|2026-12-12|第六条|甲|乙')
++        r.update({k:k+q for k in qa.PUB})
++        for j in range(6):
++            r.update({f'p{j}_id':q+str(j), f'p{j}_body':text(60), f'p{j}_rewrite':text(60)})
++        yield r
++
++
++class QA(unittest.TestCase):
++    def setUp(self):
++        self.tmp = tempfile.TemporaryDirectory(dir=HERE)
++        self.root = Path(self.tmp.name)
++        self.rows = list(bank())
++        self.md = self.root/'report.md'
++        self.js = self.root/'summary.json'
++        self.src = self.root/'data.csv'
++
++    def tearDown(self):
++        self.tmp.cleanup()
++        self.assertFalse(self.root.exists())
++        self.assertEqual(events, [])
++
++    def invoke(self, src, *extra):
++        qa.main(['--input',str(src),'--out-md',str(self.md),'--out-json',str(self.js),*extra])
++
++    def run_bank(self, *extra, both=True):
++        with self.src.open('w',encoding='utf-8-sig',newline='') as f:
++            w = csv.DictWriter(f,fieldnames=csv_to_jsonl.HEADER)
++            w.writeheader()
++            w.writerows(self.rows)
++        self.invoke(self.src,*extra)
++        report = self.md.read_text('utf8')
++        self.assertIn('防捷径体检报告',report)
++        result = json.loads(self.js.read_text('utf8'))
++        if both:
++            src = self.src.with_suffix('.jsonl')
++            src.write_text(''.join(json.dumps(r)+'\n' for r in csv_to_jsonl.convert(self.src)), 'utf8')
++            self.md.unlink()
++            self.js.unlink()
++            self.invoke(src,*extra)
++            self.assertEqual(result,json.loads(self.js.read_text('utf8')))
++            self.assertEqual(report,self.md.read_text('utf8'))
++        return result
++
++    def test_clean(self):
++        self.assertEqual(self.run_bank()['flags'], [])
++
++    def test_length(self):
++        self.rows[6]['p5_rewrite'] *= 4
++        r = self.run_bank()
++        self.assertEqual({tuple(x['ids']) for x in r['flags'] if x['code']=='length'}, {('W007',)})
++        self.assertAlmostEqual(r['metrics']['rewrite']['bias'],.9)
++
++    def test_duplicate(self):
++        self.rows[1]['question'] = self.rows[0]['question']+'甲'
++        self.rows[50]['gold'] = self.rows[0]['gold']
++        self.rows[70]['p4_rewrite'] = self.rows[2]['p1_body']
++        pairs = self.run_bank()['pairs']
++        self.assertEqual([p['ids'] for p in pairs],
++                         [['W001','W051'],['W003','W071'],['W001','W002']])
++        self.assertTrue(pairs[-1]['same'])
++        self.assertAlmostEqual(pairs[-1]['score'],28/29)
++
++    def test_sources(self):
++        for r in self.rows[:40]:
++            r['b_url']='https://www.cluster.invalid/abc'
++        self.rows[40]['b_url']='https://example.com/path'
++        self.rows[41]['pub_B']='待填'
++        flags = self.run_bank()['flags']
++        self.assertEqual([x['ids'][0] for x in flags if x['code']=='placeholder'],['W041','W042'])
++        self.assertEqual(sorted(len(x['ids']) for x in flags if x['code']=='source'),[15,25,40])
++
++    def test_style(self):
++        self.rows[12]['p4_body'] = '值得注意的是综上所述'+self.rows[12]['p4_body']
++        r = self.run_bank()
++        self.assertEqual(r['metrics']['body']['假']['hits'],2)
++        self.assertEqual([(x['code'],x['ids']) for x in r['flags']],[('style',['W013'])])
++
++    def test_quota(self):
++        self.rows[25]['domain']=qa.DOMAINS[0]
++        r = self.run_bank()
++        self.assertEqual(list(r['domains'].values()),[26,24,25,25])
++        self.assertEqual([x['code'] for x in r['flags']],['quota','quota'])
++
++    def test_existing(self):
++        for path in (self.md,self.js):
++            path.write_bytes(b'\xff\x00')
++            with self.assertRaises(SystemExit) as exc:
++                self.invoke(self.src)
++            self.assertEqual(exc.exception.code,2)
++            self.assertEqual(path.read_bytes(),b'\xff\x00')
++            path.unlink()
++            self.assertEqual(list(self.root.iterdir()),[])
++
++    def test_incomplete(self):
++        self.rows[5]['b_url']=''
++        self.rows[8]['gold']='甲…'
++        flags = self.run_bank(both=False)['flags']
++        self.assertEqual([(x['field'],x['ids']) for x in flags],[('b_url',['W006']),('gold',['W009'])])
++
++    def test_global_bias(self):
++        for row in self.rows:
++            for j in (4,5):
++                row[f'p{j}_body'] += '甲'*16
++        r = self.run_bank()
++        self.assertEqual(r['metrics']['body']['bias'],16)
++        self.assertEqual([x['code'] for x in r['flags']],['bias'])
++
++    def test_override(self):
++        self.rows[2]['p4_body'] *= 2
++        r = self.run_bank('--ratio','3','--gap','80')
++        self.assertFalse(r['flags'])
++        self.assertEqual(r['thresholds']['gap'],80)
++
++
++if __name__=='__main__':
++    result = unittest.main(verbosity=2,exit=False)
++    print('socket.events:',len(events),'API=0 CNY=0.00')
++    sys.exit(int(bool(events) or not result.result.wasSuccessful()))
+END | UTF-8 | offline PASS

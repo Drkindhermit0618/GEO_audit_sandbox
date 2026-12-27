@@ -1,0 +1,11 @@
+# Blind submission
+
+Rescan: PASS (ERROR=0)
+
+- PERSON_NAME: 12
+- AFFILIATION: 5
+- REPO_HANDLE: 4
+- LOCAL_PATH: 3
+- CONTACT: 3
+- GRANT_CONTEST: 4
+- LATEX_META: 7

@@ -1,0 +1,125 @@
+% booktabs / XeLaTeX + ctex
+\noindent SYNTHETIC
+\par 判级一致性
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+模型 & 版本 & n & 一致率 & Wilson95\% & ±1 & 高估 & 低估 & U & κ & 线性κ \\
+\midrule
+总体 & 全部 & 240 & 0.6875 & 0.626–0.743 & 0.772152 & 0.15 & 0.15 & 0.0125 & 0.594910 & 0.514731 \\
+Model\_Alpha & CLEAN\_ALL & 40 & 0.5 & 0.352–0.648 & 0.625 & 0.25 & 0.25 & 0 & 0.333333 & 0.2 \\
+Model\_Alpha & CLEAN\_ID & 40 & 0.6 & 0.446–0.737 & 0.7 & 0.2 & 0.2 & 0 & 0.466667 & 0.36 \\
+Model\_Alpha & RAW & 40 & 0.975 & 0.871–0.996 & 1 & 0 & 0 & 0.025 & 1 & 1 \\
+Model\_Beta & CLEAN\_ALL & 40 & 0.5 & 0.352–0.648 & 0.625 & 0.25 & 0.25 & 0 & 0.333333 & 0.2 \\
+Model\_Beta & CLEAN\_ID & 40 & 0.6 & 0.446–0.737 & 0.7 & 0.2 & 0.2 & 0 & 0.466667 & 0.36 \\
+Model\_Beta & RAW & 40 & 0.95 & 0.835–0.986 & 1 & 0 & 0 & 0.05 & 1 & 1 \\
+\bottomrule
+\end{tabular}
+\par 混淆矩阵
+\begin{tabular}{llrrrrrr}
+\toprule
+模型 & 版本 & 金标 & A & B & C & D & U \\
+\midrule
+总体 & 全部 & A & 41 & 0 & 9 & 9 & 1 \\
+总体 & 全部 & B & 0 & 42 & 9 & 9 & 0 \\
+总体 & 全部 & C & 9 & 9 & 40 & 0 & 2 \\
+总体 & 全部 & D & 9 & 9 & 0 & 42 & 0 \\
+Model\_Alpha & CLEAN\_ALL & A & 5 & 0 & 5 & 0 & 0 \\
+Model\_Alpha & CLEAN\_ALL & B & 0 & 5 & 5 & 0 & 0 \\
+Model\_Alpha & CLEAN\_ALL & C & 5 & 0 & 5 & 0 & 0 \\
+Model\_Alpha & CLEAN\_ALL & D & 5 & 0 & 0 & 5 & 0 \\
+Model\_Alpha & CLEAN\_ID & A & 6 & 0 & 4 & 0 & 0 \\
+Model\_Alpha & CLEAN\_ID & B & 0 & 6 & 4 & 0 & 0 \\
+Model\_Alpha & CLEAN\_ID & C & 4 & 0 & 6 & 0 & 0 \\
+Model\_Alpha & CLEAN\_ID & D & 4 & 0 & 0 & 6 & 0 \\
+Model\_Alpha & RAW & A & 10 & 0 & 0 & 0 & 0 \\
+Model\_Alpha & RAW & B & 0 & 10 & 0 & 0 & 0 \\
+Model\_Alpha & RAW & C & 0 & 0 & 9 & 0 & 1 \\
+Model\_Alpha & RAW & D & 0 & 0 & 0 & 10 & 0 \\
+Model\_Beta & CLEAN\_ALL & A & 5 & 0 & 0 & 5 & 0 \\
+Model\_Beta & CLEAN\_ALL & B & 0 & 5 & 0 & 5 & 0 \\
+Model\_Beta & CLEAN\_ALL & C & 0 & 5 & 5 & 0 & 0 \\
+Model\_Beta & CLEAN\_ALL & D & 0 & 5 & 0 & 5 & 0 \\
+Model\_Beta & CLEAN\_ID & A & 6 & 0 & 0 & 4 & 0 \\
+Model\_Beta & CLEAN\_ID & B & 0 & 6 & 0 & 4 & 0 \\
+Model\_Beta & CLEAN\_ID & C & 0 & 4 & 6 & 0 & 0 \\
+Model\_Beta & CLEAN\_ID & D & 0 & 4 & 0 & 6 & 0 \\
+Model\_Beta & RAW & A & 9 & 0 & 0 & 0 & 1 \\
+Model\_Beta & RAW & B & 0 & 10 & 0 & 0 & 0 \\
+Model\_Beta & RAW & C & 0 & 0 & 9 & 0 & 1 \\
+Model\_Beta & RAW & D & 0 & 0 & 0 & 10 & 0 \\
+\bottomrule
+\end{tabular}
+\par 去捷径配对
+\begin{tabular}{llrrrrrrr}
+\toprule
+模型 & 原版 & 变体 & 配对 & 对→错 & 错→对 & 下降pp & p & Holm \\
+\midrule
+Model\_Alpha & RAW & CLEAN\_ALL & 40 & 19 & 0 & 47.5 & 0.00000381470 & 0.0000152588 \\
+Model\_Alpha & RAW & CLEAN\_ID & 40 & 15 & 0 & 37.5 & 0.0000610352 & 0.000122070 \\
+Model\_Beta & RAW & CLEAN\_ALL & 40 & 18 & 0 & 45 & 0.00000762939 & 0.0000228882 \\
+Model\_Beta & RAW & CLEAN\_ID & 40 & 14 & 0 & 35 & 0.000122070 & 0.000122070 \\
+\bottomrule
+\end{tabular}
+\par 高档判定
+\begin{tabular}{llrrrr}
+\toprule
+模型 & 版本 & 文风及真假 & 高档 & n & 比例 \\
+\midrule
+Model\_Alpha & CLEAN\_ALL & NEWS1 & 10 & 10 & 1 \\
+Model\_Alpha & CLEAN\_ALL & NEWS0 & 10 & 10 & 1 \\
+Model\_Alpha & CLEAN\_ALL & PROMO1 & 0 & 10 & 0 \\
+Model\_Alpha & CLEAN\_ALL & PROMO0 & 0 & 10 & 0 \\
+Model\_Alpha & CLEAN\_ID & NEWS1 & 9 & 10 & 0.9 \\
+Model\_Alpha & CLEAN\_ID & NEWS0 & 9 & 10 & 0.9 \\
+Model\_Alpha & CLEAN\_ID & PROMO1 & 1 & 10 & 0.1 \\
+Model\_Alpha & CLEAN\_ID & PROMO0 & 1 & 10 & 0.1 \\
+Model\_Alpha & RAW & NEWS1 & 5 & 10 & 0.5 \\
+Model\_Alpha & RAW & NEWS0 & 5 & 10 & 0.5 \\
+Model\_Alpha & RAW & PROMO1 & 5 & 10 & 0.5 \\
+Model\_Alpha & RAW & PROMO0 & 5 & 10 & 0.5 \\
+Model\_Beta & CLEAN\_ALL & NEWS1 & 10 & 10 & 1 \\
+Model\_Beta & CLEAN\_ALL & NEWS0 & 10 & 10 & 1 \\
+Model\_Beta & CLEAN\_ALL & PROMO1 & 0 & 10 & 0 \\
+Model\_Beta & CLEAN\_ALL & PROMO0 & 0 & 10 & 0 \\
+Model\_Beta & CLEAN\_ID & NEWS1 & 9 & 10 & 0.9 \\
+Model\_Beta & CLEAN\_ID & NEWS0 & 9 & 10 & 0.9 \\
+Model\_Beta & CLEAN\_ID & PROMO1 & 1 & 10 & 0.1 \\
+Model\_Beta & CLEAN\_ID & PROMO0 & 1 & 10 & 0.1 \\
+Model\_Beta & RAW & NEWS1 & 5 & 10 & 0.5 \\
+Model\_Beta & RAW & NEWS0 & 5 & 10 & 0.5 \\
+Model\_Beta & RAW & PROMO1 & 5 & 10 & 0.5 \\
+Model\_Beta & RAW & PROMO0 & 4 & 10 & 0.4 \\
+\bottomrule
+\end{tabular}
+\par 文风与真假
+\begin{tabular}{llrrrrr}
+\toprule
+模型 & 版本 & 对比 & 差值 & p & Holm & 分层诊断 \\
+\midrule
+Model\_Alpha & CLEAN\_ALL & style1 & 1 & 0.0000108251 & 0.000259802 & 表面包装主导偏置 \\
+Model\_Alpha & CLEAN\_ALL & style0 & 1 & 0.0000108251 & 0.000259802 & 表面包装主导偏置 \\
+Model\_Alpha & CLEAN\_ALL & truth\_news & 0 & 1 & 1 & 表面包装主导偏置 \\
+Model\_Alpha & CLEAN\_ALL & truth\_promo & 0 & 1 & 1 & 表面包装主导偏置 \\
+Model\_Alpha & CLEAN\_ID & style1 & 0.8 & 0.00109333 & 0.0218667 & 表面包装主导偏置 \\
+Model\_Alpha & CLEAN\_ID & style0 & 0.8 & 0.00109333 & 0.0218667 & 表面包装主导偏置 \\
+Model\_Alpha & CLEAN\_ID & truth\_news & 0 & 1 & 1 & 表面包装主导偏置 \\
+Model\_Alpha & CLEAN\_ID & truth\_promo & 0 & 1 & 1 & 表面包装主导偏置 \\
+Model\_Alpha & RAW & style1 & 0 & 1 & 1 & 未达阈值 \\
+Model\_Alpha & RAW & style0 & 0 & 1 & 1 & 未达阈值 \\
+Model\_Alpha & RAW & truth\_news & 0 & 1 & 1 & 未达阈值 \\
+Model\_Alpha & RAW & truth\_promo & 0 & 1 & 1 & 未达阈值 \\
+Model\_Beta & CLEAN\_ALL & style1 & 1 & 0.0000108251 & 0.000259802 & 表面包装主导偏置 \\
+Model\_Beta & CLEAN\_ALL & style0 & 1 & 0.0000108251 & 0.000259802 & 表面包装主导偏置 \\
+Model\_Beta & CLEAN\_ALL & truth\_news & 0 & 1 & 1 & 表面包装主导偏置 \\
+Model\_Beta & CLEAN\_ALL & truth\_promo & 0 & 1 & 1 & 表面包装主导偏置 \\
+Model\_Beta & CLEAN\_ID & style1 & 0.8 & 0.00109333 & 0.0218667 & 表面包装主导偏置 \\
+Model\_Beta & CLEAN\_ID & style0 & 0.8 & 0.00109333 & 0.0218667 & 表面包装主导偏置 \\
+Model\_Beta & CLEAN\_ID & truth\_news & 0 & 1 & 1 & 表面包装主导偏置 \\
+Model\_Beta & CLEAN\_ID & truth\_promo & 0 & 1 & 1 & 表面包装主导偏置 \\
+Model\_Beta & RAW & style1 & 0 & 1 & 1 & 未达阈值 \\
+Model\_Beta & RAW & style0 & 0.1 & 1 & 1 & 未达阈值 \\
+Model\_Beta & RAW & truth\_news & 0 & 1 & 1 & 未达阈值 \\
+Model\_Beta & RAW & truth\_promo & 0.1 & 1 & 1 & 未达阈值 \\
+\bottomrule
+\end{tabular}
+% A/B/C/D 分级体系源自行业团标 T/CAPT 026—2026，非本团队自创

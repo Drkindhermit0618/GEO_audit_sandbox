@@ -1,0 +1,18 @@
+{
+  "mode": "SYNTHETIC",
+  "floor_gate_pass_arms": [
+    "W1",
+    "P1"
+  ],
+  "cliff_arms": [
+    "W3"
+  ],
+  "dominated_arms": [
+    "W2"
+  ],
+  "pareto_frontier": [
+    "P1",
+    "W1"
+  ],
+  "significant_h_pairs": 1
+}

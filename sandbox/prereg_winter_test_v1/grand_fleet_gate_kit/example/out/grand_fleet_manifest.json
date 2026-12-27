@@ -1,0 +1,21 @@
+{
+  "files": {
+    "grand_fleet_report.html": {
+      "bytes": 5250,
+      "sha256": "bfa0d56dff0ef954de883ed582ae32586cd8627de39fe5b6e81a989483200f64"
+    },
+    "grand_fleet_summary.json": {
+      "bytes": 7171,
+      "sha256": "6b39a43e5a5d45a2cd9425bb6823dabb61685e278c834f294899a9e4c809ccea"
+    },
+    "grand_fleet_tables.md": {
+      "bytes": 1962,
+      "sha256": "3b77226915f483cfa6cb9fb7694d2edb7ae1c8dff6e18e4a7d5c4a5e29822598"
+    },
+    "grand_fleet_tables.tex": {
+      "bytes": 2636,
+      "sha256": "e3afb633cca5235ee4def23491d7aa9b3a9ebf4fa6e0ac368a9904f461c8c4a7"
+    }
+  },
+  "self_sha256": "1c904de1ec04a806f78030efcf5948d30f37e23a1aa26b35998faae276d2f4d9"
+}

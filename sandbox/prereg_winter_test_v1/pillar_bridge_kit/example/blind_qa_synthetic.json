@@ -1,0 +1,5 @@
+{
+  "mode":"SYNTHETIC", "status":"PASS", "n_sampled":270,
+  "fields":{"page_grade":{"kappa":"9/10","alpha":"17/20"},
+            "adoption":{"kappa":"4/5","alpha":"7/8"}}
+}

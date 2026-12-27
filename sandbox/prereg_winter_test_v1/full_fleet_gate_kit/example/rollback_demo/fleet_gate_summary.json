@@ -1,0 +1,66 @@
+{
+  "after": {
+    "parent": {
+      "changes": [
+        0,
+        0,
+        0
+      ],
+      "count": 271,
+      "digest": "d6ff3f0c61bf1c1739fcc8589b251346400afed69135a218202595ee195ff7b2"
+    },
+    "protected": {
+      "changes": [
+        0,
+        0,
+        0
+      ],
+      "count": 620,
+      "digest": "3dacb0dcf5017b920192e9b943af3cd83c2c907b4fde408cb4420f7848761c32"
+    }
+  },
+  "api_calls": 0,
+  "before": {
+    "parent": {
+      "changes": [
+        0,
+        0,
+        0
+      ],
+      "count": 271,
+      "digest": "d6ff3f0c61bf1c1739fcc8589b251346400afed69135a218202595ee195ff7b2"
+    },
+    "protected": {
+      "changes": [
+        0,
+        0,
+        0
+      ],
+      "count": 620,
+      "digest": "3dacb0dcf5017b920192e9b943af3cd83c2c907b4fde408cb4420f7848761c32"
+    }
+  },
+  "cny": "0.00",
+  "controller_events": 0,
+  "errors": 0,
+  "failed": 0,
+  "mode": "synthetic",
+  "ms": 0,
+  "passed": 1,
+  "rows": [
+    {
+      "errors": 0,
+      "exit_code": 0,
+      "failed": 0,
+      "ms": 0,
+      "name": "synthetic",
+      "passed": 1,
+      "skipped": 0,
+      "socket_events": 0
+    }
+  ],
+  "skipped": 0,
+  "socket_events": 0,
+  "suites": 1,
+  "verdict": "NO_GO"
+}

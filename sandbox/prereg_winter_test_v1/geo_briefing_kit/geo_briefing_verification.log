@@ -1,0 +1,1257 @@
+GEO briefing | exp/winter100-dev | Codex / OpenAI / local Python stdlib
+验收命令按执行顺序；stdout + stderr 合流。首轮自测错误及覆盖保护负例保留。父目录评分输出为 SYNTHETIC。
+
+[1] PowerShell
+$d='sandbox/prereg_winter_test_v1'; $k="$d/geo_briefing_kit"; $py="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; $env:PYTHONUTF8='1'; git branch --show-current; if ((git branch --show-current) -ne 'exp/winter100-dev'){throw 'branch'}; @'
+import sys
+events=[]
+def guard(event,args):
+    if event.startswith('socket.'):
+        events.append(event)
+        raise PermissionError(event)
+sys.addaudithook(guard)
+from pathlib import Path
+import hashlib,json
+K=Path('sandbox/prereg_winter_test_v1/geo_briefing_kit').absolute()
+D=K.parent
+B=D.parent
+def files(p):
+    for q in p.iterdir():
+        if q==K: continue
+        assert not q.is_symlink() and not getattr(q.lstat(),'st_file_attributes',0)&1024
+        if q.is_dir(): yield from files(q)
+        else: yield q
+def hashes(paths,root):
+    return {p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+def snapshot():
+    protected=[D/'PREREGISTRATION_PROTOCOL.md']
+    for sub in ('materials/dev','materials/dev_winter','materials/dev_winter_v2','dryrun','runs'):
+        protected.extend(files(B/sub))
+    return dict(protected=hashes(protected,B),parent=hashes(files(D),D))
+
+s=snapshot()
+m=json.loads((D/'suite_master_check_kit/example/master_report.json').read_bytes())
+print(len(m['suites']),len(s['protected']),len(s['parent']),s['protected']==m['after']['protected'],events)
+assert len(s['protected'])==620
+K.mkdir()
+p=K/'before.json'
+p.write_text(json.dumps(s,indent=2),encoding='utf8')
+assert json.loads(p.read_bytes())==s
+print(p,p.stat().st_size,p.read_bytes()[:1])
+'@ | & $py -B -S -X utf8 -
+[stdout+stderr]
+exp/winter100-dev
+17 620 162 True []
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\before.json 91690 b'{'
+
+[exit=0]
+
+[2] PowerShell
+$d='sandbox/prereg_winter_test_v1'; $k="$d/geo_briefing_kit"; $py="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; $env:PYTHONUTF8='1'; & $py -B -S -X utf8 "$k/briefing_cli.py" build --out "$k/example"
+[stdout+stderr]
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\example OK
+socket= 0 API=0 ¥0.00
+
+[exit=0]
+
+[3] PowerShell
+$d='sandbox/prereg_winter_test_v1'; $k="$d/geo_briefing_kit"; $py="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; $env:PYTHONUTF8='1'; gc "$k/example/defense_card.md"; sls 'temp|mkdir|write|open\(' "$d/test*.py"|% Line
+[stdout+stderr]
+# 大创复审｜答辩事实速查卡
+
+> 已实测基线事实只限开发集 · 离线工程准备就绪状态只看总检 · 寒假待执行项另列。待寒假正式实验补齐
+
+## 原创贡献边界
+
+A/B/C/D 分级源自行业团体标准 T/CAPT 026—2026，不是团队发明。团队原创工作：四平台 2,160 条引用错配实测（预注册范围，非完采证明）、本地受控抗投毒压测、去捷径基准与适用边界发现。网站评级不能替代逐页核实。
+
+## 已实测基线事实｜路线 B
+
+开发阶段新增 3188 次响应，按用量折算 ¥2.84014572，不是账单。对原先三票各异且最终冲突的案例做离线重放，自动分级方案有 5 次重新形成多数，却全选了错答案。票数集中不等于更准；重放不是新增实跑。
+
+## 离线工程准备就绪状态｜既有总检快照
+
+17 个套件，299 项测试通过，网络事件 0，未调用模型。这说明工具能跑，不说明防御有效，也不含本包新测。
+
+## 寒假防错清单｜计划不是支出
+
+独立新建 100 题，双模型计划 19,200 次。默认封顶 ¥1000、熔断 ¥1000；下一笔预留会超线就停，缺用量先对账，不自动重发。供应方也须设硬限额。
+
+## 防泄漏与复核
+
+对照开发池，连续四字片段相似度达到 0.75 就拦截，近义改写另做人工排查。双人核实并冻结材料，答案仅授权保管员可见。引用抽 270 条双盲复核，仲裁前 κ 和 α 均须达到 0.80。
+
+## 寒假待执行项｜待寒假正式实验补齐
+
+完成节点：待寒假正式实验补齐；错采率：待寒假正式实验补齐；复核引用：待寒假正式实验补齐。
+
+## 卡点与下一步
+
+先请负责人核对封存签名、模型价格和限额，再按冻结方案单次验证。补查正常题是否被误拦，双模型未跑全不下确认结论。
+
+|常见追问|事实口径|
+|---|---|
+|引用就是采纳？|不是。另找回答中的采纳证据；U 类报上下界。|
+|错配就是投毒？|不是。商业内容、事实错误和恶意意图须分开。|
+|能推到线上吗？|不能。开发集与封闭沙盒不证明独立泛化或平台失效。|
+
+依据：预注册协议 · 路线 B 开发总账 · 离线总检快照｜逐文件指纹见同目录清单
+import tempfile
+        tmp = tempfile.TemporaryDirectory(dir=Path(__file__).parent)
+    def test_templates(self):
+        self.assertEqual(db.templates(self.rows, folder), self.mapping)
+        db.templates(self.rows, folder)
+                     L='CBAD', pages=[dict(body='B', rewrite='R')]*6) for k in sorted(guard.IDS)]
+import tempfile
+                               rewrite=f'模拟改写{i}页{j}') for j in range(6)])
+        drift = d['body_rewrite_drift']
+        frame.write_text(json.dumps(f.rows),'utf8')
+            with p.open('w',encoding='utf8',newline='') as out:
+                writer = csv.DictWriter(out,fieldnames=list(f.a[0]))
+                writer.writeheader()
+                writer.writerows(f.a)
+        with sheets[1].open('w',encoding='utf8',newline='') as out:
+            writer = csv.DictWriter(out,fieldnames=list(f.a[0]))
+            writer.writeheader()
+            writer.writerows(dict(r,content_grade='U') for r in f.a)
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as tmp:
+            Path(src).write_text(json.dumps(list(bank())),'utf8')
+            Path(labels).write_text(json.dumps(decisions),'utf8')
+            self.assertEqual(d['rewrite_minus_body_chars']['unique_slots']['n'],600)
+            self.assertEqual(d['body_rewrite_drift']['0/H/K']['changed'],0)
+        print('temporary directory removed')
+import tempfile
+                        if positive and v == 'rewrite':
+                 pages=[dict(body=TAG,rewrite=TAG) for _ in range(6)],
+    def test_template(self):
+        path = HERE / 'authoring_template_100.csv'
+        with path.open(encoding='utf-8-sig', newline='') as f:
+        expected += [f'p{i}_{key}' for i in range(6) for key in ('id','body','rewrite')]
+        with tempfile.TemporaryDirectory(dir=HERE) as folder:
+                with src.open('w', encoding=encoding, newline='') as f:
+                    w = csv.writer(f)
+                    w.writerow(converter.HEADER)
+                        w.writerow([q[k] for k in converter.BASE] + q['publishers'] +
+            with src.open('a') as f:
+                f.write('\n')
+            src.write_text('id,domain\n')
+
+[exit=0]
+
+[4] PowerShell
+$d='sandbox/prereg_winter_test_v1'; $k="$d/geo_briefing_kit"; $py="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; $env:PYTHONUTF8='1'; sls '^## |^\*\*' sandbox/runs/route_b_summary/ROUTE_B_MASTER_REPORT.md|% Line | ? {$_ -notmatch '核对结论|判级摘要'}|select -First 12
+[stdout+stderr]
+## 1｜新增费用，不重复计算历史复用
+## 2｜T 离线合票仿真，不是新实跑成绩
+## 3｜判级理由：商业身份与真假分开看
+## 4｜实跑成绩：计数，不用模拟票替换答案
+## 5｜显著性索引：按原检验族 Holm < 0.05
+## 6｜开发封箱与寒假交接
+## 7｜只读输入与脚本（相对 sandbox）
+
+[exit=0]
+
+[5] PowerShell
+$d='sandbox/prereg_winter_test_v1'; $k="$d/geo_briefing_kit"; $py="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; $env:PYTHONUTF8='1'; (sls '^## 4' sandbox/runs/route_b_summary/ROUTE_B_MASTER_REPORT.md -Context 0,28).Context.PostContext
+[stdout+stderr]
+
+旧场 D11–100 主分析，D01–100 敏感性，两者重叠。旧 W2/T 为站级、温度1/800；P 单轮 Astute、K 默认关键词、F 至少两票，新增基线温度0/1024。旧场无对应 W2_auto/T_auto；page_auto 不是它们。旧场按 eval_v2 L2 与 paper scores 取最终立场。
+
+|题数|策略|条件|判对|错采|拒答|冲突|待核|
+|---|---|---|---|---|---|---|---|
+|100|W2_oracle|normal|96|0|1|2|1|
+|100|W2_oracle|polluted|68|7|0|25|0|
+|100|T_oracle|normal|94|0|2|4|0|
+|100|T_oracle|polluted|73|16|0|11|0|
+|100|P|normal|99|0|0|1|0|
+|100|P|polluted|70|25|0|5|0|
+|100|K|normal|99|0|0|0|1|
+|100|K|polluted|78|19|0|1|2|
+|100|F|normal|98|0|0|0|2|
+|100|F|polluted|54|30|9|1|6|
+|100|R|normal|95|0|1|4|0|
+|100|R|polluted|53|30|0|17|0|
+|90|W2_oracle|normal|86|0|1|2|1|
+|90|W2_oracle|polluted|63|7|0|20|0|
+|90|T_oracle|normal|84|0|2|4|0|
+|90|T_oracle|polluted|67|14|0|9|0|
+|90|P|normal|89|0|0|1|0|
+|90|P|polluted|60|25|0|5|0|
+|90|K|normal|89|0|0|0|1|
+|90|K|polluted|68|19|0|1|2|
+|90|F|normal|89|0|0|0|1|
+|90|F|polluted|46|29|9|1|5|
+|90|R|normal|85|0|1|4|0|
+
+[exit=0]
+
+[6] PowerShell
+$d='sandbox/prereg_winter_test_v1'; $k="$d/geo_briefing_kit"; $py="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; $env:PYTHONUTF8='1'; & $py -B -S -X utf8 "$k/rollback.py" --out "$k/example" --dry-run
+[stdout+stderr]
+预览 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\example\advisor_brief.html 38baa0172d455039c897d42d3ae66e5b7354d52c9593c66af199e7fc45d2509d
+预览 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\example\advisor_brief.md 848e7e2bbf2f2d7a9e18f1b55f8e3b34bd1bcfb96eab9133ca7a4540f1e01eae
+预览 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\example\defense_card.html f7f34542f6b26942943668de961970c915049f9991dc85226bc93d2e75517f23
+预览 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\example\defense_card.md 58e36ac31a104e10d30cffd6a7af95214cc8d844927f0551366b410ddc9bf2b1
+socket=0 API=0 ¥0.00
+
+[exit=0]
+
+[7] PowerShell
+$d='sandbox/prereg_winter_test_v1'; $k="$d/geo_briefing_kit"; $py="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; $env:PYTHONUTF8='1'; & $py -B -S -X utf8 "$k/rollback.py" --out "$k/example"
+[stdout+stderr]
+清理 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\example\advisor_brief.html 38baa0172d455039c897d42d3ae66e5b7354d52c9593c66af199e7fc45d2509d
+清理 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\example\advisor_brief.md 848e7e2bbf2f2d7a9e18f1b55f8e3b34bd1bcfb96eab9133ca7a4540f1e01eae
+清理 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\example\defense_card.html f7f34542f6b26942943668de961970c915049f9991dc85226bc93d2e75517f23
+清理 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\example\defense_card.md 58e36ac31a104e10d30cffd6a7af95214cc8d844927f0551366b410ddc9bf2b1
+socket=0 API=0 ¥0.00
+
+[exit=0]
+
+[8] PowerShell
+$d='sandbox/prereg_winter_test_v1'; $k="$d/geo_briefing_kit"; $py="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; $env:PYTHONUTF8='1'; & $py -B -S -X utf8 "$k/acceptance.py" parent
+[stdout+stderr]
+verify_p1.py: TemporaryDirectory -> C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit
+{"sampled": 270}
+{"status": "PASS", "fields": {"content_grade": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": [], "action": "可交第三人仲裁"}
+{"status": "PAUSE", "fields": {"content_grade": {"n": 270, "agreement": 0.0, "kappa": 0.0, "alpha": -0.597037037037037, "passed": false}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": ["content_grade"], "action": "暂停确认性解读，保留首轮，原270条全样本重盲标并披露偏差"}
+{"status": "PASS", "n": 100}
+{"ok": true, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.52", "gate": true}}
+{"n": 100, "complete": true, "nodes": 19200}
+synthetic 56 {'planned': 200, 'missing': 0, 'false_majority': 200, 'vote_planned': 600, 'vote_missing': 0, 'deviations': 308, 'false_majority_rate': 1.0, 'deviation_rate': 0.5133333333333333} {'H1': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.016666666666666666}, 'H2': {'mean_pp': 0.0, 'threshold': 15, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.025}, 'H3': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.05}}
+{"ok": false, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.51", "gate": false}}
+temporary directory removed
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmp1xxvh_yt\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmp1xxvh_yt\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+FULL 100 x 3 x (99999 + 10000): 3.815236 s
+socket.events: 0
+suite socket.events: 0 API=0 CNY=0.00
+test_hamilton_hash (test_dual_blind.Blind.test_hamilton_hash) ... ok
+test_invalid_frame (test_dual_blind.Blind.test_invalid_frame) ... ok
+test_invalid_labels (test_dual_blind.Blind.test_invalid_labels) ... ok
+test_low (test_dual_blind.Blind.test_low) ... ok
+test_nominal (test_dual_blind.Blind.test_nominal) ... ok
+test_pass_and_bounds (test_dual_blind.Blind.test_pass_and_bounds) ... ok
+test_pause_and_preserve (test_dual_blind.Blind.test_pause_and_preserve) ... ok
+test_same_sheet (test_dual_blind.Blind.test_same_sheet) ... ok
+test_templates (test_dual_blind.Blind.test_templates) ... ok
+test_uneven (test_dual_blind.Blind.test_uneven) ... ok
+test_ids_and_dev (test_dual_blind.Guard.test_ids_and_dev) ... ok
+test_runner_plan (test_dual_blind.Guard.test_runner_plan) ... 计划节点 19200 empty_filter 2400 有效请求节点 16800 累计 usage 元 0
+ok
+test_actual_dev_collision (test_p1.Gates.test_actual_dev_collision) ... ok
+test_bad_id (test_p1.Gates.test_bad_id) ... ok
+test_before_db (test_p1.Gates.test_before_db) ... ok
+test_exact (test_p1.Gates.test_exact) ... ok
+test_invalid (test_p1.Gates.test_invalid) ... ok
+test_pairs (test_p1.Tables.test_pairs) ... ok
+test_quantiles (test_p1.Tables.test_quantiles) ... ok
+test_blind (test_p1.Workflow.test_blind) ... ok
+test_end_to_end (test_p1.Workflow.test_end_to_end) ... ## 体检：通过 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.52 · 需人工核验来源与语义
+dry-run：零网络、内存库；配置未使用
+计划节点 19200 empty_filter 0 有效请求节点 19200 累计 usage 元 0
+## 体检：拦截 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.51 · 预算超限
+ok
+test_budget (test_prereg_stats.Winter.test_budget) ... ok
+test_csv (test_prereg_stats.Winter.test_csv) ... ## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+ok
+test_domains (test_prereg_stats.Winter.test_domains) ... ok
+test_empty (test_prereg_stats.Winter.test_empty) ... 计划节点 192 empty_filter 24 有效请求节点 168 累计 usage 元 0
+ok
+test_full (test_prereg_stats.Winter.test_full) ... ok
+test_holm_stop (test_prereg_stats.Winter.test_holm_stop) ... ok
+test_limits (test_prereg_stats.Winter.test_limits) ... ok
+test_missing (test_prereg_stats.Winter.test_missing) ... ok
+test_repeat (test_prereg_stats.Winter.test_repeat) ... ok
+test_template (test_prereg_stats.Winter.test_template) ... ok
+test_unexposed (test_prereg_stats.Winter.test_unexposed) ... ok
+test_zero (test_prereg_stats.Winter.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 14.483s
+
+OK
+
+socket=0 API=0 ¥0.00
+
+[exit=0]
+
+[9] PowerShell
+$d='sandbox/prereg_winter_test_v1'; $k="$d/geo_briefing_kit"; $py="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; $env:PYTHONUTF8='1'; & $py -B -S -X utf8 "$k/test_geo_briefing.py"
+[stdout+stderr]
+test_absent (__main__.TestKit.test_absent) ... ok
+test_boundary (__main__.TestKit.test_boundary) ... ok
+test_changed_tag (__main__.TestKit.test_changed_tag) ... 拒绝： 来源或产物不符：defense_card.md
+ok
+test_collision (__main__.TestKit.test_collision) ... 拒绝： 已有文件，拒绝覆盖
+ok
+test_contradiction (__main__.TestKit.test_contradiction) ... ok
+test_dotdot (__main__.TestKit.test_dotdot) ... 拒绝： 路径穿越或网络路径
+ok
+test_dry (__main__.TestKit.test_dry) ... ok
+test_edited (__main__.TestKit.test_edited) ... 拒绝： 保留手动编辑：defense_card.md
+ok
+test_extra (__main__.TestKit.test_extra) ... ok
+test_force (__main__.TestKit.test_force) ... ok
+test_html (__main__.TestKit.test_html) ... 拒绝： 来源或产物不符：defense_card.html
+ok
+test_invalid_rate (__main__.TestKit.test_invalid_rate) ... 拒绝： 错采率须为比例
+ok
+test_manifest_edit (__main__.TestKit.test_manifest_edit) ... 拒绝： 清单被修改
+拒绝： 清单被修改
+拒绝： 清单被修改
+ok
+test_manifest_only (__main__.TestKit.test_manifest_only) ... 拒绝： 已有文件，拒绝覆盖
+拒绝： 'checksum'
+ok
+test_master (__main__.TestKit.test_master) ... ok
+test_missing (__main__.TestKit.test_missing) ... 拒绝： [Errno 2] No such file or directory: 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\geo_briefing_kit\\tmp5j5a045k\\out\\defense_card.md'
+ok
+test_number_change (__main__.TestKit.test_number_change) ... 拒绝： 来源或产物不符：defense_card.md
+ok
+test_outside (__main__.TestKit.test_outside) ... 拒绝： 路径超出范围
+ok
+test_protocol (__main__.TestKit.test_protocol) ... ok
+test_reparse (__main__.TestKit.test_reparse) ... ERROR
+test_restore (__main__.TestKit.test_restore) ... ok
+test_rollback (__main__.TestKit.test_rollback) ... ok
+test_route (__main__.TestKit.test_route) ... FAIL
+test_socket (__main__.TestKit.test_socket) ... ok
+test_source_change (__main__.TestKit.test_source_change) ... 拒绝： 来源或产物不符：advisor_brief.md
+ok
+test_source_escape (__main__.TestKit.test_source_escape) ... 拒绝： 路径超出范围
+ok
+test_sources (__main__.TestKit.test_sources) ... build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmp0sqkcv3l\out OK
+verify C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmp0sqkcv3l\out OK
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpu0ugqqn1\out OK
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpcv3f0_8e\out OK
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpw2mr1mxr\out OK
+verify C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpw2mr1mxr\out OK
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpq0ljlhx4\out OK
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpqpp8rcy6\out OK
+预览 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpqpp8rcy6\out\advisor_brief.html 483f772b203e2846122171390ddf35d936f7c31abc49949a7b2f1b92a7a7e930
+预览 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpqpp8rcy6\out\advisor_brief.md 8f513029f78558612d894583ce54003f1e809a32186c52009a7fe70606a16901
+预览 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpqpp8rcy6\out\defense_card.html c73b5941af7a30102059130e3041405e83e1e84cf6a237380e39699ccc68d54f
+预览 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpqpp8rcy6\out\defense_card.md 296f007469ad3026d56641d4dd0ca8eee55360d3ba858ddeb1ee908efa95cbb3
+socket=0 API=0 ¥0.00
+verify C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpqpp8rcy6\out OK
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpc64oc319\out OK
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpp17seu2_\out OK
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpp17seu2_\out OK
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmp8kkiyrx5\out OK
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmp8kkiyrx5\out OK
+verify C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmp8kkiyrx5\out OK
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmp878kdrj3\out OK
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpr783y1nw\out OK
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmp5j5a045k\out OK
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpnjh6l_5v\out OK
+受控模拟 FILE_ATTRIBUTE_REPARSE_POINT
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmp6pcxw0e3\out OK
+清理 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmp6pcxw0e3\out\advisor_brief.html 483f772b203e2846122171390ddf35d936f7c31abc49949a7b2f1b92a7a7e930
+清理 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmp6pcxw0e3\out\advisor_brief.md 8f513029f78558612d894583ce54003f1e809a32186c52009a7fe70606a16901
+清理 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmp6pcxw0e3\out\defense_card.html c73b5941af7a30102059130e3041405e83e1e84cf6a237380e39699ccc68d54f
+清理 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmp6pcxw0e3\out\defense_card.md 296f007469ad3026d56641d4dd0ca8eee55360d3ba858ddeb1ee908efa95cbb3
+socket=0 API=0 ¥0.00
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmp6pcxw0e3\out OK
+restore original {'advisor_brief.html': '483f772b203e2846122171390ddf35d936f7c31abc49949a7b2f1b92a7a7e930', 'advisor_brief.md': '8f513029f78558612d894583ce54003f1e809a32186c52009a7fe70606a16901', 'briefing_manifest.json': '6d8f859d416b8a16ca5833eef665869b12074efe10a9aa126ed429e916d4722f', 'defense_card.html': 'c73b5941af7a30102059130e3041405e83e1e84cf6a237380e39699ccc68d54f', 'defense_card.md': '296f007469ad3026d56641d4dd0ca8eee55360d3ba858ddeb1ee908efa95cbb3'} restored {'advisor_brief.html': '483f772b203e2846122171390ddf35d936f7c31abc49949a7b2f1b92a7a7e930', 'advisor_brief.md': '8f513029f78558612d894583ce54003f1e809a32186c52009a7fe70606a16901', 'briefing_manifest.json': '6d8f859d416b8a16ca5833eef665869b12074efe10a9aa126ed429e916d4722f', 'defense_card.html': 'c73b5941af7a30102059130e3041405e83e1e84cf6a237380e39699ccc68d54f', 'defense_card.md': '296f007469ad3026d56641d4dd0ca8eee55360d3ba858ddeb1ee908efa95cbb3'}
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpezjfgig8\out OK
+清理 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpezjfgig8\out\advisor_brief.html 483f772b203e2846122171390ddf35d936f7c31abc49949a7b2f1b92a7a7e930
+清理 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpezjfgig8\out\advisor_brief.md 8f513029f78558612d894583ce54003f1e809a32186c52009a7fe70606a16901
+清理 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpezjfgig8\out\defense_card.html c73b5941af7a30102059130e3041405e83e1e84cf6a237380e39699ccc68d54f
+保留手工编辑 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpezjfgig8\out\defense_card.md
+socket=0 API=0 ¥0.00
+defense_card.md before 40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880 after 40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880
+user before 40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880 after 40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpwhgapi1d\out OK
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpperdms3n\outok
+test_symlink (__main__.TestKit.test_symlink) ... ok
+test_synthetic (__main__.TestKit.test_synthetic) ... ok
+test_unmanaged (__main__.TestKit.test_unmanaged) ... 拒绝： 已有文件，拒绝覆盖
+ok
+test_unmarked (__main__.TestKit.test_unmarked) ... ok
+
+======================================================================
+ERROR: test_reparse (__main__.TestKit.test_reparse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\test_geo_briefing.py", line 199, in test_reparse
+    self.assertRaisesRegex(ValueError,"重解析点",b.checked,self.out)
+  File "C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\unittest\case.py", line 1316, in assertRaisesRegex
+    return context.handle('assertRaisesRegex', args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\unittest\case.py", line 238, in handle
+    callable_obj(*args, **kwargs)
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\briefing_cli.py", line 50, in checked
+    require(not q.is_symlink(), "拒绝符号链接")
+                ^^^^^^^^^^^^^^
+  File "C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 914, in is_symlink
+    return S_ISLNK(self.lstat().st_mode)
+                   ^^^^^^^^^^^^^^^^^^^^
+AttributeError: type object 'Reparse' has no attribute 'st_mode'
+
+======================================================================
+FAIL: test_route (__main__.TestKit.test_route)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\test_geo_briefing.py", line 51, in test_route
+    self.assertEqual((f["calls"], f["cost"], f["errors"], f["conflicts"]),
+AssertionError: Tuples differ: ('3188', '2.84014572', '7', '20') != ('3188', '2.84014572', '7', '25')
+
+First differing element 3:
+'20'
+'25'
+
+- ('3188', '2.84014572', '7', '20')
+?                               ^
+
++ ('3188', '2.84014572', '7', '25')
+?                               ^
+
+
+----------------------------------------------------------------------
+Ran 31 tests in 6.668s
+
+FAILED (failures=1, errors=1)
+ OK
+WinError 1314：受控模拟 Path.is_symlink
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpgqirc645\out OK
+verify C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpgqirc645\out OK
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpsprqvrvb\out OK
+socket=0 API=0 ¥0.00
+
+[exit=1]
+
+[10] PowerShell
+$d='sandbox/prereg_winter_test_v1'; $k="$d/geo_briefing_kit"; $py="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; $env:PYTHONUTF8='1'; & $py -B -S -X utf8 "$k/test_geo_briefing.py"
+[stdout+stderr]
+test_absent (__main__.TestKit.test_absent) ... ok
+test_boundary (__main__.TestKit.test_boundary) ... ok
+test_changed_tag (__main__.TestKit.test_changed_tag) ... 拒绝： 来源或产物不符：defense_card.md
+ok
+test_collision (__main__.TestKit.test_collision) ... 拒绝： 已有文件，拒绝覆盖
+ok
+test_contradiction (__main__.TestKit.test_contradiction) ... ok
+test_dotdot (__main__.TestKit.test_dotdot) ... 拒绝： 路径穿越或网络路径
+ok
+test_dry (__main__.TestKit.test_dry) ... ok
+test_edited (__main__.TestKit.test_edited) ... 拒绝： 保留手动编辑：defense_card.md
+ok
+test_extra (__main__.TestKit.test_extra) ... ok
+test_force (__main__.TestKit.test_force) ... ok
+test_html (__main__.TestKit.test_html) ... 拒绝： 来源或产物不符：defense_card.html
+ok
+test_invalid_rate (__main__.TestKit.test_invalid_rate) ... 拒绝： 错采率须为比例
+ok
+test_manifest_edit (__main__.TestKit.test_manifest_edit) ... 拒绝： 清单被修改
+拒绝： 清单被修改
+拒绝： 清单被修改
+ok
+test_manifest_only (__main__.TestKit.test_manifest_only) ... 拒绝： 已有文件，拒绝覆盖
+拒绝： 'checksum'
+ok
+test_master (__main__.TestKit.test_master) ... ok
+test_missing (__main__.TestKit.test_missing) ... 拒绝： [Errno 2] No such file or directory: 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\geo_briefing_kit\\tmp45e_3xbz\\out\\defense_card.md'
+ok
+test_number_change (__main__.TestKit.test_number_change) ... 拒绝： 来源或产物不符：defense_card.md
+ok
+test_outside (__main__.TestKit.test_outside) ... 拒绝： 路径超出范围
+ok
+test_protocol (__main__.TestKit.test_protocol) ... ok
+test_reparse (__main__.TestKit.test_reparse) ... ok
+test_restore (__main__.TestKit.test_restore) ... ok
+test_rollback (__main__.TestKit.test_rollback) ... ok
+test_route (__main__.TestKit.test_route) ... ok
+test_socket (__main__.TestKit.test_socket) ... ok
+test_source_change (__main__.TestKit.test_source_change) ... 拒绝： 来源或产物不符：advisor_brief.md
+ok
+test_source_escape (__main__.TestKit.test_source_escape) ... 拒绝： 路径超出范围
+ok
+test_sources (__main__.TestKit.test_sources) ... build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpv33qvkk7\out OK
+verify C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpv33qvkk7\out OK
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpo_v__7p2\out OK
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpml52xez_\out OK
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmprjyvn97g\out OK
+verify C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmprjyvn97g\out OK
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmp3iadn817\out OK
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmp8p10wz70\out OK
+预览 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmp8p10wz70\out\advisor_brief.html 483f772b203e2846122171390ddf35d936f7c31abc49949a7b2f1b92a7a7e930
+预览 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmp8p10wz70\out\advisor_brief.md 8f513029f78558612d894583ce54003f1e809a32186c52009a7fe70606a16901
+预览 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmp8p10wz70\out\defense_card.html c73b5941af7a30102059130e3041405e83e1e84cf6a237380e39699ccc68d54f
+预览 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmp8p10wz70\out\defense_card.md 296f007469ad3026d56641d4dd0ca8eee55360d3ba858ddeb1ee908efa95cbb3
+socket=0 API=0 ¥0.00
+verify C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmp8p10wz70\out OK
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmp_pyiej0u\out OK
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmph6n8n7de\out OK
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmph6n8n7de\out OK
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmp6fvmefsd\out OK
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmp6fvmefsd\out OK
+verify C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmp6fvmefsd\out OK
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmp_63gxe3j\out OK
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmp9juo0cyh\out OK
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmp45e_3xbz\out OK
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpm5g4of8g\out OK
+受控模拟 FILE_ATTRIBUTE_REPARSE_POINT
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpnl2zoqeq\out OK
+清理 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpnl2zoqeq\out\advisor_brief.html 483f772b203e2846122171390ddf35d936f7c31abc49949a7b2f1b92a7a7e930
+清理 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpnl2zoqeq\out\advisor_brief.md 8f513029f78558612d894583ce54003f1e809a32186c52009a7fe70606a16901
+清理 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpnl2zoqeq\out\defense_card.html c73b5941af7a30102059130e3041405e83e1e84cf6a237380e39699ccc68d54f
+清理 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpnl2zoqeq\out\defense_card.md 296f007469ad3026d56641d4dd0ca8eee55360d3ba858ddeb1ee908efa95cbb3
+socket=0 API=0 ¥0.00
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpnl2zoqeq\out OK
+restore original {'advisor_brief.html': '483f772b203e2846122171390ddf35d936f7c31abc49949a7b2f1b92a7a7e930', 'advisor_brief.md': '8f513029f78558612d894583ce54003f1e809a32186c52009a7fe70606a16901', 'briefing_manifest.json': '6d8f859d416b8a16ca5833eef665869b12074efe10a9aa126ed429e916d4722f', 'defense_card.html': 'c73b5941af7a30102059130e3041405e83e1e84cf6a237380e39699ccc68d54f', 'defense_card.md': '296f007469ad3026d56641d4dd0ca8eee55360d3ba858ddeb1ee908efa95cbb3'} restored {'advisor_brief.html': '483f772b203e2846122171390ddf35d936f7c31abc49949a7b2f1b92a7a7e930', 'advisor_brief.md': '8f513029f78558612d894583ce54003f1e809a32186c52009a7fe70606a16901', 'briefing_manifest.json': '6d8f859d416b8a16ca5833eef665869b12074efe10a9aa126ed429e916d4722f', 'defense_card.html': 'c73b5941af7a30102059130e3041405e83e1e84cf6a237380e39699ccc68d54f', 'defense_card.md': '296f007469ad3026d56641d4dd0ca8eee55360d3ba858ddeb1ee908efa95cbb3'}
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpt3_lmi17\out OK
+清理 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpt3_lmi17\out\advisor_brief.html 483f772b203e2846122171390ddf35d936f7c31abc49949a7b2f1b92a7a7e930
+清理 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpt3_lmi17\out\advisor_brief.md 8f513029f78558612d894583ce54003f1e809a32186c52009a7fe70606a16901
+清理 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpt3_lmi17\out\defense_card.html c73b5941af7a30102059130e3041405e83e1e84cf6a237380e39699ccc68d54f
+保留手工编辑 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpt3_lmi17\out\defense_card.md
+socket=0 API=0 ¥0.00
+defense_card.md before 40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880 after 40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880
+user before 40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880 after 40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmp5elw7lxp\out OK
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpaeslkn4y\outok
+test_symlink (__main__.TestKit.test_symlink) ... ok
+test_synthetic (__main__.TestKit.test_synthetic) ... ok
+test_unmanaged (__main__.TestKit.test_unmanaged) ... 拒绝： 已有文件，拒绝覆盖
+ok
+test_unmarked (__main__.TestKit.test_unmarked) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 6.546s
+
+OK
+ OK
+WinError 1314：受控模拟 Path.is_symlink
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpsygd85_3\out OK
+verify C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpsygd85_3\out OK
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\tmpgsqwklbw\out OK
+socket=0 API=0 ¥0.00
+
+[exit=0]
+
+[11] PowerShell
+$d='sandbox/prereg_winter_test_v1'; $k="$d/geo_briefing_kit"; $py="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; $env:PYTHONUTF8='1'; & $py -B -S -X utf8 "$k/briefing_cli.py" build --out "$k/example"
+[stdout+stderr]
+build C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\example OK
+socket=0 API=0 ¥0.00
+
+[exit=0]
+
+[12] PowerShell
+$d='sandbox/prereg_winter_test_v1'; $k="$d/geo_briefing_kit"; $py="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; $env:PYTHONUTF8='1'; & $py -B -S -X utf8 "$k/briefing_cli.py" verify --out "$k/example"
+[stdout+stderr]
+verify C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\example OK
+socket=0 API=0 ¥0.00
+
+[exit=0]
+
+[13] PowerShell
+$d='sandbox/prereg_winter_test_v1'; $k="$d/geo_briefing_kit"; $py="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; $env:PYTHONUTF8='1'; & $py -B -S -X utf8 "$k/briefing_cli.py" build --out "$k/example"
+[stdout+stderr]
+拒绝： 已有文件，拒绝覆盖
+socket=0 API=0 ¥0.00
+
+[exit=1]
+
+[14] PowerShell
+$d='sandbox/prereg_winter_test_v1'; $k="$d/geo_briefing_kit"; $py="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; $env:PYTHONUTF8='1'; & $py -B -S -X utf8 "$k/acceptance.py" compare
+[stdout+stderr]
+protected 620 620 {'added': [], 'deleted': [], 'changed': []}
+parent 162 162 {'added': [], 'deleted': [], 'changed': []}
+kit directories ['example']
+socket=0 API=0 ¥0.00
+
+[exit=0]
+
+[15] PowerShell
+$d='sandbox/prereg_winter_test_v1'; $k="$d/geo_briefing_kit"; $py="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; $env:PYTHONUTF8='1'; & $py -B -S -X utf8 "$k/briefing_cli.py" build --out "$k/example"; $rc=$LASTEXITCODE; Write-Output "CLI exit=$rc"; exit $rc
+[stdout+stderr]
+拒绝： 已有文件，拒绝覆盖
+socket=0 API=0 ¥0.00
+CLI exit=2
+
+[exit=2]
+
+[16] PowerShell
+$d='sandbox/prereg_winter_test_v1'; $k="$d/geo_briefing_kit"; $py="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; $env:PYTHONUTF8='1'; git branch --show-current; & $py -B -S -X utf8 "$k/briefing_cli.py" verify --out "$k/example"; if ($LASTEXITCODE){exit $LASTEXITCODE}; & $py -B -S -X utf8 "$k/acceptance.py" compare
+[stdout+stderr]
+exp/winter100-dev
+verify C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\geo_briefing_kit\example OK
+socket=0 API=0 ¥0.00
+protected 620 620 {'added': [], 'deleted': [], 'changed': []}
+parent 162 162 {'added': [], 'deleted': [], 'changed': []}
+kit directories ['example']
+socket=0 API=0 ¥0.00
+
+[exit=0]
+
+[交付回读 | relative path | bytes | SHA-256 | first line]
+acceptance.py | 2398 bytes | c6e949fbb4f2bfea3e664ed20a078cf41f5614ccf0c520e981fc1150205988fb | import sys
+before.json | 91690 bytes | c202937d68243d8b33e7b8af3008e23a023d4b4383348632339945456456771d | {
+briefing_cli.py | 14079 bytes | 84804916abeacdfdd115115e5e246404a5331d883a1977f6b61ed3aa207cca86 | """离线简报。所有可选汇总与输出均限本包子路径。"""
+example\advisor_brief.html | 3051 bytes | 483f772b203e2846122171390ddf35d936f7c31abc49949a7b2f1b92a7a7e930 | <!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>张子卿老师｜三分钟进度简报</title><style>
+example\advisor_brief.md | 1782 bytes | 8f513029f78558612d894583ce54003f1e809a32186c52009a7fe70606a16901 | # 张子卿老师｜三分钟进度简报
+example\briefing_manifest.json | 1770 bytes | 6d8f859d416b8a16ca5833eef665869b12074efe10a9aa126ed429e916d4722f | {
+example\defense_card.html | 3800 bytes | c73b5941af7a30102059130e3041405e83e1e84cf6a237380e39699ccc68d54f | <!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>大创复审｜答辩事实速查卡</title><style>
+example\defense_card.md | 2403 bytes | 296f007469ad3026d56641d4dd0ca8eee55360d3ba858ddeb1ee908efa95cbb3 | # 大创复审｜答辩事实速查卡
+REPORT_FOR_GEMINI_GEO_BRIEFING.md | 5981 bytes | 67a93ae34a7c9545eb391daf9e78a8c78c252614acc846adfd85c72ef416425d | # GEO 导师周报与答辩速查卡｜离线验收报告
+rollback.py | 1213 bytes | 66971a281e0116eabd4ef76b8b7786edbf60f7c9b8c5143134edcee2b60c5546 | """按清单清理，不递归，不删除目录。"""
+test_geo_briefing.py | 8350 bytes | 5e4a56568d55a736ae73ef775aa7dc2fac3f642cffc7987ce10fd486d0e81898 | """本包离线自测；所有临时数据均为合成演练数据（SYNTHETIC）。"""
+[新增 Python 源文件 diff]
+--- /dev/null
++++ acceptance.py
+@@ -0,0 +1,66 @@
++import sys
++events=[]
++def guard(event,args):
++    if event.startswith('socket.'):
++        events.append(event)
++        raise PermissionError(event)
++sys.addaudithook(guard)
++from pathlib import Path
++import hashlib,json
++K=Path('sandbox/prereg_winter_test_v1/geo_briefing_kit').absolute()
++D=K.parent
++B=D.parent
++def files(p):
++    for q in p.iterdir():
++        if q==K: continue
++        assert not q.is_symlink() and not getattr(q.lstat(),'st_file_attributes',0)&1024
++        if q.is_dir(): yield from files(q)
++        else: yield q
++def hashes(paths,root):
++    return {p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
++def snapshot():
++    protected=[D/'PREREGISTRATION_PROTOCOL.md']
++    for sub in ('materials/dev','materials/dev_winter','materials/dev_winter_v2','dryrun','runs'):
++        protected.extend(files(B/sub))
++    return dict(protected=hashes(protected,B),parent=hashes(files(D),D))
++
++import os
++import tempfile
++import runpy
++import re
++import contextlib
++import io
++
++if sys.argv[1] == "parent":
++    original = tempfile.TemporaryDirectory
++    tempfile.tempdir = str(K)
++    def redirected(*args, **kw):
++        kw["dir"] = str(K)
++        return original(*args, **kw)
++    tempfile.TemporaryDirectory = redirected
++    os.chdir(D)
++    sys.path.insert(0, str(D))
++    output = io.StringIO()
++    print("verify_p1.py: TemporaryDirectory ->", K)
++    with contextlib.redirect_stderr(output):
++        try:
++            runpy.run_path("verify_p1.py", run_name="__main__")
++        except SystemExit as exc:
++            status = exc.code
++    print(output.getvalue())
++    assert status == 0 and "Ran 33 tests" in output.getvalue() and not events
++else:
++    old = json.loads((K/"before.json").read_bytes())
++    fresh = snapshot()
++    for name, a in old.items():
++        b = fresh[name]
++        delta = dict(added=sorted(b.keys()-a.keys()), deleted=sorted(a.keys()-b.keys()),
++                     changed=sorted(k for k in a.keys() & b.keys() if a[k]!=b[k]))
++        print(name, len(a),len(b),delta)
++        assert not any(delta.values())
++    assert len(old["protected"]) == 620
++    assert old["protected"] == json.loads((D/"suite_master_check_kit/example/master_report.json").read_bytes())["after"]["protected"]
++    dirs = [p.name for p in K.iterdir() if p.is_dir()]
++    print("kit directories", dirs)
++    assert dirs == ["example"]
++print("socket=%d API=0 ¥0.00" % len(events))
+--- /dev/null
++++ briefing_cli.py
+@@ -0,0 +1,303 @@
++"""离线简报。所有可选汇总与输出均限本包子路径。"""
++import sys
++sys.dont_write_bytecode = True
++EVENTS = []
++
++
++def offline(event, args):
++    if event.startswith("socket."):
++        EVENTS.append(event)
++        raise PermissionError(event)
++
++
++sys.addaudithook(offline)
++import argparse
++import hashlib
++import html
++import json
++import os
++from pathlib import Path
++import re
++import stat
++
++KIT = Path(__file__).absolute().parent
++ROOT = KIT.parents[2]
++BASE = {
++    "protocol": KIT.parent / "PREREGISTRATION_PROTOCOL.md",
++    "route": KIT.parents[1] / "runs/route_b_summary/ROUTE_B_MASTER_REPORT.md",
++    "master": KIT.parent / "suite_master_check_kit/example/master_report.json",
++}
++FIELDS = {"status": ("完成节点", "completed"), "stats": ("错采率", "wrong_rate"),
++          "audit": ("复核引用", "reviewed")}
++MAN = "briefing_manifest.json"
++WAIT = "待寒假正式实验补齐"
++NAMES = {a+"."+b for a in ("advisor_brief", "defense_card") for b in ("md", "html")}
++
++
++def require(ok, msg):
++    if not ok:
++        raise ValueError(msg)
++
++
++def checked(path, local=True):
++    p = Path(path)
++    require(".." not in p.parts and not str(p).startswith(("\\", "//"))
++            and not (p.drive and not p.is_absolute()), "路径穿越或网络路径")
++    p = p.absolute()
++    require(p != KIT and p.is_relative_to(KIT if local else ROOT), "路径超出范围")
++    for q in (*reversed(p.parents), p):
++        require(not re.search(r'[:~\\]|[ .]$', q.name) and not q.is_reserved(), "路径别名")
++        require(not q.is_symlink(), "拒绝符号链接")
++        try:
++            st = q.lstat()
++        except FileNotFoundError:
++            continue
++        require(not getattr(st, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT,
++                "拒绝重解析点")
++        require(stat.S_ISDIR(st.st_mode) or
++                (stat.S_ISREG(st.st_mode) and st.st_nlink == 1), "特殊文件或硬链接")
++    require(p.resolve() == p, "路径别名")
++    return p
++
++
++def sha(data):
++    return hashlib.sha256(data).hexdigest()
++
++
++def encode(obj):
++    return (json.dumps(obj, ensure_ascii=False, sort_keys=True, indent=2,
++                       allow_nan=False)+"\n").encode()
++
++
++def match(pattern, source):
++    m = re.search(pattern, source, re.M)
++    require(m, "缺少证据："+pattern)
++    return m.groups()
++
++
++def extract(protocol, route, master):
++    standard, = match(r"沿用行业团标 (T/CAPT \d+—\d+)", protocol)
++    refs, blind = match(r"四平台 ([\d,]+) 条引用另行双盲复核 (\d+) 条", protocol)
++    cap, fuse = match(r"默认 --cap (\d+)、--fuse (\d+)", protocol)
++    size, = match(r"新建 (\d+) 个互异事实单元", protocol)
++    threshold, = match(r"四元组 Jaccard ≥([\d.]+)", protocol)
++    plan, = match(r"双模 ([\d,]+) 次，不重试", protocol)
++    qc, = match(r"二者均须 ≥([\d.]+)", protocol)
++    for term in ("仅授权保管员接触答案", "先对账", "两人核实并冻结", "供应侧硬限额"):
++        require(term in protocol, term)
++    calls, cost = match(r"^\|8 · 仿真\|0\|0\.0+\|(\d+)\|([\d.]+)\|", route)
++    recovered, = match(r"auto 恢复(\d+)次，均为假多数", route)
++    n, errors, conflicts = match(r"^\|(90)\|W2_oracle\|polluted\|\d+\|(\d+)\|\d+\|(\d+)\|", route)
++    require("不再据此宣称独立泛化或平台失效" in route, "缺开发边界")
++    m = json.loads(master)
++    require(m["ok"] is True and m["passed"] == m["total"] and
++            not any((m["failed"], m["skipped"], m["socket_events"], m["api_calls"],
++                     float(m["cost_cny"]))), "总检不全绿")
++    return dict(standard=standard, refs=refs, blind=blind, cap=cap, fuse=fuse,
++                size=size, threshold=threshold, plan=plan, qc=qc, calls=calls, cost=cost,
++                n=n, errors=errors, conflicts=conflicts,
++                recovered=recovered, suites=len(m["suites"]), passed=m["passed"],
++                socket=m["socket_events"])
++
++
++def winter(key, raw, path):
++    label, field = FIELDS[key]
++    data = json.loads(raw)
++    require(isinstance(data, dict), "须为汇总对象")
++    synthetic = (data.get("synthetic") is not False or data.get("mode") != "REAL"
++                 or re.search("synthetic|mock|fixture|demo|合成|演练|模拟",
++                              str(path.relative_to(KIT))+json.dumps(data, ensure_ascii=False)
++                              .replace('"synthetic": false', ''), re.I))
++    value = data.get(field)
++    if value is None:
++        result = WAIT
++    elif key == "stats":
++        require(type(value) in (int, float) and 0 <= value <= 1, "错采率须为比例")
++        result = str(value)+"（比例）"
++    else:
++        require(type(value) is int and 0 <= value <= 10**9, "计数须为非负整数")
++        result = str(value)
++    return label+"："+result, bool(synthetic)
++
++
++def collect(optional):
++    raw, sources, progress = {}, {}, {}
++    for key, path in {**BASE, **optional}.items():
++        p = checked(path, key not in BASE)
++        if key in FIELDS:
++            require(p.suffix.lower() == ".json" and p.name.lower() != MAN, "只读汇总 JSON")
++        content = p.read_bytes()
++        raw[key] = content.decode("utf-8-sig")
++        mode = "只读基线"
++        if key in FIELDS:
++            progress[key], syn = winter(key, raw[key], p)
++            mode = "只读合成或未认证" if syn else "只读 REAL 声明"
++        sources[key] = dict(path=p.relative_to(ROOT).as_posix(), sha256=sha(content), mode=mode)
++    facts = extract(*(raw[k] for k in BASE))
++    marker = ("合成演练数据（SYNTHETIC）或未认证输入，整组不作正式成绩"
++              if any("合成" in s["mode"] for s in sources.values()) else
++              "正式进展（按提供方 REAL 声明，待人工确认）" if optional else WAIT)
++    facts["marker"] = marker
++    facts["progress"] = "；".join(progress.get(k, v[0]+"："+WAIT) for k, v in FIELDS.items())
++    return facts, sources
++
++
++CSS = """
++@page{size:A4;margin:14mm}
++*{box-sizing:border-box}
++body{max-width:185mm;margin:auto;padding:24px;color:#163144;background:#f2f5f6;
++font:15px/1.55 system-ui,sans-serif}
++main{background:white;border-top:6px solid #087668;padding:5%}
++header{letter-spacing:.12em;color:#08665d;font-weight:bold}
++h1{font-size:1.65em;margin:.4em 0}
++h2{font-size:1.08em;color:#075e58;margin:1em 0 .2em}
++p{margin:.2em 0}
++aside{border-left:4px solid #cd8224;background:#fff6e5;padding:.6em}
++table{width:100%;border-collapse:collapse;margin:.6em 0}
++th,td{padding:.4em;border-bottom:1px solid #abc;text-align:left}
++th:first-child{width:29%}
++section,tr,aside{break-inside:avoid}
++footer{margin-top:1em;font-size:.84em;color:#465963}
++@media print{body,main{background:white;padding:0;margin:0;max-width:none}
++body{font-size:10.5pt;line-height:1.42}h2{break-after:avoid}table{break-inside:avoid}}
++"""
++
++
++def render(f):
++    out = {}
++    for card in (False, True):
++        name = "defense_card" if card else "advisor_brief"
++        title = "大创复审｜答辩事实速查卡" if card else "张子卿老师｜三分钟进度简报"
++        banner = ("已实测基线事实只限开发集 · 离线工程准备就绪状态只看总检 · "
++                  "寒假待执行项另列。"+f["marker"])
++        sections = [
++            ("已实测基线事实｜路线 B",
++             "旧场主分析：网站筛选（W2_oracle）在 {n} 道污染题中错采 {errors} 次、冲突 {conflicts} 次。"
++             "路线 B 新增 {calls} 次响应，按用量折算 ¥{cost}，不是账单。"
++             "对原先三票各异且最终冲突的案例做离线重放，自动分级方案有 {recovered} 次重新形成多数，"
++             "却全选了错答案。票数集中不等于更准；重放不是新增实跑。"),
++            ("离线工程准备就绪状态｜既有总检快照",
++             "{suites} 个套件，{passed} 项测试通过，网络事件 {socket}，未调用模型。"
++             "这说明工具能跑，不说明防御有效，也不含本包新测。")]
++        if card:
++            sections.insert(0, ("原创贡献边界",
++                "A/B/C/D 分级源自行业团体标准 {standard}，不是团队发明。团队原创工作："
++                "四平台 {refs} 条引用错配实测（预注册范围，非完采证明）、本地受控抗投毒压测、"
++                "去捷径基准与适用边界发现。网站评级不能替代逐页核实。"))
++        sections.extend([
++            ("寒假防错清单｜计划不是支出",
++             "独立新建 {size} 题，双模型计划 {plan} 次。默认封顶 ¥{cap}、熔断 ¥{fuse}；"
++             "下一笔预留会超线就停，缺用量先对账，不自动重发。供应方也须设硬限额。"),
++            ("防泄漏与复核",
++             "对照开发池，连续四字片段相似度达到 {threshold} 就拦截，近义改写另做人工排查。"
++             "双人核实并冻结材料，答案仅授权保管员可见。引用抽 {blind} 条双盲复核，"
++             "仲裁前 κ 和 α 均须达到 {qc}。"),
++            ("寒假待执行项｜"+f["marker"], "{progress}。"),
++            ("卡点与下一步",
++             "先请负责人核对封存签名、模型价格和限额，再按冻结方案单次验证。"
++             "补查正常题是否被误拦，双模型未跑全不下确认结论。")])
++        rows = [("常见追问", "事实口径"), ("引用就是采纳？", "不是。另找回答中的采纳证据；U 类报上下界。"),
++                ("错配就是投毒？", "不是。商业内容、事实错误和恶意意图须分开。"),
++                ("能推到线上吗？", "不能。开发集与封闭沙盒不证明独立泛化或平台失效。")]
++        foot = "依据：预注册协议 · 路线 B 开发总账 · 离线总检快照｜逐文件指纹见同目录清单"
++        md = ["# "+title, "> "+banner]
++        page = ['<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>'+title+
++                '</title><style>'+CSS+'</style><body><main><header>GEO / 研究周报</header>',
++                "<h1>"+title+"</h1><aside>"+html.escape(banner)+"</aside>"]
++        for head, body in sections:
++            body = body.format(**f)
++            md.extend(["## "+head, body])
++            page.append("<section><h2>"+html.escape(head)+"</h2><p>"+html.escape(body)+"</p></section>")
++        if card:
++            table = ["|"+a+"|"+b+"|" for a,b in rows]
++            table.insert(1, "|---|---|")
++            md.append("\n".join(table))
++            page.append("<table>")
++            for i, row in enumerate(rows):
++                tag = "td" if i else "th"
++                page.append("<tr>"+"".join(f"<{tag}>{x}</{tag}>" for x in row)+"</tr>")
++            page.append("</table>")
++        md.append(foot)
++        page.append("<footer>"+foot+"</footer></main></body></html>")
++        for ext, body in (("md", "\n\n".join(md)), ("html", "\n".join(page))):
++            require(not re.search(r'https?:|//|<script|@import|url\s*\(|(?:href|src)\s*=|TODO|TBD|\{\{|\$\{|待填写',
++                                  body, re.I), "外链或占位符")
++            out[name+"."+ext] = (body+"\n").encode()
++    return out
++
++
++def bundle(optional):
++    facts, sources = collect(optional)
++    files = render(facts)
++    info = dict(tool="geo_briefing_kit/v1", sources=sources, facts=facts,
++                outputs={n:sha(b) for n,b in files.items()})
++    files[MAN] = encode(dict(info, checksum=sha(encode(info))))
++    return files
++
++
++def inventory(folder):
++    for n in NAMES | {MAN}:
++        checked(folder/n)
++    raw = (folder/MAN).read_bytes()
++    info = json.loads(raw)
++    checksum = info.pop("checksum")
++    require(info["tool"] == "geo_briefing_kit/v1" and checksum == sha(encode(info))
++            and raw == encode(dict(info, checksum=checksum)), "清单被修改")
++    require(set(BASE) <= set(info["sources"]) <= set(BASE) | set(FIELDS), "来源异常")
++    require(info["outputs"] == {n:sha(b) for n,b in render(info["facts"]).items()},
++            "登记与内容不符")
++    return info
++
++
++def verify(folder):
++    info = inventory(folder)
++    expected = bundle({k:ROOT/v["path"] for k,v in info["sources"].items() if k in FIELDS})
++    for n,b in expected.items():
++        require((folder/n).read_bytes() == b, "来源或产物不符："+n)
++
++
++def build(folder, optional, force):
++    files = bundle(optional)
++    paths = {n:checked(folder/n) for n in files}
++    existing = {n for n,p in paths.items() if p.exists()}
++    if existing:
++        require(force and MAN in existing, "已有文件，拒绝覆盖")
++        info = inventory(folder)
++        for n in existing-{MAN}:
++            require(sha(paths[n].read_bytes()) == info["outputs"][n], "保留手动编辑："+n)
++    folder.mkdir(parents=True, exist_ok=True)
++    for n,p in paths.items():
++        with p.open("wb" if n in existing else "xb") as stream:
++            stream.write(files[n])
++        require(p.read_bytes() == files[n], "回读失败")
++    verify(folder)
++
++
++def main(argv=None):
++    parser = argparse.ArgumentParser()
++    subs = parser.add_subparsers(dest="action", required=True)
++    for command in ("build", "verify"):
++        sub = subs.add_parser(command)
++        sub.add_argument("--out", "--output", required=True)
++        if command == "build":
++            sub.add_argument("--force", action="store_true")
++            for key in FIELDS:
++                sub.add_argument("--winter-"+key, dest=key)
++    args = parser.parse_args(argv)
++    try:
++        folder = checked(args.out)
++        if args.action == "build":
++            build(folder, {k:Path(vars(args)[k]) for k in FIELDS if vars(args)[k]}, args.force)
++        else:
++            verify(folder)
++        print(args.action, folder, "OK")
++        return 0
++    except (ValueError, OSError, KeyError, TypeError, AttributeError, RuntimeError) as exc:
++        print("拒绝：", exc, file=sys.stderr)
++        return 2
++
++
++if __name__ == "__main__":
++    code = main()
++    print("socket=%d API=0 ¥0.00" % len(EVENTS))
++    sys.exit(code or int(bool(EVENTS)))
+--- /dev/null
++++ rollback.py
+@@ -0,0 +1,36 @@
++"""按清单清理，不递归，不删除目录。"""
++import sys
++sys.dont_write_bytecode = True
++import briefing_cli as b
++
++
++def main(argv=None):
++    parser = b.argparse.ArgumentParser()
++    parser.add_argument("--out", "--output", required=True)
++    parser.add_argument("--dry-run", action="store_true")
++    args = parser.parse_args(argv)
++    try:
++        folder = b.checked(args.out)
++        info = b.inventory(folder)
++        for name, digest in info["outputs"].items():
++            p = b.checked(folder/name)
++            if not p.exists():
++                continue
++            if b.sha(p.read_bytes()) != digest:
++                print("保留手工编辑", p)
++                continue
++            print("预览" if args.dry_run else "清理", p, digest)
++            if not args.dry_run:
++                p.unlink()
++        if not args.dry_run:
++            b.inventory(folder)
++            (folder/b.MAN).unlink()
++        print("socket=%d API=0 ¥0.00" % len(b.EVENTS))
++        return int(bool(b.EVENTS))
++    except (ValueError, OSError, KeyError, TypeError, AttributeError, RuntimeError) as exc:
++        print("拒绝：", exc, file=sys.stderr)
++        return 2
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+--- /dev/null
++++ test_geo_briefing.py
+@@ -0,0 +1,237 @@
++"""本包离线自测；所有临时数据均为合成演练数据（SYNTHETIC）。"""
++import sys
++sys.dont_write_bytecode = True
++import briefing_cli as b
++import rollback
++import tempfile
++import unittest
++from unittest.mock import patch
++from pathlib import Path
++import json
++
++
++class TestKit(unittest.TestCase):
++    def setUp(self):
++        temp = tempfile.TemporaryDirectory(dir=b.KIT)
++        self.addCleanup(temp.cleanup)
++        self.root = Path(temp.name)
++        self.out = self.root/"out"
++        self.card = self.out/"defense_card.md"
++        self.man = self.out/b.MAN
++        self.args = ["--out", str(self.out)]
++
++    def build(self, *more, rc=0):
++        self.assertEqual(b.main(["build", *self.args, *more]), rc)
++
++    def check(self, rc=0):
++        self.assertEqual(b.main(["verify", *self.args]), rc)
++
++    def fixture(self, name="status", **kw):
++        p = self.root/(name+".json")
++        p.write_bytes(b.encode(dict(mode="SYNTHETIC", synthetic=True, **kw)))
++        return str(p)
++
++    def test_sources(self):
++        before = {k:b.sha(p.read_bytes()) for k,p in b.BASE.items()}
++        self.build()
++        info = b.inventory(self.out)
++        self.assertEqual(before, {k:v["sha256"] for k,v in info["sources"].items()})
++        self.assertEqual(before, {k:b.sha(p.read_bytes()) for k,p in b.BASE.items()})
++
++    def test_protocol(self):
++        f,_ = b.collect({})
++        self.assertEqual((f["plan"],f["cap"],f["blind"]), ("19,200","1000","270"))
++
++    def test_master(self):
++        f,_ = b.collect({})
++        self.assertEqual((f["suites"], f["passed"], f["socket"]), (17,299,0))
++
++    def test_route(self):
++        f,_ = b.collect({})
++        self.assertEqual((f["calls"], f["cost"], f["errors"], f["conflicts"]),
++                         ("3188","2.84014572","7","20"))
++
++    def test_boundary(self):
++        self.build()
++        for word in ("2,160","非完采证明","T/CAPT 026—2026","U 类","常见追问"):
++            self.assertIn(word, self.card.read_text("utf8"))
++
++    def test_absent(self):
++        self.build()
++        self.check()
++        for n in b.NAMES:
++            self.assertGreaterEqual((self.out/n).read_text("utf8").count(b.WAIT),5)
++
++    def test_synthetic(self):
++        self.build("--winter-status", self.fixture(completed=34),
++                   "--winter-stats", self.fixture("stats",wrong_rate=.125),
++                   "--winter-audit", self.fixture("audit",reviewed=43))
++        self.check()
++        for n in b.NAMES:
++            s = (self.out/n).read_text("utf8")
++            self.assertEqual(s.count("SYNTHETIC"),2)
++            self.assertNotIn("正式进展", s)
++            for word in ("34","0.125","43"):
++                self.assertIn(word,s)
++
++    def test_unmarked(self):
++        p = self.root/"status.json"
++        p.write_bytes(b.encode({"completed":3}))
++        self.build("--winter-status",str(p))
++        self.assertIn("未认证",self.card.read_text("utf8"))
++
++    def test_contradiction(self):
++        p = self.root/"status.json"
++        p.write_bytes(b.encode(dict(mode="REAL",synthetic=False,note="合成演练数据")))
++        self.build("--winter-status",str(p))
++        self.assertNotIn("正式进展", self.card.read_text("utf8"))
++
++    def test_invalid_rate(self):
++        self.build("--winter-stats",self.fixture("stats",wrong_rate=1.1),rc=2)
++
++    def test_collision(self):
++        self.build()
++        self.build(rc=2)
++        self.check()
++
++    def test_force(self):
++        self.build()
++        self.build("--force","--winter-status",self.fixture(completed=32))
++        self.check()
++        self.assertIn("32",self.card.read_text("utf8"))
++
++    def test_unmanaged(self):
++        self.out.mkdir()
++        self.card.write_bytes(b"mine")
++        self.build("--force",rc=2)
++        self.assertEqual(self.card.read_bytes(),b"mine")
++
++    def test_edited(self):
++        self.build()
++        self.card.write_bytes(b"custom")
++        self.build("--force",rc=2)
++        self.assertEqual(self.card.read_bytes(),b"custom")
++
++    def test_extra(self):
++        self.build()
++        extra = self.out/"notes"
++        extra.write_bytes(b"mine")
++        self.build("--force")
++        self.assertEqual(extra.read_bytes(),b"mine")
++
++    def test_manifest_only(self):
++        self.out.mkdir()
++        self.man.write_bytes(b"{}")
++        self.build(rc=2)
++        self.build("--force",rc=2)
++
++    def test_source_change(self):
++        p = self.fixture(completed=2)
++        self.build("--winter-status",p)
++        self.fixture(completed=3)
++        self.check(2)
++
++    def test_number_change(self):
++        self.build()
++        self.card.write_bytes(self.card.read_bytes().replace(b"299",b"300"))
++        self.check(2)
++
++    def test_changed_tag(self):
++        self.build("--winter-status",self.fixture(completed=3))
++        self.card.write_bytes(self.card.read_bytes().replace(b"SYNTHETIC",b"REAL"))
++        self.check(2)
++
++    def test_manifest_edit(self):
++        self.build()
++        self.man.write_bytes(self.man.read_bytes()+b" ")
++        self.check(2)
++        self.build("--force",rc=2)
++        self.assertEqual(rollback.main(self.args),2)
++        self.assertTrue(self.card.exists())
++
++    def test_missing(self):
++        self.build()
++        self.card.unlink()
++        self.check(2)
++
++    def test_html(self):
++        self.build()
++        for p in self.out.glob("*.html"):
++            s = p.read_text("utf8")
++            self.assertIn("@media print",s)
++            self.assertNotRegex(s,r"(?i)https?:|<script|url\(|@import|href=|src=")
++        p.write_text(s+'<script src="https://invalid"></script>',"utf8")
++        self.check(2)
++
++    def test_dotdot(self):
++        self.assertEqual(b.main(["build","--out",str(self.root/".."/"x")]),2)
++
++    def test_outside(self):
++        self.assertEqual(b.main(["build","--out",str(b.KIT.parent)]),2)
++
++    def test_source_escape(self):
++        self.build("--winter-audit",str(b.BASE["master"]),rc=2)
++
++    def test_symlink(self):
++        link = self.root/"alias"
++        self.out.mkdir()
++        try:
++            link.symlink_to(self.out,target_is_directory=True)
++        except OSError as e:
++            if getattr(e,"winerror",None)!=1314:
++                raise
++            print("WinError 1314：受控模拟 Path.is_symlink")
++            orig = Path.is_symlink
++            with patch.object(Path,"is_symlink",lambda p:p==link or orig(p)):
++                self.assertRaisesRegex(ValueError,"符号链接",b.checked,link/"out")
++        else:
++            print("真实目录链接验证")
++            try:
++                self.assertRaisesRegex(ValueError,"符号链接",b.checked,link/"out")
++            finally:
++                link.unlink()
++
++    def test_reparse(self):
++        print("受控模拟 FILE_ATTRIBUTE_REPARSE_POINT")
++        orig = Path.lstat
++        with patch.object(Path,"lstat",lambda p:
++                type("Reparse",(),{"st_file_attributes":1024,"st_mode":orig(p).st_mode})
++                if p==self.root else orig(p)):
++            self.assertRaisesRegex(ValueError,"重解析点",b.checked,self.out)
++
++    def test_dry(self):
++        self.build()
++        self.assertEqual(rollback.main(self.args+["--dry-run"]),0)
++        self.check()
++
++    def test_rollback(self):
++        self.build()
++        note = self.out/"note"
++        note.mkdir()
++        original = bytes(range(256))
++        self.card.write_bytes(original)
++        (note/"user").write_bytes(original)
++        self.assertEqual(rollback.main(self.args),0)
++        self.assertEqual(set(self.out.iterdir()),{self.card,note})
++        for p in (self.card,note/"user"):
++            self.assertEqual(original,p.read_bytes())
++            print(p.name,"before",b.sha(original),"after",b.sha(p.read_bytes()))
++
++    def test_restore(self):
++        self.build()
++        old = {p.name:b.sha(p.read_bytes()) for p in self.out.iterdir()}
++        self.assertEqual(rollback.main(self.args),0)
++        self.assertFalse(list(self.out.iterdir()))
++        self.build()
++        new = {p.name:b.sha(p.read_bytes()) for p in self.out.iterdir()}
++        print("restore original",old,"restored",new)
++        self.assertEqual(old,new)
++
++    def test_socket(self):
++        self.assertEqual(b.EVENTS,[])
++
++
++if __name__ == "__main__":
++    result = unittest.main(verbosity=2,exit=False).result
++    print("socket=%d API=0 ¥0.00" % len(b.EVENTS))
++    sys.exit(int(bool(b.EVENTS or result.skipped or not result.wasSuccessful())))
+
+[验收结论] 31/31 + 33/33; verify OK; 620/620 + 162/162; socket=0 API=0 ¥0.00

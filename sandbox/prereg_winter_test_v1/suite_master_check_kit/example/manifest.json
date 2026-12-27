@@ -1,0 +1,9 @@
+{
+  "checksum": "bd55a24945095f0c2b7052db6915b1e7ad5c093d9a7284178c1c763f55ed6bbb",
+  "files": {
+    "master_report.html": "bf9c6b0fdb8df7026aeef2a0c08b5235d7c5ffddddbe0c23e0a502bc55cdb227",
+    "master_report.json": "2f009ff0fff691dfc065962b19ef9a9b188fbbdbf743321cef7404deb520381d",
+    "master_report.md": "b341f779cd9ecd2ea1b199c67d0455d6f294e085746cbc842c7581e0ae27d8bb"
+  },
+  "tool": "suite_master_check_kit/v1"
+}

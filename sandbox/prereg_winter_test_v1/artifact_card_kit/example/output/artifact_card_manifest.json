@@ -1,0 +1,15 @@
+{
+  "checksum": "c15826a44a0bda0bfca991017cbefb03bbe2e0d8fc8087905500b2e15cc3f1c8",
+  "files": {
+    "artifact_card_summary.json": "6906502710f1ed2ca93506ffd2dd409b9f1694fbcf77252974780605061f9d0b",
+    "dataset_card.html": "3d6ccc1f9e14b100815a771dcf0effdf39b1aaecfef070197814e85ababa85a9",
+    "dataset_card.md": "729f7f91805b32614639f7f5b2ce2bead883c25b9268b2adea0bf7f8caff3d80",
+    "dataset_card.tex": "f0c8e0b435b7fa26bd56052e06d29b1cc19951dad40727e85f338baf3c281218",
+    "reproducibility_checklist.html": "c55854a82165ebc3c28a412266c692350146445b5cc4ce37feae590aa30a913a",
+    "reproducibility_checklist.md": "498b4bba44dd93b180ee666986ff07a0395774e671f0a44ab6c5e3ded615f768",
+    "reproducibility_checklist.tex": "2ab0bf123faecc8c60326f2c6dcb6adfdbf3bc26c46770a9eeef493632c09436"
+  },
+  "mode": "SYNTHETIC",
+  "source_sha256": "6805732ddeaa12c9772c101f1e5f89ca7bf23062b83a6e43d6e008737934f9eb",
+  "version": "1.0"
+}

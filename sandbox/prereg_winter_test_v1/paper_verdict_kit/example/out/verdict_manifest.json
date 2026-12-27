@@ -1,0 +1,22 @@
+{
+  "watermark": "SYNTHETIC",
+  "files": {
+    "verdict_summary.json": {
+      "bytes": 2627,
+      "sha256": "1e36f9a18f23ac1428509c8f2bf5ab9de698b69a33c45ad1901190222fded946"
+    },
+    "verdict_tables.md": {
+      "bytes": 1085,
+      "sha256": "b0d7d5b9138b8fa5a75aa27b1cdd1d1a9622a9896d5448925b5174261ee46b5c"
+    },
+    "verdict_tables.tex": {
+      "bytes": 1238,
+      "sha256": "476ce7db36ba9f32b0457c87ef2f5b4c9828262b560e671a671fb1dae9805264"
+    },
+    "verdict_report.html": {
+      "bytes": 2112,
+      "sha256": "b83fd6a19aae6455a56a98bfbdda2608362cf42c29eaedce135d3656a142d6b9"
+    }
+  },
+  "self_sha256": "9d48715cc20e84a29671de428ab7c11c4cbef0c85d4faef2217d4b8881627845"
+}

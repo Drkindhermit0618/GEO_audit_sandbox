@@ -1,0 +1,34 @@
+{
+  "added": [
+    "capt",
+    "unused"
+  ],
+  "changed": {
+    "alpha": {
+      "@type": {
+        "new": "article",
+        "old": "misc"
+      },
+      "author": {
+        "new": "示例甲 and Sample, B",
+        "old": null
+      },
+      "journal": {
+        "new": "合成期刊",
+        "old": null
+      },
+      "title": {
+        "new": "中文 {AI} 演练",
+        "old": "合成演练旧标题"
+      },
+      "year": {
+        "new": "2026",
+        "old": null
+      }
+    }
+  },
+  "label": "合成演练数据（SYNTHETIC）",
+  "removed": [
+    "removed"
+  ]
+}

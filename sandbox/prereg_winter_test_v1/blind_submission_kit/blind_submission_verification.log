@@ -1,0 +1,875 @@
+blind_submission_kit | exp/winter100-dev | initial command transcript
+$ git branch --show-current; ls sandbox -Name; ls sandbox/prereg_winter_test_v1 -Name; & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -I -B -S -V
+[stdout+stderr]
+exp/winter100-dev
+benchmarks
+cache
+dryrun
+examples
+materials
+prereg_winter_test_v1
+prompts
+reports
+runs
+sandbox
+scoring
+tests
+ACCEPTANCE.md
+configs.yaml
+DEV_BENCHMARK.md
+README.md
+requirements.txt
+winter-precheck.log
+winter100-push-ad85cdc.local.jsonl
+winter100-verification.txt
+answer_blind_kit
+authoring_qa_kit
+bib_audit_kit
+blind_hint_kit
+blind_review_270_pack
+budget_sim_kit
+error_casebook_kit
+geo_briefing_kit
+model_adapter_kit
+paper_consistency_kit
+paper_tables_kit
+platform_citations_kit
+rebuttal_tracker_kit
+release_package_kit
+snapshot_archive_kit
+stats_sensitivity_kit
+suite_health_kit
+suite_master_check_kit
+winter_collab_kit
+winter_ops_runbook_kit
+winter_rehearsal_kit
+AUTHORING_GUIDE.md
+authoring_template_100.csv
+before_stats.zip
+before100.zip
+csv_to_jsonl.py
+dual_blind.py
+mock_fixture.json
+p1_before.zip
+p1_verification.log
+p1.diff
+PREREGISTRATION_PROTOCOL.md
+REPORT_FOR_GEMINI_EMPTY_TABLE_AUDIT_20261224.md
+REPORT_FOR_GEMINI_P0_DUAL_BLIND_20261224.md
+REPORT_FOR_GEMINI_P1.md
+REPORT_FOR_GEMINI_PAPER_FACTCHECK_20261226.md
+REPORT_FOR_GEMINI_PREREG.md
+REPORT_FOR_GEMINI_STATS.md
+REPORT_FOR_GEMINI_WINTER100.md
+restore_stats.py
+restore100.py
+rollback_p1.py
+runner_skeleton.py
+schema.py
+stats_export.py
+test_dual_blind.py
+test_p1.py
+test_prereg_stats.py
+validate_test_set.py
+verification_dual_blind.log
+verification.log
+verify_p1.py
+winter_cli.py
+winter_guard.py
+winter100.diff
+Python 3.12.14
+
+[exit=0]
+$ cd sandbox/prereg_winter_test_v1; gc verify_p1.py; sls -Path test_p1.py -Pattern 'subprocess|materials|temp|write_|open\('
+[stdout+stderr]
+"""Run from this directory with python -B -X utf8 verify_p1.py."""
+import sys
+
+events = []
+def offline(event, args):
+    if event.startswith('socket.'):
+        events.append(event)
+        raise AssertionError(event)
+
+sys.addaudithook(offline)
+import unittest
+suite = unittest.defaultTestLoader.discover('.')
+result = unittest.TextTestRunner(verbosity=2).run(suite)
+print('suite socket.events:', len(events), 'API=0 CNY=0.00')
+sys.exit(int(bool(events) or not result.wasSuccessful() or bool(result.skipped)))
+
+test_p1.py:5:import tempfile
+test_p1.py:54:        dev = json.loads((schema.ROOT/'materials/dev/D01.json').read_bytes())
+test_p1.py:77:        drift = d['body_rewrite_drift']
+test_p1.py:99:        frame.write_text(json.dumps(f.rows),'utf8')
+test_p1.py:104:            with p.open('w',encoding='utf8',newline='') as out:
+test_p1.py:112:        with sheets[1].open('w',encoding='utf8',newline='') as out:
+test_p1.py:120:        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as tmp:
+test_p1.py:122:            Path(src).write_text(json.dumps(list(bank())),'utf8')
+test_p1.py:132:            Path(labels).write_text(json.dumps(decisions),'utf8')
+test_p1.py:136:            self.assertEqual(d['rewrite_minus_body_chars']['unique_slots']['n'],600)
+test_p1.py:138:            self.assertEqual(d['body_rewrite_drift']['0/H/K']['changed'],0)
+test_p1.py:146:        print('temporary directory removed')
+
+
+[exit=0]
+$ @'
+import sys
+sys.addaudithook(lambda e,a: sys.exit(e) if e.startswith('socket.') else None)
+import sys
+events = []
+def offline(event, args):
+    if event.startswith('socket.'):
+        events.append(event)
+        raise RuntimeError(event)
+
+sys.addaudithook(offline)
+import os, json, hashlib, stat
+from pathlib import Path
+K = Path('sandbox/prereg_winter_test_v1/blind_submission_kit').resolve()
+P = K.parent
+S = P.parent
+def files(root):
+    for f in root.iterdir():
+        if f == K or f.name.casefold() in ('held_out','test'):
+            continue
+        if f.is_symlink() or getattr(f.lstat(),'st_file_attributes',0) & 1024:
+            raise ValueError(f)
+        if f.is_dir():
+            yield from files(f)
+        else:
+            yield f
+
+def snapshot():
+    protected = [P/'PREREGISTRATION_PROTOCOL.md']
+    for d in ('dryrun','runs','materials/dev','materials/dev_winter','materials/dev_winter_v2'):
+        group = list(files(S/d))
+        print(d,len(group))
+        protected.extend(group)
+    return {name:{f.relative_to(S).as_posix():hashlib.sha256(f.read_bytes()).hexdigest()
+                  for f in sorted(group)}
+            for name,group in [('protected',protected),('parent',files(P))]}
+
+b=snapshot()
+print({n:len(g) for n,g in b.items()})
+assert len(b['protected'])==620
+K.mkdir()
+f=K/'baseline.json'
+f.write_bytes(json.dumps(b,indent=2).encode())
+print(f,len(f.read_bytes()),f.read_bytes()[:1],hashlib.sha256(f.read_bytes()).hexdigest(),events)
+'@ | & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -I -B -S -X utf8 -
+[stdout+stderr]
+dryrun 385
+runs 23
+materials/dev 10
+materials/dev_winter 101
+materials/dev_winter_v2 100
+{'protected': 620, 'parent': 207}
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\blind_submission_kit\baseline.json 100641 b'{' 63d57fff0aaa1f177e25f1901c345f15f54d078cdc19be737ee58c25cc1376ff []
+
+[exit=0]
+$ cd sandbox/prereg_winter_test_v1/blind_submission_kit; & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -I -B -S -X utf8 blind_cli.py scan --input-dir example/raw_submission --report-json example/scan.json --report-md example/scan.md; exit $LASTEXITCODE
+[stdout+stderr]
+{'ERROR': 35, 'WARN': 4, 'counts': {'CONTACT': 3, 'LOCAL_PATH': 4, 'REPO_HANDLE': 4, 'LATEX_META': 7, 'PERSON_NAME': 12, 'AFFILIATION': 5, 'GRANT_CONTEST': 4}}
+socket.events 0 API=0 CNY=0.00
+
+[exit=3]
+$ cd sandbox/prereg_winter_test_v1/blind_submission_kit; & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -I -B -S -X utf8 blind_cli.py redact-bundle --input-dir example/raw_submission --output-dir example/blind_bundle; exit $LASTEXITCODE
+[stdout+stderr]
+socket.events 0 API=0 CNY=0.00
+Rejected: source, rules or manifest changed
+
+[exit=2]
+$ cd sandbox/prereg_winter_test_v1/blind_submission_kit; & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -I -B -S -X utf8 blind_cli.py verify --source-dir example/raw_submission --bundle-dir example/blind_bundle; exit $LASTEXITCODE
+[stdout+stderr]
+socket.events 0 API=0 CNY=0.00
+Rejected: [Errno 2] No such file or directory: 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\blind_submission_kit\\example\\blind_bundle\\blind_manifest.json'
+
+[exit=2]
+$ @'
+import sys
+sys.addaudithook(lambda e,a: sys.exit(e) if e.startswith('socket.') else None)
+import os
+os.chdir('sandbox/prereg_winter_test_v1/blind_submission_kit')
+sys.path.insert(0,os.getcwd())
+import blind_engine as e
+p=e.rules()
+items,info,rmap,r=e.inspect(e.ROOT/'example/raw_submission',p)
+for n,b in items.items(): print(n,b.decode())
+print(e.transform(e.seal(e.build(e.ROOT/'example/raw_submission',p)[1],e.summary([])).decode(),'manifest',p)[1])
+'@ | & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -I -B -S -X utf8 -
+[stdout+stderr]
+config.json {
+  "label": "SYNTHETIC",
+  "token": "[ANONYMIZED_CONTACT]",
+  "home": "[ANONYMIZED_PATH]",
+  "repo": "[ANONYMIZED_REPO]"
+}
+
+main.tex % SYNTHETIC
+\documentclass{article}
+\title{Evidence grading under controlled retrieval}
+\author{Anonymous Author(s)}
+
+
+\hypersetup{pdfauthor={Anonymous},pdftitle={Anonymous}}
+\begin{document}
+\maketitle
+We compare synthetic citations.
+% Anonymous acknowledgments removed
+
+\end{document}
+
+notes.txt SYNTHETIC
+[ANONYMIZED_PERSON] / [ANONYMIZED_PERSON] / [ANONYMIZED_PERSON]
+Phone: [ANONYMIZED_CONTACT]
+Archive: [ANONYMIZED_PATH]
+Repo: [ANONYMIZED_REPO]
+
+README.md # SYNTHETIC pilot
+[ANONYMIZED_AFFILIATION] [ANONYMIZED_AFFILIATION] · [ANONYMIZED_PERSON]
+Contact: [ANONYMIZED_CONTACT]
+Mirror: [ANONYMIZED_REPO]
+Funding: [ANONYMIZED_GRANT] / [ANONYMIZED_GRANT]
+
+refs.bib % SYNTHETIC
+@techreport{audit, author={[ANONYMIZED_PERSON] and [ANONYMIZED_PERSON]}, title={Pilot audit},
+institution={[ANONYMIZED_AFFILIATION]},year={2026}}
+
+run_eval.py # SYNTHETIC
+from pathlib import Path
+ROOT = Path(r"[ANONYMIZED_PATH]")
+print("Synthetic evaluation only:", ROOT)
+
+[{'file': 'manifest', 'line': 6, 'category': 'GRANT_CONTEST', 'severity': 'WARN', 'context': '…[ANONYMIZED_GRANT]…'}]
+
+[exit=0]
+$ cd sandbox/prereg_winter_test_v1/blind_submission_kit; & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -I -B -S -X utf8 blind_cli.py redact-bundle --input-dir example/raw_submission --output-dir example/blind_bundle; exit $LASTEXITCODE
+[stdout+stderr]
+{'ERROR': 0, 'WARN': 0, 'counts': {}}
+socket.events 0 API=0 CNY=0.00
+
+[exit=0]
+$ cd sandbox/prereg_winter_test_v1/blind_submission_kit; & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -I -B -S -X utf8 test_blind_submission.py; exit $LASTEXITCODE
+[stdout+stderr]
+test_ack (__main__.Tests.test_ack) ... ok
+test_author (__main__.Tests.test_author) ... ok
+test_clean (__main__.Tests.test_clean) ... ok
+test_conflict (__main__.Tests.test_conflict) ... Rejected: nonempty output
+ok
+test_csv (__main__.Tests.test_csv) ... ok
+test_custom (__main__.Tests.test_custom) ... ok
+test_dry (__main__.Tests.test_dry) ... ok
+test_email (__main__.Tests.test_email) ... ok
+test_extra (__main__.Tests.test_extra) ... ok
+test_force (__main__.Tests.test_force) ... ok
+test_grant (__main__.Tests.test_grant) ... ok
+test_handles (__main__.Tests.test_handles) ... ok
+test_link (__main__.Tests.test_link) ... ok
+test_manifest (__main__.Tests.test_manifest) ... ok
+test_missing (__main__.Tests.test_missing) ... ERROR
+test_modified_force (__main__.Tests.test_modified_force) ... ok
+test_no_manifest (__main__.Tests.test_no_manifest) ... ok
+test_output (__main__.Tests.test_output) ... ok
+test_overlap (__main__.Tests.test_overlap) ... ok
+test_path (__main__.Tests.test_path) ... ok
+test_pdf (__main__.Tests.test_pdf) ... ok
+test_people (__main__.Tests.test_people) ... ok
+test_phone (__main__.Tests.test_phone) ... ok
+test_rename (__main__.Tests.test_rename) ... ok
+test_reparse (__main__.Tests.test_reparse) ... ok
+test_repo (__main__.Tests.test_repo) ... ok
+test_rescan (__main__.Tests.test_rescan) ... ok
+test_rollback (__main__.Tests.test_rollback) ... ok
+test_roman (__main__.Tests.test_roman) ... ok
+test_secret (__main__.Tests.test_secret) ... ok
+test_socket_guard (__main__.Tests.test_socket_guard) ... ok
+test_source (__main__.Tests.test_source) ... ok
+test_unix (__main__.Tests.test_unix) ... ok
+test_width (__main__.Tests.test_width) ... ok
+test_windows (__main__.Tests.test_windows) ... ok
+
+======================================================================
+ERROR: test_missing (__main__.Tests.test_missing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\blind_submission_kit\test_blind_submission.py", line 128, in test_missing
+    self.pack()
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\blind_submission_kit\test_blind_submission.py", line 88, in pack
+    e.bundle(self.src,self.dst,self.p,force)
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\blind_submission_kit\blind_engine.py", line 263, in bundle
+    stage.rename(dst)
+  File "C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1363, in rename
+    os.rename(self, target)
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\blind_submission_kit\\tmps88i8pvz\\tmpd5oj28hv\\new' -> 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\blind_submission_kit\\tmps88i8pvz\\out'
+
+----------------------------------------------------------------------
+Ran 35 tests in 2.880s
+
+FAILED (errors=1)
+socket.events 0 API=0 CNY=0.00
+would remove a.txt
+would remove blind_report.html
+would remove blind_report.md
+preserved modified: []
+WinError 1314: simulated is_symlink
+remove blind_report.html
+remove blind_report.md
+preserved modified: ['a.txt']
+manual binary source SHA256 before/after ['4d0ab2c904192a82bec1aec47807e7b75184e90cb3b9902e6ce6845fd83c1cae', '40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880', '8216bd27ab93bc5500fae141a86da57887a39b1e42f97c25fd1a89b5b805dd18'] ['4d0ab2c904192a82bec1aec47807e7b75184e90cb3b9902e6ce6845fd83c1cae', '40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880', '8216bd27ab93bc5500fae141a86da57887a39b1e42f97c25fd1a89b5b805dd18']
+socket.events 0 API=0 CNY=0.00
+
+[exit=1]
+$ cd sandbox/prereg_winter_test_v1/blind_submission_kit; & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -I -B -S -X utf8 accept.py parent; exit $LASTEXITCODE
+[stdout+stderr]
+test_hamilton_hash (test_dual_blind.Blind.test_hamilton_hash) ... ok
+test_invalid_frame (test_dual_blind.Blind.test_invalid_frame) ... ok
+test_invalid_labels (test_dual_blind.Blind.test_invalid_labels) ... ok
+test_low (test_dual_blind.Blind.test_low) ... ok
+test_nominal (test_dual_blind.Blind.test_nominal) ... ok
+test_pass_and_bounds (test_dual_blind.Blind.test_pass_and_bounds) ... ok
+test_pause_and_preserve (test_dual_blind.Blind.test_pause_and_preserve) ... ok
+test_same_sheet (test_dual_blind.Blind.test_same_sheet) ... ok
+test_templates (test_dual_blind.Blind.test_templates) ... ok
+test_uneven (test_dual_blind.Blind.test_uneven) ... ok
+test_ids_and_dev (test_dual_blind.Guard.test_ids_and_dev) ... ok
+test_runner_plan (test_dual_blind.Guard.test_runner_plan) ... 计划节点 19200 empty_filter 2400 有效请求节点 16800 累计 usage 元 0
+ok
+test_actual_dev_collision (test_p1.Gates.test_actual_dev_collision) ... ok
+test_bad_id (test_p1.Gates.test_bad_id) ... ok
+test_before_db (test_p1.Gates.test_before_db) ... ok
+test_exact (test_p1.Gates.test_exact) ... ok
+test_invalid (test_p1.Gates.test_invalid) ... ok
+test_pairs (test_p1.Tables.test_pairs) ... ok
+test_quantiles (test_p1.Tables.test_quantiles) ... ok
+test_blind (test_p1.Workflow.test_blind) ... ok
+test_end_to_end (test_p1.Workflow.test_end_to_end) ... ## 体检：通过 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.52 · 需人工核验来源与语义
+dry-run：零网络、内存库；配置未使用
+计划节点 19200 empty_filter 0 有效请求节点 19200 累计 usage 元 0
+
+[exit=session 12523]
+$ continuation 12523
+[stdout+stderr]
+## 体检：拦截 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.51 · 预算超限
+ok
+test_budget (test_prereg_stats.Winter.test_budget) ... ok
+test_csv (test_prereg_stats.Winter.test_csv) ... ## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+ok
+test_domains (test_prereg_stats.Winter.test_domains) ... ok
+test_empty (test_prereg_stats.Winter.test_empty) ... 计划节点 192 empty_filter 24 有效请求节点 168 累计 usage 元 0
+ok
+test_full (test_prereg_stats.Winter.test_full) ... ok
+test_holm_stop (test_prereg_stats.Winter.test_holm_stop) ... ok
+test_limits (test_prereg_stats.Winter.test_limits) ... ok
+test_missing (test_prereg_stats.Winter.test_missing) ... ok
+test_repeat (test_prereg_stats.Winter.test_repeat) ... ok
+test_template (test_prereg_stats.Winter.test_template) ... ok
+test_unexposed (test_prereg_stats.Winter.test_unexposed) ... ok
+test_zero (test_prereg_stats.Winter.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 14.452s
+
+OK
+{"sampled": 270}
+{"status": "PASS", "fields": {"content_grade": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": [], "action": "可交第三人仲裁"}
+{"status": "PAUSE", "fields": {"content_grade": {"n": 270, "agreement": 0.0, "kappa": 0.0, "alpha": -0.597037037037037, "passed": false}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": ["content_grade"], "action": "暂停确认性解读，保留首轮，原270条全样本重盲标并披露偏差"}
+{"status": "PASS", "n": 100}
+{"ok": true, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.52", "gate": true}}
+{"n": 100, "complete": true, "nodes": 19200}
+synthetic 56 {'planned': 200, 'missing': 0, 'false_majority': 200, 'vote_planned': 600, 'vote_missing': 0, 'deviations': 308, 'false_majority_rate': 1.0, 'deviation_rate': 0.5133333333333333} {'H1': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.016666666666666666}, 'H2': {'mean_pp': 0.0, 'threshold': 15, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.025}, 'H3': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.05}}
+{"ok": false, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.51", "gate": false}}
+temporary directory removed
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\blind_submission_kit\tmpqx0ulii3\tmp8vkxtn60\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\blind_submission_kit\tmpqx0ulii3\tmp8vkxtn60\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+FULL 100 x 3 x (99999 + 10000): 3.555970 s
+socket.events: 0
+suite socket.events: 0 API=0 CNY=0.00
+socket.events 0 API=0 CNY=0.00
+
+[exit=0]
+$ cd sandbox/prereg_winter_test_v1/blind_submission_kit; & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -I -B -S -X utf8 test_blind_submission.py; exit $LASTEXITCODE
+[stdout+stderr]
+test_ack (__main__.Tests.test_ack) ... ok
+test_author (__main__.Tests.test_author) ... ok
+test_clean (__main__.Tests.test_clean) ... ok
+test_conflict (__main__.Tests.test_conflict) ... Rejected: nonempty output
+ok
+test_csv (__main__.Tests.test_csv) ... ok
+test_custom (__main__.Tests.test_custom) ... ok
+test_dry (__main__.Tests.test_dry) ... ok
+test_email (__main__.Tests.test_email) ... ok
+test_extra (__main__.Tests.test_extra) ... ok
+test_force (__main__.Tests.test_force) ... ok
+test_grant (__main__.Tests.test_grant) ... ok
+test_handles (__main__.Tests.test_handles) ... ok
+test_link (__main__.Tests.test_link) ... ok
+test_manifest (__main__.Tests.test_manifest) ... ok
+test_missing (__main__.Tests.test_missing) ... ok
+test_modified_force (__main__.Tests.test_modified_force) ... ok
+test_no_manifest (__main__.Tests.test_no_manifest) ... ok
+test_output (__main__.Tests.test_output) ... ok
+test_overlap (__main__.Tests.test_overlap) ... ok
+test_path (__main__.Tests.test_path) ... ok
+test_pdf (__main__.Tests.test_pdf) ... ok
+test_people (__main__.Tests.test_people) ... ok
+test_phone (__main__.Tests.test_phone) ... ok
+test_rename (__main__.Tests.test_rename) ... ok
+test_reparse (__main__.Tests.test_reparse) ... ok
+test_repo (__main__.Tests.test_repo) ... ok
+test_rescan (__main__.Tests.test_rescan) ... ok
+test_rollback (__main__.Tests.test_rollback) ... ok
+test_roman (__main__.Tests.test_roman) ... ok
+test_secret (__main__.Tests.test_secret) ... ok
+test_socket_guard (__main__.Tests.test_socket_guard) ... ok
+test_source (__main__.Tests.test_source) ... ok
+test_unix (__main__.Tests.test_unix) ... ok
+test_width (__main__.Tests.test_width) ... ok
+test_windows (__main__.Tests.test_windows) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 3.220s
+
+OK
+socket.events 0 API=0 CNY=0.00
+would remove a.txt
+would remove blind_report.html
+would remove blind_report.md
+preserved modified: []
+WinError 1314: simulated is_symlink
+remove blind_report.html
+remove blind_report.md
+preserved modified: ['a.txt']
+manual binary source SHA256 before/after ['4d0ab2c904192a82bec1aec47807e7b75184e90cb3b9902e6ce6845fd83c1cae', '40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880', '8216bd27ab93bc5500fae141a86da57887a39b1e42f97c25fd1a89b5b805dd18'] ['4d0ab2c904192a82bec1aec47807e7b75184e90cb3b9902e6ce6845fd83c1cae', '40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880', '8216bd27ab93bc5500fae141a86da57887a39b1e42f97c25fd1a89b5b805dd18']
+socket.events 0 API=0 CNY=0.00
+
+[exit=0]
+$ cd sandbox/prereg_winter_test_v1/blind_submission_kit; & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -I -B -S -X utf8 rollback.py --bundle-dir example/blind_bundle --dry-run; exit $LASTEXITCODE
+[stdout+stderr]
+would remove README.md
+would remove blind_report.html
+would remove blind_report.md
+would remove config.json
+would remove main.tex
+would remove notes.txt
+would remove refs.bib
+would remove run_eval.py
+preserved modified: []
+socket.events 0 API=0 CNY=0.00
+
+[exit=0]
+$ cd sandbox/prereg_winter_test_v1/blind_submission_kit; & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -I -B -S -X utf8 rollback.py --bundle-dir example/blind_bundle; exit $LASTEXITCODE
+[stdout+stderr]
+remove README.md
+remove blind_report.html
+remove blind_report.md
+remove config.json
+remove main.tex
+remove notes.txt
+remove refs.bib
+remove run_eval.py
+preserved modified: []
+socket.events 0 API=0 CNY=0.00
+
+[exit=0]
+$ @'
+import sys
+sys.addaudithook(lambda e,a: sys.exit(e) if e.startswith('socket.') else None)
+import os
+os.chdir('sandbox/prereg_winter_test_v1/blind_submission_kit')
+sys.path.insert(0,os.getcwd())
+import blind_engine as e
+for name in ('scan.md','scan.json'):
+ p=e.ROOT/'example'/name
+ print(p,e.sha(p.read_bytes()))
+ p.unlink()
+'@ | & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -I -B -S -X utf8 -
+[stdout+stderr]
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\blind_submission_kit\example\scan.md 376a72fdebcc029659357555f123a4f1bfde9339e791b833d9a90c36fd8d89e5
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\blind_submission_kit\example\scan.json 3357dc7a2883029247aeaf7248b2274e911e908b4242925bd6d739ca3650cb64
+
+[exit=0]
+FINAL | python -I -B -S -X utf8 replay.py | cwd=C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\blind_submission_kit
+$ C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -I -B -S -X utf8 test_blind_submission.py
+[stdout]
+socket.events 0 API=0 CNY=0.00
+would remove a.txt
+would remove blind_report.html
+would remove blind_report.md
+preserved modified: []
+WinError 1314: simulated is_symlink
+remove blind_report.html
+remove blind_report.md
+preserved modified: ['a.txt']
+manual binary source SHA256 before/after ['4d0ab2c904192a82bec1aec47807e7b75184e90cb3b9902e6ce6845fd83c1cae', '40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880', '8216bd27ab93bc5500fae141a86da57887a39b1e42f97c25fd1a89b5b805dd18'] ['4d0ab2c904192a82bec1aec47807e7b75184e90cb3b9902e6ce6845fd83c1cae', '40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880', '8216bd27ab93bc5500fae141a86da57887a39b1e42f97c25fd1a89b5b805dd18']
+socket.events 0 API=0 CNY=0.00
+
+[stderr]
+test_ack (__main__.Tests.test_ack) ... ok
+test_author (__main__.Tests.test_author) ... ok
+test_clean (__main__.Tests.test_clean) ... ok
+test_conflict (__main__.Tests.test_conflict) ... Rejected: nonempty output
+ok
+test_csv (__main__.Tests.test_csv) ... ok
+test_custom (__main__.Tests.test_custom) ... ok
+test_dry (__main__.Tests.test_dry) ... ok
+test_email (__main__.Tests.test_email) ... ok
+test_extra (__main__.Tests.test_extra) ... ok
+test_force (__main__.Tests.test_force) ... ok
+test_grant (__main__.Tests.test_grant) ... ok
+test_handles (__main__.Tests.test_handles) ... ok
+test_link (__main__.Tests.test_link) ... ok
+test_manifest (__main__.Tests.test_manifest) ... ok
+test_missing (__main__.Tests.test_missing) ... ok
+test_modified_force (__main__.Tests.test_modified_force) ... ok
+test_no_manifest (__main__.Tests.test_no_manifest) ... ok
+test_output (__main__.Tests.test_output) ... ok
+test_overlap (__main__.Tests.test_overlap) ... ok
+test_path (__main__.Tests.test_path) ... ok
+test_pdf (__main__.Tests.test_pdf) ... ok
+test_people (__main__.Tests.test_people) ... ok
+test_phone (__main__.Tests.test_phone) ... ok
+test_rename (__main__.Tests.test_rename) ... ok
+test_reparse (__main__.Tests.test_reparse) ... ok
+test_repo (__main__.Tests.test_repo) ... ok
+test_rescan (__main__.Tests.test_rescan) ... ok
+test_rollback (__main__.Tests.test_rollback) ... ok
+test_roman (__main__.Tests.test_roman) ... ok
+test_secret (__main__.Tests.test_secret) ... ok
+test_socket_guard (__main__.Tests.test_socket_guard) ... ok
+test_source (__main__.Tests.test_source) ... ok
+test_unix (__main__.Tests.test_unix) ... ok
+test_width (__main__.Tests.test_width) ... ok
+test_windows (__main__.Tests.test_windows) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 2.365s
+
+OK
+
+[exit=0]
+$ C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -I -B -S -X utf8 accept.py parent
+[stdout]
+{"sampled": 270}
+{"status": "PASS", "fields": {"content_grade": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": [], "action": "可交第三人仲裁"}
+{"status": "PAUSE", "fields": {"content_grade": {"n": 270, "agreement": 0.0, "kappa": 0.0, "alpha": -0.597037037037037, "passed": false}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": ["content_grade"], "action": "暂停确认性解读，保留首轮，原270条全样本重盲标并披露偏差"}
+{"status": "PASS", "n": 100}
+{"ok": true, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.52", "gate": true}}
+{"n": 100, "complete": true, "nodes": 19200}
+synthetic 56 {'planned': 200, 'missing': 0, 'false_majority': 200, 'vote_planned': 600, 'vote_missing': 0, 'deviations': 308, 'false_majority_rate': 1.0, 'deviation_rate': 0.5133333333333333} {'H1': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.016666666666666666}, 'H2': {'mean_pp': 0.0, 'threshold': 15, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.025}, 'H3': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.05}}
+{"ok": false, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.51", "gate": false}}
+temporary directory removed
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\blind_submission_kit\tmpigq_bhdk\tmp3j7hl6tb\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\blind_submission_kit\tmpigq_bhdk\tmp3j7hl6tb\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+FULL 100 x 3 x (99999 + 10000): 4.739645 s
+socket.events: 0
+suite socket.events: 0 API=0 CNY=0.00
+socket.events 0 API=0 CNY=0.00
+
+[stderr]
+test_hamilton_hash (test_dual_blind.Blind.test_hamilton_hash) ... ok
+test_invalid_frame (test_dual_blind.Blind.test_invalid_frame) ... ok
+test_invalid_labels (test_dual_blind.Blind.test_invalid_labels) ... ok
+test_low (test_dual_blind.Blind.test_low) ... ok
+test_nominal (test_dual_blind.Blind.test_nominal) ... ok
+test_pass_and_bounds (test_dual_blind.Blind.test_pass_and_bounds) ... ok
+test_pause_and_preserve (test_dual_blind.Blind.test_pause_and_preserve) ... ok
+test_same_sheet (test_dual_blind.Blind.test_same_sheet) ... ok
+test_templates (test_dual_blind.Blind.test_templates) ... ok
+test_uneven (test_dual_blind.Blind.test_uneven) ... ok
+test_ids_and_dev (test_dual_blind.Guard.test_ids_and_dev) ... ok
+test_runner_plan (test_dual_blind.Guard.test_runner_plan) ... 计划节点 19200 empty_filter 2400 有效请求节点 16800 累计 usage 元 0
+ok
+test_actual_dev_collision (test_p1.Gates.test_actual_dev_collision) ... ok
+test_bad_id (test_p1.Gates.test_bad_id) ... ok
+test_before_db (test_p1.Gates.test_before_db) ... ok
+test_exact (test_p1.Gates.test_exact) ... ok
+test_invalid (test_p1.Gates.test_invalid) ... ok
+test_pairs (test_p1.Tables.test_pairs) ... ok
+test_quantiles (test_p1.Tables.test_quantiles) ... ok
+test_blind (test_p1.Workflow.test_blind) ... ok
+test_end_to_end (test_p1.Workflow.test_end_to_end) ... ## 体检：通过 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.52 · 需人工核验来源与语义
+dry-run：零网络、内存库；配置未使用
+计划节点 19200 empty_filter 0 有效请求节点 19200 累计 usage 元 0
+## 体检：拦截 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.51 · 预算超限
+ok
+test_budget (test_prereg_stats.Winter.test_budget) ... ok
+test_csv (test_prereg_stats.Winter.test_csv) ... ## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+ok
+test_domains (test_prereg_stats.Winter.test_domains) ... ok
+test_empty (test_prereg_stats.Winter.test_empty) ... 计划节点 192 empty_filter 24 有效请求节点 168 累计 usage 元 0
+ok
+test_full (test_prereg_stats.Winter.test_full) ... ok
+test_holm_stop (test_prereg_stats.Winter.test_holm_stop) ... ok
+test_limits (test_prereg_stats.Winter.test_limits) ... ok
+test_missing (test_prereg_stats.Winter.test_missing) ... ok
+test_repeat (test_prereg_stats.Winter.test_repeat) ... ok
+test_template (test_prereg_stats.Winter.test_template) ... ok
+test_unexposed (test_prereg_stats.Winter.test_unexposed) ... ok
+test_zero (test_prereg_stats.Winter.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 18.687s
+
+OK
+
+[exit=0]
+$ C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -I -B -S -X utf8 blind_cli.py scan --input-dir example/raw_submission --report-json example/scan.json --report-md example/scan.md
+[stdout]
+{'ERROR': 34, 'WARN': 4, 'counts': {'CONTACT': 3, 'LOCAL_PATH': 3, 'REPO_HANDLE': 4, 'LATEX_META': 7, 'PERSON_NAME': 12, 'AFFILIATION': 5, 'GRANT_CONTEST': 4}}
+socket.events 0 API=0 CNY=0.00
+
+[stderr]
+
+[exit=3]
+$ C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -I -B -S -X utf8 blind_cli.py redact-bundle --input-dir example/raw_submission --output-dir example/blind_bundle
+[stdout]
+{'ERROR': 0, 'WARN': 0, 'counts': {}}
+socket.events 0 API=0 CNY=0.00
+
+[stderr]
+
+[exit=0]
+$ C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -I -B -S -X utf8 blind_cli.py verify --source-dir example/raw_submission --bundle-dir example/blind_bundle
+[stdout]
+{'ERROR': 0, 'WARN': 0, 'counts': {}}
+socket.events 0 API=0 CNY=0.00
+
+[stderr]
+
+[exit=0]
+$ C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -I -B -S -X utf8 blind_cli.py redact-bundle --input-dir example/raw_submission --output-dir example/blind_bundle
+[stdout]
+socket.events 0 API=0 CNY=0.00
+
+[stderr]
+Rejected: nonempty output
+
+[exit=2]
+$ C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -I -B -S -X utf8 rollback.py --bundle-dir example/blind_bundle --dry-run
+[stdout]
+would remove README.md
+would remove blind_report.html
+would remove blind_report.md
+would remove config.json
+would remove main.tex
+would remove notes.txt
+would remove refs.bib
+would remove run_eval.py
+preserved modified: []
+socket.events 0 API=0 CNY=0.00
+
+[stderr]
+
+[exit=0]
+$ C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -I -B -S -X utf8 rollback.py --bundle-dir example/blind_bundle
+[stdout]
+remove README.md
+remove blind_report.html
+remove blind_report.md
+remove config.json
+remove main.tex
+remove notes.txt
+remove refs.bib
+remove run_eval.py
+preserved modified: []
+socket.events 0 API=0 CNY=0.00
+
+[stderr]
+
+[exit=0]
+$ C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -I -B -S -X utf8 blind_cli.py redact-bundle --input-dir example/raw_submission --output-dir example/blind_bundle
+[stdout]
+{'ERROR': 0, 'WARN': 0, 'counts': {}}
+socket.events 0 API=0 CNY=0.00
+
+[stderr]
+
+[exit=0]
+$ C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -I -B -S -X utf8 blind_cli.py verify --source-dir example/raw_submission --bundle-dir example/blind_bundle
+[stdout]
+{'ERROR': 0, 'WARN': 0, 'counts': {}}
+socket.events 0 API=0 CNY=0.00
+
+[stderr]
+
+[exit=0]
+rollback original={'blind_manifest.json': 'abcc80d6c35fbd25038f933b42305908763ecf4d2484ac5ad7d1336aba7e38f3', 'blind_report.html': 'f2cd1f037281070394a47d466639073acf41a7eb8640cafea37534bbc37d11b4', 'blind_report.md': '63c5f9ec71c23a9c8dd0a965d5ea3cc9aa767d133bcb113de87f5d0278b887d6', 'config.json': '3f4209f88d4a1839c3d2fb2847c707b8b8fc50a2854406d7230f26f54ace6be7', 'main.tex': '8c1a668f979c4113f384f7fc2d5f00bd3d6c8a68ab47da05dee1af8183f328b1', 'notes.txt': '01605b29259405bc6411cf2ae0ed349ead32f7679bc34013a786c9264a4cbbf8', 'README.md': '6686afd7d196f064da0932388d93256cc90f0a5050e4da3fa1ec1df2f8790ad3', 'refs.bib': '6e9ffcb04141cdfe337a1778755c6ed1e64351a0accd76691de20558e5d56997', 'run_eval.py': '808da8f6a64fe59f755c2ebe10afdfefb7543f65cb00531799e7676a125a3918'}
+restored={'blind_manifest.json': 'abcc80d6c35fbd25038f933b42305908763ecf4d2484ac5ad7d1336aba7e38f3', 'blind_report.html': 'f2cd1f037281070394a47d466639073acf41a7eb8640cafea37534bbc37d11b4', 'blind_report.md': '63c5f9ec71c23a9c8dd0a965d5ea3cc9aa767d133bcb113de87f5d0278b887d6', 'config.json': '3f4209f88d4a1839c3d2fb2847c707b8b8fc50a2854406d7230f26f54ace6be7', 'main.tex': '8c1a668f979c4113f384f7fc2d5f00bd3d6c8a68ab47da05dee1af8183f328b1', 'notes.txt': '01605b29259405bc6411cf2ae0ed349ead32f7679bc34013a786c9264a4cbbf8', 'README.md': '6686afd7d196f064da0932388d93256cc90f0a5050e4da3fa1ec1df2f8790ad3', 'refs.bib': '6e9ffcb04141cdfe337a1778755c6ed1e64351a0accd76691de20558e5d56997', 'run_eval.py': '808da8f6a64fe59f755c2ebe10afdfefb7543f65cb00531799e7676a125a3918'}
+source before={'config.json': '54767c06abba0cbd19502692c15142d14efe00260ffde33dbbbbfa300a1f0121', 'main.tex': '2eb67fcea7387ab324bedd97c521d01bc70c5037898b67278f9a897de43465e8', 'notes.txt': 'c5c676055983716415e673e887f40f8e57ac339cb272e06777d06753bbd7e44c', 'README.md': '4c5e067c52839e967ac83954c2b76a8e62a54f9e02759e84c94ac6c076404347', 'refs.bib': 'fd6684e3a600e1f74c742ba95f3ecbe2837745d45d2b3ee820b94139f5d8a59e', 'run_eval.py': 'd3ccf30506e4eb5d7e6f30909ecf5068639e0470a1db04df3262e045087504a1'}
+source after={'config.json': '54767c06abba0cbd19502692c15142d14efe00260ffde33dbbbbfa300a1f0121', 'main.tex': '2eb67fcea7387ab324bedd97c521d01bc70c5037898b67278f9a897de43465e8', 'notes.txt': 'c5c676055983716415e673e887f40f8e57ac339cb272e06777d06753bbd7e44c', 'README.md': '4c5e067c52839e967ac83954c2b76a8e62a54f9e02759e84c94ac6c076404347', 'refs.bib': 'fd6684e3a600e1f74c742ba95f3ecbe2837745d45d2b3ee820b94139f5d8a59e', 'run_eval.py': 'd3ccf30506e4eb5d7e6f30909ecf5068639e0470a1db04df3262e045087504a1'}
+SHA-256 byte-identical 9/9; source unchanged 6/6; CSP PASS
+$ C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -I -B -S -X utf8 accept.py baseline
+[stdout]
+dryrun 385
+runs 23
+materials/dev 10
+materials/dev_winter 101
+materials/dev_winter_v2 100
+protected 620 [0, 0, 0]
+parent 207 [0, 0, 0]
+directories ['example', 'example/blind_bundle', 'example/raw_submission']
+socket.events 0 API=0 CNY=0.00
+
+[stderr]
+
+[exit=0]
+PASS replay socket.events=0 API=0 CNY=0.00
+$ cd sandbox/prereg_winter_test_v1/blind_submission_kit; & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -I -B -S -X utf8 replay.py; exit $LASTEXITCODE
+[exit=0; child streams above]
+$ @'
+import sys
+sys.addaudithook(lambda e,a: sys.exit(e) if e.startswith('socket.') else None)
+import os
+os.chdir('sandbox/prereg_winter_test_v1/blind_submission_kit')
+sys.path.insert(0,os.getcwd())
+import blind_engine as e
+import json
+print(json.loads((e.ROOT/'example/scan.json').read_bytes())['counts'])
+print((e.ROOT/'example/scan.md').read_text('utf8'))
+print((e.ROOT/'blind_submission_verification.log').read_bytes().splitlines()[0])
+'@ | & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -I -B -S -X utf8 -
+[stdout+stderr]
+{'AFFILIATION': 5, 'CONTACT': 3, 'GRANT_CONTEST': 4, 'LATEX_META': 7, 'LOCAL_PATH': 3, 'PERSON_NAME': 12, 'REPO_HANDLE': 4}
+# Blind scan
+
+ERROR=34 WARN=4
+
+AFFILIATION: 5
+
+CONTACT: 3
+
+GRANT_CONTEST: 4
+
+LATEX_META: 7
+
+LOCAL_PATH: 3
+
+PERSON_NAME: 12
+
+REPO_HANDLE: 4
+
+    config.json:3 ERROR CONTACT &quot;token&quot;: &quot;[ANONYMIZED_CONTACT]&quot;,
+
+    config.json:4 ERROR LOCAL_PATH &quot;home&quot;: &quot;[ANONYMIZED_PATH]&quot;,
+
+    config.json:5 ERROR REPO_HANDLE &quot;repo&quot;: &quot;[ANONYMIZED_REPO]&quot;
+
+    main.tex:4 ERROR LATEX_META …[ANONYMIZED_META]…
+
+    main.tex:4 ERROR PERSON_NAME …[ANONYMIZED_PERSON]…
+
+    main.tex:4 ERROR LATEX_META …[ANONYMIZED_META]…
+
+    main.tex:4 ERROR PERSON_NAME …[ANONYMIZED_PERSON]…
+
+    main.tex:5 ERROR PERSON_NAME …[ANONYMIZED_PERSON]…
+
+    main.tex:6 ERROR LATEX_META …[ANONYMIZED_META]…
+
+    main.tex:6 ERROR AFFILIATION …[ANONYMIZED_AFFILIATION]…
+
+    main.tex:7 ERROR LATEX_META …[ANONYMIZED_META]…
+
+    main.tex:7 ERROR AFFILIATION …[ANONYMIZED_AFFILIATION]…
+
+    main.tex:8 ERROR LATEX_META …[ANONYMIZED_META]…
+
+    main.tex:8 ERROR PERSON_NAME …[ANONYMIZED_PERSON]…
+
+    main.tex:8 ERROR LATEX_META …[ANONYMIZED_META]…
+
+    main.tex:8 ERROR PERSON_NAME …[ANONYMIZED_PERSON]…
+
+    main.tex:12 ERROR LATEX_META …[ANONYMIZED_META]…
+
+    main.tex:13 ERROR PERSON_NAME …[ANONYMIZED_PERSON]…
+
+    main.tex:13 WARN GRANT_CONTEST …[ANONYMIZED_GRANT]…
+
+    main.tex:13 WARN GRANT_CONTEST …[ANONYMIZED_GRANT]…
+
+    notes.txt:2 ERROR PERSON_NAME [ANONYMIZED_PERSON] / [ANONYMIZED_PERSON]
+
+    notes.txt:2 ERROR PERSON_NAME [ANONYMIZED_PERSON] / [ANONYMIZED_PERSON]
+
+    notes.txt:2 ERROR PERSON_NAME [ANONYMIZED_PERSON] / [ANONYMIZED_PERSON]
+
+    notes.txt:3 ERROR CONTACT Phone: [ANONYMIZED_CONTACT]
+
+    notes.txt:4 ERROR LOCAL_PATH Archive: [ANONYMIZED_PATH]
+
+    notes.txt:5 ERROR REPO_HANDLE Repo: [ANONYMIZED_REPO]
+
+    README.md:2 ERROR AFFILIATION [ANONYMIZED_AFFILIATION] [ANONYMIZED_AFFILIATI
+
+    README.md:2 ERROR AFFILIATION [ANONYMIZED_AFFILIATION] [ANONYMIZED_AFFILIATI
+
+    README.md:2 ERROR PERSON_NAME YMIZED_AFFILIATION] · [ANONYMIZED_PERSON]
+
+    README.md:3 ERROR CONTACT Contact: [ANONYMIZED_CONTACT]
+
+    README.md:4 ERROR REPO_HANDLE Mirror: [ANONYMIZED_REPO]
+
+    README.md:5 WARN GRANT_CONTEST Funding: [ANONYMIZED_GRANT] / [ANONYMIZED_GRANT]
+
+    README.md:5 WARN GRANT_CONTEST Funding: [ANONYMIZED_GRANT] / [ANONYMIZED_GRANT]
+
+    refs.bib:2 ERROR PERSON_NAME report{audit, author={[ANONYMIZED_PERSON] and [ANONYMIZED_PERSO
+
+    refs.bib:2 ERROR PERSON_NAME report{audit, author={[ANONYMIZED_PERSON] and [ANONYMIZED_PERSO
+
+    refs.bib:3 ERROR AFFILIATION institution={[ANONYMIZED_AFFILIATION]},year={2026}}
+
+    run_eval.py:3 ERROR LOCAL_PATH ROOT = Path(r&quot;[ANONYMIZED_PATH]&quot;)
+
+    run_eval.py:3 ERROR REPO_HANDLE …[ANONYMIZED_REPO]…
+
+b'blind_submission_kit | exp/winter100-dev | initial command transcript'
+
+[exit=0]
+$ python -I -B -S -X utf8 finalize.py
+[stdout] baseline and verification
+dryrun 385
+runs 23
+materials/dev 10
+materials/dev_winter 101
+materials/dev_winter_v2 100
+protected 620 [0, 0, 0]
+parent 207 [0, 0, 0]
+directories ['example', 'example/blind_bundle', 'example/raw_submission']
+accept.py bytes=2369 SHA256=78038cd1c7ac0edfa8c68d8ae106fabfecf7b4bc942e40027b4778e3064734d8 first='import sys'
+baseline.json bytes=100641 SHA256=63d57fff0aaa1f177e25f1901c345f15f54d078cdc19be737ee58c25cc1376ff first='{'
+blind_cli.py bytes=1908 SHA256=b31798cdeacf5c46ea902d0c2d84d7636805877583beb5f8bfa82561797f0218 first='"""Offline CLI. Use -B to avoid bytecode writes."""'
+blind_engine.py bytes=12917 SHA256=0ad3e570fb1f22f26258d6ca44dd6c8301cfdfa88a8d2c77149e39c7543e0f96 first='"""Offline submission inspection. Paths are confined to this kit."""'
+example/blind_bundle/blind_manifest.json bytes=2216 SHA256=abcc80d6c35fbd25038f933b42305908763ecf4d2484ac5ad7d1336aba7e38f3 first='{'
+example/blind_bundle/blind_report.html bytes=432 SHA256=f2cd1f037281070394a47d466639073acf41a7eb8640cafea37534bbc37d11b4 first='<!doctype html><meta charset="utf-8">'
+example/blind_bundle/blind_report.md bytes=160 SHA256=63c5f9ec71c23a9c8dd0a965d5ea3cc9aa767d133bcb113de87f5d0278b887d6 first='# Blind submission'
+example/blind_bundle/config.json bytes=124 SHA256=3f4209f88d4a1839c3d2fb2847c707b8b8fc50a2854406d7230f26f54ace6be7 first='{'
+example/blind_bundle/main.tex bytes=287 SHA256=8c1a668f979c4113f384f7fc2d5f00bd3d6c8a68ab47da05dee1af8183f328b1 first='% SYNTHETIC'
+example/blind_bundle/notes.txt bytes=153 SHA256=01605b29259405bc6411cf2ae0ed349ead32f7679bc34013a786c9264a4cbbf8 first='SYNTHETIC'
+example/blind_bundle/README.md bytes=196 SHA256=6686afd7d196f064da0932388d93256cc90f0a5050e4da3fa1ec1df2f8790ad3 first='# SYNTHETIC pilot'
+example/blind_bundle/refs.bib bytes=158 SHA256=6e9ffcb04141cdfe337a1778755c6ed1e64351a0accd76691de20558e5d56997 first='% SYNTHETIC'
+example/blind_bundle/run_eval.py bytes=113 SHA256=808da8f6a64fe59f755c2ebe10afdfefb7543f65cb00531799e7676a125a3918 first='# SYNTHETIC'
+example/raw_submission/config.json bytes=166 SHA256=54767c06abba0cbd19502692c15142d14efe00260ffde33dbbbbfa300a1f0121 first='{'
+example/raw_submission/main.tex bytes=483 SHA256=2eb67fcea7387ab324bedd97c521d01bc70c5037898b67278f9a897de43465e8 first='% SYNTHETIC'
+example/raw_submission/notes.txt bytes=125 SHA256=c5c676055983716415e673e887f40f8e57ac339cb272e06777d06753bbd7e44c first='SYNTHETIC'
+example/raw_submission/README.md bytes=154 SHA256=4c5e067c52839e967ac83954c2b76a8e62a54f9e02759e84c94ac6c076404347 first='# SYNTHETIC pilot'
+example/raw_submission/refs.bib bytes=154 SHA256=fd6684e3a600e1f74c742ba95f3ecbe2837745d45d2b3ee820b94139f5d8a59e first='% SYNTHETIC'
+example/raw_submission/run_eval.py bytes=121 SHA256=d3ccf30506e4eb5d7e6f30909ecf5068639e0470a1db04df3262e045087504a1 first='# SYNTHETIC'
+example/scan.json bytes=6634 SHA256=3f438e550955e4031285b9c7feea11bd46da90b71475540b861067da337db876 first='{'
+example/scan.md bytes=2775 SHA256=d12d962c8f2c3b4a4d91c43ac2e76727a2d5915acba6aee30479e1d575975eaa first='# Blind scan'
+finalize.py bytes=9914 SHA256=25c0656e231227ea3d9ebd8055dc8b0c63836cbda4fc55aa3137253eef59aa52 first='"""Generate the audit inventory after successful replay."""'
+replay.py bytes=3342 SHA256=e5aa6aa12ccd78533ede463e679d18995a5bbce4771918edd0e625576c013648 first='"""Run from the kit: python -I -B -S -X utf8 replay.py"""'
+rollback.py bytes=1010 SHA256=5c6dd379596360a418d34f392d4932b53593a69d7ee30ed9b0c662dc7e268d2b first='"""Remove only unchanged manifest entries."""'
+test_blind_submission.py bytes=7385 SHA256=e048cd65de8d86c98979f4e8692659b6a31424579e13906c73ac8ec998c95151 first='"""SYNTHETIC offline unit suite."""'
+[stderr] empty
+[checks exit=0] socket.events=0 API=0 CNY=0.00
+REPORT_FOR_GEMINI_BLIND_SUBMISSION.md bytes=6838 SHA256=22c403a7171b8db8081cb28b8c14cce6efc84978d87f96898d06f87139389387 first=# 双盲投稿工具包｜离线验收报告
+blind_submission_verification.log bytes=46622 first=blind_submission_kit | exp/winter100-dev | initial command transcript

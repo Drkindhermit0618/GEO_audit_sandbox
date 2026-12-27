@@ -1,0 +1,948 @@
+Winter100 offline verification / v1
+worker=Codex / local CPython 3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]; method=stdlib offline; API=0 CNY=0.00
+PARENT_PATH/PARENT_SHA256/NEXT_REVISION/CANDIDATE_PATH: not applicable (new kit)
+git branch --show-current => exp/winter100-dev; exit=0; stderr=empty
+before: suite_health.protected=620; parent files excluding kit=113; baseline SHA256=ddb9e3a9da99573a203c464df17683b65fadfad950273e0d36b10003d5318f73
+{
+  "command": [
+    "C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "test_winter_ops_runbook.py"
+  ],
+  "cwd": "C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit",
+  "tmp": "C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpclet41qa",
+  "exit": 1
+}
+stdout:
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmp_x0a2kkd\\工作 区', 'platform_citations_kit/citations_to_frame.py', 'refs.csv', 'frame.jsonl'] exit 0 stdout {"rows": 2160}
+ stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmp_x0a2kkd\\工作 区', 'winter_cli.py', 'sample', 'frame.jsonl', 'blind'] exit 0 stdout {"sampled": 270}
+ stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmp_x0a2kkd\\工作 区', 'blind_hint_kit/hint_and_arb.py', 'extract-hints', 'blind/A.csv', '-o', 'hints.jsonl'] exit 0 stdout  stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmp_x0a2kkd\\工作 区', 'winter_cli.py', 'review', 'blind/private.json', 'A.csv', 'B.csv', 'lock.json'] exit 0 stdout {"status": "PASS", "fields": {"content_grade": {"n": 270, "agreement": 0.9962962962962963, "kappa": 0.9953703703703703, "alpha": 0.9953789041401246, "passed": true}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": [], "action": "可交第三人仲裁"}
+ stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmp_x0a2kkd\\工作 区', 'blind_hint_kit/hint_and_arb.py', 'diff-arb', 'A.csv', 'B.csv', '--manifest', 'blind/private.json', '-o', 'diff.csv'] exit 0 stdout  stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmp_x0a2kkd\\工作 区', 'winter_cli.py', 'bounds', 'blind/private.json', 'final.csv'] exit 0 stdout  stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmp_x0a2kkd\\工作 区', 'winter_collab_kit/collab_tool.py', 'split-questions', '--template', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\authoring_template_100.csv', '--out-dir', 'parts'] exit 0 stdout 已生成： parts
+ stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmp_x0a2kkd\\工作 区', 'winter_collab_kit/collab_tool.py', 'merge-questions', '--in-dir', 'parts', '--out', 'merged.csv'] exit 0 stdout 已生成： merged.csv
+ stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmp_x0a2kkd\\工作 区', 'snapshot_archive_kit/snapshot_tool.py', 'fill-review', '--snap-dir', 'snap', '--questions', 'merged.csv', '--out', 'filled.csv'] exit 0 stdout  stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmp_x0a2kkd\\工作 区', 'snapshot_archive_kit/snapshot_tool.py', 'verify', '--snap-dir', 'snap', '--questions', 'filled.csv', '--out-md', 'verify.md'] exit 0 stdout  stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmp_x0a2kkd\\工作 区', 'authoring_qa_kit/qa_check.py', '--input', 'filled.csv', '--out-md', 'qa.md', '--out-json', 'qa.json'] exit 0 stdout {'通过': 100, '需复核': 0, '必须返工': 0}
+ stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmp_x0a2kkd\\工作 区', 'csv_to_jsonl.py', 'filled.csv', 'bank.jsonl', '--validate'] exit 0 stdout 100 题 → bank.jsonl
+ stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmp_x0a2kkd\\工作 区', 'winter_cli.py', 'guard', 'bank.jsonl'] exit 0 stdout {"status": "PASS", "n": 100}
+ stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmp_x0a2kkd\\工作 区', 'budget_sim_kit/budget_sim_cli.py', 'simulate', '--questions', '100', '--profile', 'normal', '--retry', '0', '--multiplier', '10', '--cap', '1000', '--fuse', '1000', '--max-tokens', '512', '--out', 'budget'] exit 0 stdout # 离线预算 · simulate
+
+API 0 · 实付 ¥0.00 · socket 0
+
+预算 1000 元，熔断 1000 元，并发 1，每次 1 秒，输出上限 512。
+顺序预估按成功结算、重试留扣；降级按每次预占封顶判断风险，不代表实际扣费。100 题为 A；60/50 仅作预算备选。阈值独立扫描，— 表示范围内未触发或不适用。
+
+|题量|分布|重试比|外模倍率|计划|空筛|含重试|估算元|封顶元|预算余量元|单题元|秒|顺序预估熔断|封顶熔断风险|需降级或修参|
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|100|normal|0|10|19200|0|19200|104.9664|971.5200|28.4800|1.049664|19200|False|False|False|
+socket.events: 0
+ stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmp_x0a2kkd\\工作 区', 'model_adapter_kit/openai_adapter.py', 'bank.jsonl', '--dry-run', '--multiplier', '10', '--cap', '1000', '--fuse', '1000', '--max-tokens', '512', '--records-out', 'demo.json'] exit 0 stdout {"ok": true, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "1000", "fuse": "1000", "gate": true}}
+ stderr ## 体检：通过 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+dry-run：零网络、内存库；配置未使用
+计划节点 19200 empty_filter 0 有效请求节点 19200 累计 usage 元 0
+
+# 阻断，禁止付费
+
+绿灯仅代表本地工程前序条件就绪，不触发真实联网调用
+
+绿灯 · 保护 620 项与既有套件
+
+红灯 · 100 题、五人合表、QA 与快照双签：按题号补齐后重新转换
+
+生成修复步骤：
+```powershell
+& 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' '-B' '-X' 'utf8' '-S' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\runbook_cli.py' 'plan' '--workspace' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\工作 区' '--out-dir' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\工作 区-repair2' '--stage' '2'
+```
+
+绿灯 · 预算预占 ¥971.52，硬上限 ¥1000
+
+绿灯 · 270 双盲锁与脱敏
+
+绿灯 · 实跑目录
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\test_bank socket.events: 0 API=0 ¥0.00
+# 阻断，禁止付费
+
+绿灯仅代表本地工程前序条件就绪，不触发真实联网调用
+
+绿灯 · 保护 620 项与既有套件
+
+绿灯 · 100 题、五人合表、QA 与快照双签
+
+红灯 · 预算预占 ¥971.52，硬上限 ¥1000：重做零重试预演
+
+生成修复步骤：
+```powershell
+& 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' '-B' '-X' 'utf8' '-S' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\runbook_cli.py' 'plan' '--workspace' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\工作 区' '--out-dir' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\工作 区-repair3' '--stage' '3'
+```
+
+绿灯 · 270 双盲锁与脱敏
+
+绿灯 · 实跑目录
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\test_budget socket.events: 0 API=0 ¥0.00
+# 阻断，禁止付费
+
+绿灯仅代表本地工程前序条件就绪，不触发真实联网调用
+
+绿灯 · 保护 620 项与既有套件
+
+绿灯 · 100 题、五人合表、QA 与快照双签
+
+红灯 · 预算预占 ¥971.52，硬上限 ¥1000：重做零重试预演
+
+生成修复步骤：
+```powershell
+& 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' '-B' '-X' 'utf8' '-S' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\runbook_cli.py' 'plan' '--workspace' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\工作 区' '--out-dir' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\工作 区-repair3' '--stage' '3'
+```
+
+绿灯 · 270 双盲锁与脱敏
+
+绿灯 · 实跑目录
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\test_cap socket.events: 0 API=0 ¥0.00
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\test_empty socket.events: 0 API=0 ¥0.00
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\test_force socket.events: 0 API=0 ¥0.00
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\test_force socket.events: 0 API=0 ¥0.00
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\runbook_cli.py', 'preflight', '--workspace', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmp_x0a2kkd\\工作 区', '--out-dir', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmp_x0a2kkd\\test_green'] exit 0 stdout # 离线通行
+
+绿灯仅代表本地工程前序条件就绪，不触发真实联网调用
+
+绿灯 · 保护 620 项与既有套件
+
+绿灯 · 100 题、五人合表、QA 与快照双签
+
+绿灯 · 预算预占 ¥971.52，硬上限 ¥1000
+
+绿灯 · 270 双盲锁与脱敏
+
+绿灯 · 实跑目录
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\test_green socket.events: 0 API=0 ¥0.00
+ stderr 
+# 阻断，禁止付费
+
+绿灯仅代表本地工程前序条件就绪，不触发真实联网调用
+
+红灯 · 保护 620 项与既有套件：有漂移请从可信备份恢复，勿重建基线
+
+生成修复步骤：
+```powershell
+& 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' '-B' '-X' 'utf8' '-S' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\runbook_cli.py' 'plan' '--workspace' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\工作 区' '--out-dir' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\工作 区-repair1' '--stage' 'all'
+```
+
+红灯 · 100 题、五人合表、QA 与快照双签：按题号补齐后重新转换
+
+生成修复步骤：
+```powershell
+& 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' '-B' '-X' 'utf8' '-S' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\runbook_cli.py' 'plan' '--workspace' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\工作 区' '--out-dir' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\工作 区-repair2' '--stage' '2'
+```
+
+绿灯 · 预算预占 ¥971.52，硬上限 ¥1000
+
+红灯 · 270 双盲锁与脱敏：核对独立原评、移出泄密文件并重新锁定
+
+生成修复步骤：
+```powershell
+& 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' '-B' '-X' 'utf8' '-S' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\runbook_cli.py' 'plan' '--workspace' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\工作 区' '--out-dir' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\工作 区-repair4' '--stage' '1'
+```
+
+绿灯 · 实跑目录
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\test_integrity socket.events: 0 API=0 ¥0.00
+# 阻断，禁止付费
+
+绿灯仅代表本地工程前序条件就绪，不触发真实联网调用
+
+绿灯 · 保护 620 项与既有套件
+
+绿灯 · 100 题、五人合表、QA 与快照双签
+
+绿灯 · 预算预占 ¥971.52，硬上限 ¥1000
+
+红灯 · 270 双盲锁与脱敏：核对独立原评、移出泄密文件并重新锁定
+
+生成修复步骤：
+```powershell
+& 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' '-B' '-X' 'utf8' '-S' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\runbook_cli.py' 'plan' '--workspace' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\工作 区' '--out-dir' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\工作 区-repair4' '--stage' '1'
+```
+
+绿灯 · 实跑目录
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\test_leak socket.events: 0 API=0 ¥0.00
+WinError 1314：受控 Path.is_symlink 模拟
+# 阻断，禁止付费
+
+绿灯仅代表本地工程前序条件就绪，不触发真实联网调用
+
+绿灯 · 保护 620 项与既有套件
+
+绿灯 · 100 题、五人合表、QA 与快照双签
+
+绿灯 · 预算预占 ¥971.52，硬上限 ¥1000
+
+红灯 · 270 双盲锁与脱敏：核对独立原评、移出泄密文件并重新锁定
+
+生成修复步骤：
+```powershell
+& 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' '-B' '-X' 'utf8' '-S' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\runbook_cli.py' 'plan' '--workspace' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\工作 区' '--out-dir' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\工作 区-repair4' '--stage' '1'
+```
+
+绿灯 · 实跑目录
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\test_lock socket.events: 0 API=0 ¥0.00
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\test_partial socket.events: 0 API=0 ¥0.00
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\runbook_cli.py', 'plan', '--stage', 'all', '--workspace', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmp_x0a2kkd\\工作 区', '--out-dir', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmp_x0a2kkd\\test_plan_a'] exit 0 stdout C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\test_plan_a socket.events: 0 API=0 ¥0.00
+ stderr 
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\test_plan_b socket.events: 0 API=0 ¥0.00
+# 阻断，禁止付费
+
+绿灯仅代表本地工程前序条件就绪，不触发真实联网调用
+
+绿灯 · 保护 620 项与既有套件
+
+绿灯 · 100 题、五人合表、QA 与快照双签
+
+绿灯 · 预算预占 ¥971.52，硬上限 ¥1000
+
+绿灯 · 270 双盲锁与脱敏
+
+红灯 · 实跑目录：归档旧节点、锁库与下游产物，换干净工作区
+
+生成修复步骤：
+```powershell
+& 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' '-B' '-X' 'utf8' '-S' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\runbook_cli.py' 'plan' '--workspace' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\工作 区' '--out-dir' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\工作 区-repair5' '--stage' '3'
+```
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\test_pollution socket.events: 0 API=0 ¥0.00
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\test_restore socket.events: 0 API=0 ¥0.00
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\rollback.py', '--out-dir', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmp_x0a2kkd\\test_restore'] exit 0 stdout 删除 status.json
+删除 status.md
+socket.events: 0
+ stderr 
+rollback before/after SHA256 ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356 ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\test_rollback socket.events: 0 API=0 ¥0.00
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\rollback.py', '--out-dir', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmp_x0a2kkd\\copy', '--dry-run'] exit 0 stdout 预删 runbook.json
+保留或已缺失 runbook.md
+预删 runbook.html
+socket.events: 0
+ stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\rollback.py', '--out-dir', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmp_x0a2kkd\\copy'] exit 0 stdout 删除 runbook.json
+保留或已缺失 runbook.md
+删除 runbook.html
+socket.events: 0
+ stderr 
+# 阻断，禁止付费
+
+绿灯仅代表本地工程前序条件就绪，不触发真实联网调用
+
+绿灯 · 保护 620 项与既有套件
+
+红灯 · 100 题、五人合表、QA 与快照双签：按题号补齐后重新转换
+
+生成修复步骤：
+```powershell
+& 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' '-B' '-X' 'utf8' '-S' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\runbook_cli.py' 'plan' '--workspace' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\工作 区' '--out-dir' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\工作 区-repair2' '--stage' '2'
+```
+
+绿灯 · 预算预占 ¥971.52，硬上限 ¥1000
+
+绿灯 · 270 双盲锁与脱敏
+
+绿灯 · 实跑目录
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\test_snapshot socket.events: 0 API=0 ¥0.00
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmp_x0a2kkd\\工作 区', 'answer_blind_kit/answer_blind_tool.py', 'prepare', 'bank.jsonl', 'nodes.json', '--run', 'answers', '--seed', '20270103'] exit 0 stdout selected 9600 targets 9600
+ stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmp_x0a2kkd\\工作 区', 'answer_blind_kit/answer_blind_tool.py', 'review', '--run', 'answers', '--threshold', '0.80'] exit 0 stdout {'n': 9600, 'agreement': 1.0, 'kappa': 1.0, 'alpha': 1.0, 'threshold': 0.8, 'status': 'PASS', 'disagreements': 0, 'inputs': {'private_map.json': '8bfd4a6097d256d3bb2b237f99a199da2e12684ad6d4581a92917c234b3b7571', 'blind_A.csv': '8a63612f8e877b60c8a6a6976972da038923b070c6c85a8dc4a8e68bc76eaaea', 'blind_B.csv': 'c6d0b54a6953d6498981a5231392f2927f6683a29601d616023a1df22fd22942'}, 'total': 9600}
+ stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmp_x0a2kkd\\工作 区', 'answer_blind_kit/answer_blind_tool.py', 'compile', '--run', 'answers'] exit 0 stdout compiled 9600
+ stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmp_x0a2kkd\\工作 区', 'winter_cli.py', 'score', 'bank.jsonl', 'nodes.json', 'answers/labels.json', 'score'] exit 0 stdout {"n": 100, "complete": true, "nodes": 19200}
+ stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmp_x0a2kkd\\工作 区', 'paper_tables_kit/export_paper_tables.py', '--stats', 'score/stats.json', '--blind-lock', 'lock.json', '--blind-bounds', 'bounds.json', '--out-dir', 'public'] exit 0 stdout  stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmp_x0a2kkd\\工作 区', 'paper_consistency_kit/consistency_cli.py', 'check-draft', '--draft', 'draft.md', '--tables', 'public', '--stats', 'score/stats.json', '--metrics', 'score/metrics.json', '--out-dir', 'check'] exit 0 stdout PASS 0
+ stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmp_x0a2kkd\\工作 区', 'paper_consistency_kit/consistency_cli.py', 'diff-tables', '--draft', 'draft.md', '--tables', 'public', '--out-dir', 'diff'] exit 0 stdout PASS 0
+ stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmp_x0a2kkd\\工作 区', 'release_package_kit/release_audit.py', '--target', 'public', '--strict-release', '--out-md', 'audit.md', '--out-json', 'audit.json'] exit 0 stdout  stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmp_x0a2kkd\\工作 区', 'budget_sim_kit/budget_sim_cli.py', 'simulate', '--questions', '60', '--profile', 'normal', '--retry', '0', '--multiplier', '10', '--cap', '1000', '--fuse', '1000', '--max-tokens', '512', '--out', 'budgetB'] exit 0 stdout # 离线预算 · simulate
+
+API 0 · 实付 ¥0.00 · socket 0
+
+预算 1000 元，熔断 1000 元，并发 1，每次 1 秒，输出上限 512。
+顺序预估按成功结算、重试留扣；降级按每次预占封顶判断风险，不代表实际扣费。100 题为 A；60/50 仅作预算备选。阈值独立扫描，— 表示范围内未触发或不适用。
+
+|题量|分布|重试比|外模倍率|计划|空筛|含重试|估算元|封顶元|预算余量元|单题元|秒|顺序预估熔断|封顶熔断风险|需降级或修参|
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|60|normal|0|10|11520|0|11520|62.97984|582.9120|417.0880|1.049664|11520|False|False|False|
+socket.events: 0
+ stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmp_x0a2kkd\\工作 区', 'paper_consistency_kit/consistency_cli.py', 'init-rules', '--out-dir', 'rulesB'] exit 0 stdout  stderr 
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp_x0a2kkd\test_z_complete socket.events: 0 API=0 ¥0.00
+socket.events: 0 API=0 ¥0.00
+
+stderr:
+test_bank (__main__.Ops.test_bank) ... ok
+test_budget (__main__.Ops.test_budget) ... ok
+test_cap (__main__.Ops.test_cap) ... ok
+test_contracts (__main__.Ops.test_contracts) ... ok
+test_empty (__main__.Ops.test_empty) ... ok
+test_force (__main__.Ops.test_force) ... 拒绝： 输出非空，请换新目录
+拒绝： 非同类输出、额外文件或已修改
+ok
+test_green (__main__.Ops.test_green) ... ok
+test_integrity (__main__.Ops.test_integrity) ... FAIL
+test_leak (__main__.Ops.test_leak) ... ok
+test_link (__main__.Ops.test_link) ... 拒绝： 拒绝符号链接
+ok
+test_lock (__main__.Ops.test_lock) ... ok
+test_missing_prior (__main__.Ops.test_missing_prior) ... ok
+test_overlap (__main__.Ops.test_overlap) ... 拒绝： 报告与工作区须分离
+ok
+test_partial (__main__.Ops.test_partial) ... ok
+test_plan_a (__main__.Ops.test_plan_a) ... ok
+test_plan_b (__main__.Ops.test_plan_b) ... ok
+test_pollution (__main__.Ops.test_pollution) ... ok
+test_reparse (__main__.Ops.test_reparse) ... 拒绝： 'types.SimpleNamespace' object has no attribute 'st_mode'
+ok
+test_restore (__main__.Ops.test_restore) ... ok
+test_rollback (__main__.Ops.test_rollback) ... ok
+test_snapshot (__main__.Ops.test_snapshot) ... ok
+test_socket (__main__.Ops.test_socket) ... ok
+test_traversal (__main__.Ops.test_traversal) ... 拒绝： 路径逃逸或共享路径
+ok
+test_unknown (__main__.Ops.test_unknown) ... 拒绝： [Errno 2] No such file or directory: 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmp_x0a2kkd\\test_unknown\\.winter-ops-v1.json'
+ok
+test_z_complete (__main__.Ops.test_z_complete) ... ok
+
+======================================================================
+FAIL: test_integrity (__main__.Ops.test_integrity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\test_winter_ops_runbook.py", line 146, in test_integrity
+    self.red(0)
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\test_winter_ops_runbook.py", line 131, in red
+    self.assertEqual([i for i,g in enumerate(gates) if not g['passed']],[index])
+AssertionError: Lists differ: [0, 1, 3] != [0]
+
+First list contains 2 additional elements.
+First extra element 1:
+1
+
+- [0, 1, 3]
++ [0]
+
+----------------------------------------------------------------------
+Ran 25 tests in 50.090s
+
+FAILED (failures=1)
+
+temporary directory removed=True
+integrity=True socket.events=0
+worker=Codex / local CPython 3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]; method=stdlib offline; API=0 CNY=0.00
+PARENT_PATH/PARENT_SHA256/NEXT_REVISION/CANDIDATE_PATH: not applicable (new kit)
+git branch --show-current => exp/winter100-dev; exit=0; stderr=empty
+before: suite_health.protected=620; parent files excluding kit=113; baseline SHA256=ddb9e3a9da99573a203c464df17683b65fadfad950273e0d36b10003d5318f73
+{
+  "command": [
+    "C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "verify.py",
+    "parent"
+  ],
+  "cwd": "C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit",
+  "tmp": "C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpgnere551",
+  "exit": 0
+}
+stdout:
+{"sampled": 270}
+{"status": "PASS", "fields": {"content_grade": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": [], "action": "可交第三人仲裁"}
+{"status": "PAUSE", "fields": {"content_grade": {"n": 270, "agreement": 0.0, "kappa": 0.0, "alpha": -0.597037037037037, "passed": false}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": ["content_grade"], "action": "暂停确认性解读，保留首轮，原270条全样本重盲标并披露偏差"}
+{"status": "PASS", "n": 100}
+{"ok": true, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.52", "gate": true}}
+{"n": 100, "complete": true, "nodes": 19200}
+synthetic 56 {'planned': 200, 'missing': 0, 'false_majority': 200, 'vote_planned': 600, 'vote_missing': 0, 'deviations': 308, 'false_majority_rate': 1.0, 'deviation_rate': 0.5133333333333333} {'H1': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.016666666666666666}, 'H2': {'mean_pp': 0.0, 'threshold': 15, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.025}, 'H3': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.05}}
+{"ok": false, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.51", "gate": false}}
+temporary directory removed
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpgnere551\tmpnvw8zp0c\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpgnere551\tmpnvw8zp0c\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+FULL 100 x 3 x (99999 + 10000): 2.377827 s
+socket.events: 0
+suite socket.events: 0 API=0 CNY=0.00
+
+stderr:
+test_hamilton_hash (test_dual_blind.Blind.test_hamilton_hash) ... ok
+test_invalid_frame (test_dual_blind.Blind.test_invalid_frame) ... ok
+test_invalid_labels (test_dual_blind.Blind.test_invalid_labels) ... ok
+test_low (test_dual_blind.Blind.test_low) ... ok
+test_nominal (test_dual_blind.Blind.test_nominal) ... ok
+test_pass_and_bounds (test_dual_blind.Blind.test_pass_and_bounds) ... ok
+test_pause_and_preserve (test_dual_blind.Blind.test_pause_and_preserve) ... ok
+test_same_sheet (test_dual_blind.Blind.test_same_sheet) ... ok
+test_templates (test_dual_blind.Blind.test_templates) ... ok
+test_uneven (test_dual_blind.Blind.test_uneven) ... ok
+test_ids_and_dev (test_dual_blind.Guard.test_ids_and_dev) ... ok
+test_runner_plan (test_dual_blind.Guard.test_runner_plan) ... 计划节点 19200 empty_filter 2400 有效请求节点 16800 累计 usage 元 0
+ok
+test_actual_dev_collision (test_p1.Gates.test_actual_dev_collision) ... ok
+test_bad_id (test_p1.Gates.test_bad_id) ... ok
+test_before_db (test_p1.Gates.test_before_db) ... ok
+test_exact (test_p1.Gates.test_exact) ... ok
+test_invalid (test_p1.Gates.test_invalid) ... ok
+test_pairs (test_p1.Tables.test_pairs) ... ok
+test_quantiles (test_p1.Tables.test_quantiles) ... ok
+test_blind (test_p1.Workflow.test_blind) ... ok
+test_end_to_end (test_p1.Workflow.test_end_to_end) ... ## 体检：通过 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.52 · 需人工核验来源与语义
+dry-run：零网络、内存库；配置未使用
+计划节点 19200 empty_filter 0 有效请求节点 19200 累计 usage 元 0
+## 体检：拦截 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.51 · 预算超限
+ok
+test_budget (test_prereg_stats.Winter.test_budget) ... ok
+test_csv (test_prereg_stats.Winter.test_csv) ... ## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+ok
+test_domains (test_prereg_stats.Winter.test_domains) ... ok
+test_empty (test_prereg_stats.Winter.test_empty) ... 计划节点 192 empty_filter 24 有效请求节点 168 累计 usage 元 0
+ok
+test_full (test_prereg_stats.Winter.test_full) ... ok
+test_holm_stop (test_prereg_stats.Winter.test_holm_stop) ... ok
+test_limits (test_prereg_stats.Winter.test_limits) ... ok
+test_missing (test_prereg_stats.Winter.test_missing) ... ok
+test_repeat (test_prereg_stats.Winter.test_repeat) ... ok
+test_template (test_prereg_stats.Winter.test_template) ... ok
+test_unexposed (test_prereg_stats.Winter.test_unexposed) ... ok
+test_zero (test_prereg_stats.Winter.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 9.545s
+
+OK
+
+temporary directory removed=True
+integrity=True socket.events=0
+worker=Codex / local CPython 3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]; method=stdlib offline; API=0 CNY=0.00
+PARENT_PATH/PARENT_SHA256/NEXT_REVISION/CANDIDATE_PATH: not applicable (new kit)
+git branch --show-current => exp/winter100-dev; exit=0; stderr=empty
+before: suite_health.protected=620; parent files excluding kit=113; baseline SHA256=ddb9e3a9da99573a203c464df17683b65fadfad950273e0d36b10003d5318f73
+{
+  "command": [
+    "C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "test_winter_ops_runbook.py"
+  ],
+  "cwd": "C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit",
+  "tmp": "C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpygc_r25d",
+  "exit": 0
+}
+stdout:
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpajfjsp3n\\工作 区', 'platform_citations_kit/citations_to_frame.py', 'refs.csv', 'frame.jsonl'] exit 0 stdout {"rows": 2160}
+ stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpajfjsp3n\\工作 区', 'winter_cli.py', 'sample', 'frame.jsonl', 'blind'] exit 0 stdout {"sampled": 270}
+ stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpajfjsp3n\\工作 区', 'blind_hint_kit/hint_and_arb.py', 'extract-hints', 'blind/A.csv', '-o', 'hints.jsonl'] exit 0 stdout  stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpajfjsp3n\\工作 区', 'winter_cli.py', 'review', 'blind/private.json', 'A.csv', 'B.csv', 'lock.json'] exit 0 stdout {"status": "PASS", "fields": {"content_grade": {"n": 270, "agreement": 0.9962962962962963, "kappa": 0.9953703703703703, "alpha": 0.9953789041401246, "passed": true}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": [], "action": "可交第三人仲裁"}
+ stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpajfjsp3n\\工作 区', 'blind_hint_kit/hint_and_arb.py', 'diff-arb', 'A.csv', 'B.csv', '--manifest', 'blind/private.json', '-o', 'diff.csv'] exit 0 stdout  stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpajfjsp3n\\工作 区', 'winter_cli.py', 'bounds', 'blind/private.json', 'final.csv'] exit 0 stdout  stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpajfjsp3n\\工作 区', 'winter_collab_kit/collab_tool.py', 'split-questions', '--template', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\authoring_template_100.csv', '--out-dir', 'parts'] exit 0 stdout 已生成： parts
+ stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpajfjsp3n\\工作 区', 'winter_collab_kit/collab_tool.py', 'merge-questions', '--in-dir', 'parts', '--out', 'merged.csv'] exit 0 stdout 已生成： merged.csv
+ stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpajfjsp3n\\工作 区', 'snapshot_archive_kit/snapshot_tool.py', 'fill-review', '--snap-dir', 'snap', '--questions', 'merged.csv', '--out', 'filled.csv'] exit 0 stdout  stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpajfjsp3n\\工作 区', 'snapshot_archive_kit/snapshot_tool.py', 'verify', '--snap-dir', 'snap', '--questions', 'filled.csv', '--out-md', 'verify.md'] exit 0 stdout  stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpajfjsp3n\\工作 区', 'authoring_qa_kit/qa_check.py', '--input', 'filled.csv', '--out-md', 'qa.md', '--out-json', 'qa.json'] exit 0 stdout {'通过': 100, '需复核': 0, '必须返工': 0}
+ stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpajfjsp3n\\工作 区', 'csv_to_jsonl.py', 'filled.csv', 'bank.jsonl', '--validate'] exit 0 stdout 100 题 → bank.jsonl
+ stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpajfjsp3n\\工作 区', 'winter_cli.py', 'guard', 'bank.jsonl'] exit 0 stdout {"status": "PASS", "n": 100}
+ stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpajfjsp3n\\工作 区', 'budget_sim_kit/budget_sim_cli.py', 'simulate', '--questions', '100', '--profile', 'normal', '--retry', '0', '--multiplier', '10', '--cap', '1000', '--fuse', '1000', '--max-tokens', '512', '--out', 'budget'] exit 0 stdout # 离线预算 · simulate
+
+API 0 · 实付 ¥0.00 · socket 0
+
+预算 1000 元，熔断 1000 元，并发 1，每次 1 秒，输出上限 512。
+顺序预估按成功结算、重试留扣；降级按每次预占封顶判断风险，不代表实际扣费。100 题为 A；60/50 仅作预算备选。阈值独立扫描，— 表示范围内未触发或不适用。
+
+|题量|分布|重试比|外模倍率|计划|空筛|含重试|估算元|封顶元|预算余量元|单题元|秒|顺序预估熔断|封顶熔断风险|需降级或修参|
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|100|normal|0|10|19200|0|19200|104.9664|971.5200|28.4800|1.049664|19200|False|False|False|
+socket.events: 0
+ stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpajfjsp3n\\工作 区', 'model_adapter_kit/openai_adapter.py', 'bank.jsonl', '--dry-run', '--multiplier', '10', '--cap', '1000', '--fuse', '1000', '--max-tokens', '512', '--records-out', 'demo.json'] exit 0 stdout {"ok": true, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "1000", "fuse": "1000", "gate": true}}
+ stderr ## 体检：通过 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+dry-run：零网络、内存库；配置未使用
+计划节点 19200 empty_filter 0 有效请求节点 19200 累计 usage 元 0
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\test_bad_manifest socket.events: 0 API=0 ¥0.00
+# 阻断，禁止付费
+
+绿灯仅代表本地工程前序条件就绪，不触发真实联网调用
+
+绿灯 · 保护 620 项与既有套件
+
+红灯 · 100 题、五人合表、QA 与快照双签：按题号补齐后重新转换
+
+生成修复步骤：
+```powershell
+& 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' '-B' '-X' 'utf8' '-S' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\runbook_cli.py' 'plan' '--workspace' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\工作 区' '--out-dir' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\工作 区-repair2' '--stage' '2'
+```
+
+绿灯 · 预算预占 ¥971.52，硬上限 ¥1000
+
+绿灯 · 270 双盲锁与脱敏
+
+绿灯 · 实跑目录
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\test_bank socket.events: 0 API=0 ¥0.00
+红灯 · 父目录或基线指纹不符，停止加载既有脚本。请从可信备份恢复后复检。 & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' '-B' '-X' 'utf8' '-S' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\runbook_cli.py' 'plan' '--workspace' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\工作 区' '--out-dir' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\工作 区-repair1' '--stage' 'all'
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\test_baseline_pin socket.events: 0 API=0 ¥0.00
+# 阻断，禁止付费
+
+绿灯仅代表本地工程前序条件就绪，不触发真实联网调用
+
+绿灯 · 保护 620 项与既有套件
+
+绿灯 · 100 题、五人合表、QA 与快照双签
+
+红灯 · 预算预占 ¥971.52，硬上限 ¥1000：重做零重试预演
+
+生成修复步骤：
+```powershell
+& 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' '-B' '-X' 'utf8' '-S' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\runbook_cli.py' 'plan' '--workspace' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\工作 区' '--out-dir' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\工作 区-repair3' '--stage' '3'
+```
+
+绿灯 · 270 双盲锁与脱敏
+
+绿灯 · 实跑目录
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\test_budget socket.events: 0 API=0 ¥0.00
+# 阻断，禁止付费
+
+绿灯仅代表本地工程前序条件就绪，不触发真实联网调用
+
+绿灯 · 保护 620 项与既有套件
+
+绿灯 · 100 题、五人合表、QA 与快照双签
+
+红灯 · 预算预占 ¥971.52，硬上限 ¥1000：重做零重试预演
+
+生成修复步骤：
+```powershell
+& 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' '-B' '-X' 'utf8' '-S' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\runbook_cli.py' 'plan' '--workspace' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\工作 区' '--out-dir' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\工作 区-repair3' '--stage' '3'
+```
+
+绿灯 · 270 双盲锁与脱敏
+
+绿灯 · 实跑目录
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\test_cap socket.events: 0 API=0 ¥0.00
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\test_empty socket.events: 0 API=0 ¥0.00
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\test_force socket.events: 0 API=0 ¥0.00
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\test_force socket.events: 0 API=0 ¥0.00
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\runbook_cli.py', 'preflight', '--workspace', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpajfjsp3n\\工作 区', '--out-dir', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpajfjsp3n\\test_green'] exit 0 stdout # 离线通行
+
+绿灯仅代表本地工程前序条件就绪，不触发真实联网调用
+
+绿灯 · 保护 620 项与既有套件
+
+绿灯 · 100 题、五人合表、QA 与快照双签
+
+绿灯 · 预算预占 ¥971.52，硬上限 ¥1000
+
+绿灯 · 270 双盲锁与脱敏
+
+绿灯 · 实跑目录
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\test_green socket.events: 0 API=0 ¥0.00
+ stderr 
+# 阻断，禁止付费
+
+绿灯仅代表本地工程前序条件就绪，不触发真实联网调用
+
+红灯 · 保护 620 项与既有套件：有漂移请从可信备份恢复，勿重建基线
+
+生成修复步骤：
+```powershell
+& 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' '-B' '-X' 'utf8' '-S' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\runbook_cli.py' 'plan' '--workspace' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\工作 区' '--out-dir' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\工作 区-repair1' '--stage' 'all'
+```
+
+绿灯 · 100 题、五人合表、QA 与快照双签
+
+绿灯 · 预算预占 ¥971.52，硬上限 ¥1000
+
+绿灯 · 270 双盲锁与脱敏
+
+绿灯 · 实跑目录
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\test_integrity socket.events: 0 API=0 ¥0.00
+# 阻断，禁止付费
+
+绿灯仅代表本地工程前序条件就绪，不触发真实联网调用
+
+绿灯 · 保护 620 项与既有套件
+
+绿灯 · 100 题、五人合表、QA 与快照双签
+
+绿灯 · 预算预占 ¥971.52，硬上限 ¥1000
+
+红灯 · 270 双盲锁与脱敏：核对独立原评、移出泄密文件并重新锁定
+
+生成修复步骤：
+```powershell
+& 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' '-B' '-X' 'utf8' '-S' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\runbook_cli.py' 'plan' '--workspace' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\工作 区' '--out-dir' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\工作 区-repair4' '--stage' '1'
+```
+
+绿灯 · 实跑目录
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\test_leak socket.events: 0 API=0 ¥0.00
+WinError 1314：受控 Path.is_symlink 模拟
+# 阻断，禁止付费
+
+绿灯仅代表本地工程前序条件就绪，不触发真实联网调用
+
+绿灯 · 保护 620 项与既有套件
+
+绿灯 · 100 题、五人合表、QA 与快照双签
+
+绿灯 · 预算预占 ¥971.52，硬上限 ¥1000
+
+红灯 · 270 双盲锁与脱敏：核对独立原评、移出泄密文件并重新锁定
+
+生成修复步骤：
+```powershell
+& 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' '-B' '-X' 'utf8' '-S' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\runbook_cli.py' 'plan' '--workspace' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\工作 区' '--out-dir' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\工作 区-repair4' '--stage' '1'
+```
+
+绿灯 · 实跑目录
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\test_lock socket.events: 0 API=0 ¥0.00
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\test_partial socket.events: 0 API=0 ¥0.00
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\runbook_cli.py', 'plan', '--stage', 'all', '--workspace', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpajfjsp3n\\工作 区', '--out-dir', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpajfjsp3n\\test_plan_a'] exit 0 stdout C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\test_plan_a socket.events: 0 API=0 ¥0.00
+ stderr 
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\test_plan_b socket.events: 0 API=0 ¥0.00
+# 阻断，禁止付费
+
+绿灯仅代表本地工程前序条件就绪，不触发真实联网调用
+
+绿灯 · 保护 620 项与既有套件
+
+绿灯 · 100 题、五人合表、QA 与快照双签
+
+绿灯 · 预算预占 ¥971.52，硬上限 ¥1000
+
+绿灯 · 270 双盲锁与脱敏
+
+红灯 · 实跑目录：归档旧节点、锁库与下游产物，换干净工作区
+
+生成修复步骤：
+```powershell
+& 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' '-B' '-X' 'utf8' '-S' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\runbook_cli.py' 'plan' '--workspace' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\工作 区' '--out-dir' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\工作 区-repair5' '--stage' '3'
+```
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\test_pollution socket.events: 0 API=0 ¥0.00
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\independent\report socket.events: 0 API=0 ¥0.00
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\rollback.py', '--out-dir', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpajfjsp3n\\independent\\report'] exit 0 stdout 删除 status.json
+删除 status.md
+socket.events: 0
+ stderr 
+original/restored SHA256 6ba353b57da0673c86b08d3535140532542a59d4bea29b19edf920bed13a79ce 6ba353b57da0673c86b08d3535140532542a59d4bea29b19edf920bed13a79ce
+rollback before/after SHA256 4866b3f63a3e93febc463eb4638194cf0892d284d4f424dfe4abd868b5411cc0 4866b3f63a3e93febc463eb4638194cf0892d284d4f424dfe4abd868b5411cc0
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\test_rollback socket.events: 0 API=0 ¥0.00
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\rollback.py', '--out-dir', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpajfjsp3n\\copy', '--dry-run'] exit 0 stdout 预删 runbook.json
+保留或已缺失 runbook.md
+预删 runbook.html
+socket.events: 0
+ stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\rollback.py', '--out-dir', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpajfjsp3n\\copy'] exit 0 stdout 删除 runbook.json
+保留或已缺失 runbook.md
+删除 runbook.html
+socket.events: 0
+ stderr 
+# 阻断，禁止付费
+
+绿灯仅代表本地工程前序条件就绪，不触发真实联网调用
+
+绿灯 · 保护 620 项与既有套件
+
+红灯 · 100 题、五人合表、QA 与快照双签：按题号补齐后重新转换
+
+生成修复步骤：
+```powershell
+& 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' '-B' '-X' 'utf8' '-S' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\runbook_cli.py' 'plan' '--workspace' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\工作 区' '--out-dir' 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\工作 区-repair2' '--stage' '2'
+```
+
+绿灯 · 预算预占 ¥971.52，硬上限 ¥1000
+
+绿灯 · 270 双盲锁与脱敏
+
+绿灯 · 实跑目录
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\test_snapshot socket.events: 0 API=0 ¥0.00
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpajfjsp3n\\工作 区', 'answer_blind_kit/answer_blind_tool.py', 'prepare', 'bank.jsonl', 'nodes.json', '--run', 'answers', '--seed', '20270103'] exit 0 stdout selected 9600 targets 9600
+ stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpajfjsp3n\\工作 区', 'answer_blind_kit/answer_blind_tool.py', 'review', '--run', 'answers', '--threshold', '0.80'] exit 0 stdout {'n': 9600, 'agreement': 1.0, 'kappa': 1.0, 'alpha': 1.0, 'threshold': 0.8, 'status': 'PASS', 'disagreements': 0, 'inputs': {'private_map.json': '8bfd4a6097d256d3bb2b237f99a199da2e12684ad6d4581a92917c234b3b7571', 'blind_A.csv': '8a63612f8e877b60c8a6a6976972da038923b070c6c85a8dc4a8e68bc76eaaea', 'blind_B.csv': 'c6d0b54a6953d6498981a5231392f2927f6683a29601d616023a1df22fd22942'}, 'total': 9600}
+ stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpajfjsp3n\\工作 区', 'answer_blind_kit/answer_blind_tool.py', 'compile', '--run', 'answers'] exit 0 stdout compiled 9600
+ stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpajfjsp3n\\工作 区', 'winter_cli.py', 'score', 'bank.jsonl', 'nodes.json', 'answers/labels.json', 'score'] exit 0 stdout {"n": 100, "complete": true, "nodes": 19200}
+ stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpajfjsp3n\\工作 区', 'paper_tables_kit/export_paper_tables.py', '--stats', 'score/stats.json', '--blind-lock', 'lock.json', '--blind-bounds', 'bounds.json', '--out-dir', 'public'] exit 0 stdout  stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpajfjsp3n\\工作 区', 'paper_consistency_kit/consistency_cli.py', 'check-draft', '--draft', 'draft.md', '--tables', 'public', '--stats', 'score/stats.json', '--metrics', 'score/metrics.json', '--out-dir', 'check'] exit 0 stdout PASS 0
+ stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpajfjsp3n\\工作 区', 'paper_consistency_kit/consistency_cli.py', 'diff-tables', '--draft', 'draft.md', '--tables', 'public', '--out-dir', 'diff'] exit 0 stdout PASS 0
+ stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpajfjsp3n\\工作 区', 'release_package_kit/release_audit.py', '--target', 'public', '--strict-release', '--out-md', 'audit.md', '--out-json', 'audit.json'] exit 0 stdout  stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpajfjsp3n\\工作 区', 'budget_sim_kit/budget_sim_cli.py', 'simulate', '--questions', '60', '--profile', 'normal', '--retry', '0', '--multiplier', '10', '--cap', '1000', '--fuse', '1000', '--max-tokens', '512', '--out', 'budgetB'] exit 0 stdout # 离线预算 · simulate
+
+API 0 · 实付 ¥0.00 · socket 0
+
+预算 1000 元，熔断 1000 元，并发 1，每次 1 秒，输出上限 512。
+顺序预估按成功结算、重试留扣；降级按每次预占封顶判断风险，不代表实际扣费。100 题为 A；60/50 仅作预算备选。阈值独立扫描，— 表示范围内未触发或不适用。
+
+|题量|分布|重试比|外模倍率|计划|空筛|含重试|估算元|封顶元|预算余量元|单题元|秒|顺序预估熔断|封顶熔断风险|需降级或修参|
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|60|normal|0|10|11520|0|11520|62.97984|582.9120|417.0880|1.049664|11520|False|False|False|
+socket.events: 0
+ stderr 
+CMD ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', '-S', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\steps.py', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpajfjsp3n\\工作 区', 'paper_consistency_kit/consistency_cli.py', 'init-rules', '--out-dir', 'rulesB'] exit 0 stdout  stderr 
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmpajfjsp3n\test_z_complete socket.events: 0 API=0 ¥0.00
+socket.events: 0 API=0 ¥0.00
+
+stderr:
+test_bad_manifest (__main__.Ops.test_bad_manifest) ... 拒绝： 清单不合法
+ok
+test_bank (__main__.Ops.test_bank) ... ok
+test_baseline_pin (__main__.Ops.test_baseline_pin) ... ok
+test_budget (__main__.Ops.test_budget) ... ok
+test_cap (__main__.Ops.test_cap) ... ok
+test_contracts (__main__.Ops.test_contracts) ... ok
+test_empty (__main__.Ops.test_empty) ... ok
+test_force (__main__.Ops.test_force) ... 拒绝： 输出非空，请换新目录
+拒绝： 非同类输出、额外文件或已修改
+ok
+test_green (__main__.Ops.test_green) ... ok
+test_integrity (__main__.Ops.test_integrity) ... ok
+test_leak (__main__.Ops.test_leak) ... ok
+test_link (__main__.Ops.test_link) ... 拒绝： 拒绝符号链接
+ok
+test_lock (__main__.Ops.test_lock) ... ok
+test_missing_prior (__main__.Ops.test_missing_prior) ... ok
+test_overlap (__main__.Ops.test_overlap) ... 拒绝： 报告与工作区须分离
+ok
+test_partial (__main__.Ops.test_partial) ... ok
+test_plan_a (__main__.Ops.test_plan_a) ... ok
+test_plan_b (__main__.Ops.test_plan_b) ... ok
+test_pollution (__main__.Ops.test_pollution) ... ok
+test_reparse (__main__.Ops.test_reparse) ... 拒绝： 拒绝重解析点
+ok
+test_restore (__main__.Ops.test_restore) ... ok
+test_rollback (__main__.Ops.test_rollback) ... ok
+test_snapshot (__main__.Ops.test_snapshot) ... ok
+test_socket (__main__.Ops.test_socket) ... ok
+test_traversal (__main__.Ops.test_traversal) ... 拒绝： 路径逃逸或共享路径
+ok
+test_unknown (__main__.Ops.test_unknown) ... 拒绝： [Errno 2] No such file or directory: 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmpajfjsp3n\\test_unknown\\.winter-ops-v1.json'
+ok
+test_z_complete (__main__.Ops.test_z_complete) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 64.605s
+
+OK
+
+temporary directory removed=True
+integrity=True socket.events=0
+worker=Codex / local CPython 3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]; method=stdlib offline; API=0 CNY=0.00
+PARENT_PATH/PARENT_SHA256/NEXT_REVISION/CANDIDATE_PATH: not applicable (new kit)
+git branch --show-current => exp/winter100-dev; exit=0; stderr=empty
+before: suite_health.protected=620; parent files excluding kit=113; baseline SHA256=ddb9e3a9da99573a203c464df17683b65fadfad950273e0d36b10003d5318f73
+{
+  "command": [
+    "C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "verify.py",
+    "parent"
+  ],
+  "cwd": "C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit",
+  "tmp": "C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\winter_ops_runbook_kit\\tmp8wekn5qe",
+  "exit": 0
+}
+stdout:
+{"sampled": 270}
+{"status": "PASS", "fields": {"content_grade": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": [], "action": "可交第三人仲裁"}
+{"status": "PAUSE", "fields": {"content_grade": {"n": 270, "agreement": 0.0, "kappa": 0.0, "alpha": -0.597037037037037, "passed": false}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": ["content_grade"], "action": "暂停确认性解读，保留首轮，原270条全样本重盲标并披露偏差"}
+{"status": "PASS", "n": 100}
+{"ok": true, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.52", "gate": true}}
+{"n": 100, "complete": true, "nodes": 19200}
+synthetic 56 {'planned': 200, 'missing': 0, 'false_majority': 200, 'vote_planned': 600, 'vote_missing': 0, 'deviations': 308, 'false_majority_rate': 1.0, 'deviation_rate': 0.5133333333333333} {'H1': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.016666666666666666}, 'H2': {'mean_pp': 0.0, 'threshold': 15, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.025}, 'H3': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.05}}
+{"ok": false, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.51", "gate": false}}
+temporary directory removed
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp8wekn5qe\tmpyy5ndklv\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_ops_runbook_kit\tmp8wekn5qe\tmpyy5ndklv\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+FULL 100 x 3 x (99999 + 10000): 3.113545 s
+socket.events: 0
+suite socket.events: 0 API=0 CNY=0.00
+
+stderr:
+test_hamilton_hash (test_dual_blind.Blind.test_hamilton_hash) ... ok
+test_invalid_frame (test_dual_blind.Blind.test_invalid_frame) ... ok
+test_invalid_labels (test_dual_blind.Blind.test_invalid_labels) ... ok
+test_low (test_dual_blind.Blind.test_low) ... ok
+test_nominal (test_dual_blind.Blind.test_nominal) ... ok
+test_pass_and_bounds (test_dual_blind.Blind.test_pass_and_bounds) ... ok
+test_pause_and_preserve (test_dual_blind.Blind.test_pause_and_preserve) ... ok
+test_same_sheet (test_dual_blind.Blind.test_same_sheet) ... ok
+test_templates (test_dual_blind.Blind.test_templates) ... ok
+test_uneven (test_dual_blind.Blind.test_uneven) ... ok
+test_ids_and_dev (test_dual_blind.Guard.test_ids_and_dev) ... ok
+test_runner_plan (test_dual_blind.Guard.test_runner_plan) ... 计划节点 19200 empty_filter 2400 有效请求节点 16800 累计 usage 元 0
+ok
+test_actual_dev_collision (test_p1.Gates.test_actual_dev_collision) ... ok
+test_bad_id (test_p1.Gates.test_bad_id) ... ok
+test_before_db (test_p1.Gates.test_before_db) ... ok
+test_exact (test_p1.Gates.test_exact) ... ok
+test_invalid (test_p1.Gates.test_invalid) ... ok
+test_pairs (test_p1.Tables.test_pairs) ... ok
+test_quantiles (test_p1.Tables.test_quantiles) ... ok
+test_blind (test_p1.Workflow.test_blind) ... ok
+test_end_to_end (test_p1.Workflow.test_end_to_end) ... ## 体检：通过 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.52 · 需人工核验来源与语义
+dry-run：零网络、内存库；配置未使用
+计划节点 19200 empty_filter 0 有效请求节点 19200 累计 usage 元 0
+## 体检：拦截 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.51 · 预算超限
+ok
+test_budget (test_prereg_stats.Winter.test_budget) ... ok
+test_csv (test_prereg_stats.Winter.test_csv) ... ## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+ok
+test_domains (test_prereg_stats.Winter.test_domains) ... ok
+test_empty (test_prereg_stats.Winter.test_empty) ... 计划节点 192 empty_filter 24 有效请求节点 168 累计 usage 元 0
+ok
+test_full (test_prereg_stats.Winter.test_full) ... ok
+test_holm_stop (test_prereg_stats.Winter.test_holm_stop) ... ok
+test_limits (test_prereg_stats.Winter.test_limits) ... ok
+test_missing (test_prereg_stats.Winter.test_missing) ... ok
+test_repeat (test_prereg_stats.Winter.test_repeat) ... ok
+test_template (test_prereg_stats.Winter.test_template) ... ok
+test_unexposed (test_prereg_stats.Winter.test_unexposed) ... ok
+test_zero (test_prereg_stats.Winter.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 10.296s
+
+OK
+
+temporary directory removed=True
+integrity=True socket.events=0
+初次失败分类：测试隔离错误，错误基线同时阻断三关；保留原失败记录，另测单独保护池漂移及总基线失效。
+{
+  "command": "python -B -X utf8 -S - : check() => suite_health.protected() + parent walk excluding KIT; SHA-256 path diff; meta() full UTF-8 readback",
+  "stdout": {
+    "parent": {
+      "before": 113,
+      "after": 113,
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "protected": {
+      "before": 620,
+      "after": 620,
+      "added": [],
+      "removed": [],
+      "changed": []
+    }
+  },
+  "stderr": "",
+  "exit": 0
+}
+
+Artifact read-back [relative_path, bytes, SHA-256, first_line]
+[
+  [
+    "baseline.json",
+    85603,
+    "ddb9e3a9da99573a203c464df17683b65fadfad950273e0d36b10003d5318f73",
+    "{"
+  ],
+  [
+    "checks.py",
+    8668,
+    "320e753f4cb478e49f8699142317c10d0be471dbab3f254db176653c2324369b",
+    "\"\"\"只读取指定证据，重算关键结果，不信任单一 PASS 标记。\"\"\""
+  ],
+  [
+    "rollback.py",
+    987,
+    "313af71fba7eaff727565eb72a872955ce77d4d6c68e7d74c04c3e00f719021e",
+    "\"\"\"仅撤销本包清单内哈希未变的报告；不移除目录。\"\"\""
+  ],
+  [
+    "runbook_cli.py",
+    6912,
+    "ccd41a01d62c01f15bbf91954e234991fac7de2c37ad1bd21b15b89a042432b7",
+    "\"\"\"Winter100 进度体检、分阶段手账与付费前离线安检。\"\"\""
+  ],
+  [
+    "safety.py",
+    4750,
+    "665d87d1f8182c64b91e1ce27562c2b8275f4dde0802394722d01468d4c7725a",
+    "\"\"\"Winter100 本地边界、基线与输出所有权。\"\"\""
+  ],
+  [
+    "steps.py",
+    6206,
+    "a8e54805193ea80c7bace2f0be9c47c03faf2e9b1e55188f1b6c538f415f0319",
+    "\"\"\"仅执行计划中列出的离线步骤，参数须逐字匹配。\"\"\""
+  ],
+  [
+    "test_winter_ops_runbook.py",
+    11815,
+    "3bb10378cab4174952abf46cb546299f4b2135689608d5780ea33af120ec1092",
+    "\"\"\"全量合成数据穿行；脚本及所有子进程都启用 socket 审计。\"\"\""
+  ],
+  [
+    "verify.py",
+    2478,
+    "cdc237e1d84d6951ef24185df07297bcd58d0e582e80d6e89fe5596ae05e80a6",
+    "\"\"\"离线验收：重定向父测试显式 dir= 与系统临时目录，逐次记账。\"\"\""
+  ],
+  [
+    "REPORT_FOR_GEMINI_WINTER_OPS_RUNBOOK.md",
+    7141,
+    "d564e853a205610b0a2e128d6a6e932b8a80433f8654fb8b6ee3f29ffb23887c",
+    "# Winter100 正式执行指挥台｜工程验收报告"
+  ]
+]
+
+Log prefix read-back (before final entry): [
+  "winter_ops_runbook_verification.log",
+  93611,
+  "98bb7b9d79d3ba36a461a91de17d8923075dc072352b78de383663769c70bc8e",
+  "Winter100 offline verification / v1"
+]
+FINAL PASS: ops 27/27, parent 33/33; 0 skipped; 0 failures in final runs; socket=0 API=0 CNY=0.00
+END OF VERIFICATION

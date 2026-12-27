@@ -1,0 +1,46 @@
+{
+  "contribution": true,
+  "counts": {
+    "NA": 2,
+    "PASS": 7,
+    "PENDING_WINTER": 5
+  },
+  "defense": true,
+  "issues": [],
+  "mode": "SYNTHETIC",
+  "ok": true,
+  "pending": [
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "pending_items": [
+    [
+      "8. 随机种子与环境归档",
+      "PENDING_WINTER",
+      "—"
+    ],
+    [
+      "9. 查询聚类区间复核",
+      "PENDING_WINTER",
+      "—"
+    ],
+    [
+      "10. 仲裁前一致性实测",
+      "PENDING_WINTER",
+      "—"
+    ],
+    [
+      "11. 资源账单核对",
+      "PENDING_WINTER",
+      "—"
+    ],
+    [
+      "12. 误拦率及正常题正确率复核",
+      "PENDING_WINTER",
+      "—"
+    ]
+  ]
+}

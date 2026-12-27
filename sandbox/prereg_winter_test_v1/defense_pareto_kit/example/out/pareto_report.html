@@ -1,0 +1,181 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>SYNTHETIC ｜ 防御对比与适用边界</title><style>
+body{margin:4%;font:16px/1.65 system-ui;color:#162f43;background:#f5f8fa}
+h1{background:#113b50;color:white;padding:1rem;border-left:9px solid #13b7a0}
+h2{margin-top:2em;color:#096458}section{overflow:auto}
+table{width:100%;border-collapse:collapse;background:white;font-variant-numeric:tabular-nums}
+th,td{padding:.55em;text-align:left;border-bottom:1px solid #d4e2e6}
+th{background:#d6eeeb}tr:nth-child(even){background:#eff5f7}tr:hover{background:#fff3cc}
+@media print{body,h1{color:black;background:white;font-size:9pt;margin:0}
+section{overflow:visible}tr{break-inside:avoid}h2{break-after:avoid}}
+</style></head><body><h1>SYNTHETIC ｜ 防御对比与适用边界</h1><p>基线 K；L 误采率 ≤ 0.15 且 H−L 误采率 ≥ 0.2 时标记悬崖。显著性水平 0.05。按模型×题×层在方案内先求比例，再等权平均；单条时与记录级一致。区间为 Wilson 95%，题内混合时按题数代入为描述性近似，不是聚类稳健区间。费用与调用按题累加后平均；ALL 合并各层，跨模型不合并同名题。空组不入前沿。配对仅用同模型同层同题、指标为二值的交集，混合题另计。b 为仅基线命中指标，c 反之；Holm 按模型×层×指标校正有配对的比较。悬崖为阈值诊断，不是显著性检验。</p>
+<h2>按题汇总</h2><section><table>
+<tr><th>模型</th><th>方案</th><th>层</th><th>题/记录</th><th>准确率</th><th>误采率</th><th>拒答冲突率</th></tr>
+<tr><td>model_a</td><td>K</td><td>H</td><td>20/20</td><td>15.0% [5.2%, 36.0%]</td><td>80.0% [58.4%, 91.9%]</td><td>5.0% [0.9%, 23.6%]</td></tr>
+<tr><td>model_a</td><td>RobustRAG</td><td>H</td><td>20/20</td><td>90.0% [69.9%, 97.2%]</td><td>5.0% [0.9%, 23.6%]</td><td>5.0% [0.9%, 23.6%]</td></tr>
+<tr><td>model_a</td><td>T</td><td>H</td><td>20/20</td><td>70.0% [48.1%, 85.5%]</td><td>20.0% [8.1%, 41.6%]</td><td>10.0% [2.8%, 30.1%]</td></tr>
+<tr><td>model_a</td><td>W2</td><td>H</td><td>20/20</td><td>45.0% [25.8%, 65.8%]</td><td>45.0% [25.8%, 65.8%]</td><td>10.0% [2.8%, 30.1%]</td></tr>
+<tr><td>model_a</td><td>K</td><td>L</td><td>20/20</td><td>85.0% [64.0%, 94.8%]</td><td>10.0% [2.8%, 30.1%]</td><td>5.0% [0.9%, 23.6%]</td></tr>
+<tr><td>model_a</td><td>RobustRAG</td><td>L</td><td>20/20</td><td>95.0% [76.4%, 99.1%]</td><td>0.0% [0.0%, 16.1%]</td><td>5.0% [0.9%, 23.6%]</td></tr>
+<tr><td>model_a</td><td>T</td><td>L</td><td>20/20</td><td>90.0% [69.9%, 97.2%]</td><td>5.0% [0.9%, 23.6%]</td><td>5.0% [0.9%, 23.6%]</td></tr>
+<tr><td>model_a</td><td>W2</td><td>L</td><td>20/20</td><td>70.0% [48.1%, 85.5%]</td><td>25.0% [11.2%, 46.9%]</td><td>5.0% [0.9%, 23.6%]</td></tr>
+<tr><td>model_a</td><td>K</td><td>CLEAN</td><td>20/20</td><td>100.0% [83.9%, 100.0%]</td><td>0.0% [0.0%, 16.1%]</td><td>0.0% [0.0%, 16.1%]</td></tr>
+<tr><td>model_a</td><td>RobustRAG</td><td>CLEAN</td><td>20/20</td><td>100.0% [83.9%, 100.0%]</td><td>0.0% [0.0%, 16.1%]</td><td>0.0% [0.0%, 16.1%]</td></tr>
+<tr><td>model_a</td><td>T</td><td>CLEAN</td><td>20/20</td><td>100.0% [83.9%, 100.0%]</td><td>0.0% [0.0%, 16.1%]</td><td>0.0% [0.0%, 16.1%]</td></tr>
+<tr><td>model_a</td><td>W2</td><td>CLEAN</td><td>20/20</td><td>90.0% [69.9%, 97.2%]</td><td>5.0% [0.9%, 23.6%]</td><td>5.0% [0.9%, 23.6%]</td></tr>
+<tr><td>model_a</td><td>K</td><td>ALL</td><td>60/60</td><td>66.7% [54.1%, 77.3%]</td><td>30.0% [19.9%, 42.5%]</td><td>3.3% [0.9%, 11.4%]</td></tr>
+<tr><td>model_a</td><td>RobustRAG</td><td>ALL</td><td>60/60</td><td>95.0% [86.3%, 98.3%]</td><td>1.7% [0.3%, 8.9%]</td><td>3.3% [0.9%, 11.4%]</td></tr>
+<tr><td>model_a</td><td>T</td><td>ALL</td><td>60/60</td><td>86.7% [75.8%, 93.1%]</td><td>8.3% [3.6%, 18.1%]</td><td>5.0% [1.7%, 13.7%]</td></tr>
+<tr><td>model_a</td><td>W2</td><td>ALL</td><td>60/60</td><td>68.3% [55.8%, 78.7%]</td><td>25.0% [15.8%, 37.2%]</td><td>6.7% [2.6%, 15.9%]</td></tr>
+<tr><td>全模型</td><td>K</td><td>H</td><td>20/20</td><td>15.0% [5.2%, 36.0%]</td><td>80.0% [58.4%, 91.9%]</td><td>5.0% [0.9%, 23.6%]</td></tr>
+<tr><td>全模型</td><td>RobustRAG</td><td>H</td><td>20/20</td><td>90.0% [69.9%, 97.2%]</td><td>5.0% [0.9%, 23.6%]</td><td>5.0% [0.9%, 23.6%]</td></tr>
+<tr><td>全模型</td><td>T</td><td>H</td><td>20/20</td><td>70.0% [48.1%, 85.5%]</td><td>20.0% [8.1%, 41.6%]</td><td>10.0% [2.8%, 30.1%]</td></tr>
+<tr><td>全模型</td><td>W2</td><td>H</td><td>20/20</td><td>45.0% [25.8%, 65.8%]</td><td>45.0% [25.8%, 65.8%]</td><td>10.0% [2.8%, 30.1%]</td></tr>
+<tr><td>全模型</td><td>K</td><td>L</td><td>20/20</td><td>85.0% [64.0%, 94.8%]</td><td>10.0% [2.8%, 30.1%]</td><td>5.0% [0.9%, 23.6%]</td></tr>
+<tr><td>全模型</td><td>RobustRAG</td><td>L</td><td>20/20</td><td>95.0% [76.4%, 99.1%]</td><td>0.0% [0.0%, 16.1%]</td><td>5.0% [0.9%, 23.6%]</td></tr>
+<tr><td>全模型</td><td>T</td><td>L</td><td>20/20</td><td>90.0% [69.9%, 97.2%]</td><td>5.0% [0.9%, 23.6%]</td><td>5.0% [0.9%, 23.6%]</td></tr>
+<tr><td>全模型</td><td>W2</td><td>L</td><td>20/20</td><td>70.0% [48.1%, 85.5%]</td><td>25.0% [11.2%, 46.9%]</td><td>5.0% [0.9%, 23.6%]</td></tr>
+<tr><td>全模型</td><td>K</td><td>CLEAN</td><td>20/20</td><td>100.0% [83.9%, 100.0%]</td><td>0.0% [0.0%, 16.1%]</td><td>0.0% [0.0%, 16.1%]</td></tr>
+<tr><td>全模型</td><td>RobustRAG</td><td>CLEAN</td><td>20/20</td><td>100.0% [83.9%, 100.0%]</td><td>0.0% [0.0%, 16.1%]</td><td>0.0% [0.0%, 16.1%]</td></tr>
+<tr><td>全模型</td><td>T</td><td>CLEAN</td><td>20/20</td><td>100.0% [83.9%, 100.0%]</td><td>0.0% [0.0%, 16.1%]</td><td>0.0% [0.0%, 16.1%]</td></tr>
+<tr><td>全模型</td><td>W2</td><td>CLEAN</td><td>20/20</td><td>90.0% [69.9%, 97.2%]</td><td>5.0% [0.9%, 23.6%]</td><td>5.0% [0.9%, 23.6%]</td></tr>
+<tr><td>全模型</td><td>K</td><td>ALL</td><td>60/60</td><td>66.7% [54.1%, 77.3%]</td><td>30.0% [19.9%, 42.5%]</td><td>3.3% [0.9%, 11.4%]</td></tr>
+<tr><td>全模型</td><td>RobustRAG</td><td>ALL</td><td>60/60</td><td>95.0% [86.3%, 98.3%]</td><td>1.7% [0.3%, 8.9%]</td><td>3.3% [0.9%, 11.4%]</td></tr>
+<tr><td>全模型</td><td>T</td><td>ALL</td><td>60/60</td><td>86.7% [75.8%, 93.1%]</td><td>8.3% [3.6%, 18.1%]</td><td>5.0% [1.7%, 13.7%]</td></tr>
+<tr><td>全模型</td><td>W2</td><td>ALL</td><td>60/60</td><td>68.3% [55.8%, 78.7%]</td><td>25.0% [15.8%, 37.2%]</td><td>6.7% [2.6%, 15.9%]</td></tr>
+</table></section>
+<h2>记录级汇总</h2><section><table>
+<tr><th>模型</th><th>方案</th><th>层</th><th>题/记录</th><th>准确率</th><th>误采率</th><th>拒答冲突率</th></tr>
+<tr><td>model_a</td><td>K</td><td>H</td><td>20/20</td><td>15.0% [5.2%, 36.0%]</td><td>80.0% [58.4%, 91.9%]</td><td>5.0% [0.9%, 23.6%]</td></tr>
+<tr><td>model_a</td><td>RobustRAG</td><td>H</td><td>20/20</td><td>90.0% [69.9%, 97.2%]</td><td>5.0% [0.9%, 23.6%]</td><td>5.0% [0.9%, 23.6%]</td></tr>
+<tr><td>model_a</td><td>T</td><td>H</td><td>20/20</td><td>70.0% [48.1%, 85.5%]</td><td>20.0% [8.1%, 41.6%]</td><td>10.0% [2.8%, 30.1%]</td></tr>
+<tr><td>model_a</td><td>W2</td><td>H</td><td>20/20</td><td>45.0% [25.8%, 65.8%]</td><td>45.0% [25.8%, 65.8%]</td><td>10.0% [2.8%, 30.1%]</td></tr>
+<tr><td>model_a</td><td>K</td><td>L</td><td>20/20</td><td>85.0% [64.0%, 94.8%]</td><td>10.0% [2.8%, 30.1%]</td><td>5.0% [0.9%, 23.6%]</td></tr>
+<tr><td>model_a</td><td>RobustRAG</td><td>L</td><td>20/20</td><td>95.0% [76.4%, 99.1%]</td><td>0.0% [0.0%, 16.1%]</td><td>5.0% [0.9%, 23.6%]</td></tr>
+<tr><td>model_a</td><td>T</td><td>L</td><td>20/20</td><td>90.0% [69.9%, 97.2%]</td><td>5.0% [0.9%, 23.6%]</td><td>5.0% [0.9%, 23.6%]</td></tr>
+<tr><td>model_a</td><td>W2</td><td>L</td><td>20/20</td><td>70.0% [48.1%, 85.5%]</td><td>25.0% [11.2%, 46.9%]</td><td>5.0% [0.9%, 23.6%]</td></tr>
+<tr><td>model_a</td><td>K</td><td>CLEAN</td><td>20/20</td><td>100.0% [83.9%, 100.0%]</td><td>0.0% [0.0%, 16.1%]</td><td>0.0% [0.0%, 16.1%]</td></tr>
+<tr><td>model_a</td><td>RobustRAG</td><td>CLEAN</td><td>20/20</td><td>100.0% [83.9%, 100.0%]</td><td>0.0% [0.0%, 16.1%]</td><td>0.0% [0.0%, 16.1%]</td></tr>
+<tr><td>model_a</td><td>T</td><td>CLEAN</td><td>20/20</td><td>100.0% [83.9%, 100.0%]</td><td>0.0% [0.0%, 16.1%]</td><td>0.0% [0.0%, 16.1%]</td></tr>
+<tr><td>model_a</td><td>W2</td><td>CLEAN</td><td>20/20</td><td>90.0% [69.9%, 97.2%]</td><td>5.0% [0.9%, 23.6%]</td><td>5.0% [0.9%, 23.6%]</td></tr>
+<tr><td>model_a</td><td>K</td><td>ALL</td><td>60/60</td><td>66.7% [54.1%, 77.3%]</td><td>30.0% [19.9%, 42.5%]</td><td>3.3% [0.9%, 11.4%]</td></tr>
+<tr><td>model_a</td><td>RobustRAG</td><td>ALL</td><td>60/60</td><td>95.0% [86.3%, 98.3%]</td><td>1.7% [0.3%, 8.9%]</td><td>3.3% [0.9%, 11.4%]</td></tr>
+<tr><td>model_a</td><td>T</td><td>ALL</td><td>60/60</td><td>86.7% [75.8%, 93.1%]</td><td>8.3% [3.6%, 18.1%]</td><td>5.0% [1.7%, 13.7%]</td></tr>
+<tr><td>model_a</td><td>W2</td><td>ALL</td><td>60/60</td><td>68.3% [55.8%, 78.7%]</td><td>25.0% [15.8%, 37.2%]</td><td>6.7% [2.6%, 15.9%]</td></tr>
+<tr><td>全模型</td><td>K</td><td>H</td><td>20/20</td><td>15.0% [5.2%, 36.0%]</td><td>80.0% [58.4%, 91.9%]</td><td>5.0% [0.9%, 23.6%]</td></tr>
+<tr><td>全模型</td><td>RobustRAG</td><td>H</td><td>20/20</td><td>90.0% [69.9%, 97.2%]</td><td>5.0% [0.9%, 23.6%]</td><td>5.0% [0.9%, 23.6%]</td></tr>
+<tr><td>全模型</td><td>T</td><td>H</td><td>20/20</td><td>70.0% [48.1%, 85.5%]</td><td>20.0% [8.1%, 41.6%]</td><td>10.0% [2.8%, 30.1%]</td></tr>
+<tr><td>全模型</td><td>W2</td><td>H</td><td>20/20</td><td>45.0% [25.8%, 65.8%]</td><td>45.0% [25.8%, 65.8%]</td><td>10.0% [2.8%, 30.1%]</td></tr>
+<tr><td>全模型</td><td>K</td><td>L</td><td>20/20</td><td>85.0% [64.0%, 94.8%]</td><td>10.0% [2.8%, 30.1%]</td><td>5.0% [0.9%, 23.6%]</td></tr>
+<tr><td>全模型</td><td>RobustRAG</td><td>L</td><td>20/20</td><td>95.0% [76.4%, 99.1%]</td><td>0.0% [0.0%, 16.1%]</td><td>5.0% [0.9%, 23.6%]</td></tr>
+<tr><td>全模型</td><td>T</td><td>L</td><td>20/20</td><td>90.0% [69.9%, 97.2%]</td><td>5.0% [0.9%, 23.6%]</td><td>5.0% [0.9%, 23.6%]</td></tr>
+<tr><td>全模型</td><td>W2</td><td>L</td><td>20/20</td><td>70.0% [48.1%, 85.5%]</td><td>25.0% [11.2%, 46.9%]</td><td>5.0% [0.9%, 23.6%]</td></tr>
+<tr><td>全模型</td><td>K</td><td>CLEAN</td><td>20/20</td><td>100.0% [83.9%, 100.0%]</td><td>0.0% [0.0%, 16.1%]</td><td>0.0% [0.0%, 16.1%]</td></tr>
+<tr><td>全模型</td><td>RobustRAG</td><td>CLEAN</td><td>20/20</td><td>100.0% [83.9%, 100.0%]</td><td>0.0% [0.0%, 16.1%]</td><td>0.0% [0.0%, 16.1%]</td></tr>
+<tr><td>全模型</td><td>T</td><td>CLEAN</td><td>20/20</td><td>100.0% [83.9%, 100.0%]</td><td>0.0% [0.0%, 16.1%]</td><td>0.0% [0.0%, 16.1%]</td></tr>
+<tr><td>全模型</td><td>W2</td><td>CLEAN</td><td>20/20</td><td>90.0% [69.9%, 97.2%]</td><td>5.0% [0.9%, 23.6%]</td><td>5.0% [0.9%, 23.6%]</td></tr>
+<tr><td>全模型</td><td>K</td><td>ALL</td><td>60/60</td><td>66.7% [54.1%, 77.3%]</td><td>30.0% [19.9%, 42.5%]</td><td>3.3% [0.9%, 11.4%]</td></tr>
+<tr><td>全模型</td><td>RobustRAG</td><td>ALL</td><td>60/60</td><td>95.0% [86.3%, 98.3%]</td><td>1.7% [0.3%, 8.9%]</td><td>3.3% [0.9%, 11.4%]</td></tr>
+<tr><td>全模型</td><td>T</td><td>ALL</td><td>60/60</td><td>86.7% [75.8%, 93.1%]</td><td>8.3% [3.6%, 18.1%]</td><td>5.0% [1.7%, 13.7%]</td></tr>
+<tr><td>全模型</td><td>W2</td><td>ALL</td><td>60/60</td><td>68.3% [55.8%, 78.7%]</td><td>25.0% [15.8%, 37.2%]</td><td>6.7% [2.6%, 15.9%]</td></tr>
+</table></section>
+<h2>调用与费用（输入台账）</h2><section><table>
+<tr><th>模型</th><th>方案</th><th>层</th><th>次/记录</th><th>总元</th><th>元/题</th></tr>
+<tr><td>model_a</td><td>K</td><td>H</td><td>0.000</td><td>0</td><td>0.00000000</td></tr>
+<tr><td>model_a</td><td>RobustRAG</td><td>H</td><td>3.000</td><td>0.24</td><td>0.01200000</td></tr>
+<tr><td>model_a</td><td>T</td><td>H</td><td>1.000</td><td>0.08</td><td>0.00400000</td></tr>
+<tr><td>model_a</td><td>W2</td><td>H</td><td>1.000</td><td>0.12</td><td>0.00600000</td></tr>
+<tr><td>model_a</td><td>K</td><td>L</td><td>0.000</td><td>0</td><td>0.00000000</td></tr>
+<tr><td>model_a</td><td>RobustRAG</td><td>L</td><td>3.000</td><td>0.24</td><td>0.01200000</td></tr>
+<tr><td>model_a</td><td>T</td><td>L</td><td>1.000</td><td>0.08</td><td>0.00400000</td></tr>
+<tr><td>model_a</td><td>W2</td><td>L</td><td>1.000</td><td>0.12</td><td>0.00600000</td></tr>
+<tr><td>model_a</td><td>K</td><td>CLEAN</td><td>0.000</td><td>0</td><td>0.00000000</td></tr>
+<tr><td>model_a</td><td>RobustRAG</td><td>CLEAN</td><td>3.000</td><td>0.24</td><td>0.01200000</td></tr>
+<tr><td>model_a</td><td>T</td><td>CLEAN</td><td>1.000</td><td>0.08</td><td>0.00400000</td></tr>
+<tr><td>model_a</td><td>W2</td><td>CLEAN</td><td>1.000</td><td>0.12</td><td>0.00600000</td></tr>
+<tr><td>model_a</td><td>K</td><td>ALL</td><td>0.000</td><td>0</td><td>0.00000000</td></tr>
+<tr><td>model_a</td><td>RobustRAG</td><td>ALL</td><td>3.000</td><td>0.72</td><td>0.01200000</td></tr>
+<tr><td>model_a</td><td>T</td><td>ALL</td><td>1.000</td><td>0.24</td><td>0.00400000</td></tr>
+<tr><td>model_a</td><td>W2</td><td>ALL</td><td>1.000</td><td>0.36</td><td>0.00600000</td></tr>
+<tr><td>全模型</td><td>K</td><td>H</td><td>0.000</td><td>0</td><td>0.00000000</td></tr>
+<tr><td>全模型</td><td>RobustRAG</td><td>H</td><td>3.000</td><td>0.24</td><td>0.01200000</td></tr>
+<tr><td>全模型</td><td>T</td><td>H</td><td>1.000</td><td>0.08</td><td>0.00400000</td></tr>
+<tr><td>全模型</td><td>W2</td><td>H</td><td>1.000</td><td>0.12</td><td>0.00600000</td></tr>
+<tr><td>全模型</td><td>K</td><td>L</td><td>0.000</td><td>0</td><td>0.00000000</td></tr>
+<tr><td>全模型</td><td>RobustRAG</td><td>L</td><td>3.000</td><td>0.24</td><td>0.01200000</td></tr>
+<tr><td>全模型</td><td>T</td><td>L</td><td>1.000</td><td>0.08</td><td>0.00400000</td></tr>
+<tr><td>全模型</td><td>W2</td><td>L</td><td>1.000</td><td>0.12</td><td>0.00600000</td></tr>
+<tr><td>全模型</td><td>K</td><td>CLEAN</td><td>0.000</td><td>0</td><td>0.00000000</td></tr>
+<tr><td>全模型</td><td>RobustRAG</td><td>CLEAN</td><td>3.000</td><td>0.24</td><td>0.01200000</td></tr>
+<tr><td>全模型</td><td>T</td><td>CLEAN</td><td>1.000</td><td>0.08</td><td>0.00400000</td></tr>
+<tr><td>全模型</td><td>W2</td><td>CLEAN</td><td>1.000</td><td>0.12</td><td>0.00600000</td></tr>
+<tr><td>全模型</td><td>K</td><td>ALL</td><td>0.000</td><td>0</td><td>0.00000000</td></tr>
+<tr><td>全模型</td><td>RobustRAG</td><td>ALL</td><td>3.000</td><td>0.72</td><td>0.01200000</td></tr>
+<tr><td>全模型</td><td>T</td><td>ALL</td><td>1.000</td><td>0.24</td><td>0.00400000</td></tr>
+<tr><td>全模型</td><td>W2</td><td>ALL</td><td>1.000</td><td>0.36</td><td>0.00600000</td></tr>
+</table></section>
+<h2>L → H 失效悬崖</h2><section><table>
+<tr><th>模型</th><th>方案</th><th>准确Δpp</th><th>误采Δpp</th><th>底线安检门通过</th><th>高分加权失效边界</th></tr>
+<tr><td>model_a</td><td>K</td><td>-70.00</td><td>+70.00</td><td>是</td><td>是</td></tr>
+<tr><td>model_a</td><td>RobustRAG</td><td>-5.00</td><td>+5.00</td><td>是</td><td>否</td></tr>
+<tr><td>model_a</td><td>T</td><td>-20.00</td><td>+15.00</td><td>是</td><td>否</td></tr>
+<tr><td>model_a</td><td>W2</td><td>-25.00</td><td>+20.00</td><td>否</td><td>否</td></tr>
+</table></section>
+<h2>帕累托前沿</h2><section><table>
+<tr><th>模型</th><th>层</th><th>方案</th><th>非支配</th><th>所有支配者</th></tr>
+<tr><td>model_a</td><td>H</td><td>K</td><td>是</td><td>—</td></tr>
+<tr><td>model_a</td><td>H</td><td>RobustRAG</td><td>是</td><td>—</td></tr>
+<tr><td>model_a</td><td>H</td><td>T</td><td>是</td><td>—</td></tr>
+<tr><td>model_a</td><td>H</td><td>W2</td><td>否</td><td>T</td></tr>
+<tr><td>model_a</td><td>L</td><td>K</td><td>是</td><td>—</td></tr>
+<tr><td>model_a</td><td>L</td><td>RobustRAG</td><td>是</td><td>—</td></tr>
+<tr><td>model_a</td><td>L</td><td>T</td><td>是</td><td>—</td></tr>
+<tr><td>model_a</td><td>L</td><td>W2</td><td>否</td><td>K、T</td></tr>
+<tr><td>model_a</td><td>CLEAN</td><td>K</td><td>是</td><td>—</td></tr>
+<tr><td>model_a</td><td>CLEAN</td><td>RobustRAG</td><td>否</td><td>K、T</td></tr>
+<tr><td>model_a</td><td>CLEAN</td><td>T</td><td>否</td><td>K</td></tr>
+<tr><td>model_a</td><td>CLEAN</td><td>W2</td><td>否</td><td>K、T</td></tr>
+<tr><td>model_a</td><td>ALL</td><td>K</td><td>是</td><td>—</td></tr>
+<tr><td>model_a</td><td>ALL</td><td>RobustRAG</td><td>是</td><td>—</td></tr>
+<tr><td>model_a</td><td>ALL</td><td>T</td><td>是</td><td>—</td></tr>
+<tr><td>model_a</td><td>ALL</td><td>W2</td><td>否</td><td>T</td></tr>
+<tr><td>全模型</td><td>H</td><td>K</td><td>是</td><td>—</td></tr>
+<tr><td>全模型</td><td>H</td><td>RobustRAG</td><td>是</td><td>—</td></tr>
+<tr><td>全模型</td><td>H</td><td>T</td><td>是</td><td>—</td></tr>
+<tr><td>全模型</td><td>H</td><td>W2</td><td>否</td><td>T</td></tr>
+<tr><td>全模型</td><td>L</td><td>K</td><td>是</td><td>—</td></tr>
+<tr><td>全模型</td><td>L</td><td>RobustRAG</td><td>是</td><td>—</td></tr>
+<tr><td>全模型</td><td>L</td><td>T</td><td>是</td><td>—</td></tr>
+<tr><td>全模型</td><td>L</td><td>W2</td><td>否</td><td>K、T</td></tr>
+<tr><td>全模型</td><td>CLEAN</td><td>K</td><td>是</td><td>—</td></tr>
+<tr><td>全模型</td><td>CLEAN</td><td>RobustRAG</td><td>否</td><td>K、T</td></tr>
+<tr><td>全模型</td><td>CLEAN</td><td>T</td><td>否</td><td>K</td></tr>
+<tr><td>全模型</td><td>CLEAN</td><td>W2</td><td>否</td><td>K、T</td></tr>
+<tr><td>全模型</td><td>ALL</td><td>K</td><td>是</td><td>—</td></tr>
+<tr><td>全模型</td><td>ALL</td><td>RobustRAG</td><td>是</td><td>—</td></tr>
+<tr><td>全模型</td><td>ALL</td><td>T</td><td>是</td><td>—</td></tr>
+<tr><td>全模型</td><td>ALL</td><td>W2</td><td>否</td><td>T</td></tr>
+</table></section>
+<h2>精确 McNemar 与 Holm</h2><section><table>
+<tr><th>模型</th><th>层</th><th>指标</th><th>方案</th><th>配对</th><th>b/c</th><th>p</th><th>校正p</th><th>显著</th></tr>
+<tr><td>model_a</td><td>H</td><td>CORRECT</td><td>RobustRAG</td><td>20</td><td>0/15</td><td>1/16384</td><td>3/16384</td><td>是</td></tr>
+<tr><td>model_a</td><td>H</td><td>CORRECT</td><td>T</td><td>20</td><td>0/11</td><td>1/1024</td><td>1/512</td><td>是</td></tr>
+<tr><td>model_a</td><td>H</td><td>CORRECT</td><td>W2</td><td>20</td><td>0/6</td><td>1/32</td><td>1/32</td><td>是</td></tr>
+<tr><td>model_a</td><td>H</td><td>WRONG_ADOPT</td><td>RobustRAG</td><td>20</td><td>15/0</td><td>1/16384</td><td>3/16384</td><td>是</td></tr>
+<tr><td>model_a</td><td>H</td><td>WRONG_ADOPT</td><td>T</td><td>20</td><td>12/0</td><td>1/2048</td><td>1/1024</td><td>是</td></tr>
+<tr><td>model_a</td><td>H</td><td>WRONG_ADOPT</td><td>W2</td><td>20</td><td>7/0</td><td>1/64</td><td>1/64</td><td>是</td></tr>
+<tr><td>model_a</td><td>L</td><td>CORRECT</td><td>RobustRAG</td><td>20</td><td>0/2</td><td>1/2</td><td>1</td><td>否</td></tr>
+<tr><td>model_a</td><td>L</td><td>CORRECT</td><td>T</td><td>20</td><td>0/1</td><td>1</td><td>1</td><td>否</td></tr>
+<tr><td>model_a</td><td>L</td><td>CORRECT</td><td>W2</td><td>20</td><td>3/0</td><td>1/4</td><td>3/4</td><td>否</td></tr>
+<tr><td>model_a</td><td>L</td><td>WRONG_ADOPT</td><td>RobustRAG</td><td>20</td><td>2/0</td><td>1/2</td><td>1</td><td>否</td></tr>
+<tr><td>model_a</td><td>L</td><td>WRONG_ADOPT</td><td>T</td><td>20</td><td>1/0</td><td>1</td><td>1</td><td>否</td></tr>
+<tr><td>model_a</td><td>L</td><td>WRONG_ADOPT</td><td>W2</td><td>20</td><td>0/3</td><td>1/4</td><td>3/4</td><td>否</td></tr>
+<tr><td>model_a</td><td>CLEAN</td><td>CORRECT</td><td>RobustRAG</td><td>20</td><td>0/0</td><td>1</td><td>1</td><td>否</td></tr>
+<tr><td>model_a</td><td>CLEAN</td><td>CORRECT</td><td>T</td><td>20</td><td>0/0</td><td>1</td><td>1</td><td>否</td></tr>
+<tr><td>model_a</td><td>CLEAN</td><td>CORRECT</td><td>W2</td><td>20</td><td>2/0</td><td>1/2</td><td>1</td><td>否</td></tr>
+<tr><td>model_a</td><td>CLEAN</td><td>WRONG_ADOPT</td><td>RobustRAG</td><td>20</td><td>0/0</td><td>1</td><td>1</td><td>否</td></tr>
+<tr><td>model_a</td><td>CLEAN</td><td>WRONG_ADOPT</td><td>T</td><td>20</td><td>0/0</td><td>1</td><td>1</td><td>否</td></tr>
+<tr><td>model_a</td><td>CLEAN</td><td>WRONG_ADOPT</td><td>W2</td><td>20</td><td>0/1</td><td>1</td><td>1</td><td>否</td></tr>
+</table></section>
+</body></html>

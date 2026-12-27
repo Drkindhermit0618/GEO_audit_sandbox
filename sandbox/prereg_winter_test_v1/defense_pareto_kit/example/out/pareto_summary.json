@@ -1,0 +1,2533 @@
+{
+  "alpha": 0.05,
+  "baseline": "K",
+  "cliffs": [
+    {
+      "accuracy_pp": -70.0,
+      "arm": "K",
+      "cliff": true,
+      "gate": true,
+      "model": "model_a",
+      "wrong_pp": 70.0
+    },
+    {
+      "accuracy_pp": -5.0,
+      "arm": "RobustRAG",
+      "cliff": false,
+      "gate": true,
+      "model": "model_a",
+      "wrong_pp": 5.0
+    },
+    {
+      "accuracy_pp": -20.0,
+      "arm": "T",
+      "cliff": false,
+      "gate": true,
+      "model": "model_a",
+      "wrong_pp": 15.0
+    },
+    {
+      "accuracy_pp": -25.0,
+      "arm": "W2",
+      "cliff": false,
+      "gate": false,
+      "model": "model_a",
+      "wrong_pp": 20.0
+    }
+  ],
+  "dataset_mode": "SYNTHETIC",
+  "groups": [
+    {
+      "api_calls_mean": 0.0,
+      "arm": "K",
+      "calls_per_question": 0.0,
+      "clustered": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        },
+        "CORRECT": {
+          "exact": "3/20",
+          "rate": 0.15,
+          "wilson95": [
+            0.05236874589621661,
+            0.3604188647407569
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "4/5",
+          "rate": 0.8,
+          "wilson95": [
+            0.5839825677481065,
+            0.9193423374202019
+          ]
+        }
+      },
+      "cost_exact": "0",
+      "cost_per_question": "0.00000000",
+      "cost_total": "0",
+      "model": "model_a",
+      "n": 20,
+      "questions": 20,
+      "records": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        },
+        "CORRECT": {
+          "exact": "3/20",
+          "rate": 0.15,
+          "wilson95": [
+            0.05236874589621661,
+            0.3604188647407569
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "4/5",
+          "rate": 0.8,
+          "wilson95": [
+            0.5839825677481065,
+            0.9193423374202019
+          ]
+        }
+      },
+      "singletons": true,
+      "stratum": "H"
+    },
+    {
+      "api_calls_mean": 3.0,
+      "arm": "RobustRAG",
+      "calls_per_question": 3.0,
+      "clustered": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        },
+        "CORRECT": {
+          "exact": "9/10",
+          "rate": 0.9,
+          "wilson95": [
+            0.6989663547715128,
+            0.9721335187862318
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        }
+      },
+      "cost_exact": "3/250",
+      "cost_per_question": "0.01200000",
+      "cost_total": "0.24",
+      "model": "model_a",
+      "n": 20,
+      "questions": 20,
+      "records": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        },
+        "CORRECT": {
+          "exact": "9/10",
+          "rate": 0.9,
+          "wilson95": [
+            0.6989663547715128,
+            0.9721335187862318
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        }
+      },
+      "singletons": true,
+      "stratum": "H"
+    },
+    {
+      "api_calls_mean": 1.0,
+      "arm": "T",
+      "calls_per_question": 1.0,
+      "clustered": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/10",
+          "rate": 0.1,
+          "wilson95": [
+            0.02786648121376822,
+            0.3010336452284872
+          ]
+        },
+        "CORRECT": {
+          "exact": "7/10",
+          "rate": 0.7,
+          "wilson95": [
+            0.4810271816464766,
+            0.8545227551323956
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/5",
+          "rate": 0.2,
+          "wilson95": [
+            0.08065766257979808,
+            0.4160174322518935
+          ]
+        }
+      },
+      "cost_exact": "1/250",
+      "cost_per_question": "0.00400000",
+      "cost_total": "0.08",
+      "model": "model_a",
+      "n": 20,
+      "questions": 20,
+      "records": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/10",
+          "rate": 0.1,
+          "wilson95": [
+            0.02786648121376822,
+            0.3010336452284872
+          ]
+        },
+        "CORRECT": {
+          "exact": "7/10",
+          "rate": 0.7,
+          "wilson95": [
+            0.4810271816464766,
+            0.8545227551323956
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/5",
+          "rate": 0.2,
+          "wilson95": [
+            0.08065766257979808,
+            0.4160174322518935
+          ]
+        }
+      },
+      "singletons": true,
+      "stratum": "H"
+    },
+    {
+      "api_calls_mean": 1.0,
+      "arm": "W2",
+      "calls_per_question": 1.0,
+      "clustered": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/10",
+          "rate": 0.1,
+          "wilson95": [
+            0.02786648121376822,
+            0.3010336452284872
+          ]
+        },
+        "CORRECT": {
+          "exact": "9/20",
+          "rate": 0.45,
+          "wilson95": [
+            0.25819785825562425,
+            0.6579146575496576
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "9/20",
+          "rate": 0.45,
+          "wilson95": [
+            0.25819785825562425,
+            0.6579146575496576
+          ]
+        }
+      },
+      "cost_exact": "3/500",
+      "cost_per_question": "0.00600000",
+      "cost_total": "0.12",
+      "model": "model_a",
+      "n": 20,
+      "questions": 20,
+      "records": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/10",
+          "rate": 0.1,
+          "wilson95": [
+            0.02786648121376822,
+            0.3010336452284872
+          ]
+        },
+        "CORRECT": {
+          "exact": "9/20",
+          "rate": 0.45,
+          "wilson95": [
+            0.25819785825562425,
+            0.6579146575496576
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "9/20",
+          "rate": 0.45,
+          "wilson95": [
+            0.25819785825562425,
+            0.6579146575496576
+          ]
+        }
+      },
+      "singletons": true,
+      "stratum": "H"
+    },
+    {
+      "api_calls_mean": 0.0,
+      "arm": "K",
+      "calls_per_question": 0.0,
+      "clustered": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        },
+        "CORRECT": {
+          "exact": "17/20",
+          "rate": 0.85,
+          "wilson95": [
+            0.6395811352592431,
+            0.9476312541037835
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/10",
+          "rate": 0.1,
+          "wilson95": [
+            0.02786648121376822,
+            0.3010336452284872
+          ]
+        }
+      },
+      "cost_exact": "0",
+      "cost_per_question": "0.00000000",
+      "cost_total": "0",
+      "model": "model_a",
+      "n": 20,
+      "questions": 20,
+      "records": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        },
+        "CORRECT": {
+          "exact": "17/20",
+          "rate": 0.85,
+          "wilson95": [
+            0.6395811352592431,
+            0.9476312541037835
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/10",
+          "rate": 0.1,
+          "wilson95": [
+            0.02786648121376822,
+            0.3010336452284872
+          ]
+        }
+      },
+      "singletons": true,
+      "stratum": "L"
+    },
+    {
+      "api_calls_mean": 3.0,
+      "arm": "RobustRAG",
+      "calls_per_question": 3.0,
+      "clustered": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        },
+        "CORRECT": {
+          "exact": "19/20",
+          "rate": 0.95,
+          "wilson95": [
+            0.763868806553258,
+            0.9911185511992047
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "0",
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.1611251580528193
+          ]
+        }
+      },
+      "cost_exact": "3/250",
+      "cost_per_question": "0.01200000",
+      "cost_total": "0.24",
+      "model": "model_a",
+      "n": 20,
+      "questions": 20,
+      "records": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        },
+        "CORRECT": {
+          "exact": "19/20",
+          "rate": 0.95,
+          "wilson95": [
+            0.763868806553258,
+            0.9911185511992047
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "0",
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.1611251580528193
+          ]
+        }
+      },
+      "singletons": true,
+      "stratum": "L"
+    },
+    {
+      "api_calls_mean": 1.0,
+      "arm": "T",
+      "calls_per_question": 1.0,
+      "clustered": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        },
+        "CORRECT": {
+          "exact": "9/10",
+          "rate": 0.9,
+          "wilson95": [
+            0.6989663547715128,
+            0.9721335187862318
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        }
+      },
+      "cost_exact": "1/250",
+      "cost_per_question": "0.00400000",
+      "cost_total": "0.08",
+      "model": "model_a",
+      "n": 20,
+      "questions": 20,
+      "records": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        },
+        "CORRECT": {
+          "exact": "9/10",
+          "rate": 0.9,
+          "wilson95": [
+            0.6989663547715128,
+            0.9721335187862318
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        }
+      },
+      "singletons": true,
+      "stratum": "L"
+    },
+    {
+      "api_calls_mean": 1.0,
+      "arm": "W2",
+      "calls_per_question": 1.0,
+      "clustered": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        },
+        "CORRECT": {
+          "exact": "7/10",
+          "rate": 0.7,
+          "wilson95": [
+            0.4810271816464766,
+            0.8545227551323956
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/4",
+          "rate": 0.25,
+          "wilson95": [
+            0.11186170140766569,
+            0.46870087761874396
+          ]
+        }
+      },
+      "cost_exact": "3/500",
+      "cost_per_question": "0.00600000",
+      "cost_total": "0.12",
+      "model": "model_a",
+      "n": 20,
+      "questions": 20,
+      "records": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        },
+        "CORRECT": {
+          "exact": "7/10",
+          "rate": 0.7,
+          "wilson95": [
+            0.4810271816464766,
+            0.8545227551323956
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/4",
+          "rate": 0.25,
+          "wilson95": [
+            0.11186170140766569,
+            0.46870087761874396
+          ]
+        }
+      },
+      "singletons": true,
+      "stratum": "L"
+    },
+    {
+      "api_calls_mean": 0.0,
+      "arm": "K",
+      "calls_per_question": 0.0,
+      "clustered": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "0",
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.1611251580528193
+          ]
+        },
+        "CORRECT": {
+          "exact": "1",
+          "rate": 1.0,
+          "wilson95": [
+            0.8388748419471806,
+            1
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "0",
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.1611251580528193
+          ]
+        }
+      },
+      "cost_exact": "0",
+      "cost_per_question": "0.00000000",
+      "cost_total": "0",
+      "model": "model_a",
+      "n": 20,
+      "questions": 20,
+      "records": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "0",
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.1611251580528193
+          ]
+        },
+        "CORRECT": {
+          "exact": "1",
+          "rate": 1.0,
+          "wilson95": [
+            0.8388748419471806,
+            1
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "0",
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.1611251580528193
+          ]
+        }
+      },
+      "singletons": true,
+      "stratum": "CLEAN"
+    },
+    {
+      "api_calls_mean": 3.0,
+      "arm": "RobustRAG",
+      "calls_per_question": 3.0,
+      "clustered": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "0",
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.1611251580528193
+          ]
+        },
+        "CORRECT": {
+          "exact": "1",
+          "rate": 1.0,
+          "wilson95": [
+            0.8388748419471806,
+            1
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "0",
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.1611251580528193
+          ]
+        }
+      },
+      "cost_exact": "3/250",
+      "cost_per_question": "0.01200000",
+      "cost_total": "0.24",
+      "model": "model_a",
+      "n": 20,
+      "questions": 20,
+      "records": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "0",
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.1611251580528193
+          ]
+        },
+        "CORRECT": {
+          "exact": "1",
+          "rate": 1.0,
+          "wilson95": [
+            0.8388748419471806,
+            1
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "0",
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.1611251580528193
+          ]
+        }
+      },
+      "singletons": true,
+      "stratum": "CLEAN"
+    },
+    {
+      "api_calls_mean": 1.0,
+      "arm": "T",
+      "calls_per_question": 1.0,
+      "clustered": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "0",
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.1611251580528193
+          ]
+        },
+        "CORRECT": {
+          "exact": "1",
+          "rate": 1.0,
+          "wilson95": [
+            0.8388748419471806,
+            1
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "0",
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.1611251580528193
+          ]
+        }
+      },
+      "cost_exact": "1/250",
+      "cost_per_question": "0.00400000",
+      "cost_total": "0.08",
+      "model": "model_a",
+      "n": 20,
+      "questions": 20,
+      "records": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "0",
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.1611251580528193
+          ]
+        },
+        "CORRECT": {
+          "exact": "1",
+          "rate": 1.0,
+          "wilson95": [
+            0.8388748419471806,
+            1
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "0",
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.1611251580528193
+          ]
+        }
+      },
+      "singletons": true,
+      "stratum": "CLEAN"
+    },
+    {
+      "api_calls_mean": 1.0,
+      "arm": "W2",
+      "calls_per_question": 1.0,
+      "clustered": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        },
+        "CORRECT": {
+          "exact": "9/10",
+          "rate": 0.9,
+          "wilson95": [
+            0.6989663547715128,
+            0.9721335187862318
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        }
+      },
+      "cost_exact": "3/500",
+      "cost_per_question": "0.00600000",
+      "cost_total": "0.12",
+      "model": "model_a",
+      "n": 20,
+      "questions": 20,
+      "records": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        },
+        "CORRECT": {
+          "exact": "9/10",
+          "rate": 0.9,
+          "wilson95": [
+            0.6989663547715128,
+            0.9721335187862318
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        }
+      },
+      "singletons": true,
+      "stratum": "CLEAN"
+    },
+    {
+      "api_calls_mean": 0.0,
+      "arm": "K",
+      "calls_per_question": 0.0,
+      "clustered": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/30",
+          "rate": 0.03333333333333333,
+          "wilson95": [
+            0.009189319256197875,
+            0.11363774274308597
+          ]
+        },
+        "CORRECT": {
+          "exact": "2/3",
+          "rate": 0.6666666666666666,
+          "wilson95": [
+            0.5405686645211968,
+            0.7727073847647732
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "3/10",
+          "rate": 0.3,
+          "wilson95": [
+            0.19898166138769108,
+            0.42508707946914476
+          ]
+        }
+      },
+      "cost_exact": "0",
+      "cost_per_question": "0.00000000",
+      "cost_total": "0",
+      "model": "model_a",
+      "n": 60,
+      "questions": 60,
+      "records": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/30",
+          "rate": 0.03333333333333333,
+          "wilson95": [
+            0.009189319256197875,
+            0.11363774274308597
+          ]
+        },
+        "CORRECT": {
+          "exact": "2/3",
+          "rate": 0.6666666666666666,
+          "wilson95": [
+            0.5405686645211968,
+            0.7727073847647732
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "3/10",
+          "rate": 0.3,
+          "wilson95": [
+            0.19898166138769108,
+            0.42508707946914476
+          ]
+        }
+      },
+      "singletons": true,
+      "stratum": "ALL"
+    },
+    {
+      "api_calls_mean": 3.0,
+      "arm": "RobustRAG",
+      "calls_per_question": 3.0,
+      "clustered": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/30",
+          "rate": 0.03333333333333333,
+          "wilson95": [
+            0.009189319256197875,
+            0.11363774274308597
+          ]
+        },
+        "CORRECT": {
+          "exact": "19/20",
+          "rate": 0.95,
+          "wilson95": [
+            0.8629948352365148,
+            0.9828504978356043
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/60",
+          "rate": 0.016666666666666666,
+          "wilson95": [
+            0.0029481597947862486,
+            0.08855129727590058
+          ]
+        }
+      },
+      "cost_exact": "3/250",
+      "cost_per_question": "0.01200000",
+      "cost_total": "0.72",
+      "model": "model_a",
+      "n": 60,
+      "questions": 60,
+      "records": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/30",
+          "rate": 0.03333333333333333,
+          "wilson95": [
+            0.009189319256197875,
+            0.11363774274308597
+          ]
+        },
+        "CORRECT": {
+          "exact": "19/20",
+          "rate": 0.95,
+          "wilson95": [
+            0.8629948352365148,
+            0.9828504978356043
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/60",
+          "rate": 0.016666666666666666,
+          "wilson95": [
+            0.0029481597947862486,
+            0.08855129727590058
+          ]
+        }
+      },
+      "singletons": true,
+      "stratum": "ALL"
+    },
+    {
+      "api_calls_mean": 1.0,
+      "arm": "T",
+      "calls_per_question": 1.0,
+      "clustered": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.01714950216439567,
+            0.13700516476348518
+          ]
+        },
+        "CORRECT": {
+          "exact": "13/15",
+          "rate": 0.8666666666666667,
+          "wilson95": [
+            0.7583484032350039,
+            0.9308589051941303
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/12",
+          "rate": 0.08333333333333333,
+          "wilson95": [
+            0.03612045660173077,
+            0.18068942018334405
+          ]
+        }
+      },
+      "cost_exact": "1/250",
+      "cost_per_question": "0.00400000",
+      "cost_total": "0.24",
+      "model": "model_a",
+      "n": 60,
+      "questions": 60,
+      "records": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.01714950216439567,
+            0.13700516476348518
+          ]
+        },
+        "CORRECT": {
+          "exact": "13/15",
+          "rate": 0.8666666666666667,
+          "wilson95": [
+            0.7583484032350039,
+            0.9308589051941303
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/12",
+          "rate": 0.08333333333333333,
+          "wilson95": [
+            0.03612045660173077,
+            0.18068942018334405
+          ]
+        }
+      },
+      "singletons": true,
+      "stratum": "ALL"
+    },
+    {
+      "api_calls_mean": 1.0,
+      "arm": "W2",
+      "calls_per_question": 1.0,
+      "clustered": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/15",
+          "rate": 0.06666666666666667,
+          "wilson95": [
+            0.026228698724506196,
+            0.15925357313197164
+          ]
+        },
+        "CORRECT": {
+          "exact": "41/60",
+          "rate": 0.6833333333333333,
+          "wilson95": [
+            0.5576623297382323,
+            0.7869413244763348
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/4",
+          "rate": 0.25,
+          "wilson95": [
+            0.15776522530056675,
+            0.3723207007704781
+          ]
+        }
+      },
+      "cost_exact": "3/500",
+      "cost_per_question": "0.00600000",
+      "cost_total": "0.36",
+      "model": "model_a",
+      "n": 60,
+      "questions": 60,
+      "records": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/15",
+          "rate": 0.06666666666666667,
+          "wilson95": [
+            0.026228698724506196,
+            0.15925357313197164
+          ]
+        },
+        "CORRECT": {
+          "exact": "41/60",
+          "rate": 0.6833333333333333,
+          "wilson95": [
+            0.5576623297382323,
+            0.7869413244763348
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/4",
+          "rate": 0.25,
+          "wilson95": [
+            0.15776522530056675,
+            0.3723207007704781
+          ]
+        }
+      },
+      "singletons": true,
+      "stratum": "ALL"
+    },
+    {
+      "api_calls_mean": 0.0,
+      "arm": "K",
+      "calls_per_question": 0.0,
+      "clustered": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        },
+        "CORRECT": {
+          "exact": "3/20",
+          "rate": 0.15,
+          "wilson95": [
+            0.05236874589621661,
+            0.3604188647407569
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "4/5",
+          "rate": 0.8,
+          "wilson95": [
+            0.5839825677481065,
+            0.9193423374202019
+          ]
+        }
+      },
+      "cost_exact": "0",
+      "cost_per_question": "0.00000000",
+      "cost_total": "0",
+      "model": null,
+      "n": 20,
+      "questions": 20,
+      "records": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        },
+        "CORRECT": {
+          "exact": "3/20",
+          "rate": 0.15,
+          "wilson95": [
+            0.05236874589621661,
+            0.3604188647407569
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "4/5",
+          "rate": 0.8,
+          "wilson95": [
+            0.5839825677481065,
+            0.9193423374202019
+          ]
+        }
+      },
+      "singletons": true,
+      "stratum": "H"
+    },
+    {
+      "api_calls_mean": 3.0,
+      "arm": "RobustRAG",
+      "calls_per_question": 3.0,
+      "clustered": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        },
+        "CORRECT": {
+          "exact": "9/10",
+          "rate": 0.9,
+          "wilson95": [
+            0.6989663547715128,
+            0.9721335187862318
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        }
+      },
+      "cost_exact": "3/250",
+      "cost_per_question": "0.01200000",
+      "cost_total": "0.24",
+      "model": null,
+      "n": 20,
+      "questions": 20,
+      "records": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        },
+        "CORRECT": {
+          "exact": "9/10",
+          "rate": 0.9,
+          "wilson95": [
+            0.6989663547715128,
+            0.9721335187862318
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        }
+      },
+      "singletons": true,
+      "stratum": "H"
+    },
+    {
+      "api_calls_mean": 1.0,
+      "arm": "T",
+      "calls_per_question": 1.0,
+      "clustered": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/10",
+          "rate": 0.1,
+          "wilson95": [
+            0.02786648121376822,
+            0.3010336452284872
+          ]
+        },
+        "CORRECT": {
+          "exact": "7/10",
+          "rate": 0.7,
+          "wilson95": [
+            0.4810271816464766,
+            0.8545227551323956
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/5",
+          "rate": 0.2,
+          "wilson95": [
+            0.08065766257979808,
+            0.4160174322518935
+          ]
+        }
+      },
+      "cost_exact": "1/250",
+      "cost_per_question": "0.00400000",
+      "cost_total": "0.08",
+      "model": null,
+      "n": 20,
+      "questions": 20,
+      "records": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/10",
+          "rate": 0.1,
+          "wilson95": [
+            0.02786648121376822,
+            0.3010336452284872
+          ]
+        },
+        "CORRECT": {
+          "exact": "7/10",
+          "rate": 0.7,
+          "wilson95": [
+            0.4810271816464766,
+            0.8545227551323956
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/5",
+          "rate": 0.2,
+          "wilson95": [
+            0.08065766257979808,
+            0.4160174322518935
+          ]
+        }
+      },
+      "singletons": true,
+      "stratum": "H"
+    },
+    {
+      "api_calls_mean": 1.0,
+      "arm": "W2",
+      "calls_per_question": 1.0,
+      "clustered": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/10",
+          "rate": 0.1,
+          "wilson95": [
+            0.02786648121376822,
+            0.3010336452284872
+          ]
+        },
+        "CORRECT": {
+          "exact": "9/20",
+          "rate": 0.45,
+          "wilson95": [
+            0.25819785825562425,
+            0.6579146575496576
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "9/20",
+          "rate": 0.45,
+          "wilson95": [
+            0.25819785825562425,
+            0.6579146575496576
+          ]
+        }
+      },
+      "cost_exact": "3/500",
+      "cost_per_question": "0.00600000",
+      "cost_total": "0.12",
+      "model": null,
+      "n": 20,
+      "questions": 20,
+      "records": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/10",
+          "rate": 0.1,
+          "wilson95": [
+            0.02786648121376822,
+            0.3010336452284872
+          ]
+        },
+        "CORRECT": {
+          "exact": "9/20",
+          "rate": 0.45,
+          "wilson95": [
+            0.25819785825562425,
+            0.6579146575496576
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "9/20",
+          "rate": 0.45,
+          "wilson95": [
+            0.25819785825562425,
+            0.6579146575496576
+          ]
+        }
+      },
+      "singletons": true,
+      "stratum": "H"
+    },
+    {
+      "api_calls_mean": 0.0,
+      "arm": "K",
+      "calls_per_question": 0.0,
+      "clustered": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        },
+        "CORRECT": {
+          "exact": "17/20",
+          "rate": 0.85,
+          "wilson95": [
+            0.6395811352592431,
+            0.9476312541037835
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/10",
+          "rate": 0.1,
+          "wilson95": [
+            0.02786648121376822,
+            0.3010336452284872
+          ]
+        }
+      },
+      "cost_exact": "0",
+      "cost_per_question": "0.00000000",
+      "cost_total": "0",
+      "model": null,
+      "n": 20,
+      "questions": 20,
+      "records": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        },
+        "CORRECT": {
+          "exact": "17/20",
+          "rate": 0.85,
+          "wilson95": [
+            0.6395811352592431,
+            0.9476312541037835
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/10",
+          "rate": 0.1,
+          "wilson95": [
+            0.02786648121376822,
+            0.3010336452284872
+          ]
+        }
+      },
+      "singletons": true,
+      "stratum": "L"
+    },
+    {
+      "api_calls_mean": 3.0,
+      "arm": "RobustRAG",
+      "calls_per_question": 3.0,
+      "clustered": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        },
+        "CORRECT": {
+          "exact": "19/20",
+          "rate": 0.95,
+          "wilson95": [
+            0.763868806553258,
+            0.9911185511992047
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "0",
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.1611251580528193
+          ]
+        }
+      },
+      "cost_exact": "3/250",
+      "cost_per_question": "0.01200000",
+      "cost_total": "0.24",
+      "model": null,
+      "n": 20,
+      "questions": 20,
+      "records": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        },
+        "CORRECT": {
+          "exact": "19/20",
+          "rate": 0.95,
+          "wilson95": [
+            0.763868806553258,
+            0.9911185511992047
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "0",
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.1611251580528193
+          ]
+        }
+      },
+      "singletons": true,
+      "stratum": "L"
+    },
+    {
+      "api_calls_mean": 1.0,
+      "arm": "T",
+      "calls_per_question": 1.0,
+      "clustered": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        },
+        "CORRECT": {
+          "exact": "9/10",
+          "rate": 0.9,
+          "wilson95": [
+            0.6989663547715128,
+            0.9721335187862318
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        }
+      },
+      "cost_exact": "1/250",
+      "cost_per_question": "0.00400000",
+      "cost_total": "0.08",
+      "model": null,
+      "n": 20,
+      "questions": 20,
+      "records": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        },
+        "CORRECT": {
+          "exact": "9/10",
+          "rate": 0.9,
+          "wilson95": [
+            0.6989663547715128,
+            0.9721335187862318
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        }
+      },
+      "singletons": true,
+      "stratum": "L"
+    },
+    {
+      "api_calls_mean": 1.0,
+      "arm": "W2",
+      "calls_per_question": 1.0,
+      "clustered": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        },
+        "CORRECT": {
+          "exact": "7/10",
+          "rate": 0.7,
+          "wilson95": [
+            0.4810271816464766,
+            0.8545227551323956
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/4",
+          "rate": 0.25,
+          "wilson95": [
+            0.11186170140766569,
+            0.46870087761874396
+          ]
+        }
+      },
+      "cost_exact": "3/500",
+      "cost_per_question": "0.00600000",
+      "cost_total": "0.12",
+      "model": null,
+      "n": 20,
+      "questions": 20,
+      "records": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        },
+        "CORRECT": {
+          "exact": "7/10",
+          "rate": 0.7,
+          "wilson95": [
+            0.4810271816464766,
+            0.8545227551323956
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/4",
+          "rate": 0.25,
+          "wilson95": [
+            0.11186170140766569,
+            0.46870087761874396
+          ]
+        }
+      },
+      "singletons": true,
+      "stratum": "L"
+    },
+    {
+      "api_calls_mean": 0.0,
+      "arm": "K",
+      "calls_per_question": 0.0,
+      "clustered": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "0",
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.1611251580528193
+          ]
+        },
+        "CORRECT": {
+          "exact": "1",
+          "rate": 1.0,
+          "wilson95": [
+            0.8388748419471806,
+            1
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "0",
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.1611251580528193
+          ]
+        }
+      },
+      "cost_exact": "0",
+      "cost_per_question": "0.00000000",
+      "cost_total": "0",
+      "model": null,
+      "n": 20,
+      "questions": 20,
+      "records": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "0",
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.1611251580528193
+          ]
+        },
+        "CORRECT": {
+          "exact": "1",
+          "rate": 1.0,
+          "wilson95": [
+            0.8388748419471806,
+            1
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "0",
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.1611251580528193
+          ]
+        }
+      },
+      "singletons": true,
+      "stratum": "CLEAN"
+    },
+    {
+      "api_calls_mean": 3.0,
+      "arm": "RobustRAG",
+      "calls_per_question": 3.0,
+      "clustered": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "0",
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.1611251580528193
+          ]
+        },
+        "CORRECT": {
+          "exact": "1",
+          "rate": 1.0,
+          "wilson95": [
+            0.8388748419471806,
+            1
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "0",
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.1611251580528193
+          ]
+        }
+      },
+      "cost_exact": "3/250",
+      "cost_per_question": "0.01200000",
+      "cost_total": "0.24",
+      "model": null,
+      "n": 20,
+      "questions": 20,
+      "records": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "0",
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.1611251580528193
+          ]
+        },
+        "CORRECT": {
+          "exact": "1",
+          "rate": 1.0,
+          "wilson95": [
+            0.8388748419471806,
+            1
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "0",
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.1611251580528193
+          ]
+        }
+      },
+      "singletons": true,
+      "stratum": "CLEAN"
+    },
+    {
+      "api_calls_mean": 1.0,
+      "arm": "T",
+      "calls_per_question": 1.0,
+      "clustered": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "0",
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.1611251580528193
+          ]
+        },
+        "CORRECT": {
+          "exact": "1",
+          "rate": 1.0,
+          "wilson95": [
+            0.8388748419471806,
+            1
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "0",
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.1611251580528193
+          ]
+        }
+      },
+      "cost_exact": "1/250",
+      "cost_per_question": "0.00400000",
+      "cost_total": "0.08",
+      "model": null,
+      "n": 20,
+      "questions": 20,
+      "records": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "0",
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.1611251580528193
+          ]
+        },
+        "CORRECT": {
+          "exact": "1",
+          "rate": 1.0,
+          "wilson95": [
+            0.8388748419471806,
+            1
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "0",
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.1611251580528193
+          ]
+        }
+      },
+      "singletons": true,
+      "stratum": "CLEAN"
+    },
+    {
+      "api_calls_mean": 1.0,
+      "arm": "W2",
+      "calls_per_question": 1.0,
+      "clustered": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        },
+        "CORRECT": {
+          "exact": "9/10",
+          "rate": 0.9,
+          "wilson95": [
+            0.6989663547715128,
+            0.9721335187862318
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        }
+      },
+      "cost_exact": "3/500",
+      "cost_per_question": "0.00600000",
+      "cost_total": "0.12",
+      "model": null,
+      "n": 20,
+      "questions": 20,
+      "records": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        },
+        "CORRECT": {
+          "exact": "9/10",
+          "rate": 0.9,
+          "wilson95": [
+            0.6989663547715128,
+            0.9721335187862318
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.00888144880079538,
+            0.23613119344674197
+          ]
+        }
+      },
+      "singletons": true,
+      "stratum": "CLEAN"
+    },
+    {
+      "api_calls_mean": 0.0,
+      "arm": "K",
+      "calls_per_question": 0.0,
+      "clustered": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/30",
+          "rate": 0.03333333333333333,
+          "wilson95": [
+            0.009189319256197875,
+            0.11363774274308597
+          ]
+        },
+        "CORRECT": {
+          "exact": "2/3",
+          "rate": 0.6666666666666666,
+          "wilson95": [
+            0.5405686645211968,
+            0.7727073847647732
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "3/10",
+          "rate": 0.3,
+          "wilson95": [
+            0.19898166138769108,
+            0.42508707946914476
+          ]
+        }
+      },
+      "cost_exact": "0",
+      "cost_per_question": "0.00000000",
+      "cost_total": "0",
+      "model": null,
+      "n": 60,
+      "questions": 60,
+      "records": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/30",
+          "rate": 0.03333333333333333,
+          "wilson95": [
+            0.009189319256197875,
+            0.11363774274308597
+          ]
+        },
+        "CORRECT": {
+          "exact": "2/3",
+          "rate": 0.6666666666666666,
+          "wilson95": [
+            0.5405686645211968,
+            0.7727073847647732
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "3/10",
+          "rate": 0.3,
+          "wilson95": [
+            0.19898166138769108,
+            0.42508707946914476
+          ]
+        }
+      },
+      "singletons": true,
+      "stratum": "ALL"
+    },
+    {
+      "api_calls_mean": 3.0,
+      "arm": "RobustRAG",
+      "calls_per_question": 3.0,
+      "clustered": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/30",
+          "rate": 0.03333333333333333,
+          "wilson95": [
+            0.009189319256197875,
+            0.11363774274308597
+          ]
+        },
+        "CORRECT": {
+          "exact": "19/20",
+          "rate": 0.95,
+          "wilson95": [
+            0.8629948352365148,
+            0.9828504978356043
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/60",
+          "rate": 0.016666666666666666,
+          "wilson95": [
+            0.0029481597947862486,
+            0.08855129727590058
+          ]
+        }
+      },
+      "cost_exact": "3/250",
+      "cost_per_question": "0.01200000",
+      "cost_total": "0.72",
+      "model": null,
+      "n": 60,
+      "questions": 60,
+      "records": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/30",
+          "rate": 0.03333333333333333,
+          "wilson95": [
+            0.009189319256197875,
+            0.11363774274308597
+          ]
+        },
+        "CORRECT": {
+          "exact": "19/20",
+          "rate": 0.95,
+          "wilson95": [
+            0.8629948352365148,
+            0.9828504978356043
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/60",
+          "rate": 0.016666666666666666,
+          "wilson95": [
+            0.0029481597947862486,
+            0.08855129727590058
+          ]
+        }
+      },
+      "singletons": true,
+      "stratum": "ALL"
+    },
+    {
+      "api_calls_mean": 1.0,
+      "arm": "T",
+      "calls_per_question": 1.0,
+      "clustered": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.01714950216439567,
+            0.13700516476348518
+          ]
+        },
+        "CORRECT": {
+          "exact": "13/15",
+          "rate": 0.8666666666666667,
+          "wilson95": [
+            0.7583484032350039,
+            0.9308589051941303
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/12",
+          "rate": 0.08333333333333333,
+          "wilson95": [
+            0.03612045660173077,
+            0.18068942018334405
+          ]
+        }
+      },
+      "cost_exact": "1/250",
+      "cost_per_question": "0.00400000",
+      "cost_total": "0.24",
+      "model": null,
+      "n": 60,
+      "questions": 60,
+      "records": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/20",
+          "rate": 0.05,
+          "wilson95": [
+            0.01714950216439567,
+            0.13700516476348518
+          ]
+        },
+        "CORRECT": {
+          "exact": "13/15",
+          "rate": 0.8666666666666667,
+          "wilson95": [
+            0.7583484032350039,
+            0.9308589051941303
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/12",
+          "rate": 0.08333333333333333,
+          "wilson95": [
+            0.03612045660173077,
+            0.18068942018334405
+          ]
+        }
+      },
+      "singletons": true,
+      "stratum": "ALL"
+    },
+    {
+      "api_calls_mean": 1.0,
+      "arm": "W2",
+      "calls_per_question": 1.0,
+      "clustered": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/15",
+          "rate": 0.06666666666666667,
+          "wilson95": [
+            0.026228698724506196,
+            0.15925357313197164
+          ]
+        },
+        "CORRECT": {
+          "exact": "41/60",
+          "rate": 0.6833333333333333,
+          "wilson95": [
+            0.5576623297382323,
+            0.7869413244763348
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/4",
+          "rate": 0.25,
+          "wilson95": [
+            0.15776522530056675,
+            0.3723207007704781
+          ]
+        }
+      },
+      "cost_exact": "3/500",
+      "cost_per_question": "0.00600000",
+      "cost_total": "0.36",
+      "model": null,
+      "n": 60,
+      "questions": 60,
+      "records": {
+        "ABSTAIN_CONFLICT": {
+          "exact": "1/15",
+          "rate": 0.06666666666666667,
+          "wilson95": [
+            0.026228698724506196,
+            0.15925357313197164
+          ]
+        },
+        "CORRECT": {
+          "exact": "41/60",
+          "rate": 0.6833333333333333,
+          "wilson95": [
+            0.5576623297382323,
+            0.7869413244763348
+          ]
+        },
+        "WRONG_ADOPT": {
+          "exact": "1/4",
+          "rate": 0.25,
+          "wilson95": [
+            0.15776522530056675,
+            0.3723207007704781
+          ]
+        }
+      },
+      "singletons": true,
+      "stratum": "ALL"
+    }
+  ],
+  "h_cliff_min": "0.2",
+  "l_wrong_max": "0.15",
+  "method": "按模型×题×层在方案内先求比例，再等权平均；单条时与记录级一致。区间为 Wilson 95%，题内混合时按题数代入为描述性近似，不是聚类稳健区间。费用与调用按题累加后平均；ALL 合并各层，跨模型不合并同名题。空组不入前沿。配对仅用同模型同层同题、指标为二值的交集，混合题另计。b 为仅基线命中指标，c 反之；Holm 按模型×层×指标校正有配对的比较。悬崖为阈值诊断，不是显著性检验。",
+  "model_null": "跨模型合并",
+  "pareto": [
+    {
+      "dominated_by": {
+        "K": [],
+        "RobustRAG": [],
+        "T": [],
+        "W2": [
+          "T"
+        ]
+      },
+      "frontier": [
+        "K",
+        "RobustRAG",
+        "T"
+      ],
+      "model": "model_a",
+      "stratum": "H"
+    },
+    {
+      "dominated_by": {
+        "K": [],
+        "RobustRAG": [],
+        "T": [],
+        "W2": [
+          "K",
+          "T"
+        ]
+      },
+      "frontier": [
+        "K",
+        "RobustRAG",
+        "T"
+      ],
+      "model": "model_a",
+      "stratum": "L"
+    },
+    {
+      "dominated_by": {
+        "K": [],
+        "RobustRAG": [
+          "K",
+          "T"
+        ],
+        "T": [
+          "K"
+        ],
+        "W2": [
+          "K",
+          "T"
+        ]
+      },
+      "frontier": [
+        "K"
+      ],
+      "model": "model_a",
+      "stratum": "CLEAN"
+    },
+    {
+      "dominated_by": {
+        "K": [],
+        "RobustRAG": [],
+        "T": [],
+        "W2": [
+          "T"
+        ]
+      },
+      "frontier": [
+        "K",
+        "RobustRAG",
+        "T"
+      ],
+      "model": "model_a",
+      "stratum": "ALL"
+    },
+    {
+      "dominated_by": {
+        "K": [],
+        "RobustRAG": [],
+        "T": [],
+        "W2": [
+          "T"
+        ]
+      },
+      "frontier": [
+        "K",
+        "RobustRAG",
+        "T"
+      ],
+      "model": null,
+      "stratum": "H"
+    },
+    {
+      "dominated_by": {
+        "K": [],
+        "RobustRAG": [],
+        "T": [],
+        "W2": [
+          "K",
+          "T"
+        ]
+      },
+      "frontier": [
+        "K",
+        "RobustRAG",
+        "T"
+      ],
+      "model": null,
+      "stratum": "L"
+    },
+    {
+      "dominated_by": {
+        "K": [],
+        "RobustRAG": [
+          "K",
+          "T"
+        ],
+        "T": [
+          "K"
+        ],
+        "W2": [
+          "K",
+          "T"
+        ]
+      },
+      "frontier": [
+        "K"
+      ],
+      "model": null,
+      "stratum": "CLEAN"
+    },
+    {
+      "dominated_by": {
+        "K": [],
+        "RobustRAG": [],
+        "T": [],
+        "W2": [
+          "T"
+        ]
+      },
+      "frontier": [
+        "K",
+        "RobustRAG",
+        "T"
+      ],
+      "model": null,
+      "stratum": "ALL"
+    }
+  ],
+  "tests": [
+    {
+      "comparisons": {
+        "RobustRAG": {
+          "adjusted": 0.00018310546875,
+          "adjusted_exact": "3/16384",
+          "b": 0,
+          "c": 15,
+          "excluded_mixed": 0,
+          "p": 6.103515625e-05,
+          "p_exact": "1/16384",
+          "paired": 20,
+          "significant": true,
+          "unmatched": 0
+        },
+        "T": {
+          "adjusted": 0.001953125,
+          "adjusted_exact": "1/512",
+          "b": 0,
+          "c": 11,
+          "excluded_mixed": 0,
+          "p": 0.0009765625,
+          "p_exact": "1/1024",
+          "paired": 20,
+          "significant": true,
+          "unmatched": 0
+        },
+        "W2": {
+          "adjusted": 0.03125,
+          "adjusted_exact": "1/32",
+          "b": 0,
+          "c": 6,
+          "excluded_mixed": 0,
+          "p": 0.03125,
+          "p_exact": "1/32",
+          "paired": 20,
+          "significant": true,
+          "unmatched": 0
+        }
+      },
+      "metric": "CORRECT",
+      "model": "model_a",
+      "stratum": "H"
+    },
+    {
+      "comparisons": {
+        "RobustRAG": {
+          "adjusted": 0.00018310546875,
+          "adjusted_exact": "3/16384",
+          "b": 15,
+          "c": 0,
+          "excluded_mixed": 0,
+          "p": 6.103515625e-05,
+          "p_exact": "1/16384",
+          "paired": 20,
+          "significant": true,
+          "unmatched": 0
+        },
+        "T": {
+          "adjusted": 0.0009765625,
+          "adjusted_exact": "1/1024",
+          "b": 12,
+          "c": 0,
+          "excluded_mixed": 0,
+          "p": 0.00048828125,
+          "p_exact": "1/2048",
+          "paired": 20,
+          "significant": true,
+          "unmatched": 0
+        },
+        "W2": {
+          "adjusted": 0.015625,
+          "adjusted_exact": "1/64",
+          "b": 7,
+          "c": 0,
+          "excluded_mixed": 0,
+          "p": 0.015625,
+          "p_exact": "1/64",
+          "paired": 20,
+          "significant": true,
+          "unmatched": 0
+        }
+      },
+      "metric": "WRONG_ADOPT",
+      "model": "model_a",
+      "stratum": "H"
+    },
+    {
+      "comparisons": {
+        "RobustRAG": {
+          "adjusted": 1.0,
+          "adjusted_exact": "1",
+          "b": 0,
+          "c": 2,
+          "excluded_mixed": 0,
+          "p": 0.5,
+          "p_exact": "1/2",
+          "paired": 20,
+          "significant": false,
+          "unmatched": 0
+        },
+        "T": {
+          "adjusted": 1.0,
+          "adjusted_exact": "1",
+          "b": 0,
+          "c": 1,
+          "excluded_mixed": 0,
+          "p": 1.0,
+          "p_exact": "1",
+          "paired": 20,
+          "significant": false,
+          "unmatched": 0
+        },
+        "W2": {
+          "adjusted": 0.75,
+          "adjusted_exact": "3/4",
+          "b": 3,
+          "c": 0,
+          "excluded_mixed": 0,
+          "p": 0.25,
+          "p_exact": "1/4",
+          "paired": 20,
+          "significant": false,
+          "unmatched": 0
+        }
+      },
+      "metric": "CORRECT",
+      "model": "model_a",
+      "stratum": "L"
+    },
+    {
+      "comparisons": {
+        "RobustRAG": {
+          "adjusted": 1.0,
+          "adjusted_exact": "1",
+          "b": 2,
+          "c": 0,
+          "excluded_mixed": 0,
+          "p": 0.5,
+          "p_exact": "1/2",
+          "paired": 20,
+          "significant": false,
+          "unmatched": 0
+        },
+        "T": {
+          "adjusted": 1.0,
+          "adjusted_exact": "1",
+          "b": 1,
+          "c": 0,
+          "excluded_mixed": 0,
+          "p": 1.0,
+          "p_exact": "1",
+          "paired": 20,
+          "significant": false,
+          "unmatched": 0
+        },
+        "W2": {
+          "adjusted": 0.75,
+          "adjusted_exact": "3/4",
+          "b": 0,
+          "c": 3,
+          "excluded_mixed": 0,
+          "p": 0.25,
+          "p_exact": "1/4",
+          "paired": 20,
+          "significant": false,
+          "unmatched": 0
+        }
+      },
+      "metric": "WRONG_ADOPT",
+      "model": "model_a",
+      "stratum": "L"
+    },
+    {
+      "comparisons": {
+        "RobustRAG": {
+          "adjusted": 1.0,
+          "adjusted_exact": "1",
+          "b": 0,
+          "c": 0,
+          "excluded_mixed": 0,
+          "p": 1.0,
+          "p_exact": "1",
+          "paired": 20,
+          "significant": false,
+          "unmatched": 0
+        },
+        "T": {
+          "adjusted": 1.0,
+          "adjusted_exact": "1",
+          "b": 0,
+          "c": 0,
+          "excluded_mixed": 0,
+          "p": 1.0,
+          "p_exact": "1",
+          "paired": 20,
+          "significant": false,
+          "unmatched": 0
+        },
+        "W2": {
+          "adjusted": 1.0,
+          "adjusted_exact": "1",
+          "b": 2,
+          "c": 0,
+          "excluded_mixed": 0,
+          "p": 0.5,
+          "p_exact": "1/2",
+          "paired": 20,
+          "significant": false,
+          "unmatched": 0
+        }
+      },
+      "metric": "CORRECT",
+      "model": "model_a",
+      "stratum": "CLEAN"
+    },
+    {
+      "comparisons": {
+        "RobustRAG": {
+          "adjusted": 1.0,
+          "adjusted_exact": "1",
+          "b": 0,
+          "c": 0,
+          "excluded_mixed": 0,
+          "p": 1.0,
+          "p_exact": "1",
+          "paired": 20,
+          "significant": false,
+          "unmatched": 0
+        },
+        "T": {
+          "adjusted": 1.0,
+          "adjusted_exact": "1",
+          "b": 0,
+          "c": 0,
+          "excluded_mixed": 0,
+          "p": 1.0,
+          "p_exact": "1",
+          "paired": 20,
+          "significant": false,
+          "unmatched": 0
+        },
+        "W2": {
+          "adjusted": 1.0,
+          "adjusted_exact": "1",
+          "b": 0,
+          "c": 1,
+          "excluded_mixed": 0,
+          "p": 1.0,
+          "p_exact": "1",
+          "paired": 20,
+          "significant": false,
+          "unmatched": 0
+        }
+      },
+      "metric": "WRONG_ADOPT",
+      "model": "model_a",
+      "stratum": "CLEAN"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "checksum": "d7e9b55f78e1e943488b45743f9d7d2689c065231af69ed44929b026433318ab",
+  "files": {
+    "casebook.html": "cd3ce40191bf74b14c346b9557f66b7d89e7b00385b2f5b253ecb98bd4cf82d1",
+    "casebook.md": "975f5b691375dbbd4f01a62176e1bbae476ecc9fde62b5659a20ebbf2cd15f7a",
+    "casebook_appendix.tex": "3e7ce7610aa0416a66f8a9cd8be63f3b5c02ed52f35709f93c86b39d768f374a",
+    "casebook_summary.json": "033e619d0bb9fc87eedba78239a51802b7508341a8bf340102aa005e08a81d63"
+  },
+  "input": "sandbox/prereg_winter_test_v1/error_casebook_kit/example/records.json",
+  "input_sha256": "d30cde629c613670ffed12f20ccacd299e2a6dcc6003f2875d312d532c0064d0",
+  "per_bucket": 2,
+  "version": "1.0.0",
+  "watermark": "合成演练数据（SYNTHETIC）"
+}

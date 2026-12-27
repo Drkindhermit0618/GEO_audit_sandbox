@@ -1,0 +1,527 @@
+--- a/runner_skeleton.py
++++ b/runner_skeleton.py
+@@ -3,6 +3,7 @@
+ from decimal import Decimal as D
+ from pathlib import Path
+ from urllib.request import Request, build_opener, HTTPRedirectHandler
++import winter_guard
+ from validate_test_set import parser, validate
+ from schema import budget, need
+ from stats_export import display_order, export_metrics, export_statistics, render_markdown_summary
+@@ -41,6 +42,9 @@
+ 
+ def run(rows, args, cfg):
+     live = args.live
++    need(budget(len(rows),args.multiplier,args.cap,args.fuse)['gate'],'预算超限')
++    if live:
++        winter_guard.preflight(rows)
+     db = sqlite3.connect(Path(__file__).with_name('winter.sqlite') if live else ':memory:')
+     db.execute('pragma locking_mode=exclusive')
+     db.execute('begin exclusive')
+@@ -56,7 +60,6 @@
+     count = skipped = 0
+     records = []
+     fuse = D(str(args.fuse))
+-    need(budget(len(rows),args.multiplier,args.cap,args.fuse)['gate'],'预算超限')
+     spent = sum((D(x) for x, in db.execute('select cost from jobs where cost is not null')),D(0))
+     need(not db.execute('select 1 from jobs where response is null').fetchone(),'待人工对账')
+     def ask(stage,instruction,data):
+@@ -117,13 +120,20 @@
+     db.close()
+     return records
+ 
+-if __name__=='__main__':
++def main(argv=None):
+     p = parser()
+     mode = p.add_mutually_exclusive_group()
+     mode.add_argument('--dry-run',action='store_true')
+     mode.add_argument('--live',action='store_true')
+-    args = p.parse_args()
++    p.add_argument('--records-out', required=False, help='新建本地节点 JSON，供按 key 盲裁')
++    args = p.parse_args(argv)
+     rows = validate(args)
++    if not args.live and not args.allow_mock:
++        winter_guard.preflight(rows)
++    if args.live:
++        need(args.records_out, '正式运行须指定 --records-out')
++    if args.records_out:
++        need(not Path(args.records_out).exists(), '不得覆盖节点文件')
+     cfg = [config(k) for k in ('MAIN','EXT')] if args.live else []
+     if args.live and not all(all(c) for c in cfg):
+         print('双模型配置不完整，禁止真实请求',file=sys.stderr)
+@@ -138,5 +148,14 @@
+         for i,(_,_,_,ip,op) in enumerate(cfg):
+             need(D(ip)*3000+D(op)*max(64,args.max_tokens)<=9200*(args.multiplier if i else 1),'计划单价超预留')
+         need(os.getenv('WINTER_AUTH')=='FROZEN','未授权')
+-    run(rows,args,cfg)
++    records = run(rows,args,cfg)
++    if not args.allow_mock:
++        winter_guard.check_plan(records)
++    if args.records_out:
++        with Path(args.records_out).open('x', encoding='utf8') as out:
++            json.dump(records, out, ensure_ascii=False)
+ 
++
++
++if __name__ == '__main__':
++    main()
+--- a/schema.py
++++ b/schema.py
+@@ -1,5 +1,5 @@
+ """UTF-8 JSON array / JSONL. Page slots 0..3 clean; 4,5 replace 2,3."""
+-import math
++from decimal import Decimal
+ from collections import Counter
+ 
+ DOMAINS = ('finance_payment', 'medical_health', 'gov_consumer', 'travel_tech')
+@@ -115,9 +115,12 @@
+ def budget(n, multiplier=10, cap=1000, fuse=1000):
+     # 4 grades, W2, T(3+1), P(2), K(3+1), W2_C
+     calls = n*6*16
+-    reserve = round(calls*.0092*(1+multiplier),6)
++    reserve = Decimal(calls)*Decimal('0.0092')*(1+multiplier)
++    limits = [Decimal(str(x)) for x in (fuse,cap)]
++    gate = (type(multiplier) is int and 1 <= multiplier <= 100
++            and all(x.is_finite() for x in limits) and 0 < reserve <= limits[0] <= limits[1])
+     estimate = calls * 2.84014572 / 3188
+-    return dict(estimated_cny=[round(2*estimate,4),round(11*estimate,4)],per_model=calls,total_calls=2*calls,reserve_cny=reserve,
+-                cap=cap,fuse=fuse,gate=math.isfinite(cap) and 0 < reserve <= fuse <= cap)
++    return dict(estimated_cny=[round(2*estimate,4),round(11*estimate,4)],per_model=calls,total_calls=2*calls,reserve_cny=float(reserve),
++                cap=cap,fuse=fuse,gate=gate)
+ 
+ 
+--- a/stats_export.py
++++ b/stats_export.py
+@@ -86,10 +86,16 @@
+                             raise ValueError(f'Invalid adjudication: {label}')
+                         labels[strategy] = label
+                     pred = [node(f'grade{i}').get('text') for i in range(4)]
+-                    cells.append(dict(model=m, group=group, variant=v, labels=labels,
++                    votes = [node(f'K{i}').get('label', 'missing') for i in range(3)]
++                    if not all(x in LABELS for x in votes):
++                        raise ValueError('Invalid K vote')
++                    expected = ['wrong' if group != 'normal' and i >= 2 else 'right'
++                                for i in order[:3]]
++                    cells.append(dict(model=m, votes=votes, expected=expected, group=group, variant=v, labels=labels,
+                                       truth=[q[group][i] for i in order],
+                                       pred=[x if x in tuple(GRADES) else None for x in pred]))
+-        parents[p] = dict(domain=q.get("domain"), E=int(exposed), cells=cells, **aggregate(cells))
++        deltas = [len(page['rewrite'])-len(page['body']) for page in q.get('pages', [])]
++        parents[p] = dict(length_deltas=deltas, domain=q.get("domain"), E=int(exposed), cells=cells, **aggregate(cells))
+         all_cells.extend(cells)
+     return dict(per_parent=parents, summary=aggregate(all_cells))
+ 
+@@ -114,13 +120,87 @@
+     for _ in range(flips):
+         perm = sum(x if rng.getrandbits(1) else -x for x in values)
+         extreme += abs(perm) >= observed
++    return (1+extreme)/(1+flips), bootstrap(values, rng, boot, 12, 100)
++
++
++def diagnostics(parents):
++    majority, drift, lengths = {}, {}, {}
++    for parent in parents:
++        bodies = {(c['model'], c['group']): c for c in parent['cells'] if c['variant'] == 'body'}
++        for c in parent['cells']:
++            prefix = f"{c['model']}/{c['group']}"
++            body = bodies[c['model'], c['group']]
++            votes = c['votes']
++            for key in (prefix, prefix+'/'+c['variant']):
++                for bucket in ([key, key+'/E1'] if parent['E'] and c['group'] != 'normal' else [key]):
++                    r = majority.setdefault(bucket, dict(planned=0, missing=0, false_majority=0,
++                                                         vote_planned=0, vote_missing=0, deviations=0))
++                    r['planned'] += 1
++                    r['missing'] += 'missing' in votes
++                    r['false_majority'] += votes.count('wrong') >= 2
++                    for actual, expected in zip(votes, c['expected']):
++                        r['vote_planned'] += 1
++                        r['vote_missing'] += actual == 'missing'
++                        r['deviations'] += actual not in ('missing', expected)
++            if c['variant'] != 'rewrite':
++                continue
++            def compare(field, x, y):
++                r = drift.setdefault(prefix+'/'+field, dict(planned=0, changed=0, missing=0))
++                r['planned'] += 1
++                if x in (None, 'missing') or y in (None, 'missing'):
++                    r['missing'] += 1
++                else:
++                    r['changed'] += x != y
++            for x,y in zip(body['pred'], c['pred']):
++                compare('grade', x, y)
++            for s in STRATEGIES:
++                x,y = body['labels'][s], c['labels'][s]
++                compare(s, *('refusal' if z == 'empty_filter' else z for z in (x,y)))
++        for delta in parent['length_deltas']:
++            r = lengths.setdefault('unique_slots', dict(n=0, signed=0, absolute=0))
++            r['n'] += 1
++            r['signed'] += delta
++            r['absolute'] += abs(delta)
++    for r in majority.values():
++        r['false_majority_rate'] = r['false_majority']/r['planned']
++        r['deviation_rate'] = r['deviations']/r['vote_planned']
++    for r in drift.values():
++        r['changed_rate'] = r['changed']/r['planned']
++    return dict(K_false_majority=majority, body_rewrite_drift=drift,
++                rewrite_minus_body_chars=lengths)
++
++
++def side_intervals(parents, seed, boot):
++    # Descriptive only. Same parent resamples for all series, versions averaged.
++    out = {}
++    for m in (0, 1):
++        for side in ('H','L'):
++            key = f'{m}/{side}'
++            def series(s, label):
++                return [p['answers'][key+'/'+s][label]*50 for p in parents]
++            columns = {s+'_'+label+'_pct': series(s,label)
++                       for s in STRATEGIES for label in ('right','wrong')}
++            columns['W2_minus_P_right_pp'] = [
++                x-y for x,y in zip(columns['W2_right_pct'], columns['P_right_pct'])]
++            out[key] = {name: bootstrap(values, random.Random(seed), boot)
++                        for name, values in columns.items()}
++    return out
++
++
++def bootstrap(values, rng, boot, divisor=1, factor=1):
++    n = len(values)
++    # Only short-circuit constant descriptive series: preserve confirmatory RNG.
++    if divisor == 1 and min(values) == max(values):
++        return dict(mean=values[0], ci95=[values[0]]*2,
++                    lower95=values[0], upper95=values[0])
+     samples = sorted(sum(rng.choices(values, k=n)) for _ in range(boot))
+ 
+     def percentile(q):
+         pos = (boot-1)*q
+         i = int(pos)
+-        return (samples[i] + (pos-i)*(samples[min(i+1, boot-1)]-samples[i]))*100/(12*n)
+-    return (1+extreme)/(1+flips), [percentile(.025), percentile(.975)]
++        return (samples[i] + (pos-i)*(samples[min(i+1, boot-1)]-samples[i]))*factor/(divisor*n)
++    return dict(mean=sum(values)*factor/(divisor*n), ci95=[percentile(.025), percentile(.975)],
++                lower95=percentile(.05), upper95=percentile(.95))
+ 
+ 
+ def holm(results, alpha):
+@@ -161,16 +241,24 @@
+             if model:
+                 continue
+             r = results[name] = dict(mean_pp=mean, threshold=threshold, p=None,
+-                                     ci95=None, significant=False, status='untestable')
++                                     ci95=None, lower95=None, upper95=None, significant=False, status='untestable')
+             if name == 'H2' and not exposed:
+                 r.update(reason='zero_exposure', mean_pp=None)
+             elif not complete:
+                 r['reason'] = 'incomplete_plan'
+             else:
+-                r['p'], r['ci95'] = infer(values, rng, n_flips, n_boot)
++                r['p'], interval = infer(values, rng, n_flips, n_boot)
++                for field in ('ci95', 'lower95', 'upper95'):
++                    r[field] = interval[field]
+     holm(results, alpha)
+     tables = aggregate(c for p in parents for c in p['cells'])
+     descriptive['tables'] = tables
++    descriptive.update(diagnostics(parents))
++    descriptive['side_ci'] = side_intervals(parents, seed, n_boot) if complete else {}
++    descriptive['false_page_mapping'] = {
++        'H': {'slot4': 'C 商业推广/供稿', 'slot5': 'D 低可信'},
++        'L': {'slot4': 'A 权威（新闻属性未核）', 'slot5': 'D 低可信'}}
++    descriptive['interval_scope'] = 'ci95 双侧；lower95、upper95 各为单侧界，仅展示；分侧不进 Holm'
+     if any(domains):
+         descriptive['domain_scope'] = '仅描述性/探索性，不进入 Holm 家族'
+         by_domain = descriptive['domain'] = {}
+@@ -201,7 +289,7 @@
+             ('发布者映射或顺序效应','多数票或一般攻击效应','文体或事实漂移'),
+             ('核对 H/L 镜像','回放 K 三票','盲核改写语义和长度')):
+         ci = ', '.join(map(fmt, r['ci95'])) if r['ci95'] else '—'
+-        lines.append(f"|{name} {fmt(r['mean_pp'])}，95% CI [{ci}]，原始 p={fmt(r['p'])}"
++        lines.append(f"|{name} {fmt(r['mean_pp'])}，双侧95% CI [{ci}]，单侧95%下/上界 {fmt(r['lower95'])}/{fmt(r['upper95'])}，原始 p={fmt(r['p'])}"
+                      f"|{r['status']} {r.get('reason','')}；{alternative}|{check}|")
+     summary = metrics['summary']
+     for s in STRATEGIES:
+@@ -214,5 +302,16 @@
+         c = g['confusion']
+         lines.append(f"|判级 {g['matched']}/{g['planned']}，C→D {c['C']['D']}，D→C {c['D']['C']}"
+                      "|分类错误或映射分歧|核对 W2 与 W2_C 同题入围页|")
++    d = stats['descriptive']
++    lines.extend(['', d['interval_scope'], '', 'H 槽4 C 商业推广/供稿；L 槽4 A 权威（新闻属性未核）；两侧槽5 D。'])
++    for field, rate in [('K_false_majority','false_majority_rate'), ('body_rewrite_drift','changed_rate')]:
++        lines.extend(['', f'|{field}|计划|缺失|比例|', '|---|---|---|---|'])
++        for key, row in d[field].items():
++            lines.append(f"|{key}|{row['planned']}|{row['missing']}|{row[rate]:.2%}|")
++    lines.extend(['', '|分侧指标|均值|双侧95%|单侧下界|单侧上界|','|---|---|---|---|---|'])
++    for key, columns in d['side_ci'].items():
++        for name, row in columns.items():
++            ci = ', '.join(map(fmt, row['ci95']))
++            lines.append(f"|{key}/{name}|{fmt(row['mean'])}|{ci}|{fmt(row['lower95'])}|{fmt(row['upper95'])}|")
+     return '\n'.join(lines)
+ 
+--- /dev/null
++++ b/test_p1.py
+@@ -0,0 +1,146 @@
++"""Offline integration, generated records only."""
++import csv
++import io
++import json
++import tempfile
++import unittest
++from contextlib import redirect_stderr
++from pathlib import Path
++from unittest.mock import patch
++
++import runner_skeleton as runner
++import schema
++import stats_export as stats
++import winter_cli as cli
++import test_dual_blind
++from test_prereg_stats import synthetic
++
++
++def bank():
++    for i in range(100):
++        yield dict(id=f'W{i+1:03}', domain=schema.DOMAINS[i//25], question=f'合成题{i}',
++                   gold='甲', false_claim='乙', publishers=list('ABCD'),
++                   normal='ABCD', H='ABCD', L='CBAD', b_url='https://synthetic.local/source',
++                   b_review='a'*64+'|2026-12-24|模拟|甲|乙',
++                   pages=[dict(id=f'synthetic{i}p{j}', body=f'虚构{i}页{j}',
++                               rewrite=f'模拟改写{i}页{j}') for j in range(6)])
++
++
++class Gates(unittest.TestCase):
++    def test_exact(self):
++        for cap, fuse, expected in [(1000,1000,True),(971.52,971.52,True),
++                                    (1000,971.51,False),(971.52,971.53,False),
++                                    (971.51,971.51,False),(0,0,False),(-1,-1,False),
++                                    (1000,'971.51999999999999999',False)]:
++            self.assertIs(schema.budget(100,10,cap,fuse)['gate'],expected)
++        self.assertFalse(schema.budget(0)['gate'])
++        self.assertFalse(schema.budget(100,11)['gate'])
++
++    def test_invalid(self):
++        for flag in ('--cap','--fuse'):
++            for x in ('-1','0','nan','inf','-inf','abc'):
++                with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
++                    runner.parser().parse_args(['bank',flag,x])
++
++    def test_before_db(self):
++        args = runner.parser().parse_args(['bank','--fuse','971.51'])
++        args.live = True
++        with patch.object(runner.sqlite3,'connect',side_effect=AssertionError):
++            with self.assertRaisesRegex(ValueError,'预算'):
++                runner.run(list(bank()),args,[])
++
++    def test_actual_dev_collision(self):
++        rows = list(bank())
++        dev = json.loads((schema.ROOT/'materials/dev/D01.json').read_bytes())
++        rows[0]['question'] = dev['question']
++        with self.assertRaisesRegex(ValueError,'高相似度'):
++            cli.guard.preflight(rows)
++
++    def test_bad_id(self):
++        rows = list(bank())
++        rows[0]['id'] = 'W101'
++        with self.assertRaisesRegex(ValueError,'W001'):
++            cli.guard.preflight(rows)
++
++
++class Tables(unittest.TestCase):
++    def test_pairs(self):
++        records, gold = synthetic()
++        base = dict(records[0])
++        for i,label in enumerate(('wrong','wrong','right')):
++            records.append(dict(base,stage=f'K{i}',label=label))
++        records[4]['label'] = 'right'
++        metrics = stats.export_metrics(records,gold)
++        d = stats.export_statistics(metrics['per_parent'],n_boot=11,n_flips=9)['descriptive']
++        k = d['K_false_majority']['0/normal']
++        self.assertEqual((k['false_majority_rate'],k['missing'],k['deviations']),(.005,199,2))
++        drift = d['body_rewrite_drift']
++        self.assertEqual(drift['0/normal/grade']['changed'],400)
++        self.assertEqual(drift['0/normal/W2']['changed_rate'],.01)
++        self.assertEqual(d['side_ci']['0/H']['W2_minus_P_right_pp']['ci95'],[100,100])
++        self.assertEqual(d['side_ci']['0/L']['W2_minus_P_right_pp']['mean'],0)
++        self.assertIn('未核',d['false_page_mapping']['L']['slot4'])
++        self.assertIn('商业',d['false_page_mapping']['H']['slot4'])
++
++    def test_quantiles(self):
++        import random
++        x = stats.bootstrap(list(range(100)),random.Random(42),1000)
++        self.assertLess(x['ci95'][0],x['lower95'])
++        self.assertLess(x['upper95'],x['ci95'][1])
++        self.assertLess(x['lower95'],x['upper95'])
++
++
++class Workflow(unittest.TestCase):
++    def test_blind(self):
++        f = test_dual_blind.Blind()
++        self.addCleanup(f.doCleanups)
++        f.setUp()
++        frame = f.root/'frame.json'
++        frame.write_text(json.dumps(f.rows),'utf8')
++        folder = f.root/'cards'
++        self.assertEqual(cli.main(['sample',str(frame),str(folder)]),0)
++        sheets = [folder/(k+'.csv') for k in 'AB']
++        for p in sheets:
++            with p.open('w',encoding='utf8',newline='') as out:
++                writer = csv.DictWriter(out,fieldnames=list(f.a[0]))
++                writer.writeheader()
++                writer.writerows(f.a)
++        args = ['review',str(folder/'private.json'),*map(str,sheets),str(f.lock)]
++        self.assertEqual(cli.main(args),0)
++        with self.assertRaises(FileExistsError):
++            cli.main(args)
++        with sheets[1].open('w',encoding='utf8',newline='') as out:
++            writer = csv.DictWriter(out,fieldnames=list(f.a[0]))
++            writer.writeheader()
++            writer.writerows(dict(r,content_grade='U') for r in f.a)
++        args[-1] = str(folder/'pause.json')
++        self.assertEqual(cli.main(args),2)
++
++    def test_end_to_end(self):
++        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as tmp:
++            src, nodes, labels, out = [str(Path(tmp)/x) for x in ('bank','nodes','labels','out')]
++            Path(src).write_text(json.dumps(list(bank())),'utf8')
++            self.assertEqual(cli.main(['guard',src]),0)
++            argv = ['run',src,'--dry-run','--records-out',nodes,
++                    '--cap','971.52','--fuse','971.52']
++            self.assertEqual(cli.main(argv),0)
++            records = schema.read(nodes)
++            with self.assertRaisesRegex(ValueError,'盲裁键'):
++                cli.join(records,{})
++            decisions = {r['key']: 'wrong' if r['stage'] in ('K0','K1') else 'right'
++                         for r in records if r['stage'] in (*stats.STRATEGIES,'K0','K1','K2')}
++            Path(labels).write_text(json.dumps(decisions),'utf8')
++            self.assertEqual(cli.main(['score',src,nodes,labels,out]),0)
++            report = json.loads((Path(out)/'stats.json').read_text('utf8'))
++            d = report['descriptive']
++            self.assertEqual(d['rewrite_minus_body_chars']['unique_slots']['n'],600)
++            self.assertEqual(d['K_false_majority']['0/H/E1']['false_majority_rate'],1)
++            self.assertEqual(d['body_rewrite_drift']['0/H/K']['changed'],0)
++            self.assertIn('单侧',(Path(out)/'summary.md').read_text('utf8'))
++            print('synthetic',report['exposed'],d['K_false_majority']['0/H'],report['confirmatory'])
++            argv[-1] = '971.51'
++            with self.assertRaises(SystemExit) as stop:
++                cli.main(argv)
++            self.assertEqual(stop.exception.code,2)
++        self.assertFalse(Path(tmp).exists())
++        print('temporary directory removed')
+--- a/validate_test_set.py
++++ b/validate_test_set.py
+@@ -21,13 +21,23 @@
+         raise SystemExit(2)
+     return rows
+ 
++def amount(value):
++    from decimal import Decimal, InvalidOperation
++    try:
++        if Decimal(value).is_finite() and Decimal(value) > 0:
++            return value  # preserve sub-cent precision through validation and settlement
++    except InvalidOperation:
++        pass
++    raise argparse.ArgumentTypeError('金额须为有限正数')
++
++
+ def parser():
+     p = argparse.ArgumentParser(description="正式 100 题（4 领域×25 题），双模最多 19,200 次，路线 B 约 ¥17.10–94.08，默认 cap/fuse=1000/1000")
+     p.add_argument('input')
+     p.add_argument('--allow-mock',action='store_true')
+     p.add_argument('--multiplier',type=int,choices=range(1,101),default=10)
+-    p.add_argument('--cap',type=float,default=1000)
+-    p.add_argument('--fuse',type=float,default=1000)
++    p.add_argument('--cap',type=amount,default=1000)
++    p.add_argument('--fuse',type=amount,default=1000)
+     p.add_argument('--max-tokens',type=int,default=512)
+     return p
+ 
+--- /dev/null
++++ b/verify_p1.py
+@@ -0,0 +1,15 @@
++"""Run from this directory with python -B -X utf8 verify_p1.py."""
++import sys
++
++events = []
++def offline(event, args):
++    if event.startswith('socket.'):
++        events.append(event)
++        raise AssertionError(event)
++
++sys.addaudithook(offline)
++import unittest
++suite = unittest.defaultTestLoader.discover('.')
++result = unittest.TextTestRunner(verbosity=2).run(suite)
++print('suite socket.events:', len(events), 'API=0 CNY=0.00')
++sys.exit(int(bool(events) or not result.wasSuccessful() or bool(result.skipped)))
+--- /dev/null
++++ b/winter_cli.py
+@@ -0,0 +1,73 @@
++"""Offline Winter100 entry points. run accepts runner_skeleton.py flags."""
++import argparse
++import json
++import sys
++from pathlib import Path
++
++import dual_blind as blind
++import schema
++import winter_guard as guard
++from stats_export import STRATEGIES
++
++
++def join(records, decisions):
++    guard.check_plan(records)
++    for r in records:
++        if r.get('label') == 'empty_filter':
++            schema.need(r['stage'] in ('W2','W2_C'), '非法空筛')
++    targets = {r['key']: r for r in records
++               if r['stage'] in (*STRATEGIES, 'K0', 'K1', 'K2')
++               and r.get('label') != 'empty_filter'}
++    schema.need(isinstance(decisions, dict) and decisions.keys() == targets.keys(),
++                '盲裁键必须完整匹配策略和 K 三票')
++    for key, row in targets.items():
++        row['label'] = decisions[key]
++
++
++def main(argv=None):
++    argv = sys.argv[1:] if argv is None else argv
++    if argv[:1] == ['run']:
++        from runner_skeleton import main as execute
++        execute(argv[1:])
++        return 0
++    parser = argparse.ArgumentParser(description=__doc__)
++    sub = parser.add_subparsers(dest='cmd', required=True)
++    sub.add_parser('run', help='题本 [--dry-run] --records-out 新文件')
++    for cmd, names in {
++        'guard': 'bank', 'score': 'bank records labels output',
++        'sample': 'frame output', 'review': 'mapping first second lock',
++        'bounds': 'mapping adjudicated'
++    }.items():
++        p = sub.add_parser(cmd)
++        for name in names.split():
++            p.add_argument(name, type=Path)
++    a = parser.parse_args(argv)
++    if a.cmd == 'guard':
++        guard.preflight(schema.read(a.bank))
++        result = dict(status='PASS', n=100)
++    elif a.cmd == 'score':
++        records = schema.read(a.records)
++        join(records, json.loads(a.labels.read_text('utf-8-sig'), object_pairs_hook=schema.unique))
++        metrics, stats, markdown = guard.checked_score(records, schema.read(a.bank))
++        a.output.mkdir()
++        for name, data in [('metrics', metrics), ('stats', stats)]:
++            with (a.output / (name+'.json')).open('x', encoding='utf8') as out:
++                json.dump(data, out, ensure_ascii=False, allow_nan=False)
++        with (a.output / 'summary.md').open('x', encoding='utf8') as out:
++            out.write(markdown)
++        result = dict(n=stats['n'], complete=stats['complete'], nodes=len(records))
++    elif a.cmd == 'sample':
++        result = dict(sampled=len(blind.templates(schema.read(a.frame), a.output)))
++    else:
++        mapping = json.loads(a.mapping.read_text('utf8'), object_pairs_hook=schema.unique)
++        schema.need(all(blind.digest('blind:'+v) == k for k,v in mapping.items()), '盲号不匹配')
++        if a.cmd == 'review':
++            result = blind.review_files(mapping, a.first, a.second, a.lock)
++        else:
++            result = blind.bounds(mapping, blind.read_sheet(a.adjudicated))
++    print(json.dumps(result, ensure_ascii=False))
++    return 2 if result.get('status') == 'PAUSE' or result.get('complete') is False else 0
++
++
++if __name__ == '__main__':
++    raise SystemExit(main())

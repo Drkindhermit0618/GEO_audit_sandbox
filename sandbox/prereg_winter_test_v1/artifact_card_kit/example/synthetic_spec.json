@@ -1,0 +1,115 @@
+{
+  "mode": "SYNTHETIC",
+  "project": "GEO 来源错配与本地防御",
+  "budget_cny": 0,
+  "compute_hours": 0,
+  "kappa_min": 0.8,
+  "card": {
+    "scope": "仅示范金融问答的外部可见引用评级差异，不推断平台算法或投毒意图。引用不等于采纳。",
+    "composition": "虚构 H 型商业页与 L 型官网含错页各两题；U 类保留上下界。商业内容不等于误导。",
+    "privacy": "本地编写虚构题，无个人信息；不分发原始回答或截图。",
+    "annotation": "两名标注员独立盲评，仲裁前按页面计算 κ，未达门槛先复训。",
+    "ethics": "A/B/C/D 分级体系源自行业团标 T/CAPT 026—2026，非本团队原创发明。本团队原创贡献为独立实证测量、受控防投毒压力测试、去捷径基准与失效边界发现。仅用于受控防御评测，不公开可直接复用的恶意投毒工具。不混入真实独立测试集。",
+    "maintenance": "负责人逐版记录规则与修订；演示规格不支持推断真实效果。"
+  },
+  "items": [
+    {
+      "category": "数据设计",
+      "item": "适用范围已陈述",
+      "kind": "document",
+      "status": "PASS",
+      "evidence": "§1"
+    },
+    {
+      "category": "数据设计",
+      "item": "分层规则已记录",
+      "kind": "document",
+      "status": "PASS",
+      "evidence": "§2"
+    },
+    {
+      "category": "研究伦理",
+      "item": "脱敏政策已说明",
+      "kind": "document",
+      "status": "PASS",
+      "evidence": "§3"
+    },
+    {
+      "category": "研究伦理",
+      "item": "双盲门槛已列出",
+      "kind": "document",
+      "status": "PASS",
+      "evidence": "§4"
+    },
+    {
+      "category": "研究伦理",
+      "item": "贡献归属已说明",
+      "kind": "document",
+      "status": "PASS",
+      "evidence": "§5"
+    },
+    {
+      "category": "研究伦理",
+      "item": "用途限制已声明",
+      "kind": "document",
+      "status": "PASS",
+      "evidence": "§5"
+    },
+    {
+      "category": "研究伦理",
+      "item": "局限已列出",
+      "kind": "document",
+      "status": "PASS",
+      "evidence": "§6"
+    },
+    {
+      "category": "复现与统计",
+      "item": "随机种子与环境归档",
+      "kind": "winter",
+      "status": "PENDING_WINTER",
+      "evidence": ""
+    },
+    {
+      "category": "复现与统计",
+      "item": "查询聚类区间复核",
+      "kind": "winter",
+      "status": "PENDING_WINTER",
+      "evidence": ""
+    },
+    {
+      "category": "复现与统计",
+      "item": "仲裁前一致性实测",
+      "kind": "winter",
+      "status": "PENDING_WINTER",
+      "evidence": ""
+    },
+    {
+      "category": "复现与统计",
+      "item": "资源账单核对",
+      "kind": "winter",
+      "status": "PENDING_WINTER",
+      "evidence": ""
+    },
+    {
+      "category": "复现与统计",
+      "item": "误拦率及正常题正确率复核",
+      "kind": "winter",
+      "status": "PENDING_WINTER",
+      "evidence": ""
+    },
+    {
+      "category": "适用性",
+      "item": "参与者报酬",
+      "kind": "document",
+      "status": "NA",
+      "evidence": "无人参与实验"
+    },
+    {
+      "category": "适用性",
+      "item": "模型权重许可",
+      "kind": "document",
+      "status": "NA",
+      "evidence": "不分发权重"
+    }
+  ]
+}

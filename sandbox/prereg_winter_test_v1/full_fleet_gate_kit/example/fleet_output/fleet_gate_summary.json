@@ -1,0 +1,296 @@
+{
+  "after": {
+    "parent": {
+      "changes": [
+        0,
+        0,
+        0
+      ],
+      "count": 271,
+      "digest": "d6ff3f0c61bf1c1739fcc8589b251346400afed69135a218202595ee195ff7b2"
+    },
+    "protected": {
+      "changes": [
+        0,
+        0,
+        0
+      ],
+      "count": 620,
+      "digest": "3dacb0dcf5017b920192e9b943af3cd83c2c907b4fde408cb4420f7848761c32"
+    }
+  },
+  "api_calls": 0,
+  "before": {
+    "parent": {
+      "changes": [
+        0,
+        0,
+        0
+      ],
+      "count": 271,
+      "digest": "d6ff3f0c61bf1c1739fcc8589b251346400afed69135a218202595ee195ff7b2"
+    },
+    "protected": {
+      "changes": [
+        0,
+        0,
+        0
+      ],
+      "count": 620,
+      "digest": "3dacb0dcf5017b920192e9b943af3cd83c2c907b4fde408cb4420f7848761c32"
+    }
+  },
+  "cny": "0.00",
+  "controller_events": 0,
+  "errors": 0,
+  "failed": 0,
+  "mode": "full",
+  "ms": 349859,
+  "passed": 540,
+  "rows": [
+    {
+      "errors": 0,
+      "exit_code": 0,
+      "failed": 0,
+      "ms": 15375,
+      "name": "answer_blind_kit",
+      "passed": 15,
+      "skipped": 0,
+      "socket_events": 0
+    },
+    {
+      "errors": 0,
+      "exit_code": 0,
+      "failed": 0,
+      "ms": 1625,
+      "name": "artifact_card_kit",
+      "passed": 34,
+      "skipped": 0,
+      "socket_events": 0
+    },
+    {
+      "errors": 0,
+      "exit_code": 0,
+      "failed": 0,
+      "ms": 2656,
+      "name": "authoring_qa_kit",
+      "passed": 10,
+      "skipped": 0,
+      "socket_events": 0
+    },
+    {
+      "errors": 0,
+      "exit_code": 0,
+      "failed": 0,
+      "ms": 1922,
+      "name": "bib_audit_kit",
+      "passed": 37,
+      "skipped": 0,
+      "socket_events": 0
+    },
+    {
+      "errors": 0,
+      "exit_code": 0,
+      "failed": 0,
+      "ms": 969,
+      "name": "blind_hint_kit",
+      "passed": 11,
+      "skipped": 0,
+      "socket_events": 0
+    },
+    {
+      "errors": 0,
+      "exit_code": 0,
+      "failed": 0,
+      "ms": 3172,
+      "name": "blind_submission_kit",
+      "passed": 35,
+      "skipped": 0,
+      "socket_events": 0
+    },
+    {
+      "errors": 0,
+      "exit_code": 0,
+      "failed": 0,
+      "ms": 4406,
+      "name": "budget_sim_kit",
+      "passed": 19,
+      "skipped": 0,
+      "socket_events": 0
+    },
+    {
+      "errors": 0,
+      "exit_code": 0,
+      "failed": 0,
+      "ms": 1641,
+      "name": "error_casebook_kit",
+      "passed": 37,
+      "skipped": 0,
+      "socket_events": 0
+    },
+    {
+      "errors": 0,
+      "exit_code": 0,
+      "failed": 0,
+      "ms": 9031,
+      "name": "geo_briefing_kit",
+      "passed": 31,
+      "skipped": 0,
+      "socket_events": 0
+    },
+    {
+      "errors": 0,
+      "exit_code": 0,
+      "failed": 0,
+      "ms": 3437,
+      "name": "model_adapter_kit",
+      "passed": 16,
+      "skipped": 0,
+      "socket_events": 0
+    },
+    {
+      "errors": 0,
+      "exit_code": 0,
+      "failed": 0,
+      "ms": 5750,
+      "name": "paper_consistency_kit",
+      "passed": 32,
+      "skipped": 0,
+      "socket_events": 0
+    },
+    {
+      "errors": 0,
+      "exit_code": 0,
+      "failed": 0,
+      "ms": 4953,
+      "name": "paper_tables_kit",
+      "passed": 8,
+      "skipped": 0,
+      "socket_events": 0
+    },
+    {
+      "errors": 0,
+      "exit_code": 0,
+      "failed": 0,
+      "ms": 9766,
+      "name": "parent",
+      "passed": 33,
+      "skipped": 0,
+      "socket_events": 0
+    },
+    {
+      "errors": 0,
+      "exit_code": 0,
+      "failed": 0,
+      "ms": 1141,
+      "name": "platform_citations_kit",
+      "passed": 9,
+      "skipped": 0,
+      "socket_events": 0
+    },
+    {
+      "errors": 0,
+      "exit_code": 0,
+      "failed": 0,
+      "ms": 10515,
+      "name": "rebuttal_tracker_kit",
+      "passed": 31,
+      "skipped": 0,
+      "socket_events": 0
+    },
+    {
+      "errors": 0,
+      "exit_code": 0,
+      "failed": 0,
+      "ms": 938,
+      "name": "release_package_kit",
+      "passed": 12,
+      "skipped": 0,
+      "socket_events": 0
+    },
+    {
+      "errors": 0,
+      "exit_code": 0,
+      "failed": 0,
+      "ms": 8844,
+      "name": "snapshot_archive_kit",
+      "passed": 13,
+      "skipped": 0,
+      "socket_events": 0
+    },
+    {
+      "errors": 0,
+      "exit_code": 0,
+      "failed": 0,
+      "ms": 20156,
+      "name": "stats_sensitivity_kit",
+      "passed": 31,
+      "skipped": 0,
+      "socket_events": 0
+    },
+    {
+      "errors": 0,
+      "exit_code": 0,
+      "failed": 0,
+      "ms": 38312,
+      "name": "suite_health_kit",
+      "passed": 4,
+      "skipped": 0,
+      "socket_events": 0
+    },
+    {
+      "errors": 0,
+      "exit_code": 0,
+      "failed": 0,
+      "ms": 28391,
+      "name": "suite_master_check_kit",
+      "passed": 25,
+      "skipped": 0,
+      "socket_events": 0
+    },
+    {
+      "errors": 0,
+      "exit_code": 0,
+      "failed": 0,
+      "ms": 4281,
+      "name": "winter_checkpoint_kit",
+      "passed": 42,
+      "skipped": 0,
+      "socket_events": 0
+    },
+    {
+      "errors": 0,
+      "exit_code": 0,
+      "failed": 0,
+      "ms": 4063,
+      "name": "winter_collab_kit",
+      "passed": 14,
+      "skipped": 0,
+      "socket_events": 0
+    },
+    {
+      "errors": 0,
+      "exit_code": 0,
+      "failed": 0,
+      "ms": 80453,
+      "name": "winter_ops_runbook_kit",
+      "passed": 27,
+      "skipped": 0,
+      "socket_events": 0
+    },
+    {
+      "errors": 0,
+      "exit_code": 0,
+      "failed": 0,
+      "ms": 88062,
+      "name": "winter_rehearsal_kit",
+      "passed": 14,
+      "skipped": 0,
+      "socket_events": 0
+    }
+  ],
+  "skipped": 0,
+  "socket_events": 0,
+  "suites": 24,
+  "verdict": "GO"
+}

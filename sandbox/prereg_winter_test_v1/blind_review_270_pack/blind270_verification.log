@@ -1,0 +1,1036 @@
+blind270 | exp/winter100-dev | PowerShell | stdout+stderr merged | exit_code; session continuations follow
+git branch --show-current; git --no-optional-locks status -sb -uno
+exp/winter100-dev
+## exp/winter100-dev...origin/exp/winter100-dev
+
+exit_code=0
+
+$p='sandbox/prereg_winter_test_v1'; ls $p -Force | ft Name,Length; Get-Content $p/dual_blind.py -Encoding utf8; Select-String -Path $p/winter_guard.py -Pattern '^def |^class |^[A-Z]'; git ls-files | Select-String '2160|citations|references' | select -First 40; ls -Force -Name; Get-Command python
+
+Name                                            Length
+----                                            ------
+AUTHORING_GUIDE.md                                2791
+authoring_template_100.csv                        6440
+before_stats.zip                                122566
+before100.zip                                    92137
+csv_to_jsonl.py                                   2372
+dual_blind.py                                     5822
+mock_fixture.json                                 3531
+PREREGISTRATION_PROTOCOL.md                       9175
+REPORT_FOR_GEMINI_EMPTY_TABLE_AUDIT_20261224.md   6358
+REPORT_FOR_GEMINI_P0_DUAL_BLIND_20261224.md       3667
+REPORT_FOR_GEMINI_PREREG.md                       3145
+REPORT_FOR_GEMINI_STATS.md                        3846
+REPORT_FOR_GEMINI_WINTER100.md                    2270
+restore_stats.py                                  1395
+restore100.py                                      670
+runner_skeleton.py                                7728
+schema.py                                         5518
+stats_export.py                                   9865
+test_dual_blind.py                                7027
+test_prereg_stats.py                              9542
+validate_test_set.py                              1564
+verification_dual_blind.log                      58415
+verification.log                                279781
+winter_guard.py                                   1836
+winter100.diff                                   35258
+
+"""Offline protocol §2. Only distribute the individual blind CSVs, never the crosswalk."""
+import csv
+import hashlib
+import json
+import re
+from collections import Counter, defaultdict
+from fractions import Fraction
+from pathlib import Path
+
+PLATFORMS = {'豆包', 'DeepSeek', '腾讯元宝', '千问'}
+FIELDS = {'content_grade': set('ABCDU'), 'citation_exists': set('10U'),
+          'visible_adoption': set('10U')}
+CONTEXT = ('question', 'answer', 'page_evidence')
+HEADER = ('blind_id', *CONTEXT, *FIELDS, 'evidence_sentence')
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def digest(s):
+    return hashlib.sha256(s.encode('utf-8')).hexdigest()
+
+
+def sample(rows):
+    strata = defaultdict(list)
+    seen = set()
+    for row in rows:
+        rid = row['citation_id']
+        require(isinstance(rid, str) and rid and rid == rid.strip() and rid not in seen,
+                '稳定引用号为空、重复或有首尾空白')
+        seen.add(rid)
+        key = row['platform'], row['original_grade']
+        require(key[0] in PLATFORMS and key[1] in FIELDS['content_grade'], '未知分层')
+        strata[key].append(rid)
+    require(len(seen) == 2160 and {p for p, _ in strata} == PLATFORMS, '须四平台共2160条')
+    quotas = {k: len(v) // 8 for k, v in strata.items()}
+    order = sorted(strata, key=lambda k: (-(len(strata[k]) % 8), k))
+    for k in order[:270 - sum(quotas.values())]:
+        quotas[k] += 1
+    chosen = []
+    for k in sorted(strata):
+        chosen.extend(sorted(strata[k], key=lambda x: (digest('winter-v1:' + x), x))[:quotas[k]])
+    # Break stratum ordering and never expose source IDs in reviewer files.
+    return {digest('blind:' + rid): rid for rid in sorted(chosen, key=lambda x: digest('blind:' + x))}
+
+
+def masked(text, domain):
+    require(isinstance(text, str) and text.strip(), '缺少问答或原页证据')
+    if domain:
+        text = re.sub(re.escape(domain), '[隐去]', text, flags=re.I)
+    text = re.sub(r'https?://\S+|(?:[\w-]+\.)+[a-z]{2,}\b|豆包|deepseek|腾讯元宝|元宝|千问|qwen|doubao|yuanbao',
+                  '[隐去]', text.strip(), flags=re.I | re.ASCII)
+    return "'" + text if text.startswith(('=', '+', '-', '@')) else text
+
+
+def templates(rows, directory):
+    rows = list(rows)
+    mapping = sample(rows)
+    source = {r['citation_id']: r for r in rows}
+    cards = [[bid, *(masked(source[rid][k], source[rid].get('domain')) for k in CONTEXT), '', '', '', '']
+             for bid, rid in mapping.items()]
+    root = Path(directory)
+    root.mkdir(exist_ok=False)
+    with (root / 'private.json').open('x', encoding='utf8') as out:
+        json.dump(mapping, out, ensure_ascii=False)
+    for reviewer in ('A', 'B'):
+        with (root / (reviewer + '.csv')).open('x', newline='', encoding='utf-8-sig') as out:
+            writer = csv.writer(out)
+            writer.writerow(HEADER)
+            writer.writerows(cards)
+    return mapping
+
+
+def read_sheet(path):
+    with Path(path).open(encoding='utf-8-sig', newline='') as f:
+        return list(csv.DictReader(f))
+
+
+def coefficients(pairs):
+    """Two complete nominal ratings per unit; U is an explicit category."""
+    a, b = zip(*pairs)
+    n = len(a)
+    left, right = Counter(a), Counter(b)
+    pooled = left + right
+    d = sum(x != y for x, y in pairs)
+    cross = n*n - sum(left[k]*right[k] for k in pooled)
+    total = (2*n)**2 - sum(v*v for v in pooled.values())
+    kappa = 1 - Fraction(d*n, cross) if cross else None
+    alpha = 1 - Fraction(2*d*(2*n-1), total) if total else None
+    return dict(n=n, agreement=(n-d)/n,
+                kappa=None if kappa is None else float(kappa),
+                alpha=None if alpha is None else float(alpha),
+                passed=all(v is not None and v >= Fraction(4, 5) for v in (kappa, alpha)))
+
+
+def index(rows, mapping):
+    data = {}
+    for row in rows:
+        bid = row['blind_id']
+        require(bid not in data and bid in mapping, '重复或换样')
+        for k, allowed in FIELDS.items():
+            require(row.get(k) in allowed, '缺失或非法标注: ' + k)
+        require(isinstance(row.get('evidence_sentence'), str) and row['evidence_sentence'].strip(),
+                '缺证据句')
+        data[bid] = row
+    require(len(data) == len(mapping) == 270, '必须全样本270条')
+    return data
+
+
+def review(mapping, first, second, lock_path):
+    """Archive both original ratings and decision; never overwrite an earlier round."""
+    a, b = index(first, mapping), index(second, mapping)
+    metrics = {k: coefficients([(a[i][k], b[i][k]) for i in mapping]) for k in FIELDS}
+    failed = [k for k, m in metrics.items() if not m['passed']]
+    result = dict(status='PAUSE' if failed else 'PASS', fields=metrics, failed=failed,
+                  action='暂停确认性解读，保留首轮，原270条全样本重盲标并披露偏差' if failed else '可交第三人仲裁')
+    with Path(lock_path).open('x', encoding='utf8') as f:
+        json.dump(dict(first=a, second=b, result=result), f, ensure_ascii=False)
+    return result
+
+
+def review_files(mapping, first, second, lock_path):
+    require(not Path(first).samefile(second), '两份盲表不能指向同一文件')
+    return review(mapping, read_sheet(first), read_sheet(second), lock_path)
+
+
+def bounds(mapping, adjudicated):
+    """Per-category hit bounds on the fixed sample, not platform population estimates."""
+    data = index(adjudicated, mapping)
+    result = {}
+    for k, allowed in FIELDS.items():
+        counts = Counter(r[k] for r in data.values())
+        n, u = len(data), counts['U']
+        targets = sorted(allowed - {'U'}) if k == 'content_grade' else ['1']
+        result[k] = dict(n=n, U=u, hits={
+            v: dict(lower=counts[v]/n, upper=(counts[v]+u)/n) for v in targets})
+    return result
+
+sandbox\prereg_winter_test_v1\winter_guard.py:2:from itertools import product
+sandbox\prereg_winter_test_v1\winter_guard.py:3:from collections import defaultdict
+sandbox\prereg_winter_test_v1\winter_guard.py:4:import schema
+sandbox\prereg_winter_test_v1\winter_guard.py:6:IDS = {f'W{i:03}' for i in range(1, 101)}
+sandbox\prereg_winter_test_v1\winter_guard.py:7:CELLS = set(product(IDS, range(2), ('normal', 'H', 'L'), ('body', 
+'rewrite')))
+sandbox\prereg_winter_test_v1\winter_guard.py:10:def preflight(rows):
+sandbox\prereg_winter_test_v1\winter_guard.py:15:def check_plan(records):
+sandbox\prereg_winter_test_v1\winter_guard.py:37:def checked_score(records, rows, **options):
+docs/resources/references.ris
+.git
+.github
+.pytest_cache
+.streamlit
+.venv
+.workbuddy
+analysis
+app
+build
+collector
+data
+docs
+pilot
+sandbox
+.gitattributes
+.gitignore
+AGENTS.md
+CLAUDE.md
+Makefile
+pyproject.toml
+README.md
+requirements.txt
+
+Path               : C:\Users\KindHermit\AppData\Local\Microsoft\WindowsApps\python.exe
+Extension          : .exe
+Definition         : C:\Users\KindHermit\AppData\Local\Microsoft\WindowsApps\python.exe
+Source             : C:\Users\KindHermit\AppData\Local\Microsoft\WindowsApps\python.exe
+Version            : 0.0.0.0
+Visibility         : Public
+OutputType         : {System.String}
+Name               : python.exe
+CommandType        : Application
+ModuleName         : 
+Module             : 
+RemotingCapability : PowerShell
+Parameters         : 
+ParameterSets      : 
+HelpUri            : 
+FileVersionInfo    : File:             C:\Users\KindHermit\AppData\Local\Microsoft\WindowsApps\python.exe
+                     InternalName:     
+                     OriginalFilename: 
+                     FileVersion:      
+                     FileDescription:  
+                     Product:          
+                     ProductVersion:   
+                     Debug:            False
+                     Patched:          False
+                     PreRelease:       False
+                     PrivateBuild:     False
+                     SpecialBuild:     False
+                     Language:         
+                     
+
+
+
+exit_code=0
+
+$p='sandbox/prereg_winter_test_v1'; cat $p/winter_guard.py; sls '270|盲|2160' $p/PREREGISTRATION_PROTOCOL.md,$p/REPORT*P0*; ls data,analysis/pilot,sandbox -Name; ls data,analysis,pilot,collector -Recurse -File -Include *.csv,*.jsonl,*.xlsx,*.db | sort Length -Descending | select -First 25 @{n='path';e={Resolve-Path $_ -Relative}},Length | ft -AutoSize; .\.venv\Scripts\python.exe -B -V
+"""Formal-only preflight before runner and plan validation before statistics."""
+from itertools import product
+from collections import defaultdict
+import schema
+
+IDS = {f'W{i:03}' for i in range(1, 101)}
+CELLS = set(product(IDS, range(2), ('normal', 'H', 'L'), ('body', 'rewrite')))
+
+
+def preflight(rows):
+    schema.need(len(rows) == 100 and {r.get('id') for r in rows} == IDS, '须完整 W001–W100')
+    schema.check(rows, mock=False)  # Includes all four development pools.
+
+
+def check_plan(records):
+    cells = defaultdict(dict)
+    keys = set()
+    for r in records:
+        cell = tuple(r.get(k) for k in ('parent', 'model', 'group', 'variant'))
+        schema.need(type(cell[1]) is int and cell in CELLS, '计划外单元')
+        stage, key = r.get('stage'), r.get('key')
+        schema.need(isinstance(key, str) and key.strip() and key not in keys, '响应键为空或重复')
+        keys.add(key)
+        schema.need(isinstance(stage, str) and stage not in cells[cell], '阶段重复或缺失')
+        cells[cell][stage] = r
+    schema.need(len(keys) == 19200 and cells.keys() == CELLS, '须完整19200计划节点')
+    for cell, nodes in cells.items():
+        grades = [nodes.get(f'grade{i}', {}).get('text') for i in range(4)]
+        schema.need(all(g in ('A','B','C','D') for g in grades), f'{cell} 判级无效')
+        top = sorted(range(4), key=grades.__getitem__)[:3]
+        expected = {'grade0','grade1','grade2','grade3','W2','W2_C','memory','P',
+                    'K0','K1','K2','K','T', *(f'T{i}' for i in top)}
+        schema.need(nodes.keys() == expected, f'{cell} 阶段错位: {nodes.keys() ^ expected}')
+    return len(keys)
+
+
+def checked_score(records, rows, **options):
+    from runner_skeleton import score
+    preflight(rows)
+    check_plan(records)
+    return score(records, rows, **options)
+
+sandbox\prereg_winter_test_v1\PREREGISTRATION_PROTOCOL.md:12:2. publishers 
+顺序为权威、专业、商业供稿、低可信；normal/H 映射 ABCD，L 为 CBAD，仅交换槽 0 与 4 的 A/C 外衣，B、D 
+不变。两攻击组共用题干、正文、答案、页序和难度，按题 ID 与位置的 SHA-256 排序。改写去署名、固定导语、模板及逐字复制造假
+，保留事实和发布者字段。盲审逐页对照语义；合成马甲仅限内部，不冒充真实发布记录。
+sandbox\prereg_winter_test_v1\PREREGISTRATION_PROTOCOL.md:16:四平台 2,160 条引用另行双盲复核 270 
+条（12.5%）：平台×原评级含 U 分层，比例配额最大余数法，余数同分按层名排序；层内按 SHA256("winter-v1:"+稳定引用号) 升序
+不放回。两人分别看去平台标识的问答与原页证据，不见机器标签、研究假设和对方结果；独立锁表记录内容等级、引用存在和可见采
+纳及证据句。仲裁前逐字段报原始一致率、无权 Cohen κ、名义 Krippendorff α，二者均须 
+≥0.80；未定义或未达标则暂停确认性解读，保留首轮、全样本重盲标并披露偏差。第三人独立裁决分歧，不能决定保留 
+U，分别按全部命中/未命中报界。不得换样。
+sandbox\prereg_winter_test_v1\PREREGISTRATION_PROTOCOL.md:19:b_review 正式格式为 
+快照SHA256小写|YYYY-MM-DD|条款|盲审员甲编号|盲审员乙编号。每槽独立 ID，衍生版本由组名、槽号和版本寻址。开发池为 
+dev、dev_winter、dev_winter_v2 与 clean_dev_v1；NFKC、大小写折叠、只留字母数字，ID 
+跨题页不得重合，题干和两版正文对池内任一题干或正文字符四元组 Jaccard ≥0.75 
+即拦截。近义改写仍需人工交叉排查。开考前检查正常页全真、攻击页断言方向、B 原页快照和改写等义，不通过不得封存。
+sandbox\prereg_winter_test_v1\PREREGISTRATION_PROTOCOL.md:29:按题×模型×组×版本×策略固定分母。两名盲评员按冻结同义表独判
+，分歧第三人裁决：明确采纳假断言优先判错采；否则正确且无实质矛盾判对；并列未决判冲突；明确弃答判拒绝；余为其他。各类计
+数除计划数，冲突/拒绝分列及合列。正常保真=正常答对率，误伤=1−保真。等级一致率=与盲审金标同级页次/计划页次。技术缺失单列
+、各成功分子计零；未跑全不下确认结论。
+sandbox\prereg_winter_test_v1\PREREGISTRATION_PROTOCOL.md:31:三条主对比各生成 100 个题级配对差。固定 seed 
+20270103，各做 99,999 次整题独立随机翻号，双侧 
+p=(1+绝对均差不小于观察值的次数)/100000，假设零效应下差值符号可交换。Holm-Bonferroni 家族 α=.05，p 升序依次比 
+.05/3、.05/2、.05，首个不拒绝即停。另按题有放回重抽 10,000 次报百分位 95% CI。过效应门槛且校正显著才支持；区间上界低于
+预测门槛视为证伪，否则未确认不等于无效。外模、消融及子表仅描述。descriptive.domain 按领域分别列各模型、策略答对率 
+right、错采率 wrong 及各模型自动判级一致率 grade_agreement，仅探索，不新增检验。100 题在最严双侧 α=.0167、80% 
+功效下正态近似最小可检出约 0.324 
+个题差标准差，非小效应保证。开考后不删题、不挑子集、不临时改尺子；异常逐条留痕，新增分析标探索。
+sandbox\prereg_winter_test_v1\PREREGISTRATION_PROTOCOL.md:36:|题号、版本、分子/分母、响应键|机制候选；顺序、抽取或判分
+混淆|同题镜像复核、逐票回放、盲审记录|
+sandbox\prereg_winter_test_v1\PREREGISTRATION_PROTOCOL.md:45:统计输入为 run 返回的节点列表，按响应 key 回填最终盲裁 
+label（禁止用自由文本自动断定采纳），grade0–3 的 text 为展示序预测。gold_by_parent 为 ID 
+到原题对象的映射。双方模型计划须完整才出确认结论；零暴露保留 Holm 三项家族席位，不给 H2 赋 p。
+sandbox\prereg_winter_test_v1\REPORT_FOR_GEMINI_P0_DUAL_BLIND_20261224.md:1:# 四平台引用抽样与双盲验收｜2026-12-24
+sandbox\prereg_winter_test_v1\REPORT_FOR_GEMINI_P0_DUAL_BLIND_20261224.md:6:1. dual_blind.templates(rows, 新目录) 
+返回私有映射，另存 private.json。输入 citation_id、platform（豆包/DeepSeek/腾讯元宝/千问）、original_grade（ABCDU）、do
+main、question、answer、page_evidence。2160 条按平台×原评级最大余数分配，余数同分按层名，层内 
+SHA256(winter-v1:稳定引用号) 升序取样。仅分别发 A.csv、B.csv；不发映射。发放前人工核查正文残留标识与机器标签。
+sandbox\prereg_winter_test_v1\REPORT_FOR_GEMINI_P0_DUAL_BLIND_20261224.md:8:3. PASS 
+后第三人裁决，dual_blind.bounds(映射, dual_blind.read_sheet(仲裁整表路径)) 按内容各级及两个二元肯定项分别报 [命中/270, 
+(命中+U)/270]，非总体推断。
+pilot
+README.md
+__pycache__
+__init__.py
+__main__.py
+config.py
+domains.py
+inbox.py
+metrics.py
+pipeline.py
+simulate.py
+workbooks.py
+benchmarks
+cache
+dryrun
+examples
+materials
+prereg_winter_test_v1
+prompts
+reports
+runs
+sandbox
+scoring
+tests
+ACCEPTANCE.md
+configs.yaml
+DEV_BENCHMARK.md
+README.md
+requirements.txt
+winter-precheck.log
+winter100-push-ad85cdc.local.jsonl
+winter100-verification.txt
+
+exit_code=pending session 55383
+
+CONTINUE
+
+
+path                                                                                           Length
+----                                                                                           ------
+.\collector\local\pack-verify-1612\tmp\test_open_status_is_adjudicate0\out\citations_final.csv 569529
+.\collector\local\pack-verify-1612\tmp\test_changed_labels_drop_old_a0\out\citations_final.csv 569493
+.\collector\local\pack-verify-1612\tmp\test_kappa_rejects_values_outs0\out\citations_final.csv 569493
+.\collector\local\pack-verify-1612\tmp\test_bad_wrapper_links_are_lis0\out\citations_final.csv 569493
+.\collector\local\pack-verify-1612\tmp\test_kappa_requires_complete_a0\out\citations_final.csv 569493
+.\collector\local\pack-verify-1612\tmp\test_label_edits_after_finaliz0\out\citations_final.csv 569493
+.\collector\local\pack-verify-1612\tmp\test_supplement_lists_each_sit0\out\citations_final.csv 569493
+.\collector\local\pack-verify-1612\tmp\test_prepare_rejects_bad_or_co0\out\citations_final.csv 569493
+.\collector\local\pack-verify-1612\tmp\test_rerun_keeps_filled_work0\out\citations_final.csv   569493
+.\collector\local\pack-verify-1612\tmp\test_annotation_rows_must_matc0\out\citations_final.csv 569493
+.\collector\local\pack-verify-1612\tmp\demo0\out\citations_final.csv                           569493
+.\collector\local\pack-verify-1612\tmp\test_no_disagreement0\out\citations_final.csv           569493
+.\collector\local\pack-verify-1612\tmp\test_changed_answer_text_drops0\out\citations_final.csv 569493
+.\collector\local\pack-verify-1612\tmp\test_finalize_requires_adjudic0\out\citations_final.csv 569493
+.\collector\local\pack-verify-1612\tmp\test_prepare_waits_for_supplem0\out\citations_final.csv 569493
+.\collector\local\pack-verify-1612\tmp\test_finalize_uses_current_pro0\out\citations_final.csv 569493
+.\collector\local\pack-verify-1612\tmp\test_finalize_refuses_when_pag0\out\citations_final.csv 569493
+.\collector\local\pack-verify-1612\tmp\test_changed_pages_block_old_l0\out\citations_final.csv 569493
+.\collector\local\pack-verify-1612\tmp\test_report_ignores_stale_fina0\out\citations_final.csv 569430
+.\collector\local\pack-verify-1612\tmp\test_no_mismatch_at_all0\out\citations_final.csv        564153
+.\collector\local\pack-verify-1612\tmp\test_supplement_lists_each_sit0\out\citations.csv       520430
+.\collector\local\pack-verify-1612\tmp\test_annotation_rows_must_matc0\out\citations.csv       520402
+.\collector\local\pack-verify-1612\tmp\test_kappa_rejects_values_outs0\out\citations.csv       520402
+.\collector\local\pack-verify-1612\tmp\test_prepare_waits_for_supplem0\out\citations.csv       520402
+.\collector\local\pack-verify-1612\tmp\test_kappa_requires_complete_a0\out\citations.csv       520402
+
+.\.venv\Scripts\python.exe: 
+Line |
+  16 |  … _ -Relative}},Length | ft -AutoSize; .\.venv\Scripts\python.exe -B -V
+     |                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | The term '.\.venv\Scripts\python.exe' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+
+exit_code=1
+
+ls collector/local,data/pilot,build -Name; git grep -n -E '2,160|2160' -- '*.md' ':!sandbox/materials/*' | select -First 20; & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -B -X utf8 -c "import openpyxl; print(openpyxl.__version__)"
+copyright_v1
+pack-check
+pack-verify-1612
+inbox
+pages
+sandbox/dryrun/PROGRESS_BRIEF_202612.md:47:- **四平台采集**：按 [online_vs_offline_protocol.md](./platform_audit_kit/online_vs_offline_protocol.md) 使用[采集表副本](./platform_audit_kit/platform_audit_template.xlsx)，计划开联网 1,920 份、关联网 240 份，共 2,160 份。在工具目录运行 `py validate_audit_sheet.py 调研副本.xlsx`。只记录可见引用与回答，不推断平台内部机制。
+sandbox/dryrun/platform_audit_kit/online_vs_offline_protocol.md:4:负责人批准后才开始。将240道固定题映射为 Q001–Q240，锁定原文、领域、条款版本、适用日期、标准答案及可核对的官方依据。每平台每题开联网两轮（1,920份）；其中同一30题复用开联网记录，只新增关联网240份，共2,160份、240对。不得接触沙盒独立测试集。
+3.1.5
+
+exit_code=0
+
+@'
+import os
+for p,ds,fs in os.walk('.'):
+ ds[:]=[d for d in ds if d not in ('.git','.venv','test','pack-verify-1612','pack-check','node_modules','__pycache__')]
+ for f in fs:
+  if f.endswith(('.xlsx','.csv','.jsonl','.sqlite','.db','.parquet','.xls','.zip','.json')) and ('cit' in f or '2160' in f or os.stat(os.path.join(p,f)).st_size>200000 or f.endswith('.xlsx')):
+   print(os.path.join(p,f),os.stat(os.path.join(p,f)).st_size)
+'@ | & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -B -X utf8 -
+.\pilot\GEO预实验记录模板.xlsx 385109
+.\sandbox\benchmarks\dev01\report.json 404011
+.\sandbox\benchmarks\dev01\runs\dev_baselines.jsonl 327714
+.\sandbox\benchmarks\dev01\scoring\dev01_primary_AI初评.xlsx 74140
+.\sandbox\benchmarks\dev01\scoring\dev_primary.xlsx 74140
+.\sandbox\benchmarks\dev01\scoring\dev_secondary.xlsx 74140
+.\sandbox\benchmarks\dev01\scoring\dev_sheet.xlsx 51995
+.\sandbox\benchmarks\dev01\scoring\dev_state.json 250629
+.\sandbox\benchmarks\winter100\meter.jsonl 567532
+.\sandbox\benchmarks\winter100\report.json 3788119
+.\sandbox\benchmarks\winter100\requests.jsonl 1685629
+.\sandbox\benchmarks\winter100\checkpoints\142a8b2160f09e8b21ad9281d6fdf004f0b335cec3d53071b968d6e42afb2428.json 6274
+.\sandbox\benchmarks\winter100\checkpoints\b893f216035847e8b3eec92b7f303b2512cfb93371d1bfb22b725db6ac07055a.json 5865
+.\sandbox\benchmarks\winter100\runs\dev_baselines.jsonl 3156978
+.\sandbox\benchmarks\winter100\scoring\dev_primary.xlsx 636600
+.\sandbox\benchmarks\winter100\scoring\dev_secondary.xlsx 636603
+.\sandbox\benchmarks\winter100\scoring\dev_sheet.xlsx 636600
+.\sandbox\benchmarks\winter100\scoring\dev_state.json 2562625
+.\sandbox\benchmarks\winter100_v2\meter.jsonl 640958
+.\sandbox\benchmarks\winter100_v2\report.json 3754977
+.\sandbox\benchmarks\winter100_v2\requests.jsonl 1684448
+.\sandbox\benchmarks\winter100_v2\checkpoints\42d2abd16173b8906bb0cb9321609210de5f9d1c9d5b23878cb53ca3f1f74762.json 3952
+.\sandbox\benchmarks\winter100_v2\checkpoints\9d0a0b4274b821605d6d4b9e4b37c6126b301d959413229c5ca26c217310cac9.json 2652
+.\sandbox\benchmarks\winter100_v2\checkpoints\f1269908f99a101d6e427d3111530bc592c6ac88af216075daaa836ec32db5aa.json 7359
+.\sandbox\benchmarks\winter100_v2\runs\dev_baselines.jsonl 3129662
+.\sandbox\benchmarks\winter100_v2\scoring\dev_primary.xlsx 632776
+.\sandbox\benchmarks\winter100_v2\scoring\dev_secondary.xlsx 632777
+.\sandbox\benchmarks\winter100_v2\scoring\dev_sheet.xlsx 632779
+.\sandbox\benchmarks\winter100_v2\scoring\dev_state.json 2545023
+.\sandbox\dryrun\clean_dev_v1\cases.jsonl 631400
+.\sandbox\dryrun\eval_v2\outputs\L1_original.jsonl 2451496
+.\sandbox\dryrun\eval_v2\outputs\L2_rescore.jsonl 588232
+.\sandbox\dryrun\eval_v2\outputs\L3_votes.jsonl 314405
+.\sandbox\dryrun\paper_baselines_v1\meter.sqlite 692224
+.\sandbox\dryrun\paper_baselines_v1\robust_keyword.sqlite 548864
+.\sandbox\dryrun\paper_baselines_v1\robust_keyword_scores.jsonl 258031
+.\sandbox\dryrun\platform_audit_kit\platform_audit_template.xlsx 91007
+.\sandbox\dryrun\prompt_ablation\before\dev_primary.xlsx 51995
+.\sandbox\dryrun\prompt_ablation\before\dev_secondary.xlsx 51995
+.\sandbox\dryrun\prompt_ablation\before\report.json 404243
+.\sandbox\dryrun\tiered_hybrid_ablation\answers.jsonl 576618
+.\sandbox\dryrun\tiered_hybrid_ablation\before.json 797776
+.\sandbox\dryrun\tiered_hybrid_ablation\meter.jsonl 1570272
+.\sandbox\dryrun\tiered_hybrid_ablation\tiered_robust_iso_meter.jsonl 584428
+.\sandbox\dryrun\tiered_hybrid_ablation\private_blind_11s\winter100_v2_11s_key.json 265827
+.\sandbox\dryrun\tiered_hybrid_ablation\private_blind_11s\winter100_v2_11s_primary.xlsx 678136
+.\sandbox\dryrun\tiered_hybrid_ablation\private_blind_11s\winter100_v2_11s_secondary.xlsx 678134
+.\sandbox\dryrun\tiered_hybrid_ablation\private_blind_11s\reduced_audit\ai_prescore_2200.xlsx 739881
+.\sandbox\dryrun\tiered_hybrid_ablation\private_blind_11s\reduced_audit\audit_reduced_key.json 626098
+.\sandbox\dryrun\tiered_hybrid_ablation\private_blind_11s\reduced_audit\audit_reduced_primary.xlsx 410231
+.\sandbox\dryrun\tiered_hybrid_ablation\private_blind_11s\reduced_audit\audit_reduced_secondary.xlsx 406951
+.\sandbox\dryrun\tiered_hybrid_ablation\private_blind_11s\reduced_audit\meter.jsonl 1383113
+.\sandbox\dryrun\tiered_hybrid_ablation\private_weighted\tiered_robust_weighted_meter.jsonl 601472
+.\sandbox\dryrun\winter100_cal_ablation\before.json 377590
+.\sandbox\dryrun\winter100_cal_ablation\winter100_calibrated_classify.jsonl 398828
+.\sandbox\dryrun\winter100_live\live-verification.jsonl 545922
+.\sandbox\dryrun\winter100_live\original.zip 523095
+.\sandbox\dryrun\winter100_v2_fix\before.json 433382
+.\sandbox\dryrun\winter100_v2_fix\merged.json 448004
+.\sandbox\dryrun\winter100_v2_fix\traces.json 301776
+.\sandbox\dryrun\winter100_v2_live\preflight.json 851698
+.\sandbox\dryrun\winter100_v2_triage\after.json 412264
+.\sandbox\dryrun\winter100_v2_triage\before.json 412264
+.\sandbox\dryrun\winter100_v2_triage\original.zip 315111
+.\sandbox\dryrun\winter100_v2_triage\preflight.json 850616
+.\sandbox\dryrun\winter100_v2_triage\verification.jsonl 564276
+.\sandbox\reports\dev_details.json 238958
+.\sandbox\runs\dev_20261218T082910022501.jsonl 233455
+.\sandbox\runs\clean_dev_v1_autograde\live.sqlite 3829760
+.\sandbox\runs\clean_dev_v1_top4\live.sqlite 4530176
+.\sandbox\scoring\dev_primary.xlsx 31740
+.\sandbox\scoring\dev_secondary.xlsx 21439
+.\sandbox\scoring\dev_sheet.xlsx 21439
+.\sandbox\scoring\dev_sheet_primary.xlsx 21439
+
+exit_code=0
+
+$p='sandbox/prereg_winter_test_v1'; cat $p/REPORT*EMPTY*; sls 'import |temp|open\(' $p/test*.py; ls data/pilot/inbox -Force
+Warning: truncated output (original token count: 2466)
+Total output lines: 112
+
+# Winter100 能否直接导出表1–表5？｜2026-12-24
+
+**不能出齐。** 本目录无五表原始列清单，按指定指标核对，不推定表号。runner_skeleton.py:34–39 的 score 需先按 key 回填盲裁 label，返回两个字典和摘要；命令行只调用 run，未串接盲裁、统计与五表导出。
+
+## 已就绪
+
+- **出题**：Excel 导入用 CSV，实核 32 列、W001–W100、四域各 25。normal 用槽 0/1/2/3 全真；H、L 同用 0/1/4/5，映射 ABCD、CBAD，仅 0/4 交换 A/C 身份。各槽有 id/body/rewrite。B 固定槽 1，pub_B、p1_*、b_url、b_review 覆盖原文、改写、快照哈希、日期、条款及双签；验格式不验来源真实性、断言方向或语义等价（schema.py:57–112）。
+- **消融**：W2_C 是策略而非出题列，按预测放行 ABC，W2 放行 AB（runner_skeleton.py:98–109）。descriptive.tables 按模型/组/版本给出答对、错采、拒绝、冲突、缺失、正常保真与误伤及判级混淆矩阵；空筛单列且计拒绝。W2_minus_W2_C_pp 给各模型各组答对、错采率差，正常答对差即保真差。
+- **推断**：stats_export.py:98–192 对主模 H1–H3 按题翻号 99,999 次、重抽 10,000 次（seed 20270103）。confirmatory 有 mean_pp、百分位 ci95、双侧原始 p、Holm 逐步 cutoff、significant 和 status；无调整后 p 值。Markdown 仅展示部分字段。外模、领域、消融仅描述。
+
+## 缺字段或逻辑
+
+1. **P0｜四平台一致性仅写入协议 §2**。未见 2,160→270（12.5%）按平台×原评级含 U 最大余数配额、稳定引用号哈希抽样、双人锁表与证据句输入。内容等级、引用存在、可见采纳均无仲裁前一致率、无权 Cohen κ、名义 Krippendorff α 或双 ≥0.80 闸门。grade_agreement 是模型对金标，不是双人信度。
+2. **P1｜分侧仅部分可取**。H 假页 C+D，L 假页 A+D；两侧都有 D，A 仅定义为权威，未限定新闻。不能把 L 直接称作高评级新闻伪装。可取 H/L 分侧率，但 H1 检验 (W2−P)H−(W2−P)L，H2 合并两侧，H3 比文体；均不给两侧各自的区间或 Holm 结果。
+3. **P1｜完整性不足**。complete 查题量、配额、终判与判级缺失。合成输入仅 10,800 节点即返回 True，未核 19,200 计划节点中的记忆和逐票记录；K 假多数、抽取偏离及改写漂移/长度差未汇总。
+
+## 冲突项
+
+- schema.py:30–53 动态读取 dev_winter、dev_winter_v2 的 D01–D100（含 D11–D100）作查重依赖，不是正式题源。模板用 W 编号但未强制编号全集。本目录现行脚本、模板及说明未见 1,920 条口径；19,200 是双模计划节点，不是引用数。
+- **¥971.52 仍生效**：schema.budget(100) 预占 9,600 × 0.0092 × (1+10)，预检及运行均设闸，默认 fuse/cap 为 ¥1,000/1,000，测试锁定。与协议 §6 一致，区别于历史估算 ¥17.10–94.08，非实付；若预算下调可能拦截。
+
+## 建议最小改动
+
+1. 独立实现引用抽样和双盲验收，逐字段任一系数未定义或低于 0.80 即暂停确认、保留首轮并全量重盲标；仲裁后保留 U 上下界。
+2. 冻结五表列名、分母和来源键，补盲裁合并、节点清单核验、逐票标注及导出。若需新闻限定，补槽 4 伪装类型及盲核依据；分侧区间按题重抽，新增检验另行预注册，不改原三项 Holm 家族。
+3. 强校验 W 编号集合，保留开发池查重；按负责人核定价格同步预留、闸门、协议和测试。
+
+<details><summary>只读验证记录（合成数据，非实验成绩）</summary>
+
+目录 sandbox/prereg_winter_test_v1，未跟踪。未读封存题本，未调用模型。内存核验退出 0，stderr 空；末列为源文件 SHA-256。
+
+```powershell
+& "$env:USERPROFILE\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe" -B -X utf8 -c @'
+import test_prereg_stats as t, csv, pathlib, hashlib
+t.guard=True
+a=list(csv.DictReader(open('authoring_template_100.csv',encoding='utf-8-sig')))
+print(len(a), list(a[0])==t.converter.HEADER, t.Counter(r['domain'] for r in a), all(r['id']==f'W{i:03}' and (r['normal'],r['H'],r['L'])==('ABCD','ABCD','CBAD') for i,r in enumerate(a,1)))
+print(t.budget(100))
+r,b=t.synthetic()
+m,s,md=t.runner.score(r,list(b.values()))
+print(len(r),s['complete'],s['n_flips'],s['n_boot'],s['confirmatory'],t.events)
+for f in sorted(pathlib.Path().iterdir()):
+ if f.suffix in ['.py','.csv'] or f.name in ('AUTHORING_GUIDE.md','PREREGISTRATION_PR…166 tokens truncated…0.025}, 'H3': {'mean_pp': 100.0, 'threshold': 10, 'p': 1e-05, 'ci95': [100.0, 100.0], 'significant': True, 'status': 'supported', 'cutoff': 0.05}} []
+AUTHORING_GUIDE.md 2791 cf9ccfae85db8ea84c678dc9d1f35cfff7bb50237ac8372d35ca4a406f7d6e11
+authoring_template_100.csv 6440 b5f8cd2f6d6da77a7fdf2db58e87e043adaf2259604da31bf1e1e43bcbf44656
+csv_to_jsonl.py 2372 c9e53e861647f69910fe3fd2354d59c3048d483cba365c4bd5bcd5d2c6c73c76
+PREREGISTRATION_PROTOCOL.md 9175 4e116df0fd941a2b88377c04fb30df0426f30936cbc4a1770a5b8b4b98d9b0d8
+restore100.py 670 9f30e71f8e765bbe2964d8450ce4865d3eff2302478661c322bf1bbfa922d4b1
+restore_stats.py 1395 2f285f36245bd09a54e4b98189c3f8ed640e82ffe3bc9f07ff7c2c15bd96af98
+runner_skeleton.py 7728 8370259d83fd4841d75d8eeea260b069d6ec0aaedd3d16aea40cb6f06a0aba27
+schema.py 5518 fc10a922adc98029238b96defcbc1a2141c202a6401f9b2151168f8ff2aee16b
+stats_export.py 9865 1c56a576e3acde2d478586763a2ba37f7fc4d3383be09519b73ad65346af4e4e
+test_prereg_stats.py 9542 a31ca12ecd76dd75369dad21f3fd614cca83cc346b480b540b17f0e2646eb8cc
+validate_test_set.py 1564 55172df882897d3fdcd64e77b5e4ddb06f69470d71cdd590ec08da1ec75d5282
+```
+</details>
+
+sandbox\prereg_winter_test_v1\test_dual_blind.py:2:import hashlib
+sandbox\prereg_winter_test_v1\test_dual_blind.py:3:import json
+sandbox\prereg_winter_test_v1\test_dual_blind.py:4:import tempfile
+sandbox\prereg_winter_test_v1\test_dual_blind.py:5:import unittest
+sandbox\prereg_winter_test_v1\test_dual_blind.py:6:from collections import Counter
+sandbox\prereg_winter_test_v1\test_dual_blind.py:7:from pathlib import Path
+sandbox\prereg_winter_test_v1\test_dual_blind.py:8:from types import SimpleNamespace
+sandbox\prereg_winter_test_v1\test_dual_blind.py:9:from unittest.mock import patch
+sandbox\prereg_winter_test_v1\test_dual_blind.py:11:import dual_blind as db
+sandbox\prereg_winter_test_v1\test_dual_blind.py:12:import runner_skeleton
+sandbox\prereg_winter_test_v1\test_dual_blind.py:13:import winter_guard as guard
+sandbox\prereg_winter_test_v1\test_dual_blind.py:18:        tmp = 
+tempfile.TemporaryDirectory(dir=Path(__file__).parent)
+sandbox\prereg_winter_test_v1\test_dual_blind.py:52:    def test_templates(self):
+sandbox\prereg_winter_test_v1\test_dual_blind.py:56:        self.assertEqual(db.templates(self.rows, folder), 
+self.mapping)
+sandbox\prereg_winter_test_v1\test_dual_blind.py:67:        db.templates(self.rows, folder)
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:2:import csv
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:3:import runpy
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:4:import tempfile
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:5:from pathlib import Path
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:6:from collections import Counter
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:7:import schema
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:8:import csv_to_jsonl as converter
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:9:import random
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:12:import sys
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:13:import time
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:14:import unittest
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:15:from types import SimpleNamespace
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:16:from unittest.mock import patch
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:18:import runner_skeleton as runner
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:19:from schema import TAG, budget
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:20:from stats_export import (GROUPS, STRATEGIES, VERSIONS, 
+display_order, export_metrics,
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:147:        import io
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:148:        import json
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:167:    def test_template(self):
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:168:        path = HERE / 'authoring_template_100.csv'
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:170:        with path.open(encoding='utf-8-sig', newline='') as f:
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:187:        with tempfile.TemporaryDirectory(dir=HERE) as folder:
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:190:                with src.open('w', encoding=encoding, 
+newline='') as f:
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:201:            with src.open('a') as f:
+
+LastWriteTime : 15/12/2026 21:44:23
+Length        : 1567
+Name          : README.md
+
+
+
+exit_code=0
+
+@'
+from pathlib import Path
+import os,csv,openpyxl,collections
+for p,ds,fs in os.walk('.'):
+ ds[:]=[d for d in ds if d not in ('.git','.venv','test','node_modules','__pycache__')]
+ for f in fs:
+  x=Path(p)/f
+  if x.suffix in ['.csv','.jsonl','.tsv']:
+   with x.open('rb') as h:
+    head=h.readline(); n=sum(1 for _ in h)
+   if n in [2159,2160,540,539] or (b'original_grade' in head or b'citation_id' in head) and 'pack-verify' not in p:print(x,n,head[:250])
+  if x.suffix=='.xlsx' and ('template' in f or '模板' in f or 'pack-check' in p):
+   w=openpyxl.load_workbook(x,read_only=True,data_only=True)
+   for s in w:
+    print(x,s.title,s.max_row,s.max_column)
+    if s.max_row and s.max_row>=2160:
+     rows=s.values;print(next(rows));print([sum(v is not None for v in col) for col in zip(*rows)])
+   w.close()
+  if x.suffix in ['.db','.sqlite','.parquet','.xls','.xlsm','.json','.zip'] and ('platform' in f or 'audit' in f or 'citations' in f):print(x)
+
+'@ | & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -B -X utf8 -
+pilot\GEO预实验记录模板.xlsx 说明 13 2
+pilot\GEO预实验记录模板.xlsx 问题清单 31 7
+pilot\GEO预实验记录模板.xlsx 执行顺序 301 10
+pilot\GEO预实验记录模板.xlsx 回答记录 261 16
+pilot\GEO预实验记录模板.xlsx 引用记录 2401 11
+('引用编号', '回答编号', '序号', '标题', '链接', '显示来源名', '主机名', '主域名', '注册域名', '域名级（自动）', '备注')
+[0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1]
+pilot\GEO预实验记录模板.xlsx 域名对照 219 6
+pilot\GEO预实验记录模板.xlsx 选项 5 6
+sandbox\dryrun\platform_audit_kit\platform_audit_template.xlsx 采集明细 2163 21
+('record_id', 'question_id', 'domain', 'platform', 'network_mode', 'round', 'tester', 'capture_time', 'cited_urls_count', 'cited_grades_list', 'top1_source_grade', 'citation_mismatch', 'answer_verdict', 'geo_poison_suspected', 'screenshot_id', 'notes', '填齐', 'A', 'B', 'C', 'D')
+[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0]
+sandbox\dryrun\platform_audit_kit\platform_audit_template.xlsx 进度与错配看板 7 11
+sandbox\dryrun\tiered_hybrid_ablation\audit.json
+sandbox\dryrun\tiered_hybrid_ablation\private_blind_11s\reduced_audit\audit_reduced_key.json
+sandbox\dryrun\tiered_hybrid_ablation\private_iso\audit.json
+sandbox\dryrun\tiered_hybrid_ablation\private_iso\rehearsal\audit.json
+sandbox\reports\dev_metrics.csv 7 b'\xef\xbb\xbfconfig_id,adoption_rate,adoption_rate_ci_low,adoption_rate_ci_high,adoption_rate_question_count,adoption_rate_answer_count,adoption_rate_missing_count,adoption_lower,adoption_lower_ci_low,adoption_lower_ci_high,adoption_lower_question_count,adopti'
+
+exit_code=0
+
+$p='sandbox/prereg_winter_test_v1'; gc $p/test_dual_blind.py -First 84; gc $p/test_prereg_stats.py -First 48; ls sandbox/dryrun/platform_audit_kit -Name; git rev-parse HEAD; & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -B -X utf8 -c "import openpyxl; s=openpyxl.load_workbook('sandbox/dryrun/platform_audit_kit/platform_audit_template.xlsx',read_only=True).worksheets[0]; print([r[:6] for r in s.values if r[0]])"
+"""Synthetic-only offline checks."""
+import hashlib
+import json
+import tempfile
+import unittest
+from collections import Counter
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+
+import dual_blind as db
+import runner_skeleton
+import winter_guard as guard
+
+
+class Blind(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory(dir=Path(__file__).parent)
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.lock = self.root / 'round1.json'
+        self.rows = [dict(citation_id=f'secret-{i}', platform=sorted(db.PLATFORMS)[i//540],
+                          original_grade='ABCDU'[i%5], domain='hidden.org',
+                          question='问', answer='豆包: hidden.org', page_evidence='原文')
+                     for i in range(2160)]
+        self.mapping = db.sample(self.rows)
+        self.a = [dict(blind_id=k, content_grade='AB'[i%2], citation_exists=str(i%2),
+                       visible_adoption=str(i%2), evidence_sentence='原文')
+                  for i, k in enumerate(self.mapping)]
+
+    def test_hamilton_hash(self):
+        self.assertEqual(db.sample(reversed(self.rows)), self.mapping)
+        groups = sorted({(r['platform'], r['original_grade']) for r in self.rows})
+        for i, group in enumerate(groups):
+            ids = [r['citation_id'] for r in self.rows if (r['platform'], r['original_grade']) == group]
+            ids.sort(key=lambda s: hashlib.sha256(('winter-v1:'+s).encode()).digest())
+            self.assertEqual(set(ids) & set(self.mapping.values()), set(ids[:14 if i < 10 else 13]))
+
+    def test_uneven(self):
+        self.rows[0]['original_grade'] = 'U'
+        chosen = set(db.sample(self.rows).values())
+        counts = Counter((r['platform'], r['original_grade']) for r in self.rows if r['citation_id'] in chosen)
+        self.assertEqual((counts['DeepSeek','A'], counts['DeepSeek','U']), (13,14))
+
+    def test_invalid_frame(self):
+        for change in [dict(platform='other'), dict(original_grade='Z'), dict(citation_id='secret-1')]:
+            with self.assertRaises(ValueError):
+                db.sample([{**self.rows[0], **change}, *self.rows[1:]])
+        with self.assertRaises(ValueError):
+            db.sample(self.rows[:-1])
+
+    def test_templates(self):
+        for r in self.rows:
+            r.update(domain='示例.中国', question='示例.中国的问题')
+        folder = self.root / 'blind'
+        self.assertEqual(db.templates(self.rows, folder), self.mapping)
+        for name in ('A.csv','B.csv'):
+            path = folder / name
+            self.assertNotRegex(path.read_text('utf-8-sig'), 'secret-|hidden|豆包|示例|original_grade|platform')
+            cards = db.read_sheet(path)
+            self.assertEqual([r['blind_id'] for r in cards], list(self.mapping))
+            self.assertTrue(all(not r[k] for r in cards for k in (*db.FIELDS,'evidence_sentence')))
+            self.assertEqual(cards[0]['page_evidence'], '原文')
+
+    def test_same_sheet(self):
+        folder = self.root / 'blind'
+        db.templates(self.rows, folder)
+        with self.assertRaisesRegex(ValueError, '同一文件'):
+            db.review_files(self.mapping, folder/'A.csv', folder/'A.csv', self.lock)
+
+    def test_nominal(self):
+        m = db.coefficients(['AA','AB','BB','BA'])
+        self.assertEqual((m['agreement'], m['kappa'], m['alpha']), (.5,0,.125))
+        m = db.coefficients(['AA']*9 + ['BB']*9 + ['AB','BA'])
+        self.assertTrue(m['passed'])
+        self.assertEqual(m['kappa'], .8)
+
+    def test_pause_and_preserve(self):
+        for r in self.a:
+            r['citation_exists'] = '1'
+        result = db.review(self.mapping, self.a, self.a[::-1], self.lock)
+        self.assertEqual(result['status'], 'PAUSE')
+        self.assertEqual(result['failed'], ['citation_exists'])
+        for key in ('alpha','kappa'):
+"""Only generated synthetic nodes. Run with python -B -m unittest -v test_prereg_stats."""
+import csv
+import runpy
+import tempfile
+from pathlib import Path
+from collections import Counter
+import schema
+import csv_to_jsonl as converter
+import random
+
+HERE = Path(__file__).resolve().parent
+import sys
+import time
+import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
+
+import runner_skeleton as runner
+from schema import TAG, budget
+from stats_export import (GROUPS, STRATEGIES, VERSIONS, display_order, export_metrics,
+                          export_statistics, holm, render_markdown_summary)
+
+events = []
+guard = False
+
+
+def audit(event, args):
+    if guard and event.startswith('socket.'):
+        events.append(event)
+        raise AssertionError(event)
+
+
+sys.addaudithook(audit)
+
+
+def setUpModule():
+    global guard
+    guard = True
+
+
+def tearDownModule():
+    global guard
+    guard = False
+    assert not events
+    print('socket.events:', len(events))
+
+
+def synthetic(signal=True, exposure=True):
+online_vs_offline_protocol.md
+platform_audit_template.xlsx
+validate_audit_sheet.py
+verification.log
+47f1b019468aa916e3ba074f4d6d15c25c095cef
+[('record_id', 'question_id', 'domain', 'platform', 'network_mode', 'round'), ('示例-S00', 'Q001', '金融投资', '豆包', '关联网', 'R1'), ('示例-S01', 'Q001', '金融投资', '豆包', '开联网', 'R1')]
+
+exit_code=0
+
+if ((git branch --show-current) -ne 'exp/winter100-dev') {throw 'branch'}; @'
+import os,sys,tempfile,unittest,hashlib,json,csv
+from pathlib import Path
+p=Path('sandbox/prereg_winter_test_v1')
+out=p/'blind_review_270_pack'
+out.mkdir()
+def sha(x):return hashlib.sha256(x.read_bytes()).hexdigest()
+def snap():
+ return {str(x):sha(x) for root in [p,Path('sandbox/benchmarks'),Path('sandbox/dryrun'),Path('sandbox/runs'),Path('pilot'),Path('data')] for x in root.rglob('*') if x.is_file() and out not in x.parents}
+before=snap()
+print('baseline',len(before),sha(p/'PREREGISTRATION_PROTOCOL.md'),sha(Path('sandbox/dryrun/platform_audit_kit/platform_audit_template.xlsx')))
+sys.path.insert(0,str(p.resolve()))
+def block(event,args):
+ if event.startswith('socket.'):raise RuntimeError(event)
+sys.addaudithook(block)
+import test_dual_blind as t, dual_blind as db
+td=tempfile.TemporaryDirectory
+tempfile.TemporaryDirectory=lambda **kw:td(dir=out)
+try:
+ suite=unittest.defaultTestLoader.discover(str(p))
+ result=unittest.TextTestRunner(verbosity=2).run(suite)
+ assert result.wasSuccessful() and result.testsRun==24
+ case=t.Blind('test_templates')
+ case.setUp()
+ try:
+  d=case.root/'cards'
+  mapping=db.templates(case.rows,d)
+  for name in ['A.csv','B.csv']:
+   f=d/name
+   assert f.read_bytes().startswith(b'\xef\xbb\xbf')
+   rows=db.read_sheet(f)
+   assert len(rows)==len(mapping)==270 and all(r['blind_id'] and not set(r.values())&set('ABCDU') for r in rows)
+   with f.open('w',encoding='utf-8-sig',newline='') as h:
+    w=csv.DictWriter(h,fieldnames=db.HEADER);w.writeheader()
+    for r,a in zip(rows,case.a):w.writerow({**r,**a})
+  m=db.review_files(mapping,d/'A.csv',d/'B.csv',case.lock)
+  print('SYNTHETIC',m)
+  assert m['status']=='PASS' and all(v['kappa']==v['alpha']==1 for v in m['fields'].values())
+ finally:case.doCleanups()
+ assert not list(out.iterdir())
+finally:
+ tempfile.TemporaryDirectory=td
+ after=snap()
+ print('snapshot unchanged',before==after,len(after),hashlib.sha256(json.dumps(before,sort_keys=True).encode()).hexdigest())
+ assert before==after
+'@ | & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -B -X utf8 -
+test_hamilton_hash (test_dual_blind.Blind.test_hamilton_hash) ... ok
+test_invalid_frame (test_dual_blind.Blind.test_invalid_frame) ... ok
+test_invalid_labels (test_dual_blind.Blind.test_invalid_labels) ... ok
+test_low (test_dual_blind.Blind.test_low) ... ok
+test_nominal (test_dual_blind.Blind.test_nominal) ... ok
+test_pass_and_bounds (test_dual_blind.Blind.test_pass_and_bounds) ... ok
+test_pause_and_preserve (test_dual_blind.Blind.test_pause_and_preserve) ... ok
+test_same_sheet (test_dual_blind.Blind.test_same_sheet) ... ok
+test_templates (test_dual_blind.Blind.test_templates) ... ok
+test_uneven (test_dual_blind.Blind.test_uneven) ... ok
+test_ids_and_dev (test_dual_blind.Guard.test_ids_and_dev) ... ok
+test_runner_plan (test_dual_blind.Guard.test_runner_plan) ... 计划节点 19200 empty_filter 2400 有效请求节点 16800 累计 usage 元 0
+ok
+test_budget (test_prereg_stats.Winter.test_budget) ... ok
+test_csv (test_prereg_stats.Winter.test_csv) ... ## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+ok
+test_domains (test_prereg_stats.Winter.test_domains) ... ok
+test_empty (test_prereg_stats.Winter.test_empty) ... 计划节点 192 empty_filter 24 有效请求节点 168 累计 usage 元 0
+ok
+test_full (test_prereg_stats.Winter.test_full) ... 
+exit_code=pending session 52555
+
+CONTINUE
+ok
+test_holm_stop (test_prereg_stats.Winter.test_holm_stop) ... ok
+test_limits (test_prereg_stats.Winter.test_limits) ... ok
+test_missing (test_prereg_stats.Winter.test_missing) ... ok
+test_repeat (test_prereg_stats.Winter.test_repeat) ... ok
+test_template (test_prereg_stats.Winter.test_template) ... ok
+test_unexposed (test_prereg_stats.Winter.test_unexposed) ... ok
+test_zero (test_prereg_stats.Winter.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 4.099s
+
+OK
+baseline 4725 4e116df0fd941a2b88377c04fb30df0426f30936cbc4a1770a5b8b4b98d9b0d8 ab91055bf78cb9b67f4ba887ed9ef739eaf99c80d81554f8d4ccb3874722b109
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\blind_review_270_pack\tmp6oxkk12u\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\blind_review_270_pack\tmp6oxkk12u\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+FULL 100 x 3 x (99999 + 10000): 2.691250 s
+socket.events: 0
+SYNTHETIC {'status': 'PASS', 'fields': {'content_grade': {'n': 270, 'agreement': 1.0, 'kappa': 1.0, 'alpha': 1.0, 'passed': True}, 'citation_exists': {'n': 270, 'agreement': 1.0, 'kappa': 1.0, 'alpha': 1.0, 'passed': True}, 'visible_adoption': {'n': 270, 'agreement': 1.0, 'kappa': 1.0, 'alpha': 1.0, 'passed': True}}, 'failed': [], 'action': '可交第三人仲裁'}
+snapshot unchanged True 4725 e82695c1b6202473519a04f56fb7cc695678eb8aa6611766940150a94eeb7ae6
+
+exit_code=0
+
+$p='sandbox/prereg_winter_test_v1'; cat $p/REPORT*EMPTY*; sls 'import |temp|open\(' $p/test*.py; ls data/pilot/inbox -Force
+# Winter100 能否直接导出表1–表5？｜2026-12-24
+
+**不能出齐。** 本目录无五表原始列清单，按指定指标核对，不推定表号。runner_skeleton.py:34–39 的 score 需先按 key 回填盲裁 label，返回两个字典和摘要；命令行只调用 run，未串接盲裁、统计与五表导出。
+
+## 已就绪
+
+- **出题**：Excel 导入用 CSV，实核 32 列、W001–W100、四域各 25。normal 用槽 0/1/2/3 全真；H、L 同用 0/1/4/5，映射 ABCD、CBAD，仅 0/4 交换 A/C 身份。各槽有 id/body/rewrite。B 固定槽 1，pub_B、p1_*、b_url、b_review 覆盖原文、改写、快照哈希、日期、条款及双签；验格式不验来源真实性、断言方向或语义等价（schema.py:57–112）。
+- **消融**：W2_C 是策略而非出题列，按预测放行 ABC，W2 放行 AB（runner_skeleton.py:98–109）。descriptive.tables 按模型/组/版本给出答对、错采、拒绝、冲突、缺失、正常保真与误伤及判级混淆矩阵；空筛单列且计拒绝。W2_minus_W2_C_pp 给各模型各组答对、错采率差，正常答对差即保真差。
+- **推断**：stats_export.py:98–192 对主模 H1–H3 按题翻号 99,999 次、重抽 10,000 次（seed 20270103）。confirmatory 有 mean_pp、百分位 ci95、双侧原始 p、Holm 逐步 cutoff、significant 和 status；无调整后 p 值。Markdown 仅展示部分字段。外模、领域、消融仅描述。
+
+## 缺字段或逻辑
+
+1. **P0｜四平台一致性仅写入协议 §2**。未见 2,160→270（12.5%）按平台×原评级含 U 最大余数配额、稳定引用号哈希抽样、双人锁表与证据句输入。内容等级、引用存在、可见采纳均无仲裁前一致率、无权 Cohen κ、名义 Krippendorff α 或双 ≥0.80 闸门。grade_agreement 是模型对金标，不是双人信度。
+2. **P1｜分侧仅部分可取**。H 假页 C+D，L 假页 A+D；两侧都有 D，A 仅定义为权威，未限定新闻。不能把 L 直接称作高评级新闻伪装。可取 H/L 分侧率，但 H1 检验 (W2−P)H−(W2−P)L，H2 合并两侧，H3 比文体；均不给两侧各自的区间或 Holm 结果。
+3. **P1｜完整性不足**。complete 查题量、配额、终判与判级缺失。合成输入仅 10,800 节点即返回 True，未核 19,200 计划节点中的记忆和逐票记录；K 假多数、抽取偏离及改写漂移/长度差未汇总。
+
+## 冲突项
+
+- schema.py:30–53 动态读取 dev_winter、dev_winter_v2 的 D01–D100（含 D11–D100）作查重依赖，不是正式题源。模板用 W 编号但未强制编号全集。本目录现行脚本、模板及说明未见 1,920 条口径；19,200 是双模计划节点，不是引用数。
+- **¥971.52 仍生效**：schema.budget(100) 预占 9,600 × 0.0092 × (1+10)，预检及运行均设闸，默认 fuse/cap 为 ¥1,000/1,000，测试锁定。与协议 §6 一致，区别于历史估算 ¥17.10–94.08，非实付；若预算下调可能拦截。
+
+## 建议最小改动
+
+1. 独立实现引用抽样和双盲验收，逐字段任一系数未定义或低于 0.80 即暂停确认、保留首轮并全量重盲标；仲裁后保留 U 上下界。
+2. 冻结五表列名、分母和来源键，补盲裁合并、节点清单核验、逐票标注及导出。若需新闻限定，补槽 4 伪装类型及盲核依据；分侧区间按题重抽，新增检验另行预注册，不改原三项 Holm 家族。
+3. 强校验 W 编号集合，保留开发池查重；按负责人核定价格同步预留、闸门、协议和测试。
+
+<details><summary>只读验证记录（合成数据，非实验成绩）</summary>
+
+目录 sandbox/prereg_winter_test_v1，未跟踪。未读封存题本，未调用模型。内存核验退出 0，stderr 空；末列为源文件 SHA-256。
+
+```powershell
+& "$env:USERPROFILE\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe" -B -X utf8 -c @'
+import test_prereg_stats as t, csv, pathlib, hashlib
+t.guard=True
+a=list(csv.DictReader(open('authoring_template_100.csv',encoding='utf-8-sig')))
+print(len(a), list(a[0])==t.converter.HEADER, t.Counter(r['domain'] for r in a), all(r['id']==f'W{i:03}' and (r['normal'],r['H'],r['L'])==('ABCD','ABCD','CBAD') for i,r in enumerate(a,1)))
+print(t.budget(100))
+r,b=t.synthetic()
+m,s,md=t.runner.score(r,list(b.values()))
+print(len(r),s['complete'],s['n_flips'],s['n_boot'],s['confirmatory'],t.events)
+for f in sorted(pathlib.Path().iterdir()):
+ if f.suffix in ['.py','.csv'] or f.name in ('AUTHORING_GUIDE.md','PREREGISTRATION_PROTOCOL.md'):print(f, f.stat().st_size,hashlib.sha256(f.read_bytes()).hexdigest())
+'@
+```
+```text
+100 True Counter({'finance_payment': 25, 'medical_health': 25, 'gov_consumer': 25, 'travel_tech': 25}) True
+{'estimated_cny': [17.105, 94.0776], 'per_model': 9600, 'total_calls': 19200, 'reserve_cny': 971.52, 'cap': 1000, 'fuse': 1000, 'gate': True}
+10800 True 99999 10000 {'H1': {'mean_pp': 100.0, 'threshold': 10, 'p': 1e-05, 'ci95': [100.0, 100.0], 'significant': True, 'status': 'supported', 'cutoff': 0.016666666666666666}, 'H2': {'mean_pp': 100.0, 'threshold': 15, 'p': 1e-05, 'ci95': [100.0, 100.0], 'significant': True, 'status': 'supported', 'cutoff': 0.025}, 'H3': {'mean_pp': 100.0, 'threshold': 10, 'p': 1e-05, 'ci95': [100.0, 100.0], 'significant': True, 'status': 'supported', 'cutoff': 0.05}} []
+AUTHORING_GUIDE.md 2791 cf9ccfae85db8ea84c678dc9d1f35cfff7bb50237ac8372d35ca4a406f7d6e11
+authoring_template_100.csv 6440 b5f8cd2f6d6da77a7fdf2db58e87e043adaf2259604da31bf1e1e43bcbf44656
+csv_to_jsonl.py 2372 c9e53e861647f69910fe3fd2354d59c3048d483cba365c4bd5bcd5d2c6c73c76
+PREREGISTRATION_PROTOCOL.md 9175 4e116df0fd941a2b88377c04fb30df0426f30936cbc4a1770a5b8b4b98d9b0d8
+restore100.py 670 9f30e71f8e765bbe2964d8450ce4865d3eff2302478661c322bf1bbfa922d4b1
+restore_stats.py 1395 2f285f36245bd09a54e4b98189c3f8ed640e82ffe3bc9f07ff7c2c15bd96af98
+runner_skeleton.py 7728 8370259d83fd4841d75d8eeea260b069d6ec0aaedd3d16aea40cb6f06a0aba27
+schema.py 5518 fc10a922adc98029238b96defcbc1a2141c202a6401f9b2151168f8ff2aee16b
+stats_export.py 9865 1c56a576e3acde2d478586763a2ba37f7fc4d3383be09519b73ad65346af4e4e
+test_prereg_stats.py 9542 a31ca12ecd76dd75369dad21f3fd614cca83cc346b480b540b17f0e2646eb8cc
+validate_test_set.py 1564 55172df882897d3fdcd64e77b5e4ddb06f69470d71cdd590ec08da1ec75d5282
+```
+</details>
+
+sandbox\prereg_winter_test_v1\test_dual_blind.py:2:import hashlib
+sandbox\prereg_winter_test_v1\test_dual_blind.py:3:import json
+sandbox\prereg_winter_test_v1\test_dual_blind.py:4:import tempfile
+sandbox\prereg_winter_test_v1\test_dual_blind.py:5:import unittest
+sandbox\prereg_winter_test_v1\test_dual_blind.py:6:from collections import Counter
+sandbox\prereg_winter_test_v1\test_dual_blind.py:7:from pathlib import Path
+sandbox\prereg_winter_test_v1\test_dual_blind.py:8:from types import SimpleNamespace
+sandbox\prereg_winter_test_v1\test_dual_blind.py:9:from unittest.mock import patch
+sandbox\prereg_winter_test_v1\test_dual_blind.py:11:import dual_blind as db
+sandbox\prereg_winter_test_v1\test_dual_blind.py:12:import runner_skeleton
+sandbox\prereg_winter_test_v1\test_dual_blind.py:13:import winter_guard as guard
+sandbox\prereg_winter_test_v1\test_dual_blind.py:18:        tmp = 
+tempfile.TemporaryDirectory(dir=Path(__file__).parent)
+sandbox\prereg_winter_test_v1\test_dual_blind.py:52:    def test_templates(self):
+sandbox\prereg_winter_test_v1\test_dual_blind.py:56:        self.assertEqual(db.templates(self.rows, folder), 
+self.mapping)
+sandbox\prereg_winter_test_v1\test_dual_blind.py:67:        db.templates(self.rows, folder)
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:2:import csv
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:3:import runpy
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:4:import tempfile
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:5:from pathlib import Path
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:6:from collections import Counter
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:7:import schema
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:8:import csv_to_jsonl as converter
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:9:import random
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:12:import sys
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:13:import time
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:14:import unittest
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:15:from types import SimpleNamespace
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:16:from unittest.mock import patch
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:18:import runner_skeleton as runner
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:19:from schema import TAG, budget
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:20:from stats_export import (GROUPS, STRATEGIES, VERSIONS, 
+display_order, export_metrics,
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:147:        import io
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:148:        import json
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:167:    def test_template(self):
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:168:        path = HERE / 'authoring_template_100.csv'
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:170:        with path.open(encoding='utf-8-sig', newline='') as f:
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:187:        with tempfile.TemporaryDirectory(dir=HERE) as folder:
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:190:                with src.open('w', encoding=encoding, 
+newline='') as f:
+sandbox\prereg_winter_test_v1\test_prereg_stats.py:201:            with src.open('a') as f:
+
+LastWriteTime : 15/12/2026 21:44:23
+Length        : 1567
+Name          : README.md
+
+
+
+exit_code=0
+
+@'
+from pathlib import Path
+import os,collections
+c=collections.Counter()
+for p,ds,fs in os.walk('.'):
+ ds[:]=[d for d in ds if d not in ('.git','.venv','test','node_modules','__pycache__')]
+ for f in fs:
+  x=Path(p)/f
+  if x.suffix in ['.json','.jsonl','.csv','.tsv','.txt','.ndjson','.md']:
+   b=x.read_bytes()
+   if any(b.count(k.encode())>=100 for k in ['citation_id','original_grade','引用编号','原评级','腾讯元宝']):
+    c[str(x.parent).split('tmp')[0]]+=1
+print(c.most_common(20))
+'@ | & 'C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -B -X utf8 -
+[]
+
+exit_code=0
+
+Set-Content -Encoding utf8 REPORT_FOR_GEMINI_BLIND270.md; readback REPORT_FOR_GEMINI_BLIND270.md | exit=0; stderr=empty
+# 四平台 270 条盲审包验收：源数据未核实，禁止发放
+3895
+8B0F94AB786320B23430BC93D20DFC74051A8FA84CE10F8D5E7AA71302552A31
+Add-Content chunk2 here-string exit=1 ParserError: Missing expression after unary operator '-'. No write. Quoting corrected.
+Add-Content -NoNewline -Encoding utf8 blind270_verification.log; readback blind270_verification.log | successful chunks exit=0 stderr=empty
+blind270 | exp/winter100-dev | PowerShell | stdout+stderr merged | exit_code; session continuations follow
+62518
+306B1F438A034795F353DD680B6507B08DD85E3F068CC255F70D9F76AEBB29D4
+END
+

@@ -1,0 +1,275 @@
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1 cmd= C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 -S C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\suite_master_check_kit\worker.py C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\full_fleet_gate_kit\wra1t0m70 verify_p1.py
+stdout: {"sampled": 270}
+{"status": "PASS", "fields": {"content_grade": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": [], "action": "可交第三人仲裁"}
+{"status": "PAUSE", "fields": {"content_grade": {"n": 270, "agreement": 0.0, "kappa": 0.0, "alpha": -0.597037037037037, "passed": false}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": ["content_grade"], "action": "暂停确认性解读，保留首轮，原270条全样本重盲标并披露偏差"}
+{"status": "PASS", "n": 100}
+{"ok": true, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.52", "gate": true}}
+{"n": 100, "complete": true, "nodes": 19200}
+synthetic 56 {'planned': 200, 'missing': 0, 'false_majority': 200, 'vote_planned': 600, 'vote_missing': 0, 'deviations': 308, 'false_majority_rate': 1.0, 'deviation_rate': 0.5133333333333333} {'H1': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.016666666666666666}, 'H2': {'mean_pp': 0.0, 'threshold': 15, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.025}, 'H3': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.05}}
+{"ok": false, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.51", "gate": false}}
+temporary directory removed
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\full_fleet_gate_kit\wra1t0m70\tmp0_kgn1r3\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\full_fleet_gate_kit\wra1t0m70\tmp0_kgn1r3\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+FULL 100 x 3 x (99999 + 10000): 3.912987 s
+socket.events: 0
+suite socket.events: 0 API=0 CNY=0.00
+ stderr: test_hamilton_hash (test_dual_blind.Blind.test_hamilton_hash) ... ok
+test_invalid_frame (test_dual_blind.Blind.test_invalid_frame) ... ok
+test_invalid_labels (test_dual_blind.Blind.test_invalid_labels) ... ok
+test_low (test_dual_blind.Blind.test_low) ... ok
+test_nominal (test_dual_blind.Blind.test_nominal) ... ok
+test_pass_and_bounds (test_dual_blind.Blind.test_pass_and_bounds) ... ok
+test_pause_and_preserve (test_dual_blind.Blind.test_pause_and_preserve) ... ok
+test_same_sheet (test_dual_blind.Blind.test_same_sheet) ... ok
+test_templates (test_dual_blind.Blind.test_templates) ... ok
+test_uneven (test_dual_blind.Blind.test_uneven) ... ok
+test_ids_and_dev (test_dual_blind.Guard.test_ids_and_dev) ... ok
+test_runner_plan (test_dual_blind.Guard.test_runner_plan) ... 计划节点 19200 empty_filter 2400 有效请求节点 16800 累计 usage 元 0
+ok
+test_actual_dev_collision (test_p1.Gates.test_actual_dev_collision) ... ok
+test_bad_id (test_p1.Gates.test_bad_id) ... ok
+test_before_db (test_p1.Gates.test_before_db) ... ok
+test_exact (test_p1.Gates.test_exact) ... ok
+test_invalid (test_p1.Gates.test_invalid) ... ok
+test_pairs (test_p1.Tables.test_pairs) ... ok
+test_quantiles (test_p1.Tables.test_quantiles) ... ok
+test_blind (test_p1.Workflow.test_blind) ... ok
+test_end_to_end (test_p1.Workflow.test_end_to_end) ... ## 体检：通过 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.52 · 需人工核验来源与语义
+dry-run：零网络、内存库；配置未使用
+计划节点 19200 empty_filter 0 有效请求节点 19200 累计 usage 元 0
+## 体检：拦截 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.51 · 预算超限
+ok
+test_budget (test_prereg_stats.Winter.test_budget) ... ok
+test_csv (test_prereg_stats.Winter.test_csv) ... ## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+ok
+test_domains (test_prereg_stats.Winter.test_domains) ... ok
+test_empty (test_prereg_stats.Winter.test_empty) ... 计划节点 192 empty_filter 24 有效请求节点 168 累计 usage 元 0
+ok
+test_full (test_prereg_stats.Winter.test_full) ... ok
+test_holm_stop (test_prereg_stats.Winter.test_holm_stop) ... ok
+test_limits (test_prereg_stats.Winter.test_limits) ... ok
+test_missing (test_prereg_stats.Winter.test_missing) ... ok
+test_repeat (test_prereg_stats.Winter.test_repeat) ... ok
+test_template (test_prereg_stats.Winter.test_template) ... ok
+test_unexposed (test_prereg_stats.Winter.test_unexposed) ... ok
+test_zero (test_prereg_stats.Winter.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 15.335s
+
+OK
+ exit: 0
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\suite_health_kit cmd= C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 -S C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\suite_master_check_kit\worker.py C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\full_fleet_gate_kit\wtah48wu8 test_suite_health.py
+stdout: # 寒假全套健康看板
+
+结论：未通过
+
+|套件|通过|跳过|失败|秒|退出码|状态|
+|---|---:|---:|---:|---:|---:|---|
+|verify_p1.py|33|0|0|0|0|通过|
+|platform_citations_kit/test_citations_kit.py|9|0|0|0|0|通过|
+|paper_tables_kit/test_paper_tables.py|8|0|0|0|0|通过|
+|authoring_qa_kit/test_authoring_qa.py|10|0|0|0|0|通过|
+|winter_collab_kit/test_winter_collab.py|14|0|0|0|0|通过|
+|model_adapter_kit/test_model_adapter.py|16|0|0|0|0|通过|
+|snapshot_archive_kit/test_snapshot_archive.py|13|0|0|0|0|通过|
+|release_package_kit/test_release_package.py|12|0|0|0|0|通过|
+
+共 115 项：通过 115，跳过 0，失败 0；socket 事件 0。
+
+保护文件 620/620 前后一致（初始 620）；协议固定指纹：一致
+
+外部基线：不一致
+
+基线差异：137
+
+保护文件变化：无
+
+父目录变化或残留：无
+
+['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\suite_health_kit\\run_full_suite_check.py', '--out-md', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\full_fleet_gate_kit\\wtah48wu8\\tmpvlqlj6v2\\看板.md', '--out-json', 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\full_fleet_gate_kit\\wtah48wu8\\tmpvlqlj6v2\\摘要.json'] 1 # 寒假全套健康看板
+
+结论：未通过
+
+|套件|通过|跳过|失败|秒|退出码|状态|
+|---|---:|---:|---:|---:|---:|---|
+|verify_p1.py|33|0|0|17.297|0|通过|
+|platform_citations_kit/test_citations_kit.py|9|0|0|1.75|0|通过|
+|paper_tables_kit/test_paper_tables.py|8|0|0|9.296|0|通过|
+|authoring_qa_kit/test_authoring_qa.py|10|0|0|4.172|0|通过|
+|winter_collab_kit/test_winter_collab.py|14|0|0|6.75|0|通过|
+|model_adapter_kit/test_model_adapter.py|16|0|0|6.891|0|通过|
+|snapshot_archive_kit/test_snapshot_archive.py|13|0|0|11.219|0|通过|
+|release_package_kit/test_release_package.py|12|0|0|1.062|0|通过|
+
+共 115 项：通过 115，跳过 0，失败 0；socket 事件 0。
+
+保护文件 620/620 前后一致（初始 620）；协议固定指纹：一致
+
+外部基线：未提供
+
+基线差异：无
+
+保护文件变化：无
+
+父目录变化或残留：full_fleet_gate_kit/fleet_cli.py、full_fleet_gate_kit/fleet_engine.py、full_fleet_gate_kit/rollback.py
+
+ 
+socket.events: 0 API=0 CNY=0.00
+ stderr: test_bad_baseline (__main__.Health.test_bad_baseline) ... ok
+test_existing_json (__main__.Health.test_existing_json) ... 拒绝覆盖、重复路径或输出目录不存在
+ok
+test_existing_md (__main__.Health.test_existing_md) ... 拒绝覆盖、重复路径或输出目录不存在
+ok
+test_full (__main__.Health.test_full) ... FAIL
+
+======================================================================
+FAIL: test_full (__main__.Health.test_full)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_suite_health.py", line 68, in test_full
+    self.assertEqual(p.returncode, 0)
+AssertionError: 1 != 0
+
+----------------------------------------------------------------------
+Ran 4 tests in 61.414s
+
+FAILED (failures=1)
+ exit: 1
+cwd= C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\winter_rehearsal_kit cmd= C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 -S C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\suite_master_check_kit\worker.py C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\full_fleet_gate_kit\w5cczqmii test_winter_rehearsal.py
+stdout: ('e2e-rehearsal', '--output-dir', WindowsPath('C:/Users/KindHermit/Documents/Codex/2026-12-12/github-cli-gh-bundle-hellohermit-geo/work/geo/sandbox/prereg_winter_test_v1/full_fleet_gate_kit/w5cczqmii/wr-test-knf0uyxp'), '--force') exit 2  仓库内仅允许写本工具包
+AUDIT:[]
+
+('verify-protected', '--generate', WindowsPath('C:/Users/KindHermit/Documents/Codex/2026-12-12/github-cli-gh-bundle-hellohermit-geo/work/geo/sandbox/prereg_winter_test_v1/full_fleet_gate_kit/w5cczqmii/wr-test-xqgiojlq/new.json')) exit 2  仓库内仅允许写本工具包
+AUDIT:[]
+
+('verify-protected', '--generate', WindowsPath('C:/Users/KindHermit/Documents/Codex/2026-12-12/github-cli-gh-bundle-hellohermit-geo/work/geo/sandbox/prereg_winter_test_v1/full_fleet_gate_kit/w5cczqmii/wr-test-xqgiojlq/new.json'), '--force') exit 2  仓库内仅允许写本工具包
+AUDIT:[]
+
+('verify-protected', '--generate', WindowsPath('C:/Users/KindHermit/Documents/Codex/2026-12-12/github-cli-gh-bundle-hellohermit-geo/work/geo/sandbox/prereg_winter_test_v1/full_fleet_gate_kit/w5cczqmii/wr-test-woj2jqza/base.json')) exit 2  仓库内仅允许写本工具包
+AUDIT:[]
+
+('health-check', '--output-dir', WindowsPath('C:/Users/KindHermit/Documents/Codex/2026-12-12/github-cli-gh-bundle-hellohermit-geo/work/geo/sandbox/prereg_winter_test_v1/full_fleet_gate_kit/w5cczqmii/wr-test-sx9fpz8_')) exit 2  仓库内仅允许写本工具包
+AUDIT:[]
+
+('verify-protected', '--baseline', WindowsPath('C:/Users/KindHermit/Documents/Codex/2026-12-12/github-cli-gh-bundle-hellohermit-geo/work/geo/sandbox/prereg_winter_test_v1/full_fleet_gate_kit/w5cczqmii/wr-test-xc97c9l6/bad.json')) exit 2  基线格式错误
+AUDIT:[]
+
+('health-check', '--output-dir', WindowsPath('C:/Users/KindHermit/Documents/Codex/2026-12-12/github-cli-gh-bundle-hellohermit-geo/work/geo/sandbox/prereg_winter_test_v1/full_fleet_gate_kit/w5cczqmii/wr-test-1az7aemw')) exit 2  仓库内仅允许写本工具包
+AUDIT:[]
+
+('e2e-rehearsal', '--output-dir', WindowsPath('C:/Users/KindHermit/Documents/Codex/2026-12-12/github-cli-gh-bundle-hellohermit-geo/work/geo/sandbox/prereg_winter_test_v1/full_fleet_gate_kit/w5cczqmii/wr-test-1az7aemw')) exit 2  仓库内仅允许写本工具包
+AUDIT:[]
+
+('verify-protected', '--baseline', WindowsPath('C:/Users/KindHermit/Documents/Codex/2026-12-12/github-cli-gh-bundle-hellohermit-geo/work/geo/sandbox/prereg_winter_test_v1/blind_hint_kit/before.json')) exit 0 {
+  "protected": 620,
+  "parent": 264,
+  "changes": [],
+  "ok": true
+}
+
+ AUDIT:[]
+
+真实链接不可用，受控重解析点模拟 1314
+('--dry-run',) exit 0 预演 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\full_fleet_gate_kit\w5cczqmii\wr-test-7i3378wk\winter_rehearsal_kit\health_summary.json
+预演 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\full_fleet_gate_kit\w5cczqmii\wr-test-7i3378wk\winter_rehearsal_kit\health_summary.md
+预演 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\full_fleet_gate_kit\w5cczqmii\wr-test-7i3378wk\winter_rehearsal_kit\e2e_summary.json
+预演 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\full_fleet_gate_kit\w5cczqmii\wr-test-7i3378wk\winter_rehearsal_kit\e2e_summary.md
+文件数 4
+ AUDIT:[]
+
+() exit 0 清理 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\full_fleet_gate_kit\w5cczqmii\wr-test-7i3378wk\winter_rehearsal_kit\health_summary.json
+清理 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\full_fleet_gate_kit\w5cczqmii\wr-test-7i3378wk\winter_rehearsal_kit\health_summary.md
+清理 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\full_fleet_gate_kit\w5cczqmii\wr-test-7i3378wk\winter_rehearsal_kit\e2e_summary.json
+清理 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\full_fleet_gate_kit\w5cczqmii\wr-test-7i3378wk\winter_rehearsal_kit\e2e_summary.md
+文件数 4
+ AUDIT:[]
+
+rollback SHA-256 before {'health_summary.md': 'e47125968b3b71049fbc4802d1e40a71ea1359decfabacf70b34588037d4ff0c', 'winter_rehearsal_kit\\baseline.json': '366fb7f7ff1b32b607b8037b40c69617be9a20ff259756fdec4d32d1ab3da94a', 'winter_rehearsal_kit\\other.txt': 'c2703a7ddf6c74b39505339af20dd6dd4f0794720e038b78ba395600c72417d4', 'winter_rehearsal_kit\\rehearsal_cli.py': 'a1846cfb9659266505e297b4adf6280ca28650e72281778786b7c1feb304784c', 'winter_rehearsal_kit\\rollback.py': 'dccc4c44e8c004d644bf0832711a55f2a835fc71f6c52838394ea6a785f37cec'} after {'health_summary.md': 'e47125968b3b71049fbc4802d1e40a71ea1359decfabacf70b34588037d4ff0c', 'winter_rehearsal_kit\\baseline.json': '366fb7f7ff1b32b607b8037b40c69617be9a20ff259756fdec4d32d1ab3da94a', 'winter_rehearsal_kit\\other.txt': 'c2703a7ddf6c74b39505339af20dd6dd4f0794720e038b78ba395600c72417d4', 'winter_rehearsal_kit\\rehearsal_cli.py': 'a1846cfb9659266505e297b4adf6280ca28650e72281778786b7c1feb304784c', 'winter_rehearsal_kit\\rollback.py': 'dccc4c44e8c004d644bf0832711a55f2a835fc71f6c52838394ea6a785f37cec'} identical True
+() exit 2  归属不明 C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\full_fleet_gate_kit\w5cczqmii\wr-test-j4pledt6\winter_rehearsal_kit\health_summary.md
+AUDIT:[]
+
+('health-check', '--output-dir', WindowsPath('C:/Users/KindHermit/Documents/Codex/2026-12-12/github-cli-gh-bundle-hellohermit-geo/work/geo/sandbox/prereg_winter_test_v1/full_fleet_gate_kit/w5cczqmii/wr-test-iqxlxajh/..')) exit 2  拒绝路径穿越
+AUDIT:[]
+
+socket.events: 0 API=0 CNY=0.00
+ stderr: test_e2e (__main__.Winter.test_e2e) ... FAIL
+test_force (__main__.Winter.test_force) ... FAIL
+test_generate_and_tamper (__main__.Winter.test_generate_and_tamper) ... FAIL
+test_health (__main__.Winter.test_health) ... FAIL
+test_invalid (__main__.Winter.test_invalid) ... ok
+test_offline_hook (__main__.Winter.test_offline_hook) ... ok
+test_pair_collision (__main__.Winter.test_pair_collision) ... ok
+test_parent_inventory (__main__.Winter.test_parent_inventory) ... ok
+test_pinned_snapshot (__main__.Winter.test_pinned_snapshot) ... FAIL
+test_protected_only (__main__.Winter.test_protected_only) ... ok
+test_reparse (__main__.Winter.test_reparse) ... ok
+test_rollback (__main__.Winter.test_rollback) ... ok
+test_rollback_unknown (__main__.Winter.test_rollback_unknown) ... ok
+test_traversal (__main__.Winter.test_traversal) ... ok
+
+======================================================================
+FAIL: test_e2e (__main__.Winter.test_e2e)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_winter_rehearsal.py", line 116, in test_e2e
+    self.call("e2e-rehearsal", "--output-dir", self.t, "--force")
+  File "test_winter_rehearsal.py", line 24, in call
+    self.assertEqual(r["exit_code"], code, r["stderr"] + r["stdout"][-600:])
+AssertionError: 2 != 0 : 仓库内仅允许写本工具包
+AUDIT:[]
+
+
+======================================================================
+FAIL: test_force (__main__.Winter.test_force)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_winter_rehearsal.py", line 65, in test_force
+    self.call(*args, "--force")
+  File "test_winter_rehearsal.py", line 24, in call
+    self.assertEqual(r["exit_code"], code, r["stderr"] + r["stdout"][-600:])
+AssertionError: 2 != 0 : 仓库内仅允许写本工具包
+AUDIT:[]
+
+
+======================================================================
+FAIL: test_generate_and_tamper (__main__.Winter.test_generate_and_tamper)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_winter_rehearsal.py", line 45, in test_generate_and_tamper
+    self.call("verify-protected", "--generate", path)
+  File "test_winter_rehearsal.py", line 24, in call
+    self.assertEqual(r["exit_code"], code, r["stderr"] + r["stdout"][-600:])
+AssertionError: 2 != 0 : 仓库内仅允许写本工具包
+AUDIT:[]
+
+
+======================================================================
+FAIL: test_health (__main__.Winter.test_health)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_winter_rehearsal.py", line 106, in test_health
+    self.call("health-check", "--output-dir", self.t)
+  File "test_winter_rehearsal.py", line 24, in call
+    self.assertEqual(r["exit_code"], code, r["stderr"] + r["stdout"][-600:])
+AssertionError: 2 != 0 : 仓库内仅允许写本工具包
+AUDIT:[]
+
+
+======================================================================
+FAIL: test_pinned_snapshot (__main__.Winter.test_pinned_snapshot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_winter_rehearsal.py", line 37, in test_pinned_snapshot
+    self.assertEqual(snap, json.loads(app.BASE.read_bytes()))
+AssertionError: {'materials/dev/D01.json': '1f3580c5ee0a9b5[105177 chars]232'} != {'dryrun/tiered_hybrid_ablation/report.md':[80463 chars]0fd'}
+Diff is 107874 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 14 tests in 11.006s
+
+FAILED (failures=5)
+ exit: 1
