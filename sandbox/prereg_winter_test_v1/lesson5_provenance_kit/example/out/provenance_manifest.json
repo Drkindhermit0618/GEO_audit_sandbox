@@ -1,0 +1,22 @@
+{
+  "files": {
+    "provenance_ledger.md": {
+      "bytes": 5037,
+      "sha256": "d070c06dc18619467381e1a7042d347b2f507ccea085d1b43d388ad6f58e81d7"
+    },
+    "provenance_ledger.tex": {
+      "bytes": 5279,
+      "sha256": "5bba4df3da9f17f09984899d8e3809d2fd3dccb6d9f1507d425420bb636827a6"
+    },
+    "provenance_report.html": {
+      "bytes": 7072,
+      "sha256": "85328ec0290ee26d851cd14df143de8aca4e94037413cdceae81434ee5406711"
+    },
+    "provenance_summary.json": {
+      "bytes": 7582,
+      "sha256": "2cb3e97123546f8b48f387c2200ea9a2143df694c84802168cd7e979be82ec47"
+    }
+  },
+  "scope": "PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL",
+  "self_sha256": "9f4301682b971c777a278227eff90038056fa6947539d8e7608c804057cf0059"
+}

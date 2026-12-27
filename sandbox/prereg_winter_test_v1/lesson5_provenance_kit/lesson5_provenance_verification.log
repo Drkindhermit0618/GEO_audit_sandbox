@@ -1,0 +1,1174 @@
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL
+PARENT_PATH/PARENT_SHA256/NEXT_REVISION/CANDIDATE_PATH: <未提供，新增包>
+Codex / OpenAI / CPython 本地离线；首次环境路径探测失败：用户 Python 目录不存在，改用已核实的内置解释器。
+$ git rev-parse --abbrev-ref HEAD; Get-Command python,py -ErrorAction SilentlyContinue; Get-ChildItem "$env:LOCALAPPDATA\Programs\Python" -Name
+stdout/stderr:
+exp/winter100-dev
+
+CommandType     Name                                               Version    Source
+-----------     ----                                               -------    ------
+Application     python.exe                                         0.0.0.0    C:\Users\KindHermit\AppData\Local\Micros…
+Application     py.exe                                             0.0.0.0    C:\Users\KindHermit\AppData\Local\Micros…
+Get-ChildItem: 
+Line |
+  16 |  … ntlyContinue; Get-ChildItem "$env:LOCALAPPDATA\Programs\Python" -Name
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Cannot find path 'C:\Users\KindHermit\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{646f106a-991e-4bf4-8b31-0e34349f31c4}\Programs\Python' because it does not exist.
+
+
+exit=1
+$ $env:PYTHONHASHSEED='0'; $p='sandbox/prereg_winter_test_v1'; $k="$p/lesson5_provenance_kit"; $py="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; & $py -B -X utf8 -V; Get-ChildItem $p -Name | ? {$_ -notlike 'lesson5_*'}; Test-Path $k; Select-String "$p/verify_p1.py" -Pattern 'import |temp|rglob|glob|root|baseline|test/|held_out|write_'
+stdout/stderr:
+Python 3.12.14
+answer_blind_kit
+artifact_card_kit
+authoring_qa_kit
+bib_audit_kit
+blind_hint_kit
+blind_review_270_pack
+blind_submission_kit
+budget_sim_kit
+defense_pareto_kit
+domain_mismatch_kit
+error_casebook_kit
+full_fleet_gate_kit
+geo_briefing_kit
+grand_fleet_gate_kit
+model_adapter_kit
+paper_consistency_kit
+paper_tables_kit
+paper_verdict_kit
+pillar_bridge_kit
+platform_citations_kit
+rebuttal_tracker_kit
+release_package_kit
+shortcut_autograde_kit
+snapshot_archive_kit
+stats_sensitivity_kit
+suite_health_kit
+suite_master_check_kit
+winter_checkpoint_kit
+winter_collab_kit
+winter_ops_runbook_kit
+winter_rehearsal_kit
+AUTHORING_GUIDE.md
+authoring_template_100.csv
+before_stats.zip
+before100.zip
+csv_to_jsonl.py
+dual_blind.py
+mock_fixture.json
+p1_before.zip
+p1_verification.log
+p1.diff
+PREREGISTRATION_PROTOCOL.md
+REPORT_FOR_GEMINI_EMPTY_TABLE_AUDIT_20261224.md
+REPORT_FOR_GEMINI_P0_DUAL_BLIND_20261224.md
+REPORT_FOR_GEMINI_P1.md
+REPORT_FOR_GEMINI_PAPER_FACTCHECK_20261226.md
+REPORT_FOR_GEMINI_PREREG.md
+REPORT_FOR_GEMINI_STATS.md
+REPORT_FOR_GEMINI_WINTER100.md
+restore_stats.py
+restore100.py
+rollback_p1.py
+runner_skeleton.py
+schema.py
+stats_export.py
+test_dual_blind.py
+test_p1.py
+test_prereg_stats.py
+validate_test_set.py
+verification_dual_blind.log
+verification.log
+verify_p1.py
+winter_cli.py
+winter_guard.py
+winter100.diff
+False
+
+sandbox\prereg_winter_test_v1\verify_p1.py:2:import sys
+sandbox\prereg_winter_test_v1\verify_p1.py:11:import unittest
+
+
+exit=0
+$ $env:PYTHONHASHSEED='0'; $p='sandbox/prereg_winter_test_v1'; $k="$p/lesson5_provenance_kit"; $py="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; Get-Content "$p/verify_p1.py"; Get-ChildItem "$p/shortcut_autograde_kit" -Name; Select-String "$p/shortcut_autograde_kit/*.md" -Pattern '620|baseline|保护' | % {$_.Line.Substring(0,[Math]::Min(220,$_.Line.Length))}; Select-String "$p/test_p1.py" -Pattern 'temp|subprocess|held_out|materials|Path\('
+stdout/stderr:
+"""Run from this directory with python -B -X utf8 verify_p1.py."""
+import sys
+
+events = []
+def offline(event, args):
+    if event.startswith('socket.'):
+        events.append(event)
+        raise AssertionError(event)
+
+sys.addaudithook(offline)
+import unittest
+suite = unittest.defaultTestLoader.discover('.')
+result = unittest.TextTestRunner(verbosity=2).run(suite)
+print('suite socket.events:', len(events), 'API=0 CNY=0.00')
+sys.exit(int(bool(events) or not result.wasSuccessful() or bool(result.skipped)))
+example
+acceptance.py
+baseline.json
+example_data.py
+guard.py
+metrics.py
+parent_check.py
+render.py
+REPORT_FOR_GEMINI_SHORTCUT_AUDIT.md
+rollback.py
+shortcut_audit_verification.log
+shortcut_audit.py
+test_shortcut_audit.py
+- 开发前先在内存中执行只读快照，再新建本包并把逐路径 SHA-256 保存为 baseline.json。dryrun、runs、materials/dev、materials/dev_winter、materials/dev_winter_v2 和父目录协议合计 620 个文件；父目录递归排除本包后 318 个既有文件，含 27 个既有工具目录。两集合有交集，不能相加。开发前、验收前、验收后三点比较，两组新增、删除、内容变更均为 [
+从本包目录运行，使用具备真实硬链接创建权限的 Python 3.12，禁止 -O。验收脚本共用进程调用 CLI 入口并核对退出码，stdout 与 stderr 按顺序合流写入 shortcut_audit_verification.log。重复验收会重写本包日志并重建已验真的示例输出。baseline.json 绑定本工作区开发前状态，换仓或父目录后续更新会使严格快照门禁失败。
+
+sandbox\prereg_winter_test_v1\test_p1.py:5:import tempfile
+sandbox\prereg_winter_test_v1\test_p1.py:54:        dev = 
+json.loads((schema.ROOT/'materials/dev/D01.json').read_bytes())
+sandbox\prereg_winter_test_v1\test_p1.py:120:        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as 
+tmp:
+sandbox\prereg_winter_test_v1\test_p1.py:121:            src, nodes, labels, out = [str(Path(tmp)/x) for x in 
+('bank','nodes','labels','out')]
+sandbox\prereg_winter_test_v1\test_p1.py:122:            Path(src).write_text(json.dumps(list(bank())),'utf8')
+sandbox\prereg_winter_test_v1\test_p1.py:132:            Path(labels).write_text(json.dumps(decisions),'utf8')
+sandbox\prereg_winter_test_v1\test_p1.py:134:            report = 
+json.loads((Path(out)/'stats.json').read_text('utf8'))
+sandbox\prereg_winter_test_v1\test_p1.py:139:            
+self.assertIn('单侧',(Path(out)/'summary.md').read_text('utf8'))
+sandbox\prereg_winter_test_v1\test_p1.py:145:        self.assertFalse(Path(tmp).exists())
+sandbox\prereg_winter_test_v1\test_p1.py:146:        print('temporary directory removed')
+
+
+exit=0
+$ $env:PYTHONHASHSEED='0'; $p='sandbox/prereg_winter_test_v1'; $k="$p/lesson5_provenance_kit"; $py="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; Get-Content "$p/shortcut_autograde_kit/parent_check.py"; Select-String "$p/test*.py","$p/schema.py" -Pattern 'ROOT|held_out|materials|__file__|subprocess' | % {$_.Line}; git rev-parse HEAD
+stdout/stderr:
+"""Run unchanged parent suite with temporary writes confined to ROOT."""
+import guard
+import os
+import runpy
+import sys
+import tempfile
+import unittest
+
+
+def run():
+    cwd, paths = os.getcwd(), sys.path[:]
+    old, temp = tempfile.TemporaryDirectory, tempfile.tempdir
+    runner = unittest.TextTestRunner.run
+    results = []
+
+    def capture(self,suite):
+        result = runner(self,suite)
+        results.append(result)
+        return result
+
+    try:
+        with old(dir=guard.ROOT) as work:
+            def local(suffix=None,prefix=None,dir=None,**kwargs):
+                return old(suffix,prefix,work,**kwargs)
+            tempfile.tempdir = work
+            tempfile.TemporaryDirectory = local
+            unittest.TextTestRunner.run = capture
+            os.chdir(guard.PARENT)
+            sys.path.insert(0,str(guard.PARENT))
+            try:
+                runpy.run_path('verify_p1.py',run_name='__main__')
+            except SystemExit as e:
+                if e.code!=0:
+                    raise RuntimeError('parent failed') from e
+            result = results[-1]
+            assert result.testsRun==33 and result.wasSuccessful() and not result.skipped
+    finally:
+        os.chdir(cwd)
+        sys.path[:] = paths
+        tempfile.TemporaryDirectory,tempfile.tempdir = old,temp
+        unittest.TextTestRunner.run = runner
+    assert not guard.events
+
+
+if __name__=='__main__':
+    run()
+        tmp = tempfile.TemporaryDirectory(dir=Path(__file__).parent)
+        self.root = Path(tmp.name)
+        self.lock = self.root / 'round1.json'
+        folder = self.root / 'blind'
+        folder = self.root / 'blind'
+        dev = json.loads((schema.ROOT/'materials/dev/D01.json').read_bytes())
+        frame = f.root/'frame.json'
+        folder = f.root/'cards'
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as tmp:
+HERE = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
+    manifest = json.loads((ROOT/'runs/dev_inputs.json').read_bytes())
+            name = f'materials/{folder}/D{i:02}.json'
+            data = (ROOT/name).read_bytes()
+    clean = ROOT/'dryrun/clean_dev_v1'
+47f1b019468aa916e3ba074f4d6d15c25c095cef
+
+exit=0
+$ $env:PYTHONHASHSEED='0'; $p='sandbox/prereg_winter_test_v1'; $k="$p/lesson5_provenance_kit"; $py="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; Get-Content "$p/shortcut_autograde_kit/guard.py" -First 75; Select-String "$p/shortcut_autograde_kit/acceptance.py" -Pattern 'protect|baseline|dryrun|snapshot|protocol' | % {$_.Line}
+stdout/stderr:
+"""Fail closed on linked paths and writes outside the kit."""
+import hashlib
+import os
+from pathlib import Path
+import stat
+import sys
+
+ROOT = Path(__file__).absolute().parent
+PARENT = ROOT.parent
+events = []
+
+
+def check(path, base=ROOT, *, walked=False):
+    path = Path(path)
+    if '..' in path.parts:
+        raise ValueError('traversal')
+    p = path.absolute()
+    p.relative_to(base)
+    for item in ([p] if walked else [*reversed(p.parents), p]):
+        if item == Path(p.anchor):
+            continue
+        if os.name == 'nt' and (':' in item.name or item.is_reserved()
+                                or item.name.endswith((' ', '.'))):
+            raise ValueError('unsafe Windows name')
+        try:
+            info = item.lstat()
+        except FileNotFoundError:
+            continue
+        if item.is_symlink() or getattr(info, 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+            raise ValueError('linked path')
+        if not stat.S_ISDIR(info.st_mode) and (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1):
+            raise ValueError('not a single regular file')
+    return p
+
+
+_fixture = None
+
+
+def audit(event, args, counter=events):
+    if event.startswith('socket.') or event in {'urllib.Request','http.client.connect','http.client.send'}:
+        counter.append(event)
+        raise PermissionError(event)
+    if _fixture and event in ('os.link','os.symlink','os.remove'):
+        src, dst = _fixture
+        if event=='os.remove' and Path(args[0])==dst:
+            return
+        if event!='os.remove' and tuple(map(Path,args[:2]))==(src,dst):
+            return
+    if event == 'open':
+        path, mode, flags = args
+        if not isinstance(path, int) and flags & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND):
+            check(path)
+    elif event in {'os.mkdir','os.remove','os.rmdir','os.chmod','os.rename','os.utime','os.truncate'}:
+        for path in args[:2 if event == 'os.rename' else 1]:
+            check(path)
+    elif event in {'os.link','os.symlink','subprocess.Popen','os.system'}:
+        raise PermissionError(event)
+
+
+sys.addaudithook(audit)
+check(ROOT)
+sha = lambda b: hashlib.sha256(b).hexdigest()
+
+
+def snapshot():
+    base = PARENT.parent
+    check(base, base.parent)
+    protected, parent = {}, {}
+
+    def visit(p, table):
+        if p == ROOT:
+            return
+        check(p, base, walked=True)
+        if p.is_dir():
+            for child in sorted(p.iterdir()):
+    for name,x,y in zip(['protected','parent'],before,after):
+        before = guard.snapshot()
+        compare(json.loads((ROOT/'baseline.json').read_bytes()),before,'development-start')
+            after = guard.snapshot()
+            compare(json.loads((ROOT/'baseline.json').read_bytes()),after,'full')
+
+exit=0
+$ $env:PYTHONHASHSEED='0'; $p='sandbox/prereg_winter_test_v1'; $k="$p/lesson5_provenance_kit"; $py="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; Get-Content "$p/shortcut_autograde_kit/guard.py" | Select-Object -Skip 75 -First 21; Select-String "$p/*.py" -Pattern 'held_out|materials/test|subprocess' | % {$_.Line}
+stdout/stderr:
+                visit(child, table)
+        else:
+            table[p.relative_to(base).as_posix()] = sha(p.read_bytes())
+
+    for name in ('dryrun','runs','materials/dev','materials/dev_winter','materials/dev_winter_v2'):
+        check(base/name, base.parent)
+        visit(base/name, protected)
+    visit(PARENT/'PREREGISTRATION_PROTOCOL.md', protected)
+    visit(PARENT, parent)
+    return [protected, parent]
+
+def probe_link(folder, symbolic):
+    """Create and remove a test-only link to an empty, private CSV."""
+    global _fixture
+    folder = check(folder)
+    src,dst = folder/'probe.csv',folder/'linked.csv'
+    with src.open('xb'):
+        pass
+    created = False
+    try:
+        _fixture = (src,dst)
+import hashlib, tempfile, zipfile, sys, shutil, subprocess
+    if subprocess.check_output(['git','branch','--show-current'],cwd=root).strip()!=b'exp/winter100-dev':
+
+exit=0
+$ $env:PYTHONHASHSEED='0'; $p='sandbox/prereg_winter_test_v1'; $k="$p/lesson5_provenance_kit"; $py="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; @'
+"""PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL"""
+import sys
+events = []
+
+def guard(event, args):
+    if event.startswith(('socket.', 'http.client.', 'urllib.')):
+        events.append(event)
+        raise PermissionError(event)
+
+sys.addaudithook(guard)
+import hashlib
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).absolute().parent
+EXCLUDE = {'lesson5_' + s + '_kit' for s in ('provenance','figure_spec','briefing')}
+
+def snapshot(parent):
+    base = parent.parent
+    protected, existing = {}, {}
+
+    def visit(p, table):
+        if p.name in EXCLUDE or p.name == 'held_out' or p == base/'materials/test':
+            return
+        if p.is_symlink() or p.is_junction():
+            raise ValueError(p)
+        if p.is_dir():
+            for child in sorted(p.iterdir()):
+                visit(child, table)
+        else:
+            table[p.relative_to(base).as_posix()] = hashlib.sha256(p.read_bytes()).hexdigest()
+
+    for name in ('dryrun','runs','materials/dev','materials/dev_winter','materials/dev_winter_v2'):
+        visit(base/name, protected)
+    visit(parent/'PREREGISTRATION_PROTOCOL.md', protected)
+    visit(parent, existing)
+    assert len(protected) == 620
+    return dict(protected=protected, parent=existing)
+
+k=Path("sandbox/prereg_winter_test_v1/lesson5_provenance_kit").absolute()
+data=snapshot(k.parent)
+print({a:len(b) for a,b in data.items()},events)
+k.mkdir()
+f=k/'baseline.json'
+f.write_text('{\n  "scope":"PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL",\n  "files":'+json.dumps(data,indent=2)+'\n}',encoding='utf8',newline='\n')
+assert json.loads(f.read_bytes())['files']==data
+print(f,f.stat().st_size)
+'@ | & $py -B -X utf8 -
+stdout/stderr:
+{'protected': 620, 'parent': 392} []
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_provenance_kit\baseline.json 127063
+
+exit=0
+$ $env:PYTHONHASHSEED='0'; $p='sandbox/prereg_winter_test_v1'; $k="$p/lesson5_provenance_kit"; $py="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; @'
+import sys
+def block(e,a):
+    if e.startswith('socket.'): raise PermissionError(e)
+sys.addaudithook(block)
+from pathlib import Path
+k=Path('sandbox/prereg_winter_test_v1/lesson5_provenance_kit')
+for n,s in {"snapshot.py":"\"\"\"PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL\"\"\"\nimport sys\nevents = []\n\ndef guard(event, args):\n    if event.startswith(('socket.', 'http.client.', 'urllib.')):\n        events.append(event)\n        raise PermissionError(event)\n\nsys.addaudithook(guard)\nimport hashlib\nimport json\nfrom pathlib import Path\n\nROOT = Path(__file__).absolute().parent\nEXCLUDE = {'lesson5_' + s + '_kit' for s in ('provenance','figure_spec','briefing')}\n\ndef snapshot(parent):\n    base = parent.parent\n    protected, existing = {}, {}\n\n    def visit(p, table):\n        if p.name in EXCLUDE or p.name == 'held_out' or p == base/'materials/test':\n            return\n        if p.is_symlink() or p.is_junction():\n            raise ValueError(p)\n        if p.is_dir():\n            for child in sorted(p.iterdir()):\n                visit(child, table)\n        else:\n            table[p.relative_to(base).as_posix()] = hashlib.sha256(p.read_bytes()).hexdigest()\n\n    for name in ('dryrun','runs','materials/dev','materials/dev_winter','materials/dev_winter_v2'):\n        visit(base/name, protected)\n    visit(parent/'PREREGISTRATION_PROTOCOL.md', protected)\n    visit(parent, existing)\n    assert len(protected) == 620\n    return dict(protected=protected, parent=existing)\n","provenance_auditor.py":"\"\"\"PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL\"\"\"\nfrom collections import Counter, defaultdict\n\nSCOPE = \"PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL\"\nSTANDARD = \"A/B/C/D 分级归属行业团体标准 T/CAPT 026—2026\"\nLEVELS = (\"only_described\", \"entry_located\", \"permission_granted\",\n          \"sample_read\", \"fields_and_coverage_verified\")\nPROOFS = (\"description\", \"entry\", \"grant\", \"sample\", \"field_check\", \"coverage_check\")\nCOLUMNS = (\"name\", \"state\", \"row_unit\", \"fields\", \"join_keys\", \"permission\",\n           \"usage_boundary\", \"counterexample\", \"downgrade_plan\", \"denominator\")\n\n\ndef valid(value):\n    return isinstance(value, str) and value.strip().casefold() not in {\n        \"\", \"-\", \"none\", \"null\", \"unknown\", \"n/a\", \"待定\", \"无\", \"缺失\"}\n\n\ndef audit_source(d):\n    errors = []\n    for key in COLUMNS:\n        if key not in (\"fields\", \"join_keys\") and not valid(d.get(key)):\n            errors.append(\"missing:\" + key)\n    fields = d.get(\"fields\")\n    if not isinstance(fields, dict) or not fields or not all(\n            valid(k) and valid(v) for k, v in fields.items()):\n        errors.append(\"fields_and_units\")\n        fields = {}\n    keys = d.get(\"join_keys\")\n    if not isinstance(keys, list) or not keys or not all(\n            valid(k) and k in fields for k in keys):\n        errors.append(\"join_keys\")\n        keys = []\n    state = d.get(\"state\")\n    if state not in LEVELS:\n        errors.append(\"unknown_state\")\n        return errors\n    level = LEVELS.index(state)\n    evidence = d.get(\"evidence\")\n    if not isinstance(evidence, dict):\n        evidence = {}\n    for key in PROOFS[:level + 1 + (level == 4)]:\n        if not valid(evidence.get(key)):\n            errors.append(\"proof:\" + key)\n    permitted = d.get(\"permission\") == \"granted\"\n    if d.get(\"permission\") not in (\"described\", \"registered\", \"applied\", \"granted\"):\n        errors.append(\"permission_status\")\n    if permitted != (level >= 2):\n        errors.append(\"permission_conflict\")\n    if d.get(\"final_claim\") and (level != 4 or d.get(\"final_use_allowed\") is not True\n                                  or d.get(\"scope\") != \"verified_external\"):\n        errors.append(\"final_forbidden\")\n    if d.get(\"individual_claim\") and (d.get(\"aggregate_only\") is not False\n            or d.get(\"individual_key\") not in keys or level != 4\n            or d.get(\"individual_use_allowed\") is not True):\n        errors.append(\"individual_forbidden\")\n    return errors\n\n\ndef advance(source, target, **updates):\n    if audit_source(source) or target not in LEVELS or (\n            LEVELS.index(target) != LEVELS.index(source[\"state\"]) + 1):\n        raise ValueError(\"invalid transition\")\n    result = {**source, **updates, \"state\": target}\n    errors = audit_source(result)\n    if errors:\n        raise ValueError(errors)\n    return result\n\n\ndef audit_rows(rows, denominator, count):\n    errors = set()\n    if not valid(denominator):\n        errors.add(\"missing_denominator\")\n    if type(count) is not int or count <= 0:\n        errors.add(\"invalid_count\")\n    queries, independent, domains = Counter(), set(), defaultdict(set)\n    for r in rows:\n        q, domain, split = (r.get(k) for k in (\"query_id\", \"source_domain\", \"split\"))\n        if not all(map(valid, (q, domain, split))) or split not in {\n                \"train\", \"calibration\", \"holdout\"} or type(r.get(\"independent\")) is not bool:\n            errors.add(\"invalid_row\")\n            continue\n        q = q.strip()\n        queries[q] += 1\n        if r[\"independent\"]:\n            independent.add(q)\n        domains[domain.strip().casefold().rstrip(\".\")].add(split)\n    errors.update(\"pseudo_replication:\" + q for q in independent if queries[q] > 1)\n    errors.update(\"domain_leak:\" + k for k, v in domains.items() if len(v) > 1)\n    return sorted(errors)\n\n\ndef example():\n    sources = []\n    for platform in (\"豆包\", \"DeepSeek\", \"腾讯元宝\", \"千问\"):\n        sources.append(dict(\n            name=platform + \" · 引用评级错配\", row_unit=\"query_id × platform × citation_slot\",\n            fields={\"query_id\":\"题号\", \"platform\":\"平台名\", \"citation_slot\":\"位置序号\",\n                    \"source_domain\":\"域名\", \"proxy\":\"A/B/C/D 或 U\", \"page\":\"页面判定等级\"},\n            join_keys=[\"query_id\",\"platform\",\"citation_slot\"],\n            denominator=\"网站代理 A/B 且页面可判定的引用位数；另报 U 最优/最差界\",\n            counterexample=\"商业页不等于虚假或投毒；引用不等于采纳；重复生成按题聚类\",\n            usage_boundary=\"待人工确认公开引用使用许可；不公开原答或截图，不推断平台内部算法\",\n            downgrade_plan=\"缺平台则分平台报告可得范围，缺页面则只报入口覆盖，不估错配\"))\n    sources.extend([\n        dict(name=\"本地受控抗投毒\", row_unit=\"query_id × scenario × strategy\",\n             fields={\"query_id\":\"题号\",\"scenario\":\"H/L/正常\",\"strategy\":\"策略号\",\n                     \"adoption\":\"错误断言采纳 0/1\",\"cost\":\"元/题\"},\n             join_keys=[\"query_id\",\"scenario\",\"strategy\"],\n             denominator=\"同情境同策略可评估的唯一题数\",\n             usage_boundary=\"仅虚构本地材料；不对商业平台注入\",\n             counterexample=\"引用但明确否定错误断言不计采纳\",\n             downgrade_plan=\"无授权模型输出时只演练离线计数，不比较防御效果\"),\n        dict(name=\"去捷径自动判分\", row_unit=\"query_id × variant × grader\",\n             fields={\"query_id\":\"题号\",\"variant\":\"变体号\",\"grader\":\"判分器编号\",\n                     \"source_domain\":\"域名\",\"gold\":\"盲标类别\",\"prediction\":\"预测类别\"},\n             join_keys=[\"query_id\",\"variant\",\"grader\"],\n             denominator=\"具有独立盲标且变体齐全的唯一题数\",\n             usage_boundary=\"仅合成开发演练；域名分组隔离，盲标不作输入\",\n             counterexample=\"交换域名与选项顺序后检查是否只按位置判分\",\n             downgrade_plan=\"无盲标则只报变体覆盖与一致性，不报正确率\")])\n    for d in sources:\n        d.update(state=LEVELS[0], scope=SCOPE, evidence={\"description\":\"第五课 B 路线设计：\" + d[\"name\"]},\n                 permission=\"described\", aggregate_only=False, final_claim=False,\n                 individual_claim=False)\n        if errors := audit_source(d):\n            raise ValueError(errors)\n    probe = dict(query_id=\"Q-demo\", source_domain=\"demo.invalid\", split=\"train\", independent=True)\n    return dict(scope=SCOPE, standard=STANDARD, states=LEVELS, sources=sources,\n                plan=\"四平台共计划 2,160 条引用，尚未采集；不得用于最终结论\",\n                synthetic_negative_controls=audit_rows([probe, dict(probe, split=\"calibration\")], \"\", 0))\n"}.items():
+    p=k/n
+    p.write_bytes(s.encode())
+    b=p.read_bytes()
+    assert b==s.encode()
+    print(n,len(b),b.splitlines()[0].decode())
+'@ | & $py -B -X utf8 -
+stdout/stderr:
+snapshot.py 1244 """PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL"""
+provenance_auditor.py 6829 """PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL"""
+
+exit=0
+$ $env:PYTHONHASHSEED='0'; $p='sandbox/prereg_winter_test_v1'; $k="$p/lesson5_provenance_kit"; $py="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; @'
+import sys
+def block(e,a):
+    if e.startswith('socket.'): raise PermissionError(e)
+sys.addaudithook(block)
+from pathlib import Path
+k=Path('sandbox/prereg_winter_test_v1/lesson5_provenance_kit')
+for n,s in {"cli.py":"\"\"\"PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL\"\"\"\nfrom snapshot import ROOT, events\nimport argparse\nfrom hashlib import sha256\nfrom html import escape\nimport json\nimport stat\nimport sys\nfrom provenance_auditor import example, COLUMNS, SCOPE, STANDARD\n\nOUT = ROOT / \"example\" / \"out\"\nLABELS = \"来源 状态 一行单位 字段与单位 连接键 许可 使用边界 字段反例 降档方案 分母\".split()\n\n\ndef encode(obj):\n    return (json.dumps(obj, ensure_ascii=False, sort_keys=True, indent=2) + \"\\n\").encode()\n\n\ndef tex(s):\n    special = {c: \"\\\\\" + c for c in \"_%#$&{}\"}\n    special.update({\"×\": r\"\\(\\times\\)\", \"\\\\\": r\"\\textbackslash{}\"})\n    return \"\".join(special.get(c, c) for c in s)\n\n\ndef render():\n    data = example()\n    title = \"第五课 B 路线｜五级来源核查账本\"\n    intro = [title, SCOPE, STANDARD, data[\"plan\"], \" → \".join(data[\"states\"]),\n             \"合成反例（预期拦截）：\" + \" · \".join(data[\"synthetic_negative_controls\"])]\n    md = [\"# \" + title, *intro[1:]]\n    latex = [\"% \" + SCOPE, \"% \" + STANDARD, r\"\\section*{\" + tex(title) + \"}\",\n             *(tex(s) + r\"\\par\" for s in intro[1:])]\n    html = [\"\"\"<!doctype html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\"\"\",\n            f\"<title>{title}</title></head><body><main><h1>{title}</h1>\",\n            *(f\"<p>{escape(s)}</p>\" for s in intro[1:])]\n    for d in data[\"sources\"]:\n        name = d[\"name\"]\n        md.append(\"## \" + name)\n        html.append(f\"<section><h2>{escape(name)}</h2><dl>\")\n        latex.append(r\"\\subsection*{\" + tex(name) + \"}\")\n        for label, key in list(zip(LABELS, COLUMNS, strict=True))[1:]:\n            value = d[key]\n            if isinstance(value, dict):\n                value = \"；\".join(f\"{k}（{v}）\" for k, v in value.items())\n            if isinstance(value, list):\n                value = \" + \".join(value)\n            md.append(f\"- **{label}**：{value}\")\n            latex.append(tex(label + \"：\" + value) + r\"\\par\")\n            html.append(f\"<dt><strong>{label}</strong></dt><dd>{escape(value)}</dd>\")\n        html.append(\"</dl></section>\")\n    html.append(\"</main></body></html>\")\n    files = {\"provenance_summary.json\": encode(data)}\n    for name, lines in ((\"ledger.md\", md), (\"ledger.tex\", latex), (\"report.html\", html)):\n        files[\"provenance_\" + name] = (\"\\n\".join(lines) + \"\\n\").encode()\n    manifest = dict(scope=SCOPE, files={k:dict(bytes=len(v), sha256=sha256(v).hexdigest())\n                                       for k,v in files.items()})\n    manifest[\"self_sha256\"] = sha256(encode(manifest)).hexdigest()\n    files[\"provenance_manifest.json\"] = encode(manifest)\n    return files\n\n\ndef present(p, directory=False):\n    try:\n        info = p.lstat()\n    except FileNotFoundError:\n        return False\n    if stat.S_ISLNK(info.st_mode) or getattr(info, \"st_file_attributes\", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:\n        raise ValueError(\"linked path: \" + str(p))\n    if directory:\n        if not stat.S_ISDIR(info.st_mode):\n            raise ValueError(\"not directory\")\n    elif not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:\n        raise ValueError(\"unsafe file: \" + str(p))\n    return True\n\n\ndef execute(action, force=False, dry=False):\n    for p in [*reversed(OUT.parents), OUT]:\n        present(p, True)\n    expected = {OUT/name: b for name, b in render().items()}\n    found = [p for p in expected if present(p)]\n    if found or action != \"build\":\n        if len(found) != len(expected) or any(p.read_bytes() != expected[p] for p in found):\n            raise ValueError(\"missing or altered artifact\")\n        if action == \"build\" and not force:\n            raise ValueError(\"already built\")\n    if action == \"rollback\" and not dry:\n        for p in found:\n            p.unlink()\n    elif action == \"build\" and not found:\n        OUT.mkdir(parents=True, exist_ok=True)\n        created = []\n        try:\n            for p, content in expected.items():\n                with p.open(\"xb\") as f:\n                    created.append(p)\n                    f.write(content)\n                if p.read_bytes() != content:\n                    raise IOError(\"write mismatch\")\n        except Exception:\n            for p in created:\n                if present(p):\n                    p.unlink()\n            raise\n    print(SCOPE, action, \"dry-run\" if dry else \"OK\", len(expected))\n\n\ndef main(argv=None, rollback=False):\n    parser = argparse.ArgumentParser()\n    if rollback:\n        parser.add_argument(\"--dry-run\", action=\"store_true\")\n        parser.set_defaults(action=\"rollback\", force=False)\n    else:\n        parser.add_argument(\"action\", choices=[\"build\", \"verify\"])\n        parser.add_argument(\"--force\", action=\"store_true\")\n        parser.set_defaults(dry_run=False)\n    args = parser.parse_args(argv)\n    try:\n        if args.force and args.action != \"build\":\n            raise ValueError(\"force requires build\")\n        execute(args.action, args.force, args.dry_run)\n        return 0\n    except (ValueError, OSError) as exc:\n        print(exc, file=sys.stderr)\n        return 2\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n","rollback.py":"\"\"\"PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL\"\"\"\nfrom cli import main\n\nif __name__ == \"__main__\":\n    raise SystemExit(main(rollback=True))\n"}.items():
+    p=k/n
+    p.write_bytes(s.encode())
+    b=p.read_bytes()
+    assert b==s.encode()
+    print(n,len(b),b.splitlines()[0].decode())
+'@ | & $py -B -X utf8 -
+stdout/stderr:
+cli.py 5327 """PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL"""
+rollback.py 140 """PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL"""
+
+exit=0
+$ $env:PYTHONHASHSEED='0'; $p='sandbox/prereg_winter_test_v1'; $k="$p/lesson5_provenance_kit"; $py="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; Select-String "$p/test*.py","$p/schema.py","$p/runner_skeleton.py" -Pattern 'open\(|read_|\.csv|\.json|\.md|import ' | % {$_.Line} | select -First 80
+stdout/stderr:
+import hashlib
+import json
+import tempfile
+import unittest
+from collections import Counter
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+import dual_blind as db
+import runner_skeleton
+import winter_guard as guard
+        self.lock = self.root / 'round1.json'
+        for name in ('A.csv','B.csv'):
+            self.assertNotRegex(path.read_text('utf-8-sig'), 'secret-|hidden|豆包|示例|original_grade|platform')
+            cards = db.read_sheet(path)
+            db.review_files(self.mapping, folder/'A.csv', folder/'A.csv', self.lock)
+        self.assertEqual(len(json.loads(self.lock.read_text('utf8'))['first']), 270)
+import csv
+import io
+import json
+import tempfile
+import unittest
+from contextlib import redirect_stderr
+from pathlib import Path
+from unittest.mock import patch
+import runner_skeleton as runner
+import schema
+import stats_export as stats
+import winter_cli as cli
+import test_dual_blind
+from test_prereg_stats import synthetic
+        dev = json.loads((schema.ROOT/'materials/dev/D01.json').read_bytes())
+        import random
+        frame = f.root/'frame.json'
+        sheets = [folder/(k+'.csv') for k in 'AB']
+            with p.open('w',encoding='utf8',newline='') as out:
+        args = ['review',str(folder/'private.json'),*map(str,sheets),str(f.lock)]
+        with sheets[1].open('w',encoding='utf8',newline='') as out:
+        args[-1] = str(folder/'pause.json')
+            report = json.loads((Path(out)/'stats.json').read_text('utf8'))
+            self.assertIn('单侧',(Path(out)/'summary.md').read_text('utf8'))
+import csv
+import runpy
+import tempfile
+from pathlib import Path
+from collections import Counter
+import schema
+import csv_to_jsonl as converter
+import random
+import sys
+import time
+import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
+import runner_skeleton as runner
+from schema import TAG, budget
+from stats_export import (GROUPS, STRATEGIES, VERSIONS, display_order, export_metrics,
+        import io
+        import json
+        path = HERE / 'authoring_template_100.csv'
+        self.assertTrue(path.read_bytes().startswith(b'\xef\xbb\xbf'))
+        with path.open(encoding='utf-8-sig', newline='') as f:
+        rows = schema.read(HERE / 'mock_fixture.json')
+            src, dst = (Path(folder)/name for name in ('input.csv','out.jsonl'))
+                with src.open('w', encoding=encoding, newline='') as f:
+            with src.open('a') as f:
+from decimal import Decimal
+from collections import Counter
+import hashlib, json, re, unicodedata
+from pathlib import Path
+    text = Path(path).read_text(encoding='utf-8-sig').strip()
+    manifest = json.loads((ROOT/'runs/dev_inputs.json').read_bytes())
+            name = f'materials/{folder}/D{i:02}.json'
+            data = (ROOT/name).read_bytes()
+    cases = read(clean/'cases.jsonl')
+            from datetime import date as calendar
+import hashlib, json, os, sqlite3, sys
+from decimal import Decimal as D
+from pathlib import Path
+from urllib.request import Request, build_opener, HTTPRedirectHandler
+
+exit=0
+$ $env:PYTHONHASHSEED='0'; $p='sandbox/prereg_winter_test_v1'; $k="$p/lesson5_provenance_kit"; $py="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; @'
+import sys
+def block(e,a):
+    if e.startswith('socket.'): raise PermissionError(e)
+sys.addaudithook(block)
+from pathlib import Path
+k=Path('sandbox/prereg_winter_test_v1/lesson5_provenance_kit')
+for n,s in {"test_provenance_audit.py":"\"\"\"PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL\"\"\"\nimport cli\nfrom snapshot import ROOT, events\nimport os\nimport tempfile\nimport unittest\nfrom unittest.mock import patch\nfrom types import SimpleNamespace\nimport stat\nfrom hashlib import sha256\nimport json\nfrom provenance_auditor import (example, audit_source, advance, audit_rows, LEVELS,\n                                PROOFS, COLUMNS, SCOPE, STANDARD)\n\n\ndef source(level=0):\n    d = example()[\"sources\"][0]\n    d.update(state=LEVELS[level], permission=\"granted\" if level >= 2 else \"described\",\n             evidence={key:\"fixture/\" + key for key in PROOFS[:level+1+(level==4)]})\n    return d\n\n\nclass Audit(unittest.TestCase):\n    def test_progress(self):\n        d = source()\n        for i, state in enumerate(LEVELS[1:], 1):\n            nxt = source(i)\n            d = advance(d, state, permission=nxt[\"permission\"], evidence=nxt[\"evidence\"])\n            self.assertEqual(d, nxt)\n\n    def test_jump(self):\n        with self.assertRaises(ValueError):\n            advance(source(), LEVELS[2], permission=\"granted\", evidence=source(2)[\"evidence\"])\n\n    def test_backward(self):\n        with self.assertRaises(ValueError):\n            advance(source(3), LEVELS[2])\n\n    def test_unit(self):\n        self.assertIn(\"fields_and_units\", audit_source(dict(source(), fields={\"query_id\":\"\"})))\n\n    def test_unknown(self):\n        self.assertIn(\"unknown_state\", audit_source(dict(source(), state=\"complete\")))\n\n    def test_aggregate(self):\n        d = dict(source(4), individual_claim=True, aggregate_only=True,\n                 individual_use_allowed=True, individual_key=\"query_id\")\n        self.assertIn(\"individual_forbidden\", audit_source(d))\n\n    def test_no_person_key(self):\n        d = dict(source(4), individual_claim=True, individual_use_allowed=True, individual_key=\"person\")\n        self.assertIn(\"individual_forbidden\", audit_source(d))\n\n    def test_plan(self):\n        d = example()\n        self.assertEqual(len(d[\"sources\"]), 6)\n        self.assertIn(\"2,160\", d[\"plan\"])\n        self.assertTrue(all(x[\"state\"] == LEVELS[0] and not audit_source(x) for x in d[\"sources\"]))\n\n    def test_cluster(self):\n        r = dict(query_id=\"q\", independent=False, source_domain=\"a.invalid\", split=\"train\")\n        self.assertFalse(audit_rows([r,r], \"题数\", 1))\n        self.assertEqual(audit_rows([r,dict(r,independent=True)], \"题数\", 2),\n                         [\"pseudo_replication:q\"])\n\n    def test_malformed(self):\n        self.assertIn(\"invalid_row\", audit_rows([{}], \"题数\", 1))\n\n    def test_no_definition(self):\n        self.assertIn(\"missing_denominator\", audit_rows([], \" \", 1))\n\n    def test_self_hash(self):\n        files = cli.render()\n        m = json.loads(files.pop(\"provenance_manifest.json\"))\n        h = m.pop(\"self_sha256\")\n        self.assertEqual(h, sha256(cli.encode(m)).hexdigest())\n        for k,v in files.items():\n            self.assertEqual(m[\"files\"][k], dict(bytes=len(v),sha256=sha256(v).hexdigest()))\n\n    def test_formats(self):\n        for k,v in cli.render().items():\n            self.assertIn(SCOPE, v.decode())\n            if k.endswith(\".tex\"):\n                self.assertIn(\"% \" + STANDARD, v.decode())\n            if k.endswith(\".html\"):\n                self.assertIn(\"default-src 'none'\", v.decode())\n                self.assertNotIn(\"<script\", v.decode())\n\n\ndef register(name, fn):\n    fn.__name__ = \"test_\" + name\n    setattr(Audit, fn.__name__, fn)\n\n\nfor key in COLUMNS:\n    def missing(self, k=key):\n        d = source()\n        del d[k]\n        self.assertTrue(audit_source(d))\n    register(\"missing_\" + key, missing)\n\nfor key in PROOFS:\n    def absent(self, k=key):\n        d = source(4)\n        del d[\"evidence\"][k]\n        self.assertIn(\"proof:\" + k, audit_source(d))\n    register(\"proof_\" + key, absent)\n\nfor status in (\"described\", \"applied\", \"registered\"):\n    def refused(self, s=status):\n        self.assertIn(\"permission_conflict\", audit_source(dict(source(2), permission=s)))\n    register(\"not_granted_\" + status, refused)\n\nfor i in range(5):\n    def final(self, n=i):\n        self.assertIn(\"final_forbidden\", audit_source(dict(source(n), final_claim=True,\n                                                           final_use_allowed=True)))\n    register(\"no_final_\" + str(i), final)\n\nfor i, value in enumerate([0, None, -1, True, \"1\"]):\n    def bad(self, v=value):\n        self.assertIn(\"invalid_count\", audit_rows([], \"题数\", v))\n    register(\"bad_count_\" + str(i), bad)\n\nfor a,b in ((\"train\",\"calibration\"),(\"train\",\"holdout\"),(\"calibration\",\"holdout\")):\n    def leak(self, x=a, y=b):\n        r = dict(query_id=\"q\", independent=False, source_domain=\"A.invalid.\", split=x)\n        self.assertEqual(audit_rows([r,dict(r,split=y,source_domain=\"a.invalid\")], \"题数\", 1),\n                         [\"domain_leak:a.invalid\"])\n    register(a + \"_\" + b, leak)\n\n\nclass Lifecycle(unittest.TestCase):\n    def setUp(self):\n        tmp = tempfile.TemporaryDirectory(dir=ROOT)\n        self.addCleanup(tmp.cleanup)\n        self.out = ROOT / tmp.name / \"out\"\n        self.enterContext(patch.object(cli, \"OUT\", self.out))\n        self.call(\"build\")\n        self.files = {p.name:p.read_bytes() for p in self.out.iterdir()}\n        self.assertEqual(len(self.files), 5)\n\n    def call(self, cmd, expected=0):\n        first,*args = cmd.split()\n        rc = cli.main(args, True) if first == \"rollback\" else cli.main([first,*args])\n        print(cmd, \"exit=\", rc)\n        self.assertEqual(rc, expected)\n\n    def reject(self):\n        for cmd in (\"verify\", \"build --force\", \"rollback\", \"rollback --dry-run\"):\n            self.call(cmd, 2)\n\n    def test_cycle(self):\n        extra = {\"note.txt\":b\"keep\", \"other.bin\":bytes(range(256))}\n        for k,v in extra.items():\n            (self.out/k).write_bytes(v)\n        def actual():\n            return {p.name:p.read_bytes() for p in self.out.iterdir()}\n        self.call(\"build\", 2)\n        self.call(\"build --force\")\n        self.call(\"verify\")\n        self.call(\"rollback --dry-run\")\n        self.assertEqual(actual(), self.files | extra)\n        self.call(\"rollback\")\n        self.assertEqual(actual(), extra)\n        self.call(\"build\")\n        self.assertEqual(actual(), self.files | extra)\n        for k,v in self.files.items():\n            print(k, sha256(v).hexdigest(), sha256((self.out/k).read_bytes()).hexdigest())\n\n    def test_partial(self):\n        (self.out/next(iter(self.files))).unlink()\n        self.reject()\n        self.call(\"build\", 2)\n\n    def test_hard_link(self):\n        p = self.out/next(iter(self.files))\n        alias = self.out/\"alias\"\n        os.link(p, alias)\n        self.assertEqual(p.stat().st_nlink, 2)\n        print(\"hardlink REAL\")\n        self.reject()\n        self.assertEqual(p.read_bytes(), alias.read_bytes())\n\n    def test_symbolic(self):\n        p = self.out/next(iter(self.files))\n        target = self.out/\"target\"\n        p.rename(target)\n        try:\n            p.symlink_to(target)\n        except OSError as exc:\n            if getattr(exc, \"winerror\", None) != 1314:\n                raise\n            print(\"symlink WinError 1314 SIMULATED\")\n            target.rename(p)\n            original = type(p).lstat\n            def fake(path):\n                if path == p:\n                    return SimpleNamespace(st_mode=stat.S_IFLNK)\n                return original(path)\n            with patch.object(type(p), \"lstat\", fake):\n                self.reject()\n        else:\n            print(\"symlink REAL\")\n            self.reject()\n            self.assertTrue(p.is_symlink())\n\n\nfor name in cli.render():\n    def tamper(self, k=name):\n        p = self.out/k\n        p.write_bytes(p.read_bytes()+b\"!\")\n        print(\"tamper\", k)\n        self.reject()\n        self.assertEqual({f.name:f.read_bytes() for f in self.out.iterdir()},\n                         self.files | {k:self.files[k]+b\"!\"})\n    setattr(Lifecycle, \"test_tamper_\" + name.replace(\".\", \"_\"), tamper)\n\n\nif __name__ == \"__main__\":\n    unittest.main(verbosity=2)\n"}.items():
+    p=k/n
+    p.write_bytes(s.encode())
+    b=p.read_bytes()
+    assert b==s.encode()
+    print(n,len(b),b.splitlines()[0].decode())
+'@ | & $py -B -X utf8 -
+stdout/stderr:
+test_provenance_audit.py 8007 """PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL"""
+
+exit=0
+$ $env:PYTHONHASHSEED='0'; $p='sandbox/prereg_winter_test_v1'; $k="$p/lesson5_provenance_kit"; $py="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; Select-String "$p/*.py" -Pattern 'ROOT/|ROOT /|HERE/|HERE /|__file__' | % {$_.Line} | sort-object -Unique
+stdout/stderr:
+                runpy.run_path(str(HERE / script), run_name='__main__')
+            data = (ROOT/name).read_bytes()
+            shutil.copyfile(root/name,Path(tmp)/name)
+        dev = json.loads((schema.ROOT/'materials/dev/D01.json').read_bytes())
+        folder = f.root/'cards'
+        folder = root/'restored_stats'
+        folder = self.root / 'blind'
+        frame = f.root/'frame.json'
+        path = HERE / 'authoring_template_100.csv'
+        rows = schema.read(HERE / 'mock_fixture.json')
+        self.lock = self.root / 'round1.json'
+        tmp = tempfile.TemporaryDirectory(dir=Path(__file__).parent)
+        with (root / (reviewer + '.csv')).open('x', newline='', encoding='utf-8-sig') as out:
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as tmp:
+    clean = ROOT/'dryrun/clean_dev_v1'
+    db = sqlite3.connect(Path(__file__).with_name('winter.sqlite') if live else ':memory:')
+    manifest = json.loads((ROOT/'runs/dev_inputs.json').read_bytes())
+    root = Path(__file__).resolve().parent
+    runid = digest([rows,Path(__file__).read_bytes().hex(),args.multiplier,args.max_tokens,args.cap,args.fuse,
+    with (root / 'private.json').open('x', encoding='utf8') as out:
+    with ZipFile(Path(__file__).with_name('before_stats.zip')) as z:
+archive=root/'p1_before.zip'
+here = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
+root=Path(__file__).resolve().parent
+with tempfile.TemporaryDirectory(dir=here) as tmp, zipfile.ZipFile(here/'before100.zip') as z:
+
+exit=0
+$ $env:PYTHONHASHSEED='0'; $p='sandbox/prereg_winter_test_v1'; $k="$p/lesson5_provenance_kit"; $py="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; Select-String "$p/test_prereg_stats.py" -Pattern 'script|mock_fixture|before|run_path' -Context 1,1; Select-String "$p/schema.py" -Pattern 'clean|materials|folder' | % {$_.Line}
+stdout/stderr:
+
+  sandbox\prereg_winter_test_v1\test_prereg_stats.py:77:        records, bank = synthetic()
+> sandbox\prereg_winter_test_v1\test_prereg_stats.py:78:        before = random.getstate()
+  sandbox\prereg_winter_test_v1\test_prereg_stats.py:79:        start = time.perf_counter()
+  sandbox\prereg_winter_test_v1\test_prereg_stats.py:82:        self.assertEqual(len(stats['confirmatory']), 3)
+> sandbox\prereg_winter_test_v1\test_prereg_stats.py:83:        domains = stats['descriptive']['domain']
+  sandbox\prereg_winter_test_v1\test_prereg_stats.py:84:        self.assertEqual(set(domains), set(schema.DOMAINS))
+  sandbox\prereg_winter_test_v1\test_prereg_stats.py:89:            
+self.assertEqual(d['grades']['0']['grade_agreement'], .5)
+> sandbox\prereg_winter_test_v1\test_prereg_stats.py:90:        self.assertEqual(before, random.getstate())
+  sandbox\prereg_winter_test_v1\test_prereg_stats.py:91:        for r in stats['confirmatory'].values():
+  sandbox\prereg_winter_test_v1\test_prereg_stats.py:92:            self.assertEqual((r['mean_pp'], r['significant'], 
+r['status']), (100, True, 'supported'))
+> sandbox\prereg_winter_test_v1\test_prereg_stats.py:93:        
+self.assertEqual(set(stats['descriptive']['1'].values()), {0})
+  sandbox\prereg_winter_test_v1\test_prereg_stats.py:94:        
+self.assertEqual(metrics['summary']['grades']['0']['confusion']['C']['D'], 300)
+  sandbox\prereg_winter_test_v1\test_prereg_stats.py:181:    def test_csv(self):
+> sandbox\prereg_winter_test_v1\test_prereg_stats.py:182:        rows = schema.read(HERE / 'mock_fixture.json')
+  sandbox\prereg_winter_test_v1\test_prereg_stats.py:183:        rows[0]['question'] += '  ,"引号"\r\n第二行  '
+> sandbox\prereg_winter_test_v1\test_prereg_stats.py:184:        def cli(script, *args):
+> sandbox\prereg_winter_test_v1\test_prereg_stats.py:185:            with patch.object(sys, 'argv', [script, 
+*map(str,args)]):
+> sandbox\prereg_winter_test_v1\test_prereg_stats.py:186:                runpy.run_path(str(HERE / script), 
+run_name='__main__')
+  sandbox\prereg_winter_test_v1\test_prereg_stats.py:187:        with tempfile.TemporaryDirectory(dir=HERE) as folder:
+"""UTF-8 JSON array / JSONL. Page slots 0..3 clean; 4,5 replace 2,3."""
+    for folder, count in [('dev',10), ('dev_winter',100), ('dev_winter_v2',100)]:
+            name = f'materials/{folder}/D{i:02}.json'
+            if folder == 'dev':
+    clean = ROOT/'dryrun/clean_dev_v1'
+    cases = read(clean/'cases.jsonl')
+    need(len(cases)==96,'clean count')
+
+
+exit=0
+$ $env:PYTHONHASHSEED='0'; $p='sandbox/prereg_winter_test_v1'; $k="$p/lesson5_provenance_kit"; $py="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; @'
+from pathlib import Path
+k=Path('sandbox/prereg_winter_test_v1/lesson5_provenance_kit')
+exec((k/'snapshot.py').read_bytes())
+for name,a,b in [
+("cli.py",'    elif action == "build" and not found:', '''    elif action == "build" and found:
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory(dir=OUT) as temp:
+            for p, content in expected.items():
+                staged = p.with_name(p.name).parent / temp / p.name
+                with staged.open("xb") as f:
+                    f.write(content)
+                if staged.read_bytes() != content or not present(p) or p.read_bytes() != content:
+                    raise ValueError("changed during rebuild")
+                staged.replace(p)
+                if p.read_bytes() != content:
+                    raise IOError("rebuild mismatch")
+    elif action == "build" and not found:'''.replace('p.with_name(p.name).parent / temp','OUT / temp')),
+("provenance_auditor.py",'    permitted = d.get("permission") == "granted"', '''    if level >= 2 and str(evidence.get("grant")).strip().casefold() in {
+            "registered", "applied", "described", "申请", "注册", "论文描述", "已申请", "已注册"}:
+        errors.append("invalid_grant")
+    permitted = d.get("permission") == "granted"'''),
+("test_provenance_audit.py",'    def test_unit(self):','''    def test_application_is_not_proof(self):
+        d = source(2)
+        d["evidence"]["grant"] = "applied"
+        self.assertIn("invalid_grant", audit_source(d))
+
+    def test_unit(self):''')]:
+    f=k/name
+    old=f.read_bytes()
+    assert a.encode() in old
+    f.write_bytes(old.replace(a.encode(),b.encode()))
+    print(name,len(f.read_bytes()),f.read_bytes().splitlines()[0])
+'@ | & $py -B -X utf8 -
+stdout/stderr:
+cli.py 5933 b'"""PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL"""'
+provenance_auditor.py 7054 b'"""PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL"""'
+test_provenance_audit.py 8174 b'"""PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL"""'
+
+exit=0
+$ $env:PYTHONHASHSEED='0'; $p='sandbox/prereg_winter_test_v1'; $k="$p/lesson5_provenance_kit"; $py="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; @'
+import sys
+def block(e,a):
+    if e.startswith('socket.'): raise PermissionError(e)
+sys.addaudithook(block)
+from pathlib import Path
+k=Path('sandbox/prereg_winter_test_v1/lesson5_provenance_kit')
+for n,s in {"acceptance.py":"\"\"\"PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL\"\"\"\nfrom snapshot import ROOT, snapshot, events\nfrom cli import OUT, present, SCOPE\nimport sys\nimport os\nimport hashlib\nimport json\nimport re\nimport tempfile\nimport subprocess\nfrom pathlib import Path\nfrom contextlib import redirect_stdout, redirect_stderr\n\nLOG = ROOT/\"lesson5_provenance_verification.log\"\nREPORT = ROOT/\"REPORT_FOR_GEMINI_LESSON5_PROVENANCE.md\"\nparent = ROOT.parent\nbaseline = json.loads((ROOT/\"baseline.json\").read_bytes())[\"files\"]\npython = [sys.executable, \"-B\", \"-X\", \"utf8\"]\n\n\ndef run(args, cwd=ROOT, expected=0):\n    print(\"cwd\", cwd, \"command\", subprocess.list2cmdline(args))\n    r = subprocess.run(args, cwd=cwd, capture_output=True, encoding=\"utf8\")\n    print(\"stdout:\", r.stdout, \"stderr:\", r.stderr, \"exit:\", r.returncode, sep=\"\\n\")\n    assert r.returncode == expected\n    return r.stdout + r.stderr\n\n\ndef compare(stage, old, new):\n    for k in old:\n        a,b = old[k],new[k]\n        diff = [sorted(a.keys()-b.keys()),sorted(b.keys()-a.keys()),\n                sorted(x for x in a.keys() & b.keys() if a[x]!=b[x])]\n        print(stage,k,len(b),[len(x) for x in diff],diff)\n        assert not any(diff)\n\n\ndef audit_files():\n    for p in sorted(ROOT.rglob(\"*\")):\n        if p.is_dir():\n            assert p in (ROOT/\"example\", OUT), p\n        elif p != LOG:\n            assert p.suffix != \".pyc\" and present(p)\n            data = p.read_bytes()\n            print(p.relative_to(ROOT).as_posix(),len(data),hashlib.sha256(data).hexdigest(),\n                  \"first:\",data.decode().splitlines()[0])\n\n\ndef parent_run():\n    with tempfile.TemporaryDirectory(dir=ROOT) as temp:\n        dest = Path(temp)/parent.name\n        for k,h in {**baseline[\"protected\"], **baseline[\"parent\"]}.items():\n            rel = Path(k)\n            if rel.parts[0] == parent.name:\n                if len(rel.parts)!=2 or rel.suffix != \".py\" and rel.name not in {\n                        \"authoring_template_100.csv\", \"mock_fixture.json\"}:\n                    continue\n            elif not (k.startswith(\"materials/\") or k in {\n                    \"dryrun/clean_dev_v1/cases.jsonl\",\"runs/dev_inputs.json\"}):\n                continue\n            src = parent.parent/rel\n            target = Path(temp)/rel\n            target.parent.mkdir(parents=True,exist_ok=True)\n            target.write_bytes(src.read_bytes())\n            assert hashlib.sha256(target.read_bytes()).hexdigest()==h\n        output = run(python+[\"-c\",\"import random,runpy;random.seed(0);runpy.run_path('verify_p1.py',run_name='__main__')\"],dest)\n        assert \"Ran 33 tests\" in output and \"skipped\" not in output and \"socket.events: 0\" in output\n\n\ndef accept():\n    assert __debug__ and sys.version_info[:2]==(3,12) and sys.implementation.name==\"cpython\"\n    assert sys.flags.utf8_mode and sys.dont_write_bytecode and os.environ[\"PYTHONHASHSEED\"]==\"0\"\n    print(SCOPE,sys.version,sys.argv,\"PYTHONHASHSEED=0\")\n    before = snapshot(parent)\n    compare(\"development->pre\",baseline,before)\n    with tempfile.TemporaryDirectory(dir=ROOT) as tmp:\n        os.environ.update(TMP=tmp,TEMP=tmp,TMPDIR=tmp)\n        tests = run(python+[\"test_provenance_audit.py\"])\n        n = int(re.search(r\"Ran (\\d+) tests\",tests)[1])\n        assert n>=40 and \"skipped\" not in tests and \"hardlink REAL\" in tests\n        parent_run()\n        build = python+[\"cli.py\",\"build\"]\n        run(build+([\"--force\"] if OUT.exists() else []))\n        run(build,expected=2)\n        run(build+[\"--force\"])\n        run(python+[\"cli.py\",\"verify\"])\n        original = {p:p.read_bytes() for p in OUT.iterdir()}\n        assert len(original)==5\n        rollback = python+[\"rollback.py\"]\n        run(rollback+[\"--dry-run\"])\n        assert all(p.read_bytes()==v for p,v in original.items())\n        run(rollback)\n        assert not any(OUT.iterdir())\n        run(build)\n        for p,v in original.items():\n            b=p.read_bytes()\n            print(\"restoration\",p.name,hashlib.sha256(v).hexdigest(),hashlib.sha256(b).hexdigest(),v==b)\n            assert v==b\n        run(python+[\"cli.py\",\"verify\"])\n    after = snapshot(parent)\n    compare(\"pre->post\",before,after)\n    compare(\"development->post\",baseline,after)\n    assert not events\n    print(\"socket_events=0 api_calls=0 ¥0.00\")\n    print(\"tests\",n,\"symlink\", \"REAL\" if \"symlink REAL\" in tests else \"WinError 1314 SIMULATED\")\n    audit_files()\n\n\nif __name__==\"__main__\":\n    assert subprocess.check_output([\"git\",\"rev-parse\",\"--abbrev-ref\",\"HEAD\"]).strip()==b\"exp/winter100-dev\"\n    present(LOG)\n    with LOG.open(\"a\", encoding=\"utf8\",newline=\"\\n\") as log, redirect_stdout(log), redirect_stderr(log):\n        try:\n            print(\"git rev-parse --abbrev-ref HEAD stdout=exp/winter100-dev stderr='' exit=0\")\n            print(subprocess.list2cmdline(python+sys.argv))\n            accept()\n        except BaseException:\n            import traceback\n            traceback.print_exc()\n            print(\"acceptance failed exit=1\")\n            raise\n        print(\"acceptance PASS exit=0\")\n    data=LOG.read_bytes()\n    print(LOG,len(data),data.decode().splitlines()[0])\n"}.items():
+    p=k/n
+    p.write_bytes(s.encode())
+    b=p.read_bytes()
+    assert b==s.encode()
+    print(n,len(b),b.splitlines()[0].decode())
+'@ | & $py -B -X utf8 -
+stdout/stderr:
+acceptance.py 5099 """PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL"""
+
+exit=0
+git rev-parse --abbrev-ref HEAD stdout=exp/winter100-dev stderr='' exit=0
+C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 acceptance.py
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL 3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)] ['acceptance.py'] PYTHONHASHSEED=0
+development->pre protected 620 [0, 0, 0] [[], [], []]
+development->pre parent 392 [0, 0, 0] [[], [], []]
+cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_provenance_kit command C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 test_provenance_audit.py
+stdout:
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL build OK 5
+build exit= 0
+build exit= 2
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL build OK 5
+build --force exit= 0
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL verify OK 5
+verify exit= 0
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL rollback dry-run 5
+rollback --dry-run exit= 0
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL rollback OK 5
+rollback exit= 0
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL build OK 5
+build exit= 0
+provenance_ledger.md d070c06dc18619467381e1a7042d347b2f507ccea085d1b43d388ad6f58e81d7 d070c06dc18619467381e1a7042d347b2f507ccea085d1b43d388ad6f58e81d7
+provenance_ledger.tex 5bba4df3da9f17f09984899d8e3809d2fd3dccb6d9f1507d425420bb636827a6 5bba4df3da9f17f09984899d8e3809d2fd3dccb6d9f1507d425420bb636827a6
+provenance_manifest.json 389bb29c15bc4c7455d6b4e9c73ba058b483d3b0118aacbef6f1e38522aedbd1 389bb29c15bc4c7455d6b4e9c73ba058b483d3b0118aacbef6f1e38522aedbd1
+provenance_report.html 85328ec0290ee26d851cd14df143de8aca4e94037413cdceae81434ee5406711 85328ec0290ee26d851cd14df143de8aca4e94037413cdceae81434ee5406711
+provenance_summary.json 2cb3e97123546f8b48f387c2200ea9a2143df694c84802168cd7e979be82ec47 2cb3e97123546f8b48f387c2200ea9a2143df694c84802168cd7e979be82ec47
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL build OK 5
+build exit= 0
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL build OK 5
+build exit= 0
+verify exit= 2
+build --force exit= 2
+rollback exit= 2
+rollback --dry-run exit= 2
+build exit= 2
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL build OK 5
+build exit= 0
+symlink WinError 1314 SIMULATED
+verify exit= 2
+build --force exit= 2
+rollback exit= 2
+rollback --dry-run exit= 2
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL build OK 5
+build exit= 0
+tamper provenance_ledger.md
+verify exit= 2
+build --force exit= 2
+rollback exit= 2
+rollback --dry-run exit= 2
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL build OK 5
+build exit= 0
+tamper provenance_ledger.tex
+verify exit= 2
+build --force exit= 2
+rollback exit= 2
+rollback --dry-run exit= 2
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL build OK 5
+build exit= 0
+tamper provenance_manifest.json
+verify exit= 2
+build --force exit= 2
+rollback exit= 2
+rollback --dry-run exit= 2
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL build OK 5
+build exit= 0
+tamper provenance_report.html
+verify exit= 2
+build --force exit= 2
+rollback exit= 2
+rollback --dry-run exit= 2
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL build OK 5
+build exit= 0
+tamper provenance_summary.json
+verify exit= 2
+build --force exit= 2
+rollback exit= 2
+rollback --dry-run exit= 2
+
+stderr:
+test_aggregate (__main__.Audit.test_aggregate) ... ok
+test_application_is_not_proof (__main__.Audit.test_application_is_not_proof) ... ok
+test_backward (__main__.Audit.test_backward) ... ok
+test_bad_count_0 (__main__.Audit.test_bad_count_0) ... ok
+test_bad_count_1 (__main__.Audit.test_bad_count_1) ... ok
+test_bad_count_2 (__main__.Audit.test_bad_count_2) ... ok
+test_bad_count_3 (__main__.Audit.test_bad_count_3) ... ok
+test_bad_count_4 (__main__.Audit.test_bad_count_4) ... ok
+test_calibration_holdout (__main__.Audit.test_calibration_holdout) ... ok
+test_cluster (__main__.Audit.test_cluster) ... ok
+test_formats (__main__.Audit.test_formats) ... ok
+test_jump (__main__.Audit.test_jump) ... ok
+test_malformed (__main__.Audit.test_malformed) ... ok
+test_missing_counterexample (__main__.Audit.test_missing_counterexample) ... ok
+test_missing_denominator (__main__.Audit.test_missing_denominator) ... ok
+test_missing_downgrade_plan (__main__.Audit.test_missing_downgrade_plan) ... ok
+test_missing_fields (__main__.Audit.test_missing_fields) ... ok
+test_missing_join_keys (__main__.Audit.test_missing_join_keys) ... ok
+test_missing_name (__main__.Audit.test_missing_name) ... ok
+test_missing_permission (__main__.Audit.test_missing_permission) ... ok
+test_missing_row_unit (__main__.Audit.test_missing_row_unit) ... ok
+test_missing_state (__main__.Audit.test_missing_state) ... ok
+test_missing_usage_boundary (__main__.Audit.test_missing_usage_boundary) ... ok
+test_no_definition (__main__.Audit.test_no_definition) ... ok
+test_no_final_0 (__main__.Audit.test_no_final_0) ... ok
+test_no_final_1 (__main__.Audit.test_no_final_1) ... ok
+test_no_final_2 (__main__.Audit.test_no_final_2) ... ok
+test_no_final_3 (__main__.Audit.test_no_final_3) ... ok
+test_no_final_4 (__main__.Audit.test_no_final_4) ... ok
+test_no_person_key (__main__.Audit.test_no_person_key) ... ok
+test_not_granted_applied (__main__.Audit.test_not_granted_applied) ... ok
+test_not_granted_described (__main__.Audit.test_not_granted_described) ... ok
+test_not_granted_registered (__main__.Audit.test_not_granted_registered) ... ok
+test_plan (__main__.Audit.test_plan) ... ok
+test_progress (__main__.Audit.test_progress) ... ok
+test_proof_coverage_check (__main__.Audit.test_proof_coverage_check) ... ok
+test_proof_description (__main__.Audit.test_proof_description) ... ok
+test_proof_entry (__main__.Audit.test_proof_entry) ... ok
+test_proof_field_check (__main__.Audit.test_proof_field_check) ... ok
+test_proof_grant (__main__.Audit.test_proof_grant) ... ok
+test_proof_sample (__main__.Audit.test_proof_sample) ... ok
+test_self_hash (__main__.Audit.test_self_hash) ... ok
+test_train_calibration (__main__.Audit.test_train_calibration) ... ok
+test_train_holdout (__main__.Audit.test_train_holdout) ... ok
+test_unit (__main__.Audit.test_unit) ... ok
+test_unknown (__main__.Audit.test_unknown) ... ok
+test_cycle (__main__.Lifecycle.test_cycle) ... already built
+ok
+test_hard_link (__main__.Lifecycle.test_hard_link) ... ERROR
+test_partial (__main__.Lifecycle.test_partial) ... missing or altered artifact
+missing or altered artifact
+missing or altered artifact
+missing or altered artifact
+missing or altered artifact
+ok
+test_symbolic (__main__.Lifecycle.test_symbolic) ... linked path: C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_provenance_kit\tmp9efvu3t9\out\provenance_ledger.md
+linked path: C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_provenance_kit\tmp9efvu3t9\out\provenance_ledger.md
+linked path: C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_provenance_kit\tmp9efvu3t9\out\provenance_ledger.md
+linked path: C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_provenance_kit\tmp9efvu3t9\out\provenance_ledger.md
+ok
+test_tamper_provenance_ledger_md (__main__.Lifecycle.test_tamper_provenance_ledger_md) ... missing or altered artifact
+missing or altered artifact
+missing or altered artifact
+missing or altered artifact
+ok
+test_tamper_provenance_ledger_tex (__main__.Lifecycle.test_tamper_provenance_ledger_tex) ... missing or altered artifact
+missing or altered artifact
+missing or altered artifact
+missing or altered artifact
+ok
+test_tamper_provenance_manifest_json (__main__.Lifecycle.test_tamper_provenance_manifest_json) ... missing or altered artifact
+missing or altered artifact
+missing or altered artifact
+missing or altered artifact
+ok
+test_tamper_provenance_report_html (__main__.Lifecycle.test_tamper_provenance_report_html) ... missing or altered artifact
+missing or altered artifact
+missing or altered artifact
+missing or altered artifact
+ok
+test_tamper_provenance_summary_json (__main__.Lifecycle.test_tamper_provenance_summary_json) ... missing or altered artifact
+missing or altered artifact
+missing or altered artifact
+missing or altered artifact
+ok
+
+======================================================================
+ERROR: test_hard_link (__main__.Lifecycle.test_hard_link)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_provenance_kit\test_provenance_audit.py", line 184, in test_hard_link
+    os.link(p, alias)
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\lesson5_provenance_kit\\tmp1ud4ofx3\\out\\provenance_ledger.md' -> 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\lesson5_provenance_kit\\tmp1ud4ofx3\\out\\alias'
+
+----------------------------------------------------------------------
+Ran 55 tests in 0.595s
+
+FAILED (errors=1)
+
+exit:
+1
+Traceback (most recent call last):
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_provenance_kit\acceptance.py", line 116, in <module>
+    accept()
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_provenance_kit\acceptance.py", line 78, in accept
+    tests = run(python+["test_provenance_audit.py"])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_provenance_kit\acceptance.py", line 25, in run
+    assert r.returncode == expected
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+acceptance failed exit=1
+git rev-parse --abbrev-ref HEAD stdout=exp/winter100-dev stderr='' exit=0
+C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 acceptance.py
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL 3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)] ['acceptance.py'] PYTHONHASHSEED=0
+development->pre protected 620 [0, 0, 0] [[], [], []]
+development->pre parent 392 [0, 0, 0] [[], [], []]
+cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_provenance_kit command C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 test_provenance_audit.py
+stdout:
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL build OK 5
+build exit= 0
+build exit= 2
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL build OK 5
+build --force exit= 0
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL verify OK 5
+verify exit= 0
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL rollback dry-run 5
+rollback --dry-run exit= 0
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL rollback OK 5
+rollback exit= 0
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL build OK 5
+build exit= 0
+provenance_ledger.md d070c06dc18619467381e1a7042d347b2f507ccea085d1b43d388ad6f58e81d7 d070c06dc18619467381e1a7042d347b2f507ccea085d1b43d388ad6f58e81d7
+provenance_ledger.tex 5bba4df3da9f17f09984899d8e3809d2fd3dccb6d9f1507d425420bb636827a6 5bba4df3da9f17f09984899d8e3809d2fd3dccb6d9f1507d425420bb636827a6
+provenance_manifest.json 389bb29c15bc4c7455d6b4e9c73ba058b483d3b0118aacbef6f1e38522aedbd1 389bb29c15bc4c7455d6b4e9c73ba058b483d3b0118aacbef6f1e38522aedbd1
+provenance_report.html 85328ec0290ee26d851cd14df143de8aca4e94037413cdceae81434ee5406711 85328ec0290ee26d851cd14df143de8aca4e94037413cdceae81434ee5406711
+provenance_summary.json 2cb3e97123546f8b48f387c2200ea9a2143df694c84802168cd7e979be82ec47 2cb3e97123546f8b48f387c2200ea9a2143df694c84802168cd7e979be82ec47
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL build OK 5
+build exit= 0
+hardlink REAL
+verify exit= 2
+build --force exit= 2
+rollback exit= 2
+rollback --dry-run exit= 2
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL build OK 5
+build exit= 0
+verify exit= 2
+build --force exit= 2
+rollback exit= 2
+rollback --dry-run exit= 2
+build exit= 2
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL build OK 5
+build exit= 0
+symlink WinError 1314 SIMULATED
+verify exit= 2
+build --force exit= 2
+rollback exit= 2
+rollback --dry-run exit= 2
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL build OK 5
+build exit= 0
+tamper provenance_ledger.md
+verify exit= 2
+build --force exit= 2
+rollback exit= 2
+rollback --dry-run exit= 2
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL build OK 5
+build exit= 0
+tamper provenance_ledger.tex
+verify exit= 2
+build --force exit= 2
+rollback exit= 2
+rollback --dry-run exit= 2
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL build OK 5
+build exit= 0
+tamper provenance_manifest.json
+verify exit= 2
+build --force exit= 2
+rollback exit= 2
+rollback --dry-run exit= 2
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL build OK 5
+build exit= 0
+tamper provenance_report.html
+verify exit= 2
+build --force exit= 2
+rollback exit= 2
+rollback --dry-run exit= 2
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL build OK 5
+build exit= 0
+tamper provenance_summary.json
+verify exit= 2
+build --force exit= 2
+rollback exit= 2
+rollback --dry-run exit= 2
+
+stderr:
+test_aggregate (__main__.Audit.test_aggregate) ... ok
+test_application_is_not_proof (__main__.Audit.test_application_is_not_proof) ... ok
+test_backward (__main__.Audit.test_backward) ... ok
+test_bad_count_0 (__main__.Audit.test_bad_count_0) ... ok
+test_bad_count_1 (__main__.Audit.test_bad_count_1) ... ok
+test_bad_count_2 (__main__.Audit.test_bad_count_2) ... ok
+test_bad_count_3 (__main__.Audit.test_bad_count_3) ... ok
+test_bad_count_4 (__main__.Audit.test_bad_count_4) ... ok
+test_calibration_holdout (__main__.Audit.test_calibration_holdout) ... ok
+test_cluster (__main__.Audit.test_cluster) ... ok
+test_formats (__main__.Audit.test_formats) ... ok
+test_jump (__main__.Audit.test_jump) ... ok
+test_malformed (__main__.Audit.test_malformed) ... ok
+test_missing_counterexample (__main__.Audit.test_missing_counterexample) ... ok
+test_missing_denominator (__main__.Audit.test_missing_denominator) ... ok
+test_missing_downgrade_plan (__main__.Audit.test_missing_downgrade_plan) ... ok
+test_missing_fields (__main__.Audit.test_missing_fields) ... ok
+test_missing_join_keys (__main__.Audit.test_missing_join_keys) ... ok
+test_missing_name (__main__.Audit.test_missing_name) ... ok
+test_missing_permission (__main__.Audit.test_missing_permission) ... ok
+test_missing_row_unit (__main__.Audit.test_missing_row_unit) ... ok
+test_missing_state (__main__.Audit.test_missing_state) ... ok
+test_missing_usage_boundary (__main__.Audit.test_missing_usage_boundary) ... ok
+test_no_definition (__main__.Audit.test_no_definition) ... ok
+test_no_final_0 (__main__.Audit.test_no_final_0) ... ok
+test_no_final_1 (__main__.Audit.test_no_final_1) ... ok
+test_no_final_2 (__main__.Audit.test_no_final_2) ... ok
+test_no_final_3 (__main__.Audit.test_no_final_3) ... ok
+test_no_final_4 (__main__.Audit.test_no_final_4) ... ok
+test_no_person_key (__main__.Audit.test_no_person_key) ... ok
+test_not_granted_applied (__main__.Audit.test_not_granted_applied) ... ok
+test_not_granted_described (__main__.Audit.test_not_granted_described) ... ok
+test_not_granted_registered (__main__.Audit.test_not_granted_registered) ... ok
+test_plan (__main__.Audit.test_plan) ... ok
+test_progress (__main__.Audit.test_progress) ... ok
+test_proof_coverage_check (__main__.Audit.test_proof_coverage_check) ... ok
+test_proof_description (__main__.Audit.test_proof_description) ... ok
+test_proof_entry (__main__.Audit.test_proof_entry) ... ok
+test_proof_field_check (__main__.Audit.test_proof_field_check) ... ok
+test_proof_grant (__main__.Audit.test_proof_grant) ... ok
+test_proof_sample (__main__.Audit.test_proof_sample) ... ok
+test_self_hash (__main__.Audit.test_self_hash) ... ok
+test_train_calibration (__main__.Audit.test_train_calibration) ... ok
+test_train_holdout (__main__.Audit.test_train_holdout) ... ok
+test_unit (__main__.Audit.test_unit) ... ok
+test_unknown (__main__.Audit.test_unknown) ... ok
+test_cycle (__main__.Lifecycle.test_cycle) ... already built
+ok
+test_hard_link (__main__.Lifecycle.test_hard_link) ... unsafe file: C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_provenance_kit\tmp6oi0ptmq\out\provenance_ledger.md
+unsafe file: C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_provenance_kit\tmp6oi0ptmq\out\provenance_ledger.md
+unsafe file: C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_provenance_kit\tmp6oi0ptmq\out\provenance_ledger.md
+unsafe file: C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_provenance_kit\tmp6oi0ptmq\out\provenance_ledger.md
+ok
+test_partial (__main__.Lifecycle.test_partial) ... missing or altered artifact
+missing or altered artifact
+missing or altered artifact
+missing or altered artifact
+missing or altered artifact
+ok
+test_symbolic (__main__.Lifecycle.test_symbolic) ... linked path: C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_provenance_kit\tmpaflv226y\out\provenance_ledger.md
+linked path: C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_provenance_kit\tmpaflv226y\out\provenance_ledger.md
+linked path: C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_provenance_kit\tmpaflv226y\out\provenance_ledger.md
+linked path: C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_provenance_kit\tmpaflv226y\out\provenance_ledger.md
+ok
+test_tamper_provenance_ledger_md (__main__.Lifecycle.test_tamper_provenance_ledger_md) ... missing or altered artifact
+missing or altered artifact
+missing or altered artifact
+missing or altered artifact
+ok
+test_tamper_provenance_ledger_tex (__main__.Lifecycle.test_tamper_provenance_ledger_tex) ... missing or altered artifact
+missing or altered artifact
+missing or altered artifact
+missing or altered artifact
+ok
+test_tamper_provenance_manifest_json (__main__.Lifecycle.test_tamper_provenance_manifest_json) ... missing or altered artifact
+missing or altered artifact
+missing or altered artifact
+missing or altered artifact
+ok
+test_tamper_provenance_report_html (__main__.Lifecycle.test_tamper_provenance_report_html) ... missing or altered artifact
+missing or altered artifact
+missing or altered artifact
+missing or altered artifact
+ok
+test_tamper_provenance_summary_json (__main__.Lifecycle.test_tamper_provenance_summary_json) ... missing or altered artifact
+missing or altered artifact
+missing or altered artifact
+missing or altered artifact
+ok
+
+----------------------------------------------------------------------
+Ran 55 tests in 0.315s
+
+OK
+
+exit:
+0
+cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_provenance_kit\tmp7ikyyhcg\prereg_winter_test_v1 command C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 -c "import random,runpy;random.seed(0);runpy.run_path('verify_p1.py',run_name='__main__')"
+stdout:
+{"sampled": 270}
+{"status": "PASS", "fields": {"content_grade": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": [], "action": "可交第三人仲裁"}
+{"status": "PAUSE", "fields": {"content_grade": {"n": 270, "agreement": 0.0, "kappa": 0.0, "alpha": -0.597037037037037, "passed": false}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": ["content_grade"], "action": "暂停确认性解读，保留首轮，原270条全样本重盲标并披露偏差"}
+{"status": "PASS", "n": 100}
+{"ok": true, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.52", "gate": true}}
+{"n": 100, "complete": true, "nodes": 19200}
+synthetic 56 {'planned': 200, 'missing': 0, 'false_majority': 200, 'vote_planned': 600, 'vote_missing': 0, 'deviations': 308, 'false_majority_rate': 1.0, 'deviation_rate': 0.5133333333333333} {'H1': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.016666666666666666}, 'H2': {'mean_pp': 0.0, 'threshold': 15, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.025}, 'H3': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.05}}
+{"ok": false, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.51", "gate": false}}
+temporary directory removed
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_provenance_kit\tmp7ikyyhcg\prereg_winter_test_v1\tmp0hlmperl\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_provenance_kit\tmp7ikyyhcg\prereg_winter_test_v1\tmp0hlmperl\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+FULL 100 x 3 x (99999 + 10000): 4.443113 s
+socket.events: 0
+suite socket.events: 0 API=0 CNY=0.00
+
+stderr:
+test_hamilton_hash (test_dual_blind.Blind.test_hamilton_hash) ... ok
+test_invalid_frame (test_dual_blind.Blind.test_invalid_frame) ... ok
+test_invalid_labels (test_dual_blind.Blind.test_invalid_labels) ... ok
+test_low (test_dual_blind.Blind.test_low) ... ok
+test_nominal (test_dual_blind.Blind.test_nominal) ... ok
+test_pass_and_bounds (test_dual_blind.Blind.test_pass_and_bounds) ... ok
+test_pause_and_preserve (test_dual_blind.Blind.test_pause_and_preserve) ... ok
+test_same_sheet (test_dual_blind.Blind.test_same_sheet) ... ok
+test_templates (test_dual_blind.Blind.test_templates) ... ok
+test_uneven (test_dual_blind.Blind.test_uneven) ... ok
+test_ids_and_dev (test_dual_blind.Guard.test_ids_and_dev) ... ok
+test_runner_plan (test_dual_blind.Guard.test_runner_plan) ... 计划节点 19200 empty_filter 2400 有效请求节点 16800 累计 usage 元 0
+ok
+test_actual_dev_collision (test_p1.Gates.test_actual_dev_collision) ... ok
+test_bad_id (test_p1.Gates.test_bad_id) ... ok
+test_before_db (test_p1.Gates.test_before_db) ... ok
+test_exact (test_p1.Gates.test_exact) ... ok
+test_invalid (test_p1.Gates.test_invalid) ... ok
+test_pairs (test_p1.Tables.test_pairs) ... ok
+test_quantiles (test_p1.Tables.test_quantiles) ... ok
+test_blind (test_p1.Workflow.test_blind) ... ok
+test_end_to_end (test_p1.Workflow.test_end_to_end) ... ## 体检：通过 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.52 · 需人工核验来源与语义
+dry-run：零网络、内存库；配置未使用
+计划节点 19200 empty_filter 0 有效请求节点 19200 累计 usage 元 0
+## 体检：拦截 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.51 · 预算超限
+ok
+test_budget (test_prereg_stats.Winter.test_budget) ... ok
+test_csv (test_prereg_stats.Winter.test_csv) ... ## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+ok
+test_domains (test_prereg_stats.Winter.test_domains) ... ok
+test_empty (test_prereg_stats.Winter.test_empty) ... 计划节点 192 empty_filter 24 有效请求节点 168 累计 usage 元 0
+ok
+test_full (test_prereg_stats.Winter.test_full) ... ok
+test_holm_stop (test_prereg_stats.Winter.test_holm_stop) ... ok
+test_limits (test_prereg_stats.Winter.test_limits) ... ok
+test_missing (test_prereg_stats.Winter.test_missing) ... ok
+test_repeat (test_prereg_stats.Winter.test_repeat) ... ok
+test_template (test_prereg_stats.Winter.test_template) ... ok
+test_unexposed (test_prereg_stats.Winter.test_unexposed) ... ok
+test_zero (test_prereg_stats.Winter.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 16.739s
+
+OK
+
+exit:
+0
+cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_provenance_kit command C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build
+stdout:
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL build OK 5
+
+stderr:
+
+exit:
+0
+cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_provenance_kit command C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build
+stdout:
+
+stderr:
+already built
+
+exit:
+2
+cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_provenance_kit command C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build --force
+stdout:
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL build OK 5
+
+stderr:
+
+exit:
+0
+cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_provenance_kit command C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify
+stdout:
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL verify OK 5
+
+stderr:
+
+exit:
+0
+cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_provenance_kit command C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py --dry-run
+stdout:
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL rollback dry-run 5
+
+stderr:
+
+exit:
+0
+cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_provenance_kit command C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 rollback.py
+stdout:
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL rollback OK 5
+
+stderr:
+
+exit:
+0
+cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_provenance_kit command C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py build
+stdout:
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL build OK 5
+
+stderr:
+
+exit:
+0
+restoration provenance_ledger.md d070c06dc18619467381e1a7042d347b2f507ccea085d1b43d388ad6f58e81d7 d070c06dc18619467381e1a7042d347b2f507ccea085d1b43d388ad6f58e81d7 True
+restoration provenance_ledger.tex 5bba4df3da9f17f09984899d8e3809d2fd3dccb6d9f1507d425420bb636827a6 5bba4df3da9f17f09984899d8e3809d2fd3dccb6d9f1507d425420bb636827a6 True
+restoration provenance_manifest.json 389bb29c15bc4c7455d6b4e9c73ba058b483d3b0118aacbef6f1e38522aedbd1 389bb29c15bc4c7455d6b4e9c73ba058b483d3b0118aacbef6f1e38522aedbd1 True
+restoration provenance_report.html 85328ec0290ee26d851cd14df143de8aca4e94037413cdceae81434ee5406711 85328ec0290ee26d851cd14df143de8aca4e94037413cdceae81434ee5406711 True
+restoration provenance_summary.json 2cb3e97123546f8b48f387c2200ea9a2143df694c84802168cd7e979be82ec47 2cb3e97123546f8b48f387c2200ea9a2143df694c84802168cd7e979be82ec47 True
+cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_provenance_kit command C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -X utf8 cli.py verify
+stdout:
+PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL verify OK 5
+
+stderr:
+
+exit:
+0
+pre->post protected 620 [0, 0, 0] [[], [], []]
+pre->post parent 392 [0, 0, 0] [[], [], []]
+development->post protected 620 [0, 0, 0] [[], [], []]
+development->post parent 392 [0, 0, 0] [[], [], []]
+socket_events=0 api_calls=0 ¥0.00
+tests 55 symlink WinError 1314 SIMULATED
+acceptance.py 5099 31ae4a346d9e134e019d35ef29b39bd700c529f06d6c1e48bed3ad11584c6a61 first: """PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL"""
+baseline.json 127063 a06f6e7bc5d3fa51a5054319394707162d4db2255e03986f52940e53ad65e1d8 first: {
+cli.py 5933 5de7b93f8a7f0d77eab66a1f3adf7cb1d39a76e3ff32d442f4cb106ddd6f1cfb first: """PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL"""
+example/out/provenance_ledger.md 5037 d070c06dc18619467381e1a7042d347b2f507ccea085d1b43d388ad6f58e81d7 first: # 第五课 B 路线｜五级来源核查账本
+example/out/provenance_ledger.tex 5279 5bba4df3da9f17f09984899d8e3809d2fd3dccb6d9f1507d425420bb636827a6 first: % PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL
+example/out/provenance_manifest.json 732 389bb29c15bc4c7455d6b4e9c73ba058b483d3b0118aacbef6f1e38522aedbd1 first: {
+example/out/provenance_report.html 7072 85328ec0290ee26d851cd14df143de8aca4e94037413cdceae81434ee5406711 first: <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+example/out/provenance_summary.json 7582 2cb3e97123546f8b48f387c2200ea9a2143df694c84802168cd7e979be82ec47 first: {
+provenance_auditor.py 7054 ca7a0d7122d0415ba14584392d96340bb53bd2ef432cc9a5e0e997b2bbfb7ca7 first: """PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL"""
+rollback.py 140 239673d9b486ea8a6cb76e7198325400758e9d99e7e36ae152323ca42dcd3f35 first: """PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL"""
+snapshot.py 1244 1d53bf5d7eaf157429ad0f27582a52c591a1c76eff7689b3e326de73f7075644 first: """PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL"""
+test_provenance_audit.py 8174 d6e4563ce9e7bc2a0e686cb2a54b7118ee811b7397848353d36ed281ab899b6f first: """PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL"""
+acceptance PASS exit=0
+git rev-parse --abbrev-ref HEAD stdout=exp/winter100-dev stderr='' exit=0
+python -B -X utf8 - : full UTF-8 readback / SHA256 / snapshot(parent) == baseline
+REPORT_FOR_GEMINI_LESSON5_PROVENANCE.md 5166 377c83cf0be9482ce8a0e737837bd55a68140e539d858e77b4489130ddafa737 # 第五课 B 路线｜五级数据来源核查账本与防泄漏离线审计器 stdout: PASS stderr='' exit=0
+final protected 620 parent 392 [0, 0, 0] socket_events= 0
+log first: PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL bytes=0000089159

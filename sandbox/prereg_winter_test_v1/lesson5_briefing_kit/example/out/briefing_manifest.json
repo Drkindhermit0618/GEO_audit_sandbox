@@ -1,0 +1,25 @@
+{
+  "bytes": 957,
+  "files": {
+    "briefing_cards.md": {
+      "bytes": 4016,
+      "sha256": "bf2f3e31e5af3b75af1ea9cae545f0bf74e6ee52e034ff0e1fcffee2b4ad9032"
+    },
+    "briefing_cards.tex": {
+      "bytes": 4963,
+      "sha256": "5117e76f98064f73a43efbea26b0d5a6b8c18300da69e7318477c12a7a89c079"
+    },
+    "briefing_report.html": {
+      "bytes": 4964,
+      "sha256": "80d369904c19d9dbcde8e0cc389ff03d2c7bd63cb01c96993d3de451deea353c"
+    },
+    "briefing_summary.json": {
+      "bytes": 4360,
+      "sha256": "e1186cd0a222425a7478ee7915efd9c949316a1d230676a859a2b775eaa8e67b"
+    }
+  },
+  "scope": "SYNTHETIC_REHEARSAL / BRIEFING_AUDIT",
+  "self_rule": "SHA-256 of sorted indented UTF-8 JSON + LF without self_sha256; bytes includes self_sha256",
+  "self_sha256": "5e48b99b2826fc693d816f0659f26998f085ff59b7af9ccff6b243f01de5560a",
+  "standard": "A/B/C/D 网站代理分级归属行业团体标准 T/CAPT 026—2026；导师选项不是评级。"
+}

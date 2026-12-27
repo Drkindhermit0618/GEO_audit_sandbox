@@ -1,0 +1,24 @@
+{
+  "boundary": "EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL",
+  "files": {
+    "figure_spec_cards.md": {
+      "bytes": 3767,
+      "sha256": "f6e943e411ec380b93eae3089d4f0def575a5db68ff3d7164d50fc897daf1e91"
+    },
+    "figure_spec_cards.tex": {
+      "bytes": 4218,
+      "sha256": "dd9cef61001b7d2530dc0df155a9f6c4d9a19e3954584df210c4926dee2f93df"
+    },
+    "figure_spec_report.html": {
+      "bytes": 5510,
+      "sha256": "b27b5635122cb8d765eac6aa53598d32bd1c21b9d6d7c4168aec7429fb420d54"
+    },
+    "figure_spec_summary.json": {
+      "bytes": 4387,
+      "sha256": "6d5805ae54f48fc86b6f252696438a263d0595deeb472cf574f853110763789e"
+    }
+  },
+  "self_hash_rule": "SHA-256 of sorted UTF-8 JSON (indent=2, LF ending) without self_sha256",
+  "self_sha256": "d3035efbd2b4380843a3c1d44d850c88ca89bcef28dd5cf54ed46d157f0bfbb3",
+  "standard": "A/B/C/D 信源分级归属行业团体标准 T/CAPT 026—2026；网站代理评级与页面判定分列。"
+}

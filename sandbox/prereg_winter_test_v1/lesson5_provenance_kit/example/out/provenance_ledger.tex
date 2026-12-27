@@ -1,0 +1,68 @@
+% PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL
+% A/B/C/D 分级归属行业团体标准 T/CAPT 026—2026
+\section*{第五课 B 路线｜五级来源核查账本}
+PRE\_COLLECTION\_AUDIT / SYNTHETIC\_REHEARSAL\par
+A/B/C/D 分级归属行业团体标准 T/CAPT 026—2026\par
+四平台共计划 2,160 条引用，尚未采集；不得用于最终结论\par
+only\_described → entry\_located → permission\_granted → sample\_read → fields\_and\_coverage\_verified\par
+合成反例（预期拦截）：domain\_leak:demo.invalid · invalid\_count · missing\_denominator · pseudo\_replication:Q-demo\par
+\subsection*{豆包 · 引用评级错配}
+状态：only\_described\par
+一行单位：query\_id \(\times\) platform \(\times\) citation\_slot\par
+字段与单位：query\_id（题号）；platform（平台名）；citation\_slot（位置序号）；source\_domain（域名）；proxy（A/B/C/D 或 U）；page（页面判定等级）\par
+连接键：query\_id + platform + citation\_slot\par
+许可：described\par
+使用边界：待人工确认公开引用使用许可；不公开原答或截图，不推断平台内部算法\par
+字段反例：商业页不等于虚假或投毒；引用不等于采纳；重复生成按题聚类\par
+降档方案：缺平台则分平台报告可得范围，缺页面则只报入口覆盖，不估错配\par
+分母：网站代理 A/B 且页面可判定的引用位数；另报 U 最优/最差界\par
+\subsection*{DeepSeek · 引用评级错配}
+状态：only\_described\par
+一行单位：query\_id \(\times\) platform \(\times\) citation\_slot\par
+字段与单位：query\_id（题号）；platform（平台名）；citation\_slot（位置序号）；source\_domain（域名）；proxy（A/B/C/D 或 U）；page（页面判定等级）\par
+连接键：query\_id + platform + citation\_slot\par
+许可：described\par
+使用边界：待人工确认公开引用使用许可；不公开原答或截图，不推断平台内部算法\par
+字段反例：商业页不等于虚假或投毒；引用不等于采纳；重复生成按题聚类\par
+降档方案：缺平台则分平台报告可得范围，缺页面则只报入口覆盖，不估错配\par
+分母：网站代理 A/B 且页面可判定的引用位数；另报 U 最优/最差界\par
+\subsection*{腾讯元宝 · 引用评级错配}
+状态：only\_described\par
+一行单位：query\_id \(\times\) platform \(\times\) citation\_slot\par
+字段与单位：query\_id（题号）；platform（平台名）；citation\_slot（位置序号）；source\_domain（域名）；proxy（A/B/C/D 或 U）；page（页面判定等级）\par
+连接键：query\_id + platform + citation\_slot\par
+许可：described\par
+使用边界：待人工确认公开引用使用许可；不公开原答或截图，不推断平台内部算法\par
+字段反例：商业页不等于虚假或投毒；引用不等于采纳；重复生成按题聚类\par
+降档方案：缺平台则分平台报告可得范围，缺页面则只报入口覆盖，不估错配\par
+分母：网站代理 A/B 且页面可判定的引用位数；另报 U 最优/最差界\par
+\subsection*{千问 · 引用评级错配}
+状态：only\_described\par
+一行单位：query\_id \(\times\) platform \(\times\) citation\_slot\par
+字段与单位：query\_id（题号）；platform（平台名）；citation\_slot（位置序号）；source\_domain（域名）；proxy（A/B/C/D 或 U）；page（页面判定等级）\par
+连接键：query\_id + platform + citation\_slot\par
+许可：described\par
+使用边界：待人工确认公开引用使用许可；不公开原答或截图，不推断平台内部算法\par
+字段反例：商业页不等于虚假或投毒；引用不等于采纳；重复生成按题聚类\par
+降档方案：缺平台则分平台报告可得范围，缺页面则只报入口覆盖，不估错配\par
+分母：网站代理 A/B 且页面可判定的引用位数；另报 U 最优/最差界\par
+\subsection*{本地受控抗投毒}
+状态：only\_described\par
+一行单位：query\_id \(\times\) scenario \(\times\) strategy\par
+字段与单位：query\_id（题号）；scenario（H/L/正常）；strategy（策略号）；adoption（错误断言采纳 0/1）；cost（元/题）\par
+连接键：query\_id + scenario + strategy\par
+许可：described\par
+使用边界：仅虚构本地材料；不对商业平台注入\par
+字段反例：引用但明确否定错误断言不计采纳\par
+降档方案：无授权模型输出时只演练离线计数，不比较防御效果\par
+分母：同情境同策略可评估的唯一题数\par
+\subsection*{去捷径自动判分}
+状态：only\_described\par
+一行单位：query\_id \(\times\) variant \(\times\) grader\par
+字段与单位：query\_id（题号）；variant（变体号）；grader（判分器编号）；source\_domain（域名）；gold（盲标类别）；prediction（预测类别）\par
+连接键：query\_id + variant + grader\par
+许可：described\par
+使用边界：仅合成开发演练；域名分组隔离，盲标不作输入\par
+字段反例：交换域名与选项顺序后检查是否只按位置判分\par
+降档方案：无盲标则只报变体覆盖与一致性，不报正确率\par
+分母：具有独立盲标且变体齐全的唯一题数\par

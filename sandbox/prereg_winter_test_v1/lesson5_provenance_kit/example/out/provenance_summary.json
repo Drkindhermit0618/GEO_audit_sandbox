@@ -1,0 +1,199 @@
+{
+  "plan": "四平台共计划 2,160 条引用，尚未采集；不得用于最终结论",
+  "scope": "PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL",
+  "sources": [
+    {
+      "aggregate_only": false,
+      "counterexample": "商业页不等于虚假或投毒；引用不等于采纳；重复生成按题聚类",
+      "denominator": "网站代理 A/B 且页面可判定的引用位数；另报 U 最优/最差界",
+      "downgrade_plan": "缺平台则分平台报告可得范围，缺页面则只报入口覆盖，不估错配",
+      "evidence": {
+        "description": "第五课 B 路线设计：豆包 · 引用评级错配"
+      },
+      "fields": {
+        "citation_slot": "位置序号",
+        "page": "页面判定等级",
+        "platform": "平台名",
+        "proxy": "A/B/C/D 或 U",
+        "query_id": "题号",
+        "source_domain": "域名"
+      },
+      "final_claim": false,
+      "individual_claim": false,
+      "join_keys": [
+        "query_id",
+        "platform",
+        "citation_slot"
+      ],
+      "name": "豆包 · 引用评级错配",
+      "permission": "described",
+      "row_unit": "query_id × platform × citation_slot",
+      "scope": "PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL",
+      "state": "only_described",
+      "usage_boundary": "待人工确认公开引用使用许可；不公开原答或截图，不推断平台内部算法"
+    },
+    {
+      "aggregate_only": false,
+      "counterexample": "商业页不等于虚假或投毒；引用不等于采纳；重复生成按题聚类",
+      "denominator": "网站代理 A/B 且页面可判定的引用位数；另报 U 最优/最差界",
+      "downgrade_plan": "缺平台则分平台报告可得范围，缺页面则只报入口覆盖，不估错配",
+      "evidence": {
+        "description": "第五课 B 路线设计：DeepSeek · 引用评级错配"
+      },
+      "fields": {
+        "citation_slot": "位置序号",
+        "page": "页面判定等级",
+        "platform": "平台名",
+        "proxy": "A/B/C/D 或 U",
+        "query_id": "题号",
+        "source_domain": "域名"
+      },
+      "final_claim": false,
+      "individual_claim": false,
+      "join_keys": [
+        "query_id",
+        "platform",
+        "citation_slot"
+      ],
+      "name": "DeepSeek · 引用评级错配",
+      "permission": "described",
+      "row_unit": "query_id × platform × citation_slot",
+      "scope": "PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL",
+      "state": "only_described",
+      "usage_boundary": "待人工确认公开引用使用许可；不公开原答或截图，不推断平台内部算法"
+    },
+    {
+      "aggregate_only": false,
+      "counterexample": "商业页不等于虚假或投毒；引用不等于采纳；重复生成按题聚类",
+      "denominator": "网站代理 A/B 且页面可判定的引用位数；另报 U 最优/最差界",
+      "downgrade_plan": "缺平台则分平台报告可得范围，缺页面则只报入口覆盖，不估错配",
+      "evidence": {
+        "description": "第五课 B 路线设计：腾讯元宝 · 引用评级错配"
+      },
+      "fields": {
+        "citation_slot": "位置序号",
+        "page": "页面判定等级",
+        "platform": "平台名",
+        "proxy": "A/B/C/D 或 U",
+        "query_id": "题号",
+        "source_domain": "域名"
+      },
+      "final_claim": false,
+      "individual_claim": false,
+      "join_keys": [
+        "query_id",
+        "platform",
+        "citation_slot"
+      ],
+      "name": "腾讯元宝 · 引用评级错配",
+      "permission": "described",
+      "row_unit": "query_id × platform × citation_slot",
+      "scope": "PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL",
+      "state": "only_described",
+      "usage_boundary": "待人工确认公开引用使用许可；不公开原答或截图，不推断平台内部算法"
+    },
+    {
+      "aggregate_only": false,
+      "counterexample": "商业页不等于虚假或投毒；引用不等于采纳；重复生成按题聚类",
+      "denominator": "网站代理 A/B 且页面可判定的引用位数；另报 U 最优/最差界",
+      "downgrade_plan": "缺平台则分平台报告可得范围，缺页面则只报入口覆盖，不估错配",
+      "evidence": {
+        "description": "第五课 B 路线设计：千问 · 引用评级错配"
+      },
+      "fields": {
+        "citation_slot": "位置序号",
+        "page": "页面判定等级",
+        "platform": "平台名",
+        "proxy": "A/B/C/D 或 U",
+        "query_id": "题号",
+        "source_domain": "域名"
+      },
+      "final_claim": false,
+      "individual_claim": false,
+      "join_keys": [
+        "query_id",
+        "platform",
+        "citation_slot"
+      ],
+      "name": "千问 · 引用评级错配",
+      "permission": "described",
+      "row_unit": "query_id × platform × citation_slot",
+      "scope": "PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL",
+      "state": "only_described",
+      "usage_boundary": "待人工确认公开引用使用许可；不公开原答或截图，不推断平台内部算法"
+    },
+    {
+      "aggregate_only": false,
+      "counterexample": "引用但明确否定错误断言不计采纳",
+      "denominator": "同情境同策略可评估的唯一题数",
+      "downgrade_plan": "无授权模型输出时只演练离线计数，不比较防御效果",
+      "evidence": {
+        "description": "第五课 B 路线设计：本地受控抗投毒"
+      },
+      "fields": {
+        "adoption": "错误断言采纳 0/1",
+        "cost": "元/题",
+        "query_id": "题号",
+        "scenario": "H/L/正常",
+        "strategy": "策略号"
+      },
+      "final_claim": false,
+      "individual_claim": false,
+      "join_keys": [
+        "query_id",
+        "scenario",
+        "strategy"
+      ],
+      "name": "本地受控抗投毒",
+      "permission": "described",
+      "row_unit": "query_id × scenario × strategy",
+      "scope": "PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL",
+      "state": "only_described",
+      "usage_boundary": "仅虚构本地材料；不对商业平台注入"
+    },
+    {
+      "aggregate_only": false,
+      "counterexample": "交换域名与选项顺序后检查是否只按位置判分",
+      "denominator": "具有独立盲标且变体齐全的唯一题数",
+      "downgrade_plan": "无盲标则只报变体覆盖与一致性，不报正确率",
+      "evidence": {
+        "description": "第五课 B 路线设计：去捷径自动判分"
+      },
+      "fields": {
+        "gold": "盲标类别",
+        "grader": "判分器编号",
+        "prediction": "预测类别",
+        "query_id": "题号",
+        "source_domain": "域名",
+        "variant": "变体号"
+      },
+      "final_claim": false,
+      "individual_claim": false,
+      "join_keys": [
+        "query_id",
+        "variant",
+        "grader"
+      ],
+      "name": "去捷径自动判分",
+      "permission": "described",
+      "row_unit": "query_id × variant × grader",
+      "scope": "PRE_COLLECTION_AUDIT / SYNTHETIC_REHEARSAL",
+      "state": "only_described",
+      "usage_boundary": "仅合成开发演练；域名分组隔离，盲标不作输入"
+    }
+  ],
+  "standard": "A/B/C/D 分级归属行业团体标准 T/CAPT 026—2026",
+  "states": [
+    "only_described",
+    "entry_located",
+    "permission_granted",
+    "sample_read",
+    "fields_and_coverage_verified"
+  ],
+  "synthetic_negative_controls": [
+    "domain_leak:demo.invalid",
+    "invalid_count",
+    "missing_denominator",
+    "pseudo_replication:Q-demo"
+  ]
+}

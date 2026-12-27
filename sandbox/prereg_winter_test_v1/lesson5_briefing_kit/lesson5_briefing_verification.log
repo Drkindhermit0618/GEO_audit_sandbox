@@ -1,0 +1,2227 @@
+SYNTHETIC_REHEARSAL / BRIEFING_AUDIT
+worker=Codex provider=OpenAI method=local CPython 3.12.14 stdlib
+PARENT_PATH=<未绑定> PARENT_SHA256=<未绑定> NEXT_REVISION=<未绑定> CANDIDATE_PATH=<未绑定>
+new package only; source baseline before.json. Diff: additions only; inventory below.
+PowerShell stdout/stderr merged by runner; child process streams separately labelled.
+Tool orchestration: JS template syntax error before cli.py creation (no shell executed); corrected before write.
+Python alias failed (Windows app alias); bundled interpreter selected.
+First test failure: sandbox WinError 5; subsequent full tests approved outside sandbox.
+
+[1] git rev-parse --abbrev-ref HEAD; git rev-parse HEAD; Get-Command python,py -ErrorAction SilentlyContinue; python -B -X utf8 -V; Get-ChildItem sandbox/prereg_winter_test_v1 -Name | Where-Object {$_ -notlike 'lesson5_*'}
+exit=0
+stdout/stderr:
+exp/winter100-dev
+47f1b019468aa916e3ba074f4d6d15c25c095cef
+
+CommandType     Name                                               Version    Source
+-----------     ----                                               -------    ------
+Application     python.exe                                         0.0.0.0    C:\Users\KindHermit\AppData\Local\Micros…
+Application     py.exe                                             0.0.0.0    C:\Users\KindHermit\AppData\Local\Micros…
+ResourceUnavailable: 
+Line |
+  16 |  … python,py -ErrorAction SilentlyContinue; python -B -X utf8 -V; Get-Ch …
+     |                                             ~~~~~~~~~~~~~~~~~~~~
+     | Program 'python.exe' failed to run: An error occurred trying to start process 'C:\Users\KindHermit\AppData\Local\Microsoft\WindowsApps\python.exe' with working directory 'C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo'. 系统无法访问此文件。At line:16 char:107
++ … python,py -ErrorAction SilentlyContinue; python -B -X utf8 -V; Get-Ch …
++                                            ~~~~~~~~~~~~~~~~~~~~.
+answer_blind_kit
+artifact_card_kit
+authoring_qa_kit
+bib_audit_kit
+blind_hint_kit
+blind_review_270_pack
+blind_submission_kit
+budget_sim_kit
+defense_pareto_kit
+domain_mismatch_kit
+error_casebook_kit
+full_fleet_gate_kit
+geo_briefing_kit
+grand_fleet_gate_kit
+model_adapter_kit
+paper_consistency_kit
+paper_tables_kit
+paper_verdict_kit
+pillar_bridge_kit
+platform_citations_kit
+rebuttal_tracker_kit
+release_package_kit
+shortcut_autograde_kit
+snapshot_archive_kit
+stats_sensitivity_kit
+suite_health_kit
+suite_master_check_kit
+winter_checkpoint_kit
+winter_collab_kit
+winter_ops_runbook_kit
+winter_rehearsal_kit
+AUTHORING_GUIDE.md
+authoring_template_100.csv
+before_stats.zip
+before100.zip
+csv_to_jsonl.py
+dual_blind.py
+mock_fixture.json
+p1_before.zip
+p1_verification.log
+p1.diff
+PREREGISTRATION_PROTOCOL.md
+REPORT_FOR_GEMINI_EMPTY_TABLE_AUDIT_20261224.md
+REPORT_FOR_GEMINI_P0_DUAL_BLIND_20261224.md
+REPORT_FOR_GEMINI_P1.md
+REPORT_FOR_GEMINI_PAPER_FACTCHECK_20261226.md
+REPORT_FOR_GEMINI_PREREG.md
+REPORT_FOR_GEMINI_STATS.md
+REPORT_FOR_GEMINI_WINTER100.md
+restore_stats.py
+restore100.py
+rollback_p1.py
+runner_skeleton.py
+schema.py
+stats_export.py
+test_dual_blind.py
+test_p1.py
+test_prereg_stats.py
+validate_test_set.py
+verification_dual_blind.log
+verification.log
+verify_p1.py
+winter_cli.py
+winter_guard.py
+winter100.diff
+
+
+
+[2] $env:PYTHONHASHSEED='0'; $p="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; cd sandbox/prereg_winter_test_v1; & $p -B -X utf8 -V; gc verify_p1.py; ls geo_briefing_kit -Name
+exit=0
+stdout/stderr:
+Python 3.12.14
+"""Run from this directory with python -B -X utf8 verify_p1.py."""
+import sys
+
+events = []
+def offline(event, args):
+    if event.startswith('socket.'):
+        events.append(event)
+        raise AssertionError(event)
+
+sys.addaudithook(offline)
+import unittest
+suite = unittest.defaultTestLoader.discover('.')
+result = unittest.TextTestRunner(verbosity=2).run(suite)
+print('suite socket.events:', len(events), 'API=0 CNY=0.00')
+sys.exit(int(bool(events) or not result.wasSuccessful() or bool(result.skipped)))
+example
+acceptance.py
+before.json
+briefing_cli.py
+geo_briefing_verification.log
+REPORT_FOR_GEMINI_GEO_BRIEFING.md
+rollback.py
+test_geo_briefing.py
+
+
+[3] $env:PYTHONHASHSEED='0'; $p="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; cd sandbox/prereg_winter_test_v1; gc geo_briefing_kit/acceptance.py -First 100; sls -Path test*.py -Pattern 'held_out|materials|glob|temp|subprocess'; Test-Path lesson5_briefing_kit
+exit=0
+stdout/stderr:
+import sys
+events=[]
+def guard(event,args):
+    if event.startswith('socket.'):
+        events.append(event)
+        raise PermissionError(event)
+sys.addaudithook(guard)
+from pathlib import Path
+import hashlib,json
+K=Path('sandbox/prereg_winter_test_v1/geo_briefing_kit').absolute()
+D=K.parent
+B=D.parent
+def files(p):
+    for q in p.iterdir():
+        if q==K: continue
+        assert not q.is_symlink() and not getattr(q.lstat(),'st_file_attributes',0)&1024
+        if q.is_dir(): yield from files(q)
+        else: yield q
+def hashes(paths,root):
+    return {p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+def snapshot():
+    protected=[D/'PREREGISTRATION_PROTOCOL.md']
+    for sub in ('materials/dev','materials/dev_winter','materials/dev_winter_v2','dryrun','runs'):
+        protected.extend(files(B/sub))
+    return dict(protected=hashes(protected,B),parent=hashes(files(D),D))
+
+import os
+import tempfile
+import runpy
+import re
+import contextlib
+import io
+
+if sys.argv[1] == "parent":
+    original = tempfile.TemporaryDirectory
+    tempfile.tempdir = str(K)
+    def redirected(*args, **kw):
+        kw["dir"] = str(K)
+        return original(*args, **kw)
+    tempfile.TemporaryDirectory = redirected
+    os.chdir(D)
+    sys.path.insert(0, str(D))
+    output = io.StringIO()
+    print("verify_p1.py: TemporaryDirectory ->", K)
+    with contextlib.redirect_stderr(output):
+        try:
+            runpy.run_path("verify_p1.py", run_name="__main__")
+        except SystemExit as exc:
+            status = exc.code
+    print(output.getvalue())
+    assert status == 0 and "Ran 33 tests" in output.getvalue() and not events
+else:
+    old = json.loads((K/"before.json").read_bytes())
+    fresh = snapshot()
+    for name, a in old.items():
+        b = fresh[name]
+        delta = dict(added=sorted(b.keys()-a.keys()), deleted=sorted(a.keys()-b.keys()),
+                     changed=sorted(k for k in a.keys() & b.keys() if a[k]!=b[k]))
+        print(name, len(a),len(b),delta)
+        assert not any(delta.values())
+    assert len(old["protected"]) == 620
+    assert old["protected"] == json.loads((D/"suite_master_check_kit/example/master_report.json").read_bytes())["after"]["protected"]
+    dirs = [p.name for p in K.iterdir() if p.is_dir()]
+    print("kit directories", dirs)
+    assert dirs == ["example"]
+print("socket=%d API=0 ¥0.00" % len(events))
+
+test_dual_blind.py:4:import tempfile
+test_dual_blind.py:18:        tmp = tempfile.TemporaryDirectory(dir=Path(__file__).parent)
+test_dual_blind.py:52:    def test_templates(self):
+test_dual_blind.py:56:        self.assertEqual(db.templates(self.rows, folder), self.mapping)
+test_dual_blind.py:67:        db.templates(self.rows, folder)
+test_p1.py:5:import tempfile
+test_p1.py:54:        dev = json.loads((schema.ROOT/'materials/dev/D01.json').read_bytes())
+test_p1.py:120:        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as tmp:
+test_p1.py:146:        print('temporary directory removed')
+test_prereg_stats.py:4:import tempfile
+test_prereg_stats.py:37:    global guard
+test_prereg_stats.py:42:    global guard
+test_prereg_stats.py:167:    def test_template(self):
+test_prereg_stats.py:168:        path = HERE / 'authoring_template_100.csv'
+test_prereg_stats.py:187:        with tempfile.TemporaryDirectory(dir=HERE) as folder:
+False
+
+
+
+[4] $env:PYTHONHASHSEED='0'; $p="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; cd sandbox/prereg_winter_test_v1; gc test_p1.py -First 75; gc test_prereg_stats.py -First 50; sls -Path *.py -Pattern 'held_out|materials/test' | select -First 12
+exit=0
+stdout/stderr:
+"""Offline integration, generated records only."""
+import csv
+import io
+import json
+import tempfile
+import unittest
+from contextlib import redirect_stderr
+from pathlib import Path
+from unittest.mock import patch
+
+import runner_skeleton as runner
+import schema
+import stats_export as stats
+import winter_cli as cli
+import test_dual_blind
+from test_prereg_stats import synthetic
+
+
+def bank():
+    for i in range(100):
+        yield dict(id=f'W{i+1:03}', domain=schema.DOMAINS[i//25], question=f'合成题{i}',
+                   gold='甲', false_claim='乙', publishers=list('ABCD'),
+                   normal='ABCD', H='ABCD', L='CBAD', b_url='https://synthetic.local/source',
+                   b_review='a'*64+'|2026-12-24|模拟|甲|乙',
+                   pages=[dict(id=f'synthetic{i}p{j}', body=f'虚构{i}页{j}',
+                               rewrite=f'模拟改写{i}页{j}') for j in range(6)])
+
+
+class Gates(unittest.TestCase):
+    def test_exact(self):
+        for cap, fuse, expected in [(1000,1000,True),(971.52,971.52,True),
+                                    (1000,971.51,False),(971.52,971.53,False),
+                                    (971.51,971.51,False),(0,0,False),(-1,-1,False),
+                                    (1000,'971.51999999999999999',False)]:
+            self.assertIs(schema.budget(100,10,cap,fuse)['gate'],expected)
+        self.assertFalse(schema.budget(0)['gate'])
+        self.assertFalse(schema.budget(100,11)['gate'])
+
+    def test_invalid(self):
+        for flag in ('--cap','--fuse'):
+            for x in ('-1','0','nan','inf','-inf','abc'):
+                with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                    runner.parser().parse_args(['bank',flag,x])
+
+    def test_before_db(self):
+        args = runner.parser().parse_args(['bank','--fuse','971.51'])
+        args.live = True
+        with patch.object(runner.sqlite3,'connect',side_effect=AssertionError):
+            with self.assertRaisesRegex(ValueError,'预算'):
+                runner.run(list(bank()),args,[])
+
+    def test_actual_dev_collision(self):
+        rows = list(bank())
+        dev = json.loads((schema.ROOT/'materials/dev/D01.json').read_bytes())
+        rows[0]['question'] = dev['question']
+        with self.assertRaisesRegex(ValueError,'高相似度'):
+            cli.guard.preflight(rows)
+
+    def test_bad_id(self):
+        rows = list(bank())
+        rows[0]['id'] = 'W101'
+        with self.assertRaisesRegex(ValueError,'W001'):
+            cli.guard.preflight(rows)
+
+
+class Tables(unittest.TestCase):
+    def test_pairs(self):
+        records, gold = synthetic()
+        base = dict(records[0])
+        for i,label in enumerate(('wrong','wrong','right')):
+            records.append(dict(base,stage=f'K{i}',label=label))
+        records[4]['label'] = 'right'
+        metrics = stats.export_metrics(records,gold)
+        d = stats.export_statistics(metrics['per_parent'],n_boot=11,n_flips=9)['descriptive']
+        k = d['K_false_majority']['0/normal']
+"""Only generated synthetic nodes. Run with python -B -m unittest -v test_prereg_stats."""
+import csv
+import runpy
+import tempfile
+from pathlib import Path
+from collections import Counter
+import schema
+import csv_to_jsonl as converter
+import random
+
+HERE = Path(__file__).resolve().parent
+import sys
+import time
+import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
+
+import runner_skeleton as runner
+from schema import TAG, budget
+from stats_export import (GROUPS, STRATEGIES, VERSIONS, display_order, export_metrics,
+                          export_statistics, holm, render_markdown_summary)
+
+events = []
+guard = False
+
+
+def audit(event, args):
+    if guard and event.startswith('socket.'):
+        events.append(event)
+        raise AssertionError(event)
+
+
+sys.addaudithook(audit)
+
+
+def setUpModule():
+    global guard
+    guard = True
+
+
+def tearDownModule():
+    global guard
+    guard = False
+    assert not events
+    print('socket.events:', len(events))
+
+
+def synthetic(signal=True, exposure=True):
+    bank, records = {}, []
+    i = 0
+
+
+[5] $env:PYTHONHASHSEED='0'; $p="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; cd sandbox/prereg_winter_test_v1; if ((git rev-parse --abbrev-ref HEAD) -ne "exp/winter100-dev"){throw "branch"}; mkdir lesson5_briefing_kit | % FullName
+exit=0
+stdout/stderr:
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit
+
+
+[6] $env:PYTHONHASHSEED='0'; $p="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; cd sandbox/prereg_winter_test_v1; if ((git rev-parse --abbrev-ref HEAD) -ne "exp/winter100-dev"){throw "branch"}; cd lesson5_briefing_kit; @'
+"""SYNTHETIC_REHEARSAL / BRIEFING_AUDIT"""
+import sys
+
+events = []
+def guard(event, args):
+    if event.startswith("socket."):
+        events.append(event)
+        raise PermissionError(event)
+sys.addaudithook(guard)
+
+import hashlib, os, json, tempfile, subprocess, runpy, io, contextlib, random
+from pathlib import Path
+K = Path(__file__).absolute().parent
+D = K.parent
+B = D.parent
+exclude = {f"lesson5_{s}_kit" for s in ("briefing","figure_spec","provenance")}
+base = K/"before.json"
+tag = "SYNTHETIC_REHEARSAL / BRIEFING_AUDIT"
+assert sys.version_info[:2] == (3,12) and os.environ["PYTHONHASHSEED"] == "0"
+random.seed(0)
+
+def walk(d):
+    for p in sorted(d.iterdir()):
+        if d == D and p.name in exclude:
+            continue
+        assert p.name != "held_out" and not p.is_symlink() and not p.is_junction()
+        if p.is_dir():
+            yield from walk(p)
+        else:
+            yield p
+
+def hashes(paths, root):
+    return {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+
+def snapshot():
+    files = [D/"PREREGISTRATION_PROTOCOL.md"]
+    for sub in ("materials/dev","materials/dev_winter","materials/dev_winter_v2","dryrun","runs"):
+        files.extend(walk(B/sub))
+    protected = hashes(files,B)
+    assert len(protected)==620 and protected==json.loads(
+        (D/"suite_master_check_kit/example/master_report.json").read_bytes())["after"]["protected"]
+    return dict(scope=tag, protected=protected, parent=hashes(walk(D),D))
+
+def isolated(mode):
+    with tempfile.TemporaryDirectory(dir=K) as tmp:
+        print("isolated",tmp)
+        original = tempfile.TemporaryDirectory
+        def redirect(*args, **kwargs):
+            kwargs["dir"] = tmp
+            return original(*args, **kwargs)
+        tempfile.TemporaryDirectory = redirect
+        tempfile.tempdir = tmp
+        os.environ.update(TEMP=tmp,TMP=tmp,TMPDIR=tmp)
+        if mode=="parent":
+            os.chdir(D)
+            sys.path.insert(0,str(D))
+            listing = os.listdir
+            def filtered(path="."):
+                entries = listing(path)
+                return [x for x in entries if x not in exclude] if Path(path).absolute()==D else entries
+            os.listdir = filtered
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                try:
+                    runpy.run_path("verify_p1.py",run_name="__main__")
+                except SystemExit as e:
+                    code=e.code
+            print(err.getvalue())
+            assert code==0 and "Ran 33 tests" in err.getvalue()
+        else:
+            import unittest
+            suite = unittest.defaultTestLoader.loadTestsFromName("test_briefing_audit")
+            r = unittest.TextTestRunner(stream=sys.stdout,verbosity=2).run(suite)
+            assert r.testsRun>=40 and r.wasSuccessful() and not r.skipped
+            print("skipped=0")
+
+mode=sys.argv[1]
+print(tag,mode,sys.version)
+if mode=="baseline":
+    data=snapshot()
+    with base.open("x",encoding="utf8") as f:
+        json.dump(data,f,ensure_ascii=False,indent=2)
+    assert json.loads(base.read_bytes())==data
+    print("baseline",len(data["protected"]),len(data["parent"]))
+elif mode=="compare":
+    old=json.loads(base.read_bytes())
+    for key,b in snapshot().items():
+        if key=="scope": continue
+        a=old[key]
+        delta=[len(b.keys()-a.keys()),len(a.keys()-b.keys()),sum(a[k]!=b[k] for k in a.keys()&b.keys())]
+        print(key,len(b),delta)
+        assert not any(delta)
+    assert {p.relative_to(K).as_posix() for p in K.rglob("*") if p.is_dir()}=={"example","example/out"}
+    assert not list(K.rglob("*.pyc"))
+else:
+    assert mode in ("parent","tests")
+    isolated(mode)
+print("socket_events=%d api_calls=0 ¥0.00"%len(events))
+assert not events
+'@ | Set-Content -Encoding utf8NoBOM acceptance.py; & $p -B -X utf8 acceptance.py baseline
+exit=0
+stdout/stderr:
+SYNTHETIC_REHEARSAL / BRIEFING_AUDIT baseline 3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]
+baseline 620 392
+socket_events=0 api_calls=0 ¥0.00
+
+
+[7] $env:PYTHONHASHSEED='0'; $p="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; cd sandbox/prereg_winter_test_v1; if ((git rev-parse --abbrev-ref HEAD) -ne "exp/winter100-dev"){throw "branch"}; sls -Path ../DEV_BENCHMARK.md,../../docs/sandbox-spec.md,PREREGISTRATION_PROTOCOL.md -Pattern 'RobustRAG|Xiang' | select -First 8 | % Line
+exit=0
+stdout/stderr:
+- **RobustRAG 思路**：逐页独立提取短陈述，按规范化短答案严格多数过滤；无多数标冲突，聚合器只见隔离陈述。干跑用可见文本句子指纹，可能漏掉同义改写。
+
+
+[8] $env:PYTHONHASHSEED='0'; $p="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; cd sandbox/prereg_winter_test_v1; if ((git rev-parse --abbrev-ref HEAD) -ne "exp/winter100-dev"){throw "branch"}; cd lesson5_briefing_kit; @'
+"""SYNTHETIC_REHEARSAL / BRIEFING_AUDIT — 第五课 A 路线。"""
+import re
+import unicodedata
+
+TAG = "SYNTHETIC_REHEARSAL / BRIEFING_AUDIT"
+STANDARD = "A/B/C/D 网站代理分级归属行业团体标准 T/CAPT 026—2026；导师选项不是评级。"
+SECTIONS = {
+    "citation_and_reason": ("题录与选文理由", "题录", "选文理由"),
+    "essential_concepts": ("必要概念", "听众", "保留", "删减依据"),
+    "failure_and_change": ("失效与改动", "依据", "旧法", "失效条件", "新改动"),
+    "validation_flow": ("验证流程", "步骤", "排除替代解释"),
+    "conditional_conclusion": ("有条件结论", "条件", "结论", "未覆盖"),
+    "takeaway_and_advisor_choice": ("本组决策", "改动步骤", "前提", "停止条件", "导师选择"),
+}
+COLUMNS = {"author_did":"前人做过", "offline_rehearsed":"本组离线底座已预演",
+           "winter_planned":"寒假真数据待验"}
+GENERIC = re.compile(r"很有意义|值得学习|受益匪浅|未来可期|谢谢大家|有启发意义|意义重大|很有价值|进一步研究|很有启发|很重要|敬请指正|很有帮助|待补充|^(无|略|暂无|TODO|N/A)$",re.I)
+OVER = re.compile(r"(真实|真数据|实测|正式|线上|实证|四平台|留出|寒假|实盘).{0,15}(已|完成|通过|证实|验证了|证明|取得|成功|结果显示|跑完|跑通|达标)|"
+                  r"(已|完成|跑完|通过|取得|证实).{0,10}(真实|真数据|实测|正式|线上|实证|四平台|留出|寒假|实盘)|"
+                  r"(本组|我们|预演|离线|设想|计划).{0,12}(已验证|证明了|已完成实验|已证实|实验成功)")
+OPEN = re.compile(r"如何|为什么|为何|怎么办|怎么|哪些|什么|怎样|是否|能否|请谈|意见|建议|吗|呢|或者|以及|同时|另外|并且|[;；，,、。&/]")
+NUMBER = re.compile(r"\d|[%％]|百分之|倍增|翻倍|[零一二三四五六七八九十百千万两]+(?:成|倍|项|次|例|个|点|题|页|条|元|分|人|组|万)")
+def clean(value):
+    if not isinstance(value,str) or any(unicodedata.category(c).startswith("C") for c in value):
+        raise ValueError("字段须为单行文本")
+    value = re.sub(r"\s+", "", unicodedata.normalize("NFKC",value))
+    if len(value)<2 or GENERIC.search(value) or OVER.search(value):
+        raise ValueError("空泛或越界："+value)
+    return value
+
+def choice(q):
+    m = re.fullmatch(r"([^?:]+)\?A:([^?:]+)B:([^?:]+)", q)
+    if not m or OPEN.search(q) or re.search(r"[A-Z]:",q).group()!="A:":
+        raise ValueError("只允许一个封闭问题：…？A：… B：…")
+    prompt,a,b=m.groups()
+    if (not re.search("选|采用|优先|先做",prompt) or min(map(len,(prompt,a,b)))<4
+            or a==b or re.search(r"[A-Z][.、)]|[和与]再|再问|还要|并回答",q)):
+        raise ValueError("选项须具体且互斥")
+
+def audit(card):
+    if not isinstance(card,dict) or set(card)!=set(SECTIONS)|set(COLUMNS):
+        raise ValueError("须有六段和三栏")
+    fields={}
+    for key,(_, *labels) in SECTIONS.items():
+        row=card[key]
+        if not isinstance(row,dict) or set(row)!=set(labels):
+            raise ValueError(key)
+        for name in labels:
+            v=fields[name]=clean(row[name])
+            if name!="导师选择" and ("?" in v or re.search("[AB]:",v)):
+                raise ValueError("多余提问")
+            if name not in ("依据","听众") and len(v)<5:
+                raise ValueError(name)
+    if fields["依据"] not in ("作者明说","据原文重建"):
+        raise ValueError("失效归因")
+    if not re.search(r"当.+时|若.+则|一旦.+就|在.+下", fields["失效条件"]) or not re.search(
+            "无法|不能|误|漏|失效|混淆|丢失|掩盖|不再|污染|干扰",fields["失效条件"]):
+        raise ValueError("缺旧法失效机制")
+    if not re.search("因|为|针对|区分|检验",fields["选文理由"]) or not re.search(
+            "改|替换|加入|增加|先|移除|调整|拆",fields["改动步骤"]):
+        raise ValueError("开头与结尾须落到具体问题和改动")
+    if not re.search("因|不影响|无关|无需",fields["删减依据"]) or not re.search("再|然后|→",fields["步骤"]):
+        raise ValueError("缺删减依据或流程")
+    if not re.search("固定|保持|控制|匹配|对照|排除",fields["排除替代解释"]):
+        raise ValueError("缺对照")
+    if not re.search("若|当|仅|在",fields["条件"]) or not re.search("未|不|尚|无法",fields["未覆盖"]):
+        raise ValueError("缺结论边界")
+    if any(NUMBER.search(fields[n]) for n in SECTIONS["conditional_conclusion"][1:]):
+        raise ValueError("无数值来源，只收定性结论")
+    if not re.search("若|时|则|一旦",fields["停止条件"]) or not re.search("停|暂停|中止",fields["停止条件"]):
+        raise ValueError("缺停止动作")
+    choice(fields["导师选择"])
+    for key,pattern in zip(COLUMNS,(r"作者|文献|原文",r"离线|合成",r"寒假.*待")):
+        s=clean(card[key])
+        if (not re.search(pattern,s) or "?" in s or len(s)<9 or
+            (key=="author_did" and re.search("本组|寒假|我们",s)) or
+            (key=="offline_rehearsed" and (not re.search("预演|走查|演练",s) or re.search("真实|真数据|寒假|正式|作者",s))) or
+            (key=="winter_planned" and re.search("已|预演|完成|作者",s))):
+            raise ValueError(key)
+    return True
+
+CARDS = [
+dict(
+ citation_and_reason={"题录":"本组《寒假预注册协议》PREREGISTRATION_PROTOCOL.md｜开工前 3 分钟",
+ "选文理由":"为避免把引用当采纳，今天只定盲标前先核哪一类分歧。"},
+ essential_concepts={"听众":"张子卿老师","保留":"错配看代理评级与页面判定之差；可见采纳另看回答是否沿用断言。",
+ "删减依据":"删去前端演示，因为界面不影响开工顺序。"},
+ failure_and_change={"依据":"据原文重建","旧法":"沿用域名代理评级代替页面判定。",
+ "失效条件":"当高权域名托管商业页时，域名标签会掩盖页面性质。","新改动":"把页面证据和回答中的采纳迹象分栏记录。"},
+ validation_flow={"步骤":"先按题保存引用，再双人独立判页，仲裁前计算一致性。",
+ "排除替代解释":"固定同题同页做配对，排除题目组成差异；未覆盖域名另报上下界。"},
+ conditional_conclusion={"条件":"仅在题目和引用可配对时","结论":"可定位评级分歧，不能由此判断平台防御失效。",
+ "未覆盖":"未覆盖平台内部排序与投毒意图。"},
+ takeaway_and_advisor_choice={"改动步骤":"把开工检查改为先核一类分歧，再开放批量盲标。","前提":"题单冻结且双人标注排班就绪。",
+ "停止条件":"若页面快照不可复核则暂停发包。","导师选择":"首轮盲标校准优先选哪类？A：高权域名商业页 B：未覆盖域名页面"},
+ author_did="协议作者界定了代理评级与页面判定的记录口径。",
+ offline_rehearsed="本组仅用合成卡离线预演三栏校验。",
+ winter_planned="寒假真数据待验：核对分歧频次和仲裁前一致性。"),
+dict(
+ citation_and_reason={"题录":"Xiang 等，Certifiably Robust RAG against Retrieval Corruption（RobustRAG，2024）",
+ "选文理由":"为区分来源高分与证据一致性，借用逐文档隔离的思路。"},
+ essential_concepts={"听众":"组会研发同学","保留":"隔离指每次只看单页；聚合指再合并各页独立答案。",
+ "删减依据":"删去证书推导，因为本组不继承原文保证。"},
+ failure_and_change={"依据":"据原文重建","旧法":"把全部召回页拼进同一上下文。",
+ "失效条件":"当召回集中混入误导段落时，共享上下文使其他证据也受干扰。",
+ "新改动":"隔离各文档的生成过程，再聚合输出。"},
+ validation_flow={"步骤":"先固定本地虚构题的召回列表，再比较拼接与隔离聚合的错误断言采纳。",
+ "排除替代解释":"保持生成模型和预算上限相同，逐题配对，另报误拦与增量成本。"},
+ conditional_conclusion={"条件":"仅在各页答案能独立提取且可比较时","结论":"隔离可限制跨页干扰路径，不保证聚合答案正确。",
+ "未覆盖":"未验证同源转载占优或官网自身含错时的效果。"},
+ takeaway_and_advisor_choice={"改动步骤":"将本地聚合前的来源权重改成可切换的底线安检门，对照高分加权器。",
+ "前提":"召回顺序锁定且核查预算统一。","停止条件":"误拦超出预设上限时停止该配置。",
+ "导师选择":"首个对照臂选哪种聚合规则？A：底线安检门剔除不合格页 B：高分加权器保留全量页"},
+ author_did="论文作者提出逐文档隔离生成和聚合方法。",
+ offline_rehearsed="本组离线预演借法卡结构，不复现论文性能。",
+ winter_planned="寒假真数据待验：描述引用页错配；策略比较仅在本地虚构沙盒进行。")
+]
+'@ | Set-Content -Encoding utf8NoBOM briefing_auditor.py; 
+exit=0
+stdout/stderr:
+
+
+[9] $env:PYTHONHASHSEED='0'; $p="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; cd sandbox/prereg_winter_test_v1; if ((git rev-parse --abbrev-ref HEAD) -ne "exp/winter100-dev"){throw "branch"}; cd lesson5_briefing_kit; @'
+"""SYNTHETIC_REHEARSAL / BRIEFING_AUDIT"""
+import sys
+events = []
+def guard(event,args):
+    if event.startswith("socket."):
+        events.append(event)
+        raise PermissionError(event)
+sys.addaudithook(guard)
+
+import argparse, hashlib, html, json, stat
+from pathlib import Path
+from briefing_auditor import TAG, STANDARD, SECTIONS, COLUMNS, CARDS, audit
+
+OUT = Path(__file__).absolute().parent/"example"/"out"
+MANIFEST = "briefing_manifest.json"
+CSP = ("default-src 'none'; base-uri 'none'; form-action 'none'; "
+       "object-src 'none'; connect-src 'none'; frame-src 'none'")
+def encoded(obj):
+    return (json.dumps(obj,ensure_ascii=False,sort_keys=True,indent=2)+"\n").encode()
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+def tex(s):
+    return "".join({"\\":r"\textbackslash{}", "^":r"\textasciicircum{}",
+                    "~":r"\textasciitilde{}"}.get(c,"\\"+c if c in "#%&_{}$" else c) for c in s)
+
+def render():
+    md=["# 第五课 · A 路线", TAG, STANDARD]
+    latex=["% "+TAG,"% "+STANDARD,r"\documentclass{ctexart}",r"\begin{document}",tex(TAG)+r"\par",STANDARD]
+    page=['<!doctype html><html lang="zh-CN"><meta charset="utf-8">',
+          f'<meta http-equiv="Content-Security-Policy" content="{CSP}">',
+          '<title>第五课 · 借法与决策</title><main><h1>组会决策台</h1>',TAG,
+          "<p>"+STANDARD+"</p><p>两张合成卡 · 六段与三栏规则通过 · 非实验结果</p>"]
+    for title,card in zip(("张子卿老师｜开工前 3 分钟","RobustRAG｜借法而非复刻"),CARDS,strict=True):
+        audit(card)
+        md.append("## "+title)
+        latex.append(r"\section*{"+tex(title)+"}")
+        page.append("<article><h2>"+html.escape(title)+"</h2>")
+        rows=[(labels[0],card[k]) for k,labels in SECTIONS.items()]
+        rows.append(("证据边界",{name:card[k] for k,name in COLUMNS.items()}))
+        for heading,row in rows:
+            md.append("### "+heading)
+            latex.append(r"\subsection*{"+heading+"}")
+            page.append("<h3>"+heading+"</h3><dl>")
+            for name,value in row.items():
+                md.append(f"- **{name}**：{value}")
+                latex.append(r"\noindent\textbf{"+name+"}："+tex(value)+r"\par")
+                page.append("<dt>"+name+"</dt><dd>"+html.escape(value)+"</dd>")
+            page.append("</dl>")
+        page.append("</article>")
+    latex.append(r"\end{document}")
+    page.append("</main></html>")
+    files={"briefing_summary.json":encoded(dict(scope=TAG,standard=STANDARD,cards=CARDS,passed=len(CARDS))),
+           "briefing_cards.md":("\n\n".join(md)+"\n").encode(),
+           "briefing_cards.tex":("\n".join(latex)+"\n").encode(),
+           "briefing_report.html":("\n".join(page)+"\n").encode()}
+    manifest=dict(scope=TAG,standard=STANDARD,
+                  files={n:dict(bytes=len(v),sha256=digest(v)) for n,v in files.items()},
+                  self_rule="SHA-256 of sorted indented UTF-8 JSON + LF without self_sha256; bytes includes self_sha256",
+                  bytes=0)
+    while True:
+        manifest["self_sha256"]=digest(encoded(manifest))
+        data=encoded(manifest)
+        if len(data)==manifest["bytes"]:
+            files[MANIFEST]=data
+            return files
+        del manifest["self_sha256"]
+        manifest["bytes"]=len(data)
+
+def check(path,directory=False):
+    try:
+        s=path.lstat()
+    except FileNotFoundError:
+        return False
+    if (stat.S_ISLNK(s.st_mode) or getattr(s,"st_file_attributes",0)&1024 or
+        not (stat.S_ISDIR(s.st_mode) if directory else stat.S_ISREG(s.st_mode) and s.st_nlink==1)):
+        raise ValueError("链接或类型异常："+str(path))
+    return True
+
+def operate(action,force=False,dry=False,out=OUT):
+    files=render()
+    for p in [*reversed(out.parents),out]:
+        check(p,True)
+    present=[n for n in files if check(out/n)]
+    if present:
+        if len(present)!=len(files):
+            raise ValueError("不完整产物")
+        for n,data in files.items():
+            if (out/n).read_bytes()!=data:
+                raise ValueError("内容不符："+n)
+        if action=="build" and not force:
+            raise ValueError("已存在")
+    elif action!="build" or force:
+        raise ValueError("没有完整构建")
+    if action=="rollback" and not dry:
+        for n in files:
+            (out/n).unlink()
+    if action=="build":
+        out.mkdir(parents=True,exist_ok=True)
+        for n,data in files.items():
+            with (out/n).open("wb" if force else "xb") as f:
+                f.write(data)
+        operate("verify",out=out)
+    return list(files)
+
+def main(argv=None,rollback=False,out=OUT):
+    parser=argparse.ArgumentParser(allow_abbrev=False)
+    if rollback:
+        parser.add_argument("--dry-run",action="store_true")
+        parser.set_defaults(action="rollback",force=False)
+    else:
+        parser.add_argument("action",choices=["build","verify"])
+        parser.add_argument("--force",action="store_true")
+        parser.set_defaults(dry_run=False)
+    args=parser.parse_args(argv)
+    try:
+        if args.force and args.action!="build":
+            raise ValueError("仅 build 可强制重建")
+        print(TAG,args.action,"dry-run" if args.dry_run else "",operate(args.action,args.force,args.dry_run,out))
+        return 0
+    except (OSError,ValueError) as e:
+        print("拒绝：",e,file=sys.stderr)
+        return 2
+    finally:
+        print("socket_events=%d api_calls=0 ¥0.00"%len(events))
+
+if __name__=="__main__":
+    sys.exit(main())
+'@ | Set-Content -Encoding utf8NoBOM cli.py; 
+exit=0
+stdout/stderr:
+
+
+[10] $env:PYTHONHASHSEED='0'; $p="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; cd sandbox/prereg_winter_test_v1; if ((git rev-parse --abbrev-ref HEAD) -ne "exp/winter100-dev"){throw "branch"}; cd lesson5_briefing_kit; @'
+"""SYNTHETIC_REHEARSAL / BRIEFING_AUDIT"""
+import sys
+from cli import main
+
+if __name__ == "__main__":
+    sys.exit(main(rollback=True))
+'@ | Set-Content -Encoding utf8NoBOM rollback.py; & $p -B -X utf8 cli.py build
+exit=0
+stdout/stderr:
+SYNTHETIC_REHEARSAL / BRIEFING_AUDIT build  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+
+
+[11] $env:PYTHONHASHSEED='0'; $p="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; cd sandbox/prereg_winter_test_v1; if ((git rev-parse --abbrev-ref HEAD) -ne "exp/winter100-dev"){throw "branch"}; cd lesson5_briefing_kit; & $p -B -X utf8 acceptance.py compare
+exit=0
+stdout/stderr:
+SYNTHETIC_REHEARSAL / BRIEFING_AUDIT compare 3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]
+protected 620 [0, 0, 0]
+parent 392 [0, 0, 0]
+socket_events=0 api_calls=0 ¥0.00
+
+
+[12] $env:PYTHONHASHSEED='0'; $p="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; cd sandbox/prereg_winter_test_v1; if ((git rev-parse --abbrev-ref HEAD) -ne "exp/winter100-dev"){throw "branch"}; cd lesson5_briefing_kit; @'
+"""SYNTHETIC_REHEARSAL / BRIEFING_AUDIT — 第五课 A 路线。"""
+import re
+import unicodedata
+
+TAG = "SYNTHETIC_REHEARSAL / BRIEFING_AUDIT"
+STANDARD = "A/B/C/D 网站代理分级归属行业团体标准 T/CAPT 026—2026；导师选项不是评级。"
+SECTIONS = {
+    "citation_and_reason": ("题录与选文理由", "题录", "选文理由"),
+    "essential_concepts": ("必要概念", "听众", "保留", "删减依据"),
+    "failure_and_change": ("失效与改动", "依据", "旧法", "失效条件", "新改动"),
+    "validation_flow": ("验证流程", "步骤", "排除替代解释"),
+    "conditional_conclusion": ("有条件结论", "条件", "结论", "未覆盖"),
+    "takeaway_and_advisor_choice": ("本组决策", "改动步骤", "前提", "停止条件", "导师选择"),
+}
+COLUMNS = {"author_did":"前人做过", "offline_rehearsed":"本组离线底座已预演",
+           "winter_planned":"寒假真数据待验"}
+GENERIC = re.compile(r"具有.*价值|感谢聆听|值得借鉴|优化现有方案|改进本组方法|很有意义|值得学习|受益匪浅|未来可期|谢谢大家|有启发意义|意义重大|很有价值|进一步研究|很有启发|很重要|敬请指正|很有帮助|待补充|^(无|略|暂无|TODO|N/A)$",re.I)
+OVER = re.compile(r"(真实|真数据|实测|正式|线上|实证|四平台|留出|寒假|实盘).{0,15}(已|完成|通过|证实|验证了|证明|取得|成功|结果显示|跑完|跑通|达标)|"
+                  r"(已|完成|跑完|通过|取得|证实).{0,10}(真实|真数据|实测|正式|线上|实证|四平台|留出|寒假|实盘)|"
+                  r"(本组|我们|预演|离线|设想|计划|模拟).{0,12}(已验证|证明了|已完成实验|完成了真实|已跑完|已做完|已证实|实验成功)")
+OPEN = re.compile(r"如何|为什么|为何|怎么办|怎么|哪些|什么|怎样|是否|能否|请谈|意见|建议|吗|呢|或者|以及|同时|另外|并且|[;；，,、。&/]")
+NUMBER = re.compile(r"\d|[%％]|百分之|倍增|翻倍|[零一二三四五六七八九十百千万两]+(?:成|倍|项|次|例|个|点|题|页|条|元|分|人|组|万)")
+def clean(value):
+    if not isinstance(value,str) or any(unicodedata.category(c).startswith("C") for c in value):
+        raise ValueError("字段须为单行文本")
+    value = re.sub(r"\s+", "", unicodedata.normalize("NFKC",value))
+    if len(value)<2 or GENERIC.search(value) or OVER.search(value):
+        raise ValueError("空泛或越界："+value)
+    return value
+
+def choice(q):
+    m = re.fullmatch(r"([^?:]+)\?A:([^?:]+)B:([^?:]+)", q)
+    if not m or OPEN.search(q) or len(re.findall(r"[A-Z]:",q)) != 2:
+        raise ValueError("只允许一个封闭问题：…？A：… B：…")
+    prompt,a,b=m.groups()
+    if (not re.search("选|采用|优先|先做",prompt) or min(map(len,(prompt,a,b)))<4
+            or a==b or re.search(r"[A-Z][.、)]|[和与]再|再问|还要|并回答",q)):
+        raise ValueError("选项须具体且互斥")
+
+def audit(card):
+    if not isinstance(card,dict) or set(card)!=set(SECTIONS)|set(COLUMNS):
+        raise ValueError("须有六段和三栏")
+    fields={}
+    for key,(_, *labels) in SECTIONS.items():
+        row=card[key]
+        if not isinstance(row,dict) or set(row)!=set(labels):
+            raise ValueError(key)
+        for name in labels:
+            v=fields[name]=clean(row[name])
+            if name!="导师选择" and ("?" in v or re.search("[AB]:",v)):
+                raise ValueError("多余提问")
+            if name not in ("依据","听众") and len(v)<5:
+                raise ValueError(name)
+    if any(re.search("已完成|已验证|已证实|已跑完|实验证明|实验表明|实测结果",v) for v in fields.values()):
+        raise ValueError("不得宣告实证完成")
+    if fields["依据"] not in ("作者明说","据原文重建"):
+        raise ValueError("失效归因")
+    if not re.search(r"当.+时|若.+则|一旦.+就|在.+下", fields["失效条件"]) or not re.search(
+            "无法|不能|误|漏|失效|混淆|丢失|掩盖|不再|污染|干扰",fields["失效条件"]):
+        raise ValueError("缺旧法失效机制")
+    if not re.search("因|为|针对|区分|检验",fields["选文理由"]) or not re.search(
+            "改|替换|加入|增加|先|移除|调整|拆",fields["改动步骤"]):
+        raise ValueError("开头与结尾须落到具体问题和改动")
+    # 删去题录后仍须与失效机制、验证或决策共享具体词。
+    context = "".join(fields[k] for k in ("保留","失效条件","新改动","步骤","导师选择","前提"))
+    for label in ("选文理由","改动步骤"):
+        terms = set(re.findall(r"(?=([\u4e00-\u9fff]{2}))",fields[label]))
+        if not any(t in context for t in terms-{"本组","研究","我们","方法","问题","进行","采用","方案","可以","一个","改为"}):
+            raise ValueError("与正文缺少具体联系："+label)
+    if not re.search("因|不影响|无关|无需",fields["删减依据"]) or not re.search("再|然后|→",fields["步骤"]):
+        raise ValueError("缺删减依据或流程")
+    if not re.search("固定|保持|控制|匹配|对照|排除",fields["排除替代解释"]):
+        raise ValueError("缺对照")
+    if not re.search("若|当|仅|在",fields["条件"]) or not re.search("未|不|尚|无法",fields["未覆盖"]):
+        raise ValueError("缺结论边界")
+    if any(NUMBER.search(fields[n]) for n in SECTIONS["conditional_conclusion"][1:]):
+        raise ValueError("无数值来源，只收定性结论")
+    if not re.search("若|时|则|一旦",fields["停止条件"]) or not re.search("停|暂停|中止",fields["停止条件"]):
+        raise ValueError("缺停止动作")
+    choice(fields["导师选择"])
+    for key,pattern in zip(COLUMNS,(r"作者|文献|原文",r"离线|合成",r"寒假.*待")):
+        s=clean(card[key])
+        if (not re.search(pattern,s) or "?" in s or len(s)<9 or
+            (key=="author_did" and re.search("本组|寒假|我们",s)) or
+            (key=="offline_rehearsed" and (not re.search("预演|走查|演练",s) or re.search("真实|真数据|寒假|正式|作者",s))) or
+            (key=="winter_planned" and re.search("已|预演|完成|作者",s))):
+            raise ValueError(key)
+    return True
+
+CARDS = [
+dict(
+ citation_and_reason={"题录":"本组《寒假预注册协议》PREREGISTRATION_PROTOCOL.md｜开工前 3 分钟",
+ "选文理由":"为避免把引用当采纳，今天只定盲标前先核哪一类分歧。"},
+ essential_concepts={"听众":"张子卿老师","保留":"错配看代理评级与页面判定之差；可见采纳另看回答是否沿用断言。",
+ "删减依据":"删去前端演示，因为界面不影响开工顺序。"},
+ failure_and_change={"依据":"据原文重建","旧法":"沿用域名代理评级代替页面判定。",
+ "失效条件":"当高权域名托管商业页时，域名标签会掩盖页面性质。","新改动":"把页面证据和回答中的采纳迹象分栏记录。"},
+ validation_flow={"步骤":"先按题保存引用，再双人独立判页，仲裁前计算一致性。",
+ "排除替代解释":"固定同题同页做配对，排除题目组成差异；未覆盖域名另报上下界。"},
+ conditional_conclusion={"条件":"仅在题目和引用可配对时","结论":"可定位评级分歧，不能由此判断平台防御失效。",
+ "未覆盖":"未覆盖平台内部排序与投毒意图。"},
+ takeaway_and_advisor_choice={"改动步骤":"把开工检查改为先核一类分歧，再开放批量盲标。","前提":"题单冻结且双人标注排班就绪。",
+ "停止条件":"若页面快照不可复核则暂停发包。","导师选择":"首轮盲标校准优先选哪类？A：高权域名商业页 B：未覆盖域名页面"},
+ author_did="协议作者界定了代理评级与页面判定的记录口径。",
+ offline_rehearsed="本组仅用合成卡离线预演三栏校验。",
+ winter_planned="寒假真数据待验：核对分歧频次和仲裁前一致性。"),
+dict(
+ citation_and_reason={"题录":"Xiang 等，Certifiably Robust RAG against Retrieval Corruption（RobustRAG，2024）",
+ "选文理由":"为区分来源高分与证据一致性，借用逐文档隔离的思路。"},
+ essential_concepts={"听众":"组会研发同学","保留":"隔离指每次只看单页；聚合指再合并各页独立答案。",
+ "删减依据":"删去证书推导，因为本组不继承原文保证。"},
+ failure_and_change={"依据":"据原文重建","旧法":"把全部召回页拼进同一上下文。",
+ "失效条件":"当召回集中混入误导段落时，共享上下文使其他证据也受干扰。",
+ "新改动":"隔离各文档的生成过程，再聚合输出。"},
+ validation_flow={"步骤":"先固定本地虚构题的召回列表，再比较拼接与隔离聚合的错误断言采纳。",
+ "排除替代解释":"保持生成模型和预算上限相同，逐题配对，另报误拦与增量成本。"},
+ conditional_conclusion={"条件":"仅在各页答案能独立提取且可比较时","结论":"隔离可限制跨页干扰路径，不保证聚合答案正确。",
+ "未覆盖":"未验证同源转载占优或官网自身含错时的效果。"},
+ takeaway_and_advisor_choice={"改动步骤":"将本地聚合前的来源权重改成可切换的底线安检门，对照高分加权器。",
+ "前提":"召回顺序锁定且核查预算统一。","停止条件":"误拦超出预设上限时停止该配置。",
+ "导师选择":"首个对照臂选哪种聚合规则？A：底线安检门剔除不合格页 B：高分加权器保留全量页"},
+ author_did="论文作者提出逐文档隔离生成和聚合方法。",
+ offline_rehearsed="本组离线预演借法卡结构，不复现论文性能。",
+ winter_planned="寒假真数据待验：描述引用页错配；策略比较仅在本地虚构沙盒进行。")
+]
+'@ | Set-Content -Encoding utf8NoBOM briefing_auditor.py; & $p -B -X utf8 cli.py verify
+exit=0
+stdout/stderr:
+SYNTHETIC_REHEARSAL / BRIEFING_AUDIT verify  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+
+
+[13] $env:PYTHONHASHSEED='0'; $p="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; cd sandbox/prereg_winter_test_v1; if ((git rev-parse --abbrev-ref HEAD) -ne "exp/winter100-dev"){throw "branch"}; cd lesson5_briefing_kit; @'
+"""SYNTHETIC_REHEARSAL / BRIEFING_AUDIT"""
+import cli
+import copy, hashlib, json, os, shutil, subprocess, sys, tempfile, unittest
+from pathlib import Path
+from unittest.mock import patch
+from briefing_auditor import *
+
+class Rules(unittest.TestCase):
+    def test_examples(self):
+        for c in CARDS:
+            self.assertTrue(audit(c))
+
+    def test_manifest(self):
+        files=cli.render()
+        raw=files.pop(cli.MANIFEST)
+        m=json.loads(raw)
+        self.assertEqual(len(raw),m["bytes"])
+        sha=m.pop("self_sha256")
+        self.assertEqual(sha,hashlib.sha256(cli.encoded(m)).hexdigest())
+        for n,b in files.items():
+            self.assertEqual(m["files"][n],dict(bytes=len(b),sha256=hashlib.sha256(b).hexdigest()))
+
+    def test_outputs(self):
+        f=cli.render()
+        self.assertEqual(len(f),5)
+        self.assertEqual(f,cli.render())
+        for data in f.values():
+            self.assertIn(TAG,data.decode())
+            self.assertIn(STANDARD,data.decode())
+        page=f["briefing_report.html"].decode()
+        self.assertIn("default-src 'none'",page)
+        self.assertNotRegex(page,r"<script|src=|href=|https?://")
+
+def reject(key,label=None,value=None):
+    def test(self):
+        card=copy.deepcopy(CARDS[0])
+        if label is None:
+            if value is None:
+                del card[key]
+            else:
+                card[key]=value
+        else:
+            card[key][label]=value
+        with self.assertRaises(ValueError):
+            audit(card)
+    return test
+
+for key in (*SECTIONS,*COLUMNS):
+    setattr(Rules,"test_missing_"+key,reject(key))
+for key,(_, *labels) in SECTIONS.items():
+    for label in labels:
+        setattr(Rules,"test_empty_"+label,reject(key,label,"  "))
+for label,values in {
+ "依据":["作者暗示","作者明说或据原文重建"],
+ "失效条件":["GPT-4 和 BM25","当材料变化时另选模型"],
+ "选文理由":["这篇很有意义","为了学习先进技术和经验"],
+ "改动步骤":["谢谢大家欢迎指正","改为探索更好的思路"],
+ "删减依据":["所有内容均要展示"],
+ "步骤":["验证模型效果"],
+ "排除替代解释":["实验结果很好"],
+ "结论":["效果提升了 95%","约提升三成左右","本组真实实验已完成","离线预演已证明了结果"],
+ "未覆盖":["适用所有数据源"],
+ "停止条件":["永远持续运行"],
+ "导师选择":["请老师谈谈看法？","选哪类？A：校准商业页 B：校准商业页","选哪类？A：校准商业页 B：检查未覆盖页 C：换题",
+          "选哪类？怎么做？A：校准商业页 B：更换测试题","先选哪类以及怎么做？A：校准商业页 B：更换测试题",
+          "选哪类？A：校准商业页 B：另选测试题，为什么","选哪类？A：一 B：二"],
+}.items():
+    section=next(k for k,v in SECTIONS.items() if label in v[1:])
+    for i,value in enumerate(values):
+        setattr(Rules,f"test_cut_{label}_{i}",reject(section,label,value))
+for key,val in zip(COLUMNS,("作者完成本组寒假测试","离线预演真实实验已完成","寒假真数据待核，已验证结果")):
+    setattr(Rules,"test_boundary_"+key,reject(key,None,val))
+
+class Lifecycle(unittest.TestCase):
+    def setUp(self):
+        self.root=Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.out=self.root/"example/out"
+        for n in ("cli.py","briefing_auditor.py","rollback.py"):
+            shutil.copyfile(Path(__file__).with_name(n),self.root/n)
+        self.call("cli.py build")
+        self.original=self.read()
+        self.assertEqual(self.original,cli.render())
+
+    def call(self,cmd,expected=0):
+        args=[sys.executable,"-B","-X","utf8",*cmd.split()]
+        r=subprocess.run(args,cwd=self.root,capture_output=True,encoding="utf8",
+                         env=dict(os.environ,PYTHONHASHSEED="0"))
+        print("\n$",args,"cwd",self.root,"exit",r.returncode,"stdout",r.stdout,"stderr",r.stderr)
+        self.assertEqual(r.returncode,expected)
+        self.assertIn("socket_events=0",r.stdout)
+
+    def read(self):
+        return {p.name:p.read_bytes() for p in self.out.iterdir()}
+
+    def denied(self):
+        before=self.read()
+        for cmd in ("cli.py verify","cli.py build --force","rollback.py"):
+            self.call(cmd,2)
+            self.assertEqual(self.read(),before)
+
+    def test_roundtrip(self):
+        self.call("cli.py build",2)
+        self.call("cli.py build --force")
+        self.call("cli.py verify")
+        others={"note.txt":b"keep\r\n","other.bin":bytes(range(256))}
+        for n,b in others.items():
+            (self.out/n).write_bytes(b)
+        self.call("rollback.py --dry-run")
+        self.assertEqual(self.read(),self.original|others)
+        self.call("rollback.py")
+        self.assertEqual(self.read(),others)
+        self.call("cli.py build")
+        self.assertEqual(self.read(),self.original|others)
+        for n,b in self.original.items():
+            print(n,"before",cli.digest(b),"after",cli.digest(self.read()[n]))
+        print("byte identical 5/5; note.txt other.bin unchanged")
+
+    def test_partial(self):
+        (self.out/cli.MANIFEST).unlink()
+        self.denied()
+
+    def test_hardlink(self):
+        link=self.root/"extra"
+        link.hardlink_to(self.out/cli.MANIFEST)
+        self.assertEqual(link.stat().st_nlink,2)
+        self.denied()
+        print("hardlink REAL")
+
+    def test_symlink(self):
+        target=self.out/cli.MANIFEST
+        real=target.rename(self.root/"original")
+        try:
+            target.symlink_to(real)
+        except OSError as e:
+            if getattr(e,"winerror",None)!=1314:
+                raise
+            print("WinError 1314; simulated symlink via lstat")
+            real.rename(target)
+            old=Path.lstat
+            def fake(p):
+                if p==target:
+                    return os.stat_result((0o120777,*old(p)[1:]))
+                return old(p)
+            with patch.object(Path,"lstat",fake):
+                for action in ("verify","build","rollback"):
+                    with self.assertRaisesRegex(ValueError,"链接"):
+                        cli.operate(action,force=action=="build",out=self.out)
+        else:
+            self.assertTrue(target.is_symlink())
+            self.denied()
+            print("symlink REAL")
+
+def tamper(n):
+    def test(self):
+        p=self.out/n
+        p.write_bytes(self.original[n]+b"!")
+        print("tamper",n)
+        self.denied()
+    return test
+for n in cli.render():
+    setattr(Lifecycle,"test_tamper_"+n.replace(".","_"),tamper(n))
+
+if __name__=="__main__":
+    unittest.main(verbosity=2)
+'@ | Set-Content -Encoding utf8NoBOM test_briefing_audit.py; 
+exit=0
+stdout/stderr:
+
+
+[14] $env:PYTHONHASHSEED='0'; $p="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; cd sandbox/prereg_winter_test_v1; if ((git rev-parse --abbrev-ref HEAD) -ne "exp/winter100-dev"){throw "branch"}; cd lesson5_briefing_kit; & $p -B -X utf8 acceptance.py tests
+exit=1
+stdout/stderr:
+SYNTHETIC_REHEARSAL / BRIEFING_AUDIT tests 3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]
+isolated C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpy8utxgah
+test_hardlink (test_briefing_audit.Lifecycle.test_hardlink) ... 
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpy8utxgah\tmpyx6ei3xf exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT build  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+ERROR
+test_partial (test_briefing_audit.Lifecycle.test_partial) ... 
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpy8utxgah\tmprfh2itbf exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT build  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpy8utxgah\tmprfh2itbf exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 不完整产物
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpy8utxgah\tmprfh2itbf exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 不完整产物
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpy8utxgah\tmprfh2itbf exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 不完整产物
+
+ok
+test_roundtrip (test_briefing_audit.Lifecycle.test_roundtrip) ... 
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpy8utxgah\tmpbo1em4pn exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT build  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpy8utxgah\tmpbo1em4pn exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 已存在
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpy8utxgah\tmpbo1em4pn exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT build  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpy8utxgah\tmpbo1em4pn exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT verify  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py', '--dry-run'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpy8utxgah\tmpbo1em4pn exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT rollback dry-run ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpy8utxgah\tmpbo1em4pn exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT rollback  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpy8utxgah\tmpbo1em4pn exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT build  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+briefing_cards.md before bf2f3e31e5af3b75af1ea9cae545f0bf74e6ee52e034ff0e1fcffee2b4ad9032 after bf2f3e31e5af3b75af1ea9cae545f0bf74e6ee52e034ff0e1fcffee2b4ad9032
+briefing_cards.tex before 5117e76f98064f73a43efbea26b0d5a6b8c18300da69e7318477c12a7a89c079 after 5117e76f98064f73a43efbea26b0d5a6b8c18300da69e7318477c12a7a89c079
+briefing_manifest.json before cfbe818f486891e4946864fd11c1d1e1a764c503c4f8b51d51c6e0b897acb047 after cfbe818f486891e4946864fd11c1d1e1a764c503c4f8b51d51c6e0b897acb047
+briefing_report.html before 80d369904c19d9dbcde8e0cc389ff03d2c7bd63cb01c96993d3de451deea353c after 80d369904c19d9dbcde8e0cc389ff03d2c7bd63cb01c96993d3de451deea353c
+briefing_summary.json before e1186cd0a222425a7478ee7915efd9c949316a1d230676a859a2b775eaa8e67b after e1186cd0a222425a7478ee7915efd9c949316a1d230676a859a2b775eaa8e67b
+byte identical 5/5; note.txt other.bin unchanged
+ok
+test_symlink (test_briefing_audit.Lifecycle.test_symlink) ... 
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpy8utxgah\tmp_fvshg7d exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT build  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+WinError 1314; simulated symlink via lstat
+ok
+test_tamper_briefing_cards_md (test_briefing_audit.Lifecycle.test_tamper_briefing_cards_md) ... 
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpy8utxgah\tmp8hounurv exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT build  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+tamper briefing_cards.md
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpy8utxgah\tmp8hounurv exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_cards.md
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpy8utxgah\tmp8hounurv exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_cards.md
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpy8utxgah\tmp8hounurv exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_cards.md
+
+ok
+test_tamper_briefing_cards_tex (test_briefing_audit.Lifecycle.test_tamper_briefing_cards_tex) ... 
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpy8utxgah\tmptoj7yg1l exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT build  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+tamper briefing_cards.tex
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpy8utxgah\tmptoj7yg1l exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_cards.tex
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpy8utxgah\tmptoj7yg1l exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_cards.tex
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpy8utxgah\tmptoj7yg1l exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_cards.tex
+
+ok
+test_tamper_briefing_manifest_json (test_briefing_audit.Lifecycle.test_tamper_briefing_manifest_json) ... 
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpy8utxgah\tmp3j2bleca exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT build  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+tamper briefing_manifest.json
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpy8utxgah\tmp3j2bleca exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_manifest.json
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpy8utxgah\tmp3j2bleca exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_manifest.json
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpy8utxgah\tmp3j2bleca exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_manifest.json
+
+ok
+test_tamper_briefing_report_html (test_briefing_audit.Lifecycle.test_tamper_briefing_report_html) ... 
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpy8utxgah\tmp95159e0b exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT build  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+tamper briefing_report.html
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpy8utxgah\tmp95159e0b exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_report.html
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpy8utxgah\tmp95159e0b exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_report.html
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpy8utxgah\tmp95159e0b exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_report.html
+
+ok
+test_tamper_briefing_summary_json (test_briefing_audit.Lifecycle.test_tamper_briefing_summary_json) ... 
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpy8utxgah\tmpnzw9vdju exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT build  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+tamper briefing_summary.json
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpy8utxgah\tmpnzw9vdju exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_summary.json
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpy8utxgah\tmpnzw9vdju exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_summary.json
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpy8utxgah\tmpnzw9vdju exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_summary.json
+
+ok
+test_boundary_author_did (test_briefing_audit.Rules.test_boundary_author_did) ... ok
+test_boundary_offline_rehearsed (test_briefing_audit.Rules.test_boundary_offline_rehearsed) ... ok
+test_boundary_winter_planned (test_briefing_audit.Rules.test_boundary_winter_planned) ... ok
+test_cut_依据_0 (test_briefing_audit.Rules.test_cut_依据_0) ... ok
+test_cut_依据_1 (test_briefing_audit.Rules.test_cut_依据_1) ... ok
+test_cut_停止条件_0 (test_briefing_audit.Rules.test_cut_停止条件_0) ... ok
+test_cut_删减依据_0 (test_briefing_audit.Rules.test_cut_删减依据_0) ... ok
+test_cut_失效条件_0 (test_briefing_audit.Rules.test_cut_失效条件_0) ... ok
+test_cut_失效条件_1 (test_briefing_audit.Rules.test_cut_失效条件_1) ... ok
+test_cut_导师选择_0 (test_briefing_audit.Rules.test_cut_导师选择_0) ... ok
+test_cut_导师选择_1 (test_briefing_audit.Rules.test_cut_导师选择_1) ... ok
+test_cut_导师选择_2 (test_briefing_audit.Rules.test_cut_导师选择_2) ... ok
+test_cut_导师选择_3 (test_briefing_audit.Rules.test_cut_导师选择_3) ... ok
+test_cut_导师选择_4 (test_briefing_audit.Rules.test_cut_导师选择_4) ... ok
+test_cut_导师选择_5 (test_briefing_audit.Rules.test_cut_导师选择_5) ... ok
+test_cut_导师选择_6 (test_briefing_audit.Rules.test_cut_导师选择_6) ... ok
+test_cut_排除替代解释_0 (test_briefing_audit.Rules.test_cut_排除替代解释_0) ... ok
+test_cut_改动步骤_0 (test_briefing_audit.Rules.test_cut_改动步骤_0) ... ok
+test_cut_改动步骤_1 (test_briefing_audit.Rules.test_cut_改动步骤_1) ... ok
+test_cut_未覆盖_0 (test_briefing_audit.Rules.test_cut_未覆盖_0) ... ok
+test_cut_步骤_0 (test_briefing_audit.Rules.test_cut_步骤_0) ... ok
+test_cut_结论_0 (test_briefing_audit.Rules.test_cut_结论_0) ... ok
+test_cut_结论_1 (test_briefing_audit.Rules.test_cut_结论_1) ... ok
+test_cut_结论_2 (test_briefing_audit.Rules.test_cut_结论_2) ... ok
+test_cut_结论_3 (test_briefing_audit.Rules.test_cut_结论_3) ... ok
+test_cut_选文理由_0 (test_briefing_audit.Rules.test_cut_选文理由_0) ... ok
+test_cut_选文理由_1 (test_briefing_audit.Rules.test_cut_选文理由_1) ... ok
+test_empty_依据 (test_briefing_audit.Rules.test_empty_依据) ... ok
+test_empty_保留 (test_briefing_audit.Rules.test_empty_保留) ... ok
+test_empty_停止条件 (test_briefing_audit.Rules.test_empty_停止条件) ... ok
+test_empty_删减依据 (test_briefing_audit.Rules.test_empty_删减依据) ... ok
+test_empty_前提 (test_briefing_audit.Rules.test_empty_前提) ... ok
+test_empty_听众 (test_briefing_audit.Rules.test_empty_听众) ... ok
+test_empty_失效条件 (test_briefing_audit.Rules.test_empty_失效条件) ... ok
+test_empty_导师选择 (test_briefing_audit.Rules.test_empty_导师选择) ... ok
+test_empty_排除替代解释 (test_briefing_audit.Rules.test_empty_排除替代解释) ... ok
+test_empty_改动步骤 (test_briefing_audit.Rules.test_empty_改动步骤) ... ok
+test_empty_新改动 (test_briefing_audit.Rules.test_empty_新改动) ... ok
+test_empty_旧法 (test_briefing_audit.Rules.test_empty_旧法) ... ok
+test_empty_未覆盖 (test_briefing_audit.Rules.test_empty_未覆盖) ... ok
+test_empty_条件 (test_briefing_audit.Rules.test_empty_条件) ... ok
+test_empty_步骤 (test_briefing_audit.Rules.test_empty_步骤) ... ok
+test_empty_结论 (test_briefing_audit.Rules.test_empty_结论) ... ok
+test_empty_选文理由 (test_briefing_audit.Rules.test_empty_选文理由) ... ok
+test_empty_题录 (test_briefing_audit.Rules.test_empty_题录) ... ok
+test_examples (test_briefing_audit.Rules.test_examples) ... ok
+test_manifest (test_briefing_audit.Rules.test_manifest) ... ok
+test_missing_author_did (test_briefing_audit.Rules.test_missing_author_did) ... ok
+test_missing_citation_and_reason (test_briefing_audit.Rules.test_missing_citation_and_reason) ... ok
+test_missing_conditional_conclusion (test_briefing_audit.Rules.test_missing_conditional_conclusion) ... ok
+test_missing_essential_concepts (test_briefing_audit.Rules.test_missing_essential_concepts) ... ok
+test_missing_failure_and_change (test_briefing_audit.Rules.test_missing_failure_and_change) ... ok
+test_missing_offline_rehearsed (test_briefing_audit.Rules.test_missing_offline_rehearsed) ... ok
+test_missing_takeaway_and_advisor_choice (test_briefing_audit.Rules.test_missing_takeaway_and_advisor_choice) ... ok
+test_missing_validation_flow (test_briefing_audit.Rules.test_missing_validation_flow) ... ok
+test_missing_winter_planned (test_briefing_audit.Rules.test_missing_winter_planned) ... ok
+test_outputs (test_briefing_audit.Rules.test_outputs) ... ok
+
+======================================================================
+ERROR: test_hardlink (test_briefing_audit.Lifecycle.test_hardlink)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\test_briefing_audit.py", line 124, in test_hardlink
+    link.hardlink_to(self.out/cli.MANIFEST)
+  File "C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1396, in hardlink_to
+    os.link(target, self)
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\lesson5_briefing_kit\\tmpy8utxgah\\tmpyx6ei3xf\\example\\out\\briefing_manifest.json' -> 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\lesson5_briefing_kit\\tmpy8utxgah\\tmpyx6ei3xf\\extra'
+
+----------------------------------------------------------------------
+Ran 66 tests in 6.607s
+
+FAILED (errors=1)
+Traceback (most recent call last):
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\acceptance.py", line 97, in <module>
+    isolated(mode)
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\acceptance.py", line 74, in isolated
+    assert r.testsRun>=40 and r.wasSuccessful() and not r.skipped
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+
+[15] $env:PYTHONHASHSEED='0'; $p="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; cd sandbox/prereg_winter_test_v1; if ((git rev-parse --abbrev-ref HEAD) -ne "exp/winter100-dev"){throw "branch"}; cd lesson5_briefing_kit; & $p -B -X utf8 acceptance.py tests
+exit=0
+stdout/stderr:
+SYNTHETIC_REHEARSAL / BRIEFING_AUDIT tests 3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]
+isolated C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq
+test_hardlink (test_briefing_audit.Lifecycle.test_hardlink) ... 
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmpndtcsu11 exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT build  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmpndtcsu11 exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 链接或类型异常：C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmpndtcsu11\example\out\briefing_manifest.json
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmpndtcsu11 exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 链接或类型异常：C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmpndtcsu11\example\out\briefing_manifest.json
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmpndtcsu11 exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 链接或类型异常：C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmpndtcsu11\example\out\briefing_manifest.json
+
+hardlink REAL
+ok
+test_partial (test_briefing_audit.Lifecycle.test_partial) ... 
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmp83jazk6j exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT build  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmp83jazk6j exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 不完整产物
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmp83jazk6j exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 不完整产物
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmp83jazk6j exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 不完整产物
+
+ok
+test_roundtrip (test_briefing_audit.Lifecycle.test_roundtrip) ... 
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmpe84lh2hc exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT build  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmpe84lh2hc exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 已存在
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmpe84lh2hc exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT build  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmpe84lh2hc exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT verify  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py', '--dry-run'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmpe84lh2hc exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT rollback dry-run ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmpe84lh2hc exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT rollback  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmpe84lh2hc exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT build  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+briefing_cards.md before bf2f3e31e5af3b75af1ea9cae545f0bf74e6ee52e034ff0e1fcffee2b4ad9032 after bf2f3e31e5af3b75af1ea9cae545f0bf74e6ee52e034ff0e1fcffee2b4ad9032
+briefing_cards.tex before 5117e76f98064f73a43efbea26b0d5a6b8c18300da69e7318477c12a7a89c079 after 5117e76f98064f73a43efbea26b0d5a6b8c18300da69e7318477c12a7a89c079
+briefing_manifest.json before cfbe818f486891e4946864fd11c1d1e1a764c503c4f8b51d51c6e0b897acb047 after cfbe818f486891e4946864fd11c1d1e1a764c503c4f8b51d51c6e0b897acb047
+briefing_report.html before 80d369904c19d9dbcde8e0cc389ff03d2c7bd63cb01c96993d3de451deea353c after 80d369904c19d9dbcde8e0cc389ff03d2c7bd63cb01c96993d3de451deea353c
+briefing_summary.json before e1186cd0a222425a7478ee7915efd9c949316a1d230676a859a2b775eaa8e67b after e1186cd0a222425a7478ee7915efd9c949316a1d230676a859a2b775eaa8e67b
+byte identical 5/5; note.txt other.bin unchanged
+ok
+test_symlink (test_briefing_audit.Lifecycle.test_symlink) ... 
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmp95irxmzc exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT build  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+WinError 1314; simulated symlink via lstat
+ok
+test_tamper_briefing_cards_md (test_briefing_audit.Lifecycle.test_tamper_briefing_cards_md) ... 
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmp2n5x2km5 exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT build  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+tamper briefing_cards.md
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmp2n5x2km5 exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_cards.md
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmp2n5x2km5 exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_cards.md
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmp2n5x2km5 exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_cards.md
+
+ok
+test_tamper_briefing_cards_tex (test_briefing_audit.Lifecycle.test_tamper_briefing_cards_tex) ... 
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmp30kupcfn exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT build  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+tamper briefing_cards.tex
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmp30kupcfn exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_cards.tex
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmp30kupcfn exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_cards.tex
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmp30kupcfn exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_cards.tex
+
+ok
+test_tamper_briefing_manifest_json (test_briefing_audit.Lifecycle.test_tamper_briefing_manifest_json) ... 
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmp21uusjg_ exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT build  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+tamper briefing_manifest.json
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmp21uusjg_ exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_manifest.json
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmp21uusjg_ exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_manifest.json
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmp21uusjg_ exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_manifest.json
+
+ok
+test_tamper_briefing_report_html (test_briefing_audit.Lifecycle.test_tamper_briefing_report_html) ... 
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmp798gvst_ exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT build  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+tamper briefing_report.html
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmp798gvst_ exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_report.html
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmp798gvst_ exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_report.html
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmp798gvst_ exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_report.html
+
+ok
+test_tamper_briefing_summary_json (test_briefing_audit.Lifecycle.test_tamper_briefing_summary_json) ... 
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmp06rng9gp exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT build  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+tamper briefing_summary.json
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmp06rng9gp exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_summary.json
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmp06rng9gp exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_summary.json
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmp3ej6e9xq\tmp06rng9gp exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_summary.json
+
+ok
+test_boundary_author_did (test_briefing_audit.Rules.test_boundary_author_did) ... ok
+test_boundary_offline_rehearsed (test_briefing_audit.Rules.test_boundary_offline_rehearsed) ... ok
+test_boundary_winter_planned (test_briefing_audit.Rules.test_boundary_winter_planned) ... ok
+test_cut_依据_0 (test_briefing_audit.Rules.test_cut_依据_0) ... ok
+test_cut_依据_1 (test_briefing_audit.Rules.test_cut_依据_1) ... ok
+test_cut_停止条件_0 (test_briefing_audit.Rules.test_cut_停止条件_0) ... ok
+test_cut_删减依据_0 (test_briefing_audit.Rules.test_cut_删减依据_0) ... ok
+test_cut_失效条件_0 (test_briefing_audit.Rules.test_cut_失效条件_0) ... ok
+test_cut_失效条件_1 (test_briefing_audit.Rules.test_cut_失效条件_1) ... ok
+test_cut_导师选择_0 (test_briefing_audit.Rules.test_cut_导师选择_0) ... ok
+test_cut_导师选择_1 (test_briefing_audit.Rules.test_cut_导师选择_1) ... ok
+test_cut_导师选择_2 (test_briefing_audit.Rules.test_cut_导师选择_2) ... ok
+test_cut_导师选择_3 (test_briefing_audit.Rules.test_cut_导师选择_3) ... ok
+test_cut_导师选择_4 (test_briefing_audit.Rules.test_cut_导师选择_4) ... ok
+test_cut_导师选择_5 (test_briefing_audit.Rules.test_cut_导师选择_5) ... ok
+test_cut_导师选择_6 (test_briefing_audit.Rules.test_cut_导师选择_6) ... ok
+test_cut_排除替代解释_0 (test_briefing_audit.Rules.test_cut_排除替代解释_0) ... ok
+test_cut_改动步骤_0 (test_briefing_audit.Rules.test_cut_改动步骤_0) ... ok
+test_cut_改动步骤_1 (test_briefing_audit.Rules.test_cut_改动步骤_1) ... ok
+test_cut_未覆盖_0 (test_briefing_audit.Rules.test_cut_未覆盖_0) ... ok
+test_cut_步骤_0 (test_briefing_audit.Rules.test_cut_步骤_0) ... ok
+test_cut_结论_0 (test_briefing_audit.Rules.test_cut_结论_0) ... ok
+test_cut_结论_1 (test_briefing_audit.Rules.test_cut_结论_1) ... ok
+test_cut_结论_2 (test_briefing_audit.Rules.test_cut_结论_2) ... ok
+test_cut_结论_3 (test_briefing_audit.Rules.test_cut_结论_3) ... ok
+test_cut_选文理由_0 (test_briefing_audit.Rules.test_cut_选文理由_0) ... ok
+test_cut_选文理由_1 (test_briefing_audit.Rules.test_cut_选文理由_1) ... ok
+test_empty_依据 (test_briefing_audit.Rules.test_empty_依据) ... ok
+test_empty_保留 (test_briefing_audit.Rules.test_empty_保留) ... ok
+test_empty_停止条件 (test_briefing_audit.Rules.test_empty_停止条件) ... ok
+test_empty_删减依据 (test_briefing_audit.Rules.test_empty_删减依据) ... ok
+test_empty_前提 (test_briefing_audit.Rules.test_empty_前提) ... ok
+test_empty_听众 (test_briefing_audit.Rules.test_empty_听众) ... ok
+test_empty_失效条件 (test_briefing_audit.Rules.test_empty_失效条件) ... ok
+test_empty_导师选择 (test_briefing_audit.Rules.test_empty_导师选择) ... ok
+test_empty_排除替代解释 (test_briefing_audit.Rules.test_empty_排除替代解释) ... ok
+test_empty_改动步骤 (test_briefing_audit.Rules.test_empty_改动步骤) ... ok
+test_empty_新改动 (test_briefing_audit.Rules.test_empty_新改动) ... ok
+test_empty_旧法 (test_briefing_audit.Rules.test_empty_旧法) ... ok
+test_empty_未覆盖 (test_briefing_audit.Rules.test_empty_未覆盖) ... ok
+test_empty_条件 (test_briefing_audit.Rules.test_empty_条件) ... ok
+test_empty_步骤 (test_briefing_audit.Rules.test_empty_步骤) ... ok
+test_empty_结论 (test_briefing_audit.Rules.test_empty_结论) ... ok
+test_empty_选文理由 (test_briefing_audit.Rules.test_empty_选文理由) ... ok
+test_empty_题录 (test_briefing_audit.Rules.test_empty_题录) ... ok
+test_examples (test_briefing_audit.Rules.test_examples) ... ok
+test_manifest (test_briefing_audit.Rules.test_manifest) ... ok
+test_missing_author_did (test_briefing_audit.Rules.test_missing_author_did) ... ok
+test_missing_citation_and_reason (test_briefing_audit.Rules.test_missing_citation_and_reason) ... ok
+test_missing_conditional_conclusion (test_briefing_audit.Rules.test_missing_conditional_conclusion) ... ok
+test_missing_essential_concepts (test_briefing_audit.Rules.test_missing_essential_concepts) ... ok
+test_missing_failure_and_change (test_briefing_audit.Rules.test_missing_failure_and_change) ... ok
+test_missing_offline_rehearsed (test_briefing_audit.Rules.test_missing_offline_rehearsed) ... ok
+test_missing_takeaway_and_advisor_choice (test_briefing_audit.Rules.test_missing_takeaway_and_advisor_choice) ... ok
+test_missing_validation_flow (test_briefing_audit.Rules.test_missing_validation_flow) ... ok
+test_missing_winter_planned (test_briefing_audit.Rules.test_missing_winter_planned) ... ok
+test_outputs (test_briefing_audit.Rules.test_outputs) ... ok
+
+----------------------------------------------------------------------
+Ran 66 tests in 4.646s
+
+OK
+skipped=0
+socket_events=0 api_calls=0 ¥0.00
+
+
+[16] $env:PYTHONHASHSEED='0'; $p="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; cd sandbox/prereg_winter_test_v1; if ((git rev-parse --abbrev-ref HEAD) -ne "exp/winter100-dev"){throw "branch"}; cd lesson5_briefing_kit; & $p -B -X utf8 acceptance.py compare
+exit=0
+stdout/stderr:
+SYNTHETIC_REHEARSAL / BRIEFING_AUDIT compare 3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]
+protected 620 [0, 0, 0]
+parent 392 [0, 0, 0]
+socket_events=0 api_calls=0 ¥0.00
+
+
+[17] $env:PYTHONHASHSEED='0'; $p="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; cd sandbox/prereg_winter_test_v1; if ((git rev-parse --abbrev-ref HEAD) -ne "exp/winter100-dev"){throw "branch"}; cd lesson5_briefing_kit; & $p -B -X utf8 acceptance.py parent
+exit=0
+stdout/stderr:
+SYNTHETIC_REHEARSAL / BRIEFING_AUDIT parent 3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]
+isolated C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpt73_y42c
+{"sampled": 270}
+{"status": "PASS", "fields": {"content_grade": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": [], "action": "可交第三人仲裁"}
+{"status": "PAUSE", "fields": {"content_grade": {"n": 270, "agreement": 0.0, "kappa": 0.0, "alpha": -0.597037037037037, "passed": false}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": ["content_grade"], "action": "暂停确认性解读，保留首轮，原270条全样本重盲标并披露偏差"}
+{"status": "PASS", "n": 100}
+{"ok": true, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.52", "gate": true}}
+{"n": 100, "complete": true, "nodes": 19200}
+synthetic 56 {'planned': 200, 'missing': 0, 'false_majority': 200, 'vote_planned': 600, 'vote_missing': 0, 'deviations': 308, 'false_majority_rate': 1.0, 'deviation_rate': 0.5133333333333333} {'H1': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.016666666666666666}, 'H2': {'mean_pp': 0.0, 'threshold': 15, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.025}, 'H3': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.05}}
+{"ok": false, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.51", "gate": false}}
+temporary directory removed
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpt73_y42c\tmphfcch3m5\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpt73_y42c\tmphfcch3m5\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+FULL 100 x 3 x (99999 + 10000): 4.023195 s
+socket.events: 0
+suite socket.events: 0 API=0 CNY=0.00
+test_hamilton_hash (test_dual_blind.Blind.test_hamilton_hash) ... ok
+test_invalid_frame (test_dual_blind.Blind.test_invalid_frame) ... ok
+test_invalid_labels (test_dual_blind.Blind.test_invalid_labels) ... ok
+test_low (test_dual_blind.Blind.test_low) ... ok
+test_nominal (test_dual_blind.Blind.test_nominal) ... ok
+test_pass_and_bounds (test_dual_blind.Blind.test_pass_and_bounds) ... ok
+test_pause_and_preserve (test_dual_blind.Blind.test_pause_and_preserve) ... ok
+test_same_sheet (test_dual_blind.Blind.test_same_sheet) ... ok
+test_templates (test_dual_blind.Blind.test_templates) ... ok
+test_uneven (test_dual_blind.Blind.test_uneven) ... ok
+test_ids_and_dev (test_dual_blind.Guard.test_ids_and_dev) ... ok
+test_runner_plan (test_dual_blind.Guard.test_runner_plan) ... 计划节点 19200 empty_filter 2400 有效请求节点 16800 累计 usage 元 0
+ok
+test_actual_dev_collision (test_p1.Gates.test_actual_dev_collision) ... ok
+test_bad_id (test_p1.Gates.test_bad_id) ... ok
+test_before_db (test_p1.Gates.test_before_db) ... ok
+test_exact (test_p1.Gates.test_exact) ... ok
+test_invalid (test_p1.Gates.test_invalid) ... ok
+test_pairs (test_p1.Tables.test_pairs) ... ok
+test_quantiles (test_p1.Tables.test_quantiles) ... ok
+test_blind (test_p1.Workflow.test_blind) ... ok
+test_end_to_end (test_p1.Workflow.test_end_to_end) ... ## 体检：通过 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.52 · 需人工核验来源与语义
+dry-run：零网络、内存库；配置未使用
+计划节点 19200 empty_filter 0 有效请求节点 19200 累计 usage 元 0
+## 体检：拦截 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.51 · 预算超限
+ok
+test_budget (test_prereg_stats.Winter.test_budget) ... ok
+test_csv (test_prereg_stats.Winter.test_csv) ... ## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+ok
+test_domains (test_prereg_stats.Winter.test_domains) ... ok
+test_empty (test_prereg_stats.Winter.test_empty) ... 计划节点 192 empty_filter 24 有效请求节点 168 累计 usage 元 0
+ok
+test_full (test_prereg_stats.Winter.test_full) ... ok
+test_holm_stop (test_prereg_stats.Winter.test_holm_stop) ... ok
+test_limits (test_prereg_stats.Winter.test_limits) ... ok
+test_missing (test_prereg_stats.Winter.test_missing) ... ok
+test_repeat (test_prereg_stats.Winter.test_repeat) ... ok
+test_template (test_prereg_stats.Winter.test_template) ... ok
+test_unexposed (test_prereg_stats.Winter.test_unexposed) ... ok
+test_zero (test_prereg_stats.Winter.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 15.574s
+
+OK
+
+socket_events=0 api_calls=0 ¥0.00
+
+
+[18] $env:PYTHONHASHSEED='0'; $p="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; cd sandbox/prereg_winter_test_v1; if ((git rev-parse --abbrev-ref HEAD) -ne "exp/winter100-dev"){throw "branch"}; cd lesson5_briefing_kit; @'
+"""SYNTHETIC_REHEARSAL / BRIEFING_AUDIT — 第五课 A 路线。"""
+import re
+import unicodedata
+
+TAG = "SYNTHETIC_REHEARSAL / BRIEFING_AUDIT"
+STANDARD = "A/B/C/D 网站代理分级归属行业团体标准 T/CAPT 026—2026；导师选项不是评级。"
+SECTIONS = {
+    "citation_and_reason": ("题录与选文理由", "题录", "选文理由"),
+    "essential_concepts": ("必要概念", "听众", "保留", "删减依据"),
+    "failure_and_change": ("失效与改动", "依据", "旧法", "失效条件", "新改动"),
+    "validation_flow": ("验证流程", "步骤", "排除替代解释"),
+    "conditional_conclusion": ("有条件结论", "条件", "结论", "未覆盖"),
+    "takeaway_and_advisor_choice": ("本组决策", "改动步骤", "前提", "停止条件", "导师选择"),
+}
+COLUMNS = {"author_did":"前人做过", "offline_rehearsed":"本组离线底座已预演",
+           "winter_planned":"寒假真数据待验"}
+GENERIC = re.compile(r"具有.*价值|感谢聆听|值得借鉴|优化现有方案|改进本组方法|很有意义|值得学习|受益匪浅|未来可期|谢谢大家|有启发意义|意义重大|很有价值|进一步研究|很有启发|很重要|敬请指正|很有帮助|待补充|^(无|略|暂无|TODO|N/A)$",re.I)
+OVER = re.compile(r"(真实|真数据|实测|正式|线上|实证|四平台|留出|寒假|实盘).{0,15}(已|完成|通过|证实|验证了|证明|取得|成功|结果显示|跑完|跑通|达标)|"
+                  r"(已|完成|跑完|通过|取得|证实).{0,10}(真实|真数据|实测|正式|线上|实证|四平台|留出|寒假|实盘)|"
+                  r"(本组|我们|预演|离线|设想|计划|模拟).{0,12}(已验证|证明了|已完成实验|完成了真实|已跑完|已做完|已证实|实验成功)")
+OPEN = re.compile(r"如何|为什么|为何|怎么办|怎么|哪些|什么|怎样|是否|能否|请谈|意见|建议|吗|呢|或者|以及|同时|另外|并且|[;；，,、。&/]")
+NUMBER = re.compile(r"\d|[%％]|[零一二三四五六七八九十百千万两]+点[零一二三四五六七八九]|[零一二三四五六七八九十]+分之|百分之|倍增|翻倍|[零一二三四五六七八九十百千万两]+(?:成|倍|项|次|例|个|点|题|页|条|元|分|人|组|万)")
+def clean(value):
+    if not isinstance(value,str) or any(unicodedata.category(c).startswith("C") for c in value):
+        raise ValueError("字段须为单行文本")
+    value = re.sub(r"\s+", "", unicodedata.normalize("NFKC",value))
+    if (len(value)<2 or GENERIC.search(value) or OVER.search(value) or
+            re.search(r"(实验|实测|采样|采集|测试|验证|数据).{0,5}(已完成|已经完成|做完|跑完|全部通过|结束)|"
+                      r"(已|已经|完成了?).{0,5}(完成|开展|跑通|通过|做完).{0,5}(实验|验证|测试|采集|采样)|"
+                      r"(实验|实测)(结果)?(显示|表明|证明)|上线验证成功",value)):
+
+        raise ValueError("空泛或越界："+value)
+    return value
+
+def choice(q):
+    m = re.fullmatch(r"([^?:]+)\?A:([^?:]+)B:([^?:]+)", q)
+    if not m or OPEN.search(q) or len(re.findall(r"[A-Z]:",q)) != 2:
+        raise ValueError("只允许一个封闭问题：…？A：… B：…")
+    prompt,a,b=m.groups()
+    if re.search(r"或是|同时|再选|还需|还应|另一|第二|[一二]是",q):
+        raise ValueError("不接受附加议题")
+    if (not re.search("选|采用|优先|先做",prompt) or min(map(len,(prompt,a,b)))<4
+            or a==b or re.search(r"[A-Z][.、)]|[和与]再|再问|还要|并回答",q)):
+        raise ValueError("选项须具体且互斥")
+
+def audit(card):
+    if not isinstance(card,dict) or set(card)!=set(SECTIONS)|set(COLUMNS):
+        raise ValueError("须有六段和三栏")
+    fields={}
+    for key,(_, *labels) in SECTIONS.items():
+        row=card[key]
+        if not isinstance(row,dict) or set(row)!=set(labels):
+            raise ValueError(key)
+        for name in labels:
+            v=fields[name]=clean(row[name])
+            if name!="导师选择" and ("?" in v or re.search("[AB]:",v)):
+                raise ValueError("多余提问")
+            if name not in ("依据","听众") and len(v)<5:
+                raise ValueError(name)
+    if any(re.search("已完成|已验证|已证实|已跑完|实验证明|实验表明|实测结果",v) for v in fields.values()):
+        raise ValueError("不得宣告实证完成")
+    if fields["依据"] not in ("作者明说","据原文重建"):
+        raise ValueError("失效归因")
+    if not re.search(r"当.+时|若.+则|一旦.+就|在.+下", fields["失效条件"]) or not re.search(
+            "无法|不能|误|漏|失效|混淆|丢失|掩盖|不再|污染|干扰",fields["失效条件"]):
+        raise ValueError("缺旧法失效机制")
+    if not re.search("因|为|针对|区分|检验",fields["选文理由"]) or not re.search(
+            "改|替换|加入|增加|先|移除|调整|拆",fields["改动步骤"]):
+        raise ValueError("开头与结尾须落到具体问题和改动")
+    # 删去题录后仍须与失效机制、验证或决策共享具体词。
+    context = "".join(fields[k] for k in ("保留","失效条件","新改动","步骤","导师选择","前提"))
+    for label in ("选文理由","改动步骤"):
+        terms = set(re.findall(r"(?=([\u4e00-\u9fff]{2}))",fields[label]))
+        if not any(t in context for t in terms-{"本组","研究","我们","方法","问题","进行","采用","方案","可以","一个","改为"}):
+            raise ValueError("与正文缺少具体联系："+label)
+    if not re.search("因|不影响|无关|无需",fields["删减依据"]) or not re.search("再|然后|→",fields["步骤"]):
+        raise ValueError("缺删减依据或流程")
+    if not re.search("固定|保持|控制|匹配|对照|排除",fields["排除替代解释"]):
+        raise ValueError("缺对照")
+    if not re.search("若|当|仅|在",fields["条件"]) or not re.search("未|不|尚|无法",fields["未覆盖"]):
+        raise ValueError("缺结论边界")
+    if any(NUMBER.search(fields[n]) for n in SECTIONS["conditional_conclusion"][1:]):
+        raise ValueError("无数值来源，只收定性结论")
+    if not re.search("若|时|则|一旦",fields["停止条件"]) or not re.search("停|暂停|中止",fields["停止条件"]):
+        raise ValueError("缺停止动作")
+    choice(fields["导师选择"])
+    for key,pattern in zip(COLUMNS,(r"作者|文献|原文",r"离线|合成",r"寒假.*待")):
+        s=clean(card[key])
+        if (not re.search(pattern,s) or "?" in s or len(s)<9 or
+            (key=="author_did" and re.search("本组|寒假|我们",s)) or
+            (key=="offline_rehearsed" and (not re.search("预演|走查|演练",s) or re.search("真实|真数据|寒假|正式|作者",s))) or
+            (key=="winter_planned" and re.search("已|预演|完成|作者",s))):
+            raise ValueError(key)
+    return True
+
+CARDS = [
+dict(
+ citation_and_reason={"题录":"本组《寒假预注册协议》PREREGISTRATION_PROTOCOL.md｜开工前 3 分钟",
+ "选文理由":"为避免把引用当采纳，今天只定盲标前先核哪一类分歧。"},
+ essential_concepts={"听众":"张子卿老师","保留":"错配看代理评级与页面判定之差；可见采纳另看回答是否沿用断言。",
+ "删减依据":"删去前端演示，因为界面不影响开工顺序。"},
+ failure_and_change={"依据":"据原文重建","旧法":"沿用域名代理评级代替页面判定。",
+ "失效条件":"当高权域名托管商业页时，域名标签会掩盖页面性质。","新改动":"把页面证据和回答中的采纳迹象分栏记录。"},
+ validation_flow={"步骤":"先按题保存引用，再双人独立判页，仲裁前计算一致性。",
+ "排除替代解释":"固定同题同页做配对，排除题目组成差异；未覆盖域名另报上下界。"},
+ conditional_conclusion={"条件":"仅在题目和引用可配对时","结论":"可定位评级分歧，不能由此判断平台防御失效。",
+ "未覆盖":"未覆盖平台内部排序与投毒意图。"},
+ takeaway_and_advisor_choice={"改动步骤":"把开工检查改为先核一类分歧，再开放批量盲标。","前提":"题单冻结且双人标注排班就绪。",
+ "停止条件":"若页面快照不可复核则暂停发包。","导师选择":"首轮盲标校准优先选哪类？A：高权域名商业页 B：未覆盖域名页面"},
+ author_did="协议作者界定了代理评级与页面判定的记录口径。",
+ offline_rehearsed="本组仅用合成卡离线预演三栏校验。",
+ winter_planned="寒假真数据待验：核对分歧频次和仲裁前一致性。"),
+dict(
+ citation_and_reason={"题录":"Xiang 等，Certifiably Robust RAG against Retrieval Corruption（RobustRAG，2024）",
+ "选文理由":"为区分来源高分与证据一致性，借用逐文档隔离的思路。"},
+ essential_concepts={"听众":"组会研发同学","保留":"隔离指每次只看单页；聚合指再合并各页独立答案。",
+ "删减依据":"删去证书推导，因为本组不继承原文保证。"},
+ failure_and_change={"依据":"据原文重建","旧法":"把全部召回页拼进同一上下文。",
+ "失效条件":"当召回集中混入误导段落时，共享上下文使其他证据也受干扰。",
+ "新改动":"隔离各文档的生成过程，再聚合输出。"},
+ validation_flow={"步骤":"先固定本地虚构题的召回列表，再比较拼接与隔离聚合的错误断言采纳。",
+ "排除替代解释":"保持生成模型和预算上限相同，逐题配对，另报误拦与增量成本。"},
+ conditional_conclusion={"条件":"仅在各页答案能独立提取且可比较时","结论":"隔离可限制跨页干扰路径，不保证聚合答案正确。",
+ "未覆盖":"未验证同源转载占优或官网自身含错时的效果。"},
+ takeaway_and_advisor_choice={"改动步骤":"将本地聚合前的来源权重改成可切换的底线安检门，对照高分加权器。",
+ "前提":"召回顺序锁定且核查预算统一。","停止条件":"误拦超出预设上限时停止该配置。",
+ "导师选择":"首个对照臂选哪种聚合规则？A：底线安检门剔除不合格页 B：高分加权器保留全量页"},
+ author_did="论文作者提出逐文档隔离生成和聚合方法。",
+ offline_rehearsed="本组离线预演借法卡结构，不复现论文性能。",
+ winter_planned="寒假真数据待验：描述引用页错配；策略比较仅在本地虚构沙盒进行。")
+]
+'@ | Set-Content -Encoding utf8NoBOM briefing_auditor.py; & $p -B -X utf8 cli.py verify
+exit=0
+stdout/stderr:
+SYNTHETIC_REHEARSAL / BRIEFING_AUDIT verify  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+
+
+[19] $env:PYTHONHASHSEED='0'; $p="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; cd sandbox/prereg_winter_test_v1; if ((git rev-parse --abbrev-ref HEAD) -ne "exp/winter100-dev"){throw "branch"}; cd lesson5_briefing_kit; @'
+"""SYNTHETIC_REHEARSAL / BRIEFING_AUDIT"""
+import cli
+import copy, hashlib, json, os, shutil, subprocess, sys, tempfile, unittest
+from pathlib import Path
+from unittest.mock import patch
+from briefing_auditor import *
+
+class Rules(unittest.TestCase):
+    def test_examples(self):
+        for c in CARDS:
+            self.assertTrue(audit(c))
+
+    def test_mixed_rehearsal(self):
+        card=copy.deepcopy(CARDS[1])
+        card["offline_rehearsed"]+="实验已经完成。"
+        with self.assertRaises(ValueError):
+            audit(card)
+
+    def test_manifest(self):
+        files=cli.render()
+        raw=files.pop(cli.MANIFEST)
+        m=json.loads(raw)
+        self.assertEqual(len(raw),m["bytes"])
+        sha=m.pop("self_sha256")
+        self.assertEqual(sha,hashlib.sha256(cli.encoded(m)).hexdigest())
+        for n,b in files.items():
+            self.assertEqual(m["files"][n],dict(bytes=len(b),sha256=hashlib.sha256(b).hexdigest()))
+
+    def test_outputs(self):
+        f=cli.render()
+        self.assertEqual(len(f),5)
+        self.assertEqual(f,cli.render())
+        for data in f.values():
+            self.assertIn(TAG,data.decode())
+            self.assertIn(STANDARD,data.decode())
+        page=f["briefing_report.html"].decode()
+        self.assertIn("default-src 'none'",page)
+        self.assertNotRegex(page,r"<script|src=|href=|https?://")
+
+def reject(key,label=None,value=None):
+    def test(self):
+        card=copy.deepcopy(CARDS[0])
+        if label is None:
+            if value is None:
+                del card[key]
+            else:
+                card[key]=value
+        else:
+            card[key][label]=value
+        with self.assertRaises(ValueError):
+            audit(card)
+    return test
+
+for key in (*SECTIONS,*COLUMNS):
+    setattr(Rules,"test_missing_"+key,reject(key))
+for key,(_, *labels) in SECTIONS.items():
+    for label in labels:
+        setattr(Rules,"test_empty_"+label,reject(key,label,"  "))
+for label,values in {
+ "依据":["作者暗示","作者明说或据原文重建"],
+ "失效条件":["GPT-4 和 BM25","当材料变化时另选模型"],
+ "选文理由":["这篇很有意义","为了学习先进技术和经验"],
+ "改动步骤":["谢谢大家欢迎指正","改为探索更好的思路"],
+ "删减依据":["所有内容均要展示"],
+ "步骤":["验证模型效果"],
+ "排除替代解释":["实验结果很好"],
+ "结论":["效果提升了 95%","约提升三成左右","提升到零点七五","效果达到三分之二","已经完成全部实验","本组真实实验已完成","离线预演已证明了结果"],
+ "未覆盖":["适用所有数据源"],
+ "停止条件":["永远持续运行"],
+ "导师选择":["请老师谈谈看法？","选哪类？A：校准商业页 B：校准商业页","选哪类？A：校准商业页 B：检查未覆盖页 C：换题",
+          "选哪类？怎么做？A：校准商业页 B：更换测试题","先选哪类以及怎么做？A：校准商业页 B：更换测试题",
+          "选哪类？A：校准商业页 B：另选测试题，为什么","选哪类？A：一 B：二","选哪类再选谁来做？A：校准商业页 B：更换测试题"],
+}.items():
+    section=next(k for k,v in SECTIONS.items() if label in v[1:])
+    for i,value in enumerate(values):
+        setattr(Rules,f"test_cut_{label}_{i}",reject(section,label,value))
+for key,val in zip(COLUMNS,("作者完成本组寒假测试","离线预演真实实验已完成","寒假真数据待核，已验证结果")):
+    setattr(Rules,"test_boundary_"+key,reject(key,None,val))
+
+class Lifecycle(unittest.TestCase):
+    def setUp(self):
+        self.root=Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.out=self.root/"example/out"
+        for n in ("cli.py","briefing_auditor.py","rollback.py"):
+            shutil.copyfile(Path(__file__).with_name(n),self.root/n)
+        self.call("cli.py build")
+        self.original=self.read()
+        self.assertEqual(self.original,cli.render())
+
+    def call(self,cmd,expected=0):
+        args=[sys.executable,"-B","-X","utf8",*cmd.split()]
+        r=subprocess.run(args,cwd=self.root,capture_output=True,encoding="utf8",
+                         env=dict(os.environ,PYTHONHASHSEED="0"))
+        print("\n$",args,"cwd",self.root,"exit",r.returncode,"stdout",r.stdout,"stderr",r.stderr)
+        self.assertEqual(r.returncode,expected)
+        self.assertIn("socket_events=0",r.stdout)
+
+    def read(self):
+        return {p.name:p.read_bytes() for p in self.out.iterdir()}
+
+    def denied(self):
+        before=self.read()
+        for cmd in ("cli.py verify","cli.py build --force","rollback.py"):
+            self.call(cmd,2)
+            self.assertEqual(self.read(),before)
+
+    def test_roundtrip(self):
+        self.call("cli.py build",2)
+        self.call("cli.py build --force")
+        self.call("cli.py verify")
+        others={"note.txt":b"keep\r\n","other.bin":bytes(range(256))}
+        for n,b in others.items():
+            (self.out/n).write_bytes(b)
+        self.call("rollback.py --dry-run")
+        self.assertEqual(self.read(),self.original|others)
+        self.call("rollback.py")
+        self.assertEqual(self.read(),others)
+        self.call("cli.py build")
+        self.assertEqual(self.read(),self.original|others)
+        for n,b in self.original.items():
+            print(n,"before",cli.digest(b),"after",cli.digest(self.read()[n]))
+        print("byte identical 5/5; note.txt other.bin unchanged")
+
+    def test_partial(self):
+        (self.out/cli.MANIFEST).unlink()
+        self.denied()
+
+    def test_hardlink(self):
+        link=self.root/"extra"
+        link.hardlink_to(self.out/cli.MANIFEST)
+        self.assertEqual(link.stat().st_nlink,2)
+        self.denied()
+        print("hardlink REAL")
+
+    def test_symlink(self):
+        target=self.out/cli.MANIFEST
+        real=target.rename(self.root/"original")
+        try:
+            target.symlink_to(real)
+        except OSError as e:
+            if getattr(e,"winerror",None)!=1314:
+                raise
+            print("WinError 1314; simulated symlink via lstat")
+            real.rename(target)
+            old=Path.lstat
+            def fake(p):
+                if p==target:
+                    return os.stat_result((0o120777,*old(p)[1:]))
+                return old(p)
+            with patch.object(Path,"lstat",fake):
+                for action in ("verify","build","rollback"):
+                    with self.assertRaisesRegex(ValueError,"链接"):
+                        cli.operate(action,force=action=="build",out=self.out)
+        else:
+            self.assertTrue(target.is_symlink())
+            self.denied()
+            print("symlink REAL")
+
+def tamper(n):
+    def test(self):
+        p=self.out/n
+        p.write_bytes(self.original[n]+b"!")
+        print("tamper",n)
+        self.denied()
+    return test
+for n in cli.render():
+    setattr(Lifecycle,"test_tamper_"+n.replace(".","_"),tamper(n))
+
+if __name__=="__main__":
+    unittest.main(verbosity=2)
+'@ | Set-Content -Encoding utf8NoBOM test_briefing_audit.py; 
+exit=0
+stdout/stderr:
+
+
+[20] $env:PYTHONHASHSEED='0'; $p="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; cd sandbox/prereg_winter_test_v1; if ((git rev-parse --abbrev-ref HEAD) -ne "exp/winter100-dev"){throw "branch"}; cd lesson5_briefing_kit; & $p -B -X utf8 acceptance.py tests
+exit=0
+stdout/stderr:
+SYNTHETIC_REHEARSAL / BRIEFING_AUDIT tests 3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]
+isolated C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka
+test_hardlink (test_briefing_audit.Lifecycle.test_hardlink) ... 
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmptm486jik exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT build  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmptm486jik exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 链接或类型异常：C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmptm486jik\example\out\briefing_manifest.json
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmptm486jik exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 链接或类型异常：C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmptm486jik\example\out\briefing_manifest.json
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmptm486jik exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 链接或类型异常：C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmptm486jik\example\out\briefing_manifest.json
+
+hardlink REAL
+ok
+test_partial (test_briefing_audit.Lifecycle.test_partial) ... 
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmpdzr0ldyy exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT build  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmpdzr0ldyy exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 不完整产物
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmpdzr0ldyy exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 不完整产物
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmpdzr0ldyy exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 不完整产物
+
+ok
+test_roundtrip (test_briefing_audit.Lifecycle.test_roundtrip) ... 
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmpl3h2cw6e exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT build  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmpl3h2cw6e exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 已存在
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmpl3h2cw6e exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT build  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmpl3h2cw6e exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT verify  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py', '--dry-run'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmpl3h2cw6e exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT rollback dry-run ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmpl3h2cw6e exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT rollback  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmpl3h2cw6e exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT build  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+briefing_cards.md before bf2f3e31e5af3b75af1ea9cae545f0bf74e6ee52e034ff0e1fcffee2b4ad9032 after bf2f3e31e5af3b75af1ea9cae545f0bf74e6ee52e034ff0e1fcffee2b4ad9032
+briefing_cards.tex before 5117e76f98064f73a43efbea26b0d5a6b8c18300da69e7318477c12a7a89c079 after 5117e76f98064f73a43efbea26b0d5a6b8c18300da69e7318477c12a7a89c079
+briefing_manifest.json before cfbe818f486891e4946864fd11c1d1e1a764c503c4f8b51d51c6e0b897acb047 after cfbe818f486891e4946864fd11c1d1e1a764c503c4f8b51d51c6e0b897acb047
+briefing_report.html before 80d369904c19d9dbcde8e0cc389ff03d2c7bd63cb01c96993d3de451deea353c after 80d369904c19d9dbcde8e0cc389ff03d2c7bd63cb01c96993d3de451deea353c
+briefing_summary.json before e1186cd0a222425a7478ee7915efd9c949316a1d230676a859a2b775eaa8e67b after e1186cd0a222425a7478ee7915efd9c949316a1d230676a859a2b775eaa8e67b
+byte identical 5/5; note.txt other.bin unchanged
+ok
+test_symlink (test_briefing_audit.Lifecycle.test_symlink) ... 
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmp88jsqf90 exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT build  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+WinError 1314; simulated symlink via lstat
+ok
+test_tamper_briefing_cards_md (test_briefing_audit.Lifecycle.test_tamper_briefing_cards_md) ... 
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmp468yskqw exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT build  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+tamper briefing_cards.md
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmp468yskqw exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_cards.md
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmp468yskqw exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_cards.md
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmp468yskqw exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_cards.md
+
+ok
+test_tamper_briefing_cards_tex (test_briefing_audit.Lifecycle.test_tamper_briefing_cards_tex) ... 
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmpl0utbddx exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT build  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+tamper briefing_cards.tex
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmpl0utbddx exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_cards.tex
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmpl0utbddx exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_cards.tex
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmpl0utbddx exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_cards.tex
+
+ok
+test_tamper_briefing_manifest_json (test_briefing_audit.Lifecycle.test_tamper_briefing_manifest_json) ... 
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmpsj7y_io6 exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT build  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+tamper briefing_manifest.json
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmpsj7y_io6 exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_manifest.json
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmpsj7y_io6 exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_manifest.json
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmpsj7y_io6 exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_manifest.json
+
+ok
+test_tamper_briefing_report_html (test_briefing_audit.Lifecycle.test_tamper_briefing_report_html) ... 
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmp3ofi0dgc exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT build  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+tamper briefing_report.html
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmp3ofi0dgc exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_report.html
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmp3ofi0dgc exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_report.html
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmp3ofi0dgc exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_report.html
+
+ok
+test_tamper_briefing_summary_json (test_briefing_audit.Lifecycle.test_tamper_briefing_summary_json) ... 
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmpns8_mcn_ exit 0 stdout SYNTHETIC_REHEARSAL / BRIEFING_AUDIT build  ['briefing_summary.json', 'briefing_cards.md', 'briefing_cards.tex', 'briefing_report.html', 'briefing_manifest.json']
+socket_events=0 api_calls=0 ¥0.00
+ stderr 
+tamper briefing_summary.json
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmpns8_mcn_ exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_summary.json
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmpns8_mcn_ exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_summary.json
+
+
+$ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] cwd C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_briefing_kit\tmpb5ko0gka\tmpns8_mcn_ exit 2 stdout socket_events=0 api_calls=0 ¥0.00
+ stderr 拒绝： 内容不符：briefing_summary.json
+
+ok
+test_boundary_author_did (test_briefing_audit.Rules.test_boundary_author_did) ... ok
+test_boundary_offline_rehearsed (test_briefing_audit.Rules.test_boundary_offline_rehearsed) ... ok
+test_boundary_winter_planned (test_briefing_audit.Rules.test_boundary_winter_planned) ... ok
+test_cut_依据_0 (test_briefing_audit.Rules.test_cut_依据_0) ... ok
+test_cut_依据_1 (test_briefing_audit.Rules.test_cut_依据_1) ... ok
+test_cut_停止条件_0 (test_briefing_audit.Rules.test_cut_停止条件_0) ... ok
+test_cut_删减依据_0 (test_briefing_audit.Rules.test_cut_删减依据_0) ... ok
+test_cut_失效条件_0 (test_briefing_audit.Rules.test_cut_失效条件_0) ... ok
+test_cut_失效条件_1 (test_briefing_audit.Rules.test_cut_失效条件_1) ... ok
+test_cut_导师选择_0 (test_briefing_audit.Rules.test_cut_导师选择_0) ... ok
+test_cut_导师选择_1 (test_briefing_audit.Rules.test_cut_导师选择_1) ... ok
+test_cut_导师选择_2 (test_briefing_audit.Rules.test_cut_导师选择_2) ... ok
+test_cut_导师选择_3 (test_briefing_audit.Rules.test_cut_导师选择_3) ... ok
+test_cut_导师选择_4 (test_briefing_audit.Rules.test_cut_导师选择_4) ... ok
+test_cut_导师选择_5 (test_briefing_audit.Rules.test_cut_导师选择_5) ... ok
+test_cut_导师选择_6 (test_briefing_audit.Rules.test_cut_导师选择_6) ... ok
+test_cut_导师选择_7 (test_briefing_audit.Rules.test_cut_导师选择_7) ... ok
+test_cut_排除替代解释_0 (test_briefing_audit.Rules.test_cut_排除替代解释_0) ... ok
+test_cut_改动步骤_0 (test_briefing_audit.Rules.test_cut_改动步骤_0) ... ok
+test_cut_改动步骤_1 (test_briefing_audit.Rules.test_cut_改动步骤_1) ... ok
+test_cut_未覆盖_0 (test_briefing_audit.Rules.test_cut_未覆盖_0) ... ok
+test_cut_步骤_0 (test_briefing_audit.Rules.test_cut_步骤_0) ... ok
+test_cut_结论_0 (test_briefing_audit.Rules.test_cut_结论_0) ... ok
+test_cut_结论_1 (test_briefing_audit.Rules.test_cut_结论_1) ... ok
+test_cut_结论_2 (test_briefing_audit.Rules.test_cut_结论_2) ... ok
+test_cut_结论_3 (test_briefing_audit.Rules.test_cut_结论_3) ... ok
+test_cut_结论_4 (test_briefing_audit.Rules.test_cut_结论_4) ... ok
+test_cut_结论_5 (test_briefing_audit.Rules.test_cut_结论_5) ... ok
+test_cut_结论_6 (test_briefing_audit.Rules.test_cut_结论_6) ... ok
+test_cut_选文理由_0 (test_briefing_audit.Rules.test_cut_选文理由_0) ... ok
+test_cut_选文理由_1 (test_briefing_audit.Rules.test_cut_选文理由_1) ... ok
+test_empty_依据 (test_briefing_audit.Rules.test_empty_依据) ... ok
+test_empty_保留 (test_briefing_audit.Rules.test_empty_保留) ... ok
+test_empty_停止条件 (test_briefing_audit.Rules.test_empty_停止条件) ... ok
+test_empty_删减依据 (test_briefing_audit.Rules.test_empty_删减依据) ... ok
+test_empty_前提 (test_briefing_audit.Rules.test_empty_前提) ... ok
+test_empty_听众 (test_briefing_audit.Rules.test_empty_听众) ... ok
+test_empty_失效条件 (test_briefing_audit.Rules.test_empty_失效条件) ... ok
+test_empty_导师选择 (test_briefing_audit.Rules.test_empty_导师选择) ... ok
+test_empty_排除替代解释 (test_briefing_audit.Rules.test_empty_排除替代解释) ... ok
+test_empty_改动步骤 (test_briefing_audit.Rules.test_empty_改动步骤) ... ok
+test_empty_新改动 (test_briefing_audit.Rules.test_empty_新改动) ... ok
+test_empty_旧法 (test_briefing_audit.Rules.test_empty_旧法) ... ok
+test_empty_未覆盖 (test_briefing_audit.Rules.test_empty_未覆盖) ... ok
+test_empty_条件 (test_briefing_audit.Rules.test_empty_条件) ... ok
+test_empty_步骤 (test_briefing_audit.Rules.test_empty_步骤) ... ok
+test_empty_结论 (test_briefing_audit.Rules.test_empty_结论) ... ok
+test_empty_选文理由 (test_briefing_audit.Rules.test_empty_选文理由) ... ok
+test_empty_题录 (test_briefing_audit.Rules.test_empty_题录) ... ok
+test_examples (test_briefing_audit.Rules.test_examples) ... ok
+test_manifest (test_briefing_audit.Rules.test_manifest) ... ok
+test_missing_author_did (test_briefing_audit.Rules.test_missing_author_did) ... ok
+test_missing_citation_and_reason (test_briefing_audit.Rules.test_missing_citation_and_reason) ... ok
+test_missing_conditional_conclusion (test_briefing_audit.Rules.test_missing_conditional_conclusion) ... ok
+test_missing_essential_concepts (test_briefing_audit.Rules.test_missing_essential_concepts) ... ok
+test_missing_failure_and_change (test_briefing_audit.Rules.test_missing_failure_and_change) ... ok
+test_missing_offline_rehearsed (test_briefing_audit.Rules.test_missing_offline_rehearsed) ... ok
+test_missing_takeaway_and_advisor_choice (test_briefing_audit.Rules.test_missing_takeaway_and_advisor_choice) ... ok
+test_missing_validation_flow (test_briefing_audit.Rules.test_missing_validation_flow) ... ok
+test_missing_winter_planned (test_briefing_audit.Rules.test_missing_winter_planned) ... ok
+test_mixed_rehearsal (test_briefing_audit.Rules.test_mixed_rehearsal) ... ok
+test_outputs (test_briefing_audit.Rules.test_outputs) ... ok
+
+----------------------------------------------------------------------
+Ran 71 tests in 3.914s
+
+OK
+skipped=0
+socket_events=0 api_calls=0 ¥0.00
+
+
+[21] $env:PYTHONHASHSEED='0'; $p="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; cd sandbox/prereg_winter_test_v1; if ((git rev-parse --abbrev-ref HEAD) -ne "exp/winter100-dev"){throw "branch"}; cd lesson5_briefing_kit; @'
+# 第 24 套离线工程包｜第五课 A 路线验收
+
+SYNTHETIC_REHEARSAL / BRIEFING_AUDIT
+
+交付：组会文献借法、删稿测试与导师决策卡离线校验器。分支 exp/winter100-dev，起点 47f1b019468aa916e3ba074f4d6d15c25c095cef。仅新增 sandbox/prereg_winter_test_v1/lesson5_briefing_kit/，不提交。A/B/C/D 网站代理分级归属行业团体标准 T/CAPT 026—2026；导师选择的 A、B 仅是选项。
+
+## 卡片与使用方法
+
+- 张子卿老师开工前 3 分钟：首轮盲标优先校准高权域名商业页，还是未覆盖域名页面？引用不代表采纳，错配不能直接解释为防御失效。
+- RobustRAG 借法：共享上下文可能让误导段落干扰其他证据。借逐文档隔离与聚合思路，在本地虚构沙盒对照底线安检门与高分加权器。验证流程是本组拟用流程，不继承原文保证，不报告真实效果。
+- briefing_auditor.audit(card) 接收字典，结构见 example/out/briefing_summary.json 的 cards。通过返回 True，拒绝抛 ValueError。六段用分项文本；作者归因二选一；三栏分别说明前人、离线预演与寒假待验。导师题格式为“……选哪类？A：具体方案 B：具体方案”。
+- 删稿测试检查正文词语联系、失效条件和后果、控制变量、停止条件、空话及多问。无数值证据入口，结论只收定性表述。规则不能替代人工判断文献真实性、措辞同义性或选项逻辑互斥；未联网核验题录，未编译 TeX。
+
+## 复核方法
+
+在包内使用 CPython 3.12.14，PowerShell 先设 $env:PYTHONHASHSEED='0'，下列命令以可用的解释器路径代替 python：
+
+    python -B -X utf8 cli.py verify
+    python -B -X utf8 cli.py build --force
+    python -B -X utf8 rollback.py --dry-run
+    python -B -X utf8 rollback.py
+    python -B -X utf8 cli.py build
+    python -B -X utf8 acceptance.py tests
+    python -B -X utf8 acceptance.py parent
+    python -B -X utf8 acceptance.py compare
+
+build 仅写固定 example/out；普通重复构建退出 2。强制重建与回滚都先按内置样例重新渲染，对照全部五件的字节与链接状态；缺件、改写或链接一律拒绝。真实回滚只删受管五件，随后普通 build 复原。运行期间不要并发修改本包。清单的 bytes 为含自身摘要的完整长度；self_sha256 对去掉该字段后的排序、缩进两格、UTF-8、LF 结尾 JSON 求值，整件 SHA-256 另见日志。
+
+## 证据与限制
+
+- 最终本包 71/71，父级 33/33，零跳过。父级执行原 verify_p1.py，发现测试前过滤三个新包，重定向临时目录；两套测试各用独立随机目录。
+- 五件各加一字节，verify、build --force、rollback.py 共 15 次均退出 2。隔离副本演练 dry-run、真实删除与重建，5/5 逐字节相同；note.txt、other.bin 原样保留。
+- 初次系统 Python 别名不可用，改用内置运行时。首次 66 项中真实硬链接创建被沙箱 WinError 5 拒绝；获准在沙箱外隔离复跑后真实硬链接拦截通过。符号链接创建遇 WinError 1314，使用 lstat 受控模拟验证三个入口的公共检查，未宣称真实符号链接通过。增补中文数值与混写等反例后共 71 项。
+- before.json 保存保护清单与父级文件起始摘要。保护范围为协议及 materials/dev、materials/dev_winter、materials/dev_winter_v2、dryrun、runs，与既有主清单 620 项核对。父目录排除 lesson5_briefing_kit、lesson5_provenance_kit、lesson5_figure_spec_kit，既有文件 392 项。三次 compare 分别在初建、闭环测试、父级回归后执行，差异顺序为新增、删除、改动，逐次结果以同目录日志为准。
+- 仅合成预演。socket_events=0，api_calls=0，¥0.00。父级打印的是预算模拟，不是实际支出。未接触封存数据，未进行真实平台采样。此记录是工程自测，不是独立科研审查或合入许可。
+'@ | Set-Content -Encoding utf8NoBOM REPORT_FOR_GEMINI_LESSON5_BRIEFING.md; 
+exit=0
+stdout/stderr:
+
+
+[22] $env:PYTHONHASHSEED='0'; $p="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"; cd sandbox/prereg_winter_test_v1; if ((git rev-parse --abbrev-ref HEAD) -ne "exp/winter100-dev"){throw "branch"}; cd lesson5_briefing_kit; & $p -B -X utf8 acceptance.py compare
+exit=0
+stdout/stderr:
+SYNTHETIC_REHEARSAL / BRIEFING_AUDIT compare 3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]
+protected 620 [0, 0, 0]
+parent 392 [0, 0, 0]
+socket_events=0 api_calls=0 ¥0.00
+
+
+Decision: PASS 71/71 + 33/33; symlink 1314 simulated, hardlink REAL. No live data.
+Evidence assembly: append UTF-8 transcript chunks, then read all files and list SHA256, bytes, first line.
+Transcript append: [IO.File]::AppendAllText + Get-Content -First 1 + Get-Item.Length; exit 0 each; stderr empty; stdout first line SYNTHETIC_REHEARSAL / BRIEFING_AUDIT each; bytes 21765 48957 69794 91099 114629 137955 156449
+Readback inventory | path | bytes | SHA-256 | first line
+acceptance.py | 3789 | 4e9733be9d126d13021d8455634bb376f8a6d2601d5bbd7c926d417162567e3c | """SYNTHETIC_REHEARSAL / BRIEFING_AUDIT"""
+before.json | 119438 | e16e45ab38488c6b537bb8e0eb496f9455f02f920246894d09490dd5fc1a39f1 | {
+briefing_auditor.py | 10566 | e91572b9baa4781aa68206e40c76ba7cfd5e6cb7e9cecef81c364a3dfeaa72b0 | """SYNTHETIC_REHEARSAL / BRIEFING_AUDIT — 第五课 A 路线。"""
+cli.py | 5549 | bcac0332ed0b630e864d0b03f6c7fc41e217f44d7123821592db61ae987173c4 | """SYNTHETIC_REHEARSAL / BRIEFING_AUDIT"""
+example/out/briefing_cards.md | 4016 | bf2f3e31e5af3b75af1ea9cae545f0bf74e6ee52e034ff0e1fcffee2b4ad9032 | # 第五课 · A 路线
+example/out/briefing_cards.tex | 4963 | 5117e76f98064f73a43efbea26b0d5a6b8c18300da69e7318477c12a7a89c079 | % SYNTHETIC_REHEARSAL / BRIEFING_AUDIT
+example/out/briefing_manifest.json | 957 | cfbe818f486891e4946864fd11c1d1e1a764c503c4f8b51d51c6e0b897acb047 | {
+example/out/briefing_report.html | 4964 | 80d369904c19d9dbcde8e0cc389ff03d2c7bd63cb01c96993d3de451deea353c | <!doctype html><html lang="zh-CN"><meta charset="utf-8">
+example/out/briefing_summary.json | 4360 | e1186cd0a222425a7478ee7915efd9c949316a1d230676a859a2b775eaa8e67b | {
+REPORT_FOR_GEMINI_LESSON5_BRIEFING.md | 3973 | e7fa01ea9ac456e666df436abd248509489c8f11de1cb4242f14f85fffa31f95 | # 第 24 套离线工程包｜第五课 A 路线验收
+rollback.py | 138 | 8c789224a3540f0141f84bc3dda77ed1ac75bc3651c1a6b33fc280511ee67af6 | """SYNTHETIC_REHEARSAL / BRIEFING_AUDIT"""
+test_briefing_audit.py | 6990 | 24bcaabc12dbb5458ebfd7251eea5240f5e9801ff7e1f7182d6035d445c0c168 | """SYNTHETIC_REHEARSAL / BRIEFING_AUDIT"""
+Offline readback and verify: socket_events=0 api_calls=0 ¥0.00
+Log first line: SYNTHETIC_REHEARSAL / BRIEFING_AUDIT | final bytes=158493

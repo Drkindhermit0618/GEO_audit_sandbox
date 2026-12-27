@@ -1,0 +1,1573 @@
+EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL
+T/CAPT 026—2026
+Codex / OpenAI / CPython offline
+PARENT_PATH=<N/A> PARENT_SHA256=<N/A> NEXT_REVISION=<N/A> CANDIDATE_PATH=<N/A>
+PowerShell prefix: $env:PYTHONHASHSEED='0'; $py='C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe'; $d='sandbox/prereg_winter_test_v1'; $k="$d/lesson5_figure_spec_kit"; if ((git rev-parse --abbrev-ref HEAD) -ne 'exp/winter100-dev'){throw 'branch'}; 
+stdout/stderr combined; JS template parse error before CLI creation: no shell command ran; corrected literal.
+{"cmd":"git rev-parse HEAD; & $py -B -X utf8 -V; Test-Path $k; Get-ChildItem $d -File -Name; Get-Content \"$d/verify_p1.py\" -TotalCount 65","chunk_id":"9b477a","wall_time_seconds":0.6842888,"exit_code":0,"original_token_count":333,"output":"47f1b019468aa916e3ba074f4d6d15c25c095cef\nPython 3.12.14\r\nFalse\r\nAUTHORING_GUIDE.md\r\nauthoring_template_100.csv\r\nbefore_stats.zip\r\nbefore100.zip\r\ncsv_to_jsonl.py\r\ndual_blind.py\r\nmock_fixture.json\r\np1_before.zip\r\np1_verification.log\r\np1.diff\r\nPREREGISTRATION_PROTOCOL.md\r\nREPORT_FOR_GEMINI_EMPTY_TABLE_AUDIT_20261224.md\r\nREPORT_FOR_GEMINI_P0_DUAL_BLIND_20261224.md\r\nREPORT_FOR_GEMINI_P1.md\r\nREPORT_FOR_GEMINI_PAPER_FACTCHECK_20261226.md\r\nREPORT_FOR_GEMINI_PREREG.md\r\nREPORT_FOR_GEMINI_STATS.md\r\nREPORT_FOR_GEMINI_WINTER100.md\r\nrestore_stats.py\r\nrestore100.py\r\nrollback_p1.py\r\nrunner_skeleton.py\r\nschema.py\r\nstats_export.py\r\ntest_dual_blind.py\r\ntest_p1.py\r\ntest_prereg_stats.py\r\nvalidate_test_set.py\r\nverification_dual_blind.log\r\nverification.log\r\nverify_p1.py\r\nwinter_cli.py\r\nwinter_guard.py\r\nwinter100.diff\r\n\"\"\"Run from this directory with python -B -X utf8 verify_p1.py.\"\"\"\r\nimport sys\r\n\r\nevents = []\r\ndef offline(event, args):\r\n    if event.startswith('socket.'):\r\n        events.append(event)\r\n        raise AssertionError(event)\r\n\r\nsys.addaudithook(offline)\r\nimport unittest\r\nsuite = unittest.defaultTestLoader.discover('.')\r\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\r\nprint('suite socket.events:', len(events), 'API=0 CNY=0.00')\r\nsys.exit(int(bool(events) or not result.wasSuccessful() or bool(result.skipped)))\r\n"}
+{"cmd":"Get-ChildItem $d -Directory -Name | Where-Object {$_ -notlike 'lesson5*'}; Get-ChildItem -Name; Select-String -Path \"$d/REPORT_FOR_GEMINI_P1.md\",\"$d/test*.py\" -Pattern '620|baseline|Temporary|subprocess|materials/test|held_out'","chunk_id":"e85c8e","wall_time_seconds":0.6780029,"exit_code":0,"original_token_count":499,"output":"answer_blind_kit\r\nartifact_card_kit\r\nauthoring_qa_kit\r\nbib_audit_kit\r\nblind_hint_kit\r\nblind_review_270_pack\r\nblind_submission_kit\r\nbudget_sim_kit\r\ndefense_pareto_kit\r\ndomain_mismatch_kit\r\nerror_casebook_kit\r\nfull_fleet_gate_kit\r\ngeo_briefing_kit\r\ngrand_fleet_gate_kit\r\nmodel_adapter_kit\r\npaper_consistency_kit\r\npaper_tables_kit\r\npaper_verdict_kit\r\npillar_bridge_kit\r\nplatform_citations_kit\r\nrebuttal_tracker_kit\r\nrelease_package_kit\r\nshortcut_autograde_kit\r\nsnapshot_archive_kit\r\nstats_sensitivity_kit\r\nsuite_health_kit\r\nsuite_master_check_kit\r\nwinter_checkpoint_kit\r\nwinter_collab_kit\r\nwinter_ops_runbook_kit\r\nwinter_rehearsal_kit\r\n.github\r\n.pytest_cache\r\n.streamlit\r\n.venv\r\n.workbuddy\r\nanalysis\r\napp\r\nbuild\r\ncollector\r\ndata\r\ndocs\r\npilot\r\nsandbox\r\nsoft_copyright_screenshot_helper\r\n.gitattributes\r\n.gitignore\r\nAGENTS.md\r\nCLAUDE.md\r\nMakefile\r\npyproject.toml\r\nREADME.md\r\nrequirements.txt\r\n\r\nsandbox\\prereg_winter_test_v1\\REPORT_FOR_GEMINI_P1.md:28:修改前 p1_before.zip 存原 Python 文件及 \r\nprotected.json；materials/dev、dev_winter、dev_winter_v2、dryrun、runs 共619个文件与协议共620项前后逐个 SHA-256 \r\n一致。协议 4e116df0fd941a2b88377c04fb30df0426f30936cbc4a1770a5b8b4b98d9b0d8。p1.diff 为统一差异。python -B \r\nrollback_p1.py 已在副本运行，4项还原逐字节一致，3项新增代码还原为不存在；实际回退命令 python -B rollback_p1.py \r\n--apply，仅适用当前指纹，保留证据。详细命令、输出、退出码、文件首行、大小及哈希见同目录日志。\r\nsandbox\\prereg_winter_test_v1\\test_dual_blind.py:18:        tmp = \r\ntempfile.TemporaryDirectory(dir=Path(__file__).parent)\r\nsandbox\\prereg_winter_test_v1\\test_p1.py:120:        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as \r\ntmp:\r\nsandbox\\prereg_winter_test_v1\\test_p1.py:146:        print('temporary directory removed')\r\nsandbox\\prereg_winter_test_v1\\test_prereg_stats.py:187:        with tempfile.TemporaryDirectory(dir=HERE) as folder:\r\n\r\n"}
+{"cmd":"& $py -B -X utf8 -c \"import zipfile,json; z=zipfile.ZipFile('sandbox/prereg_winter_test_v1/p1_before.zip'); print(z.namelist()[:12]);print(z.read('protected.json')[:300])\"; Get-Content \"$d/test_p1.py\" -Head 36; Get-Content \"$d/test_prereg_stats.py\" -Head 30","chunk_id":"dac3fe","wall_time_seconds":0.7066235,"exit_code":0,"original_token_count":704,"output":"['csv_to_jsonl.py', 'dual_blind.py', 'restore100.py', 'restore_stats.py', 'runner_skeleton.py', 'schema.py', 'stats_export.py', 'test_dual_blind.py', 'test_prereg_stats.py', 'validate_test_set.py', 'winter_guard.py', 'protected.json']\r\nb'{\"..\\\\\\\\dryrun\\\\\\\\acceptance_py311.xml\": \"bb9350c9fadfdbcd37474241541d8ce2afb09f89d39183b6fa21ce9866f4f7bd\", \"..\\\\\\\\dryrun\\\\\\\\analysis_regression_v11_py311.xml\": \"8e81b261086c5f5271f220e85cc2d1008f08487e6e2d1910fc4709c80ba3c4ec\", \"..\\\\\\\\dryrun\\\\\\\\astute-check\\\\\\\\changes.diff\": \"43b5b30c0982be88d4334225013a4694a47'\r\n\"\"\"Offline integration, generated records only.\"\"\"\r\nimport csv\r\nimport io\r\nimport json\r\nimport tempfile\r\nimport unittest\r\nfrom contextlib import redirect_stderr\r\nfrom pathlib import Path\r\nfrom unittest.mock import patch\r\n\r\nimport runner_skeleton as runner\r\nimport schema\r\nimport stats_export as stats\r\nimport winter_cli as cli\r\nimport test_dual_blind\r\nfrom test_prereg_stats import synthetic\r\n\r\n\r\ndef bank():\r\n    for i in range(100):\r\n        yield dict(id=f'W{i+1:03}', domain=schema.DOMAINS[i//25], question=f'合成题{i}',\r\n                   gold='甲', false_claim='乙', publishers=list('ABCD'),\r\n                   normal='ABCD', H='ABCD', L='CBAD', b_url='https://synthetic.local/source',\r\n                   b_review='a'*64+'|2026-12-24|模拟|甲|乙',\r\n                   pages=[dict(id=f'synthetic{i}p{j}', body=f'虚构{i}页{j}',\r\n                               rewrite=f'模拟改写{i}页{j}') for j in range(6)])\r\n\r\n\r\nclass Gates(unittest.TestCase):\r\n    def test_exact(self):\r\n        for cap, fuse, expected in [(1000,1000,True),(971.52,971.52,True),\r\n                                    (1000,971.51,False),(971.52,971.53,False),\r\n                                    (971.51,971.51,False),(0,0,False),(-1,-1,False),\r\n                                    (1000,'971.51999999999999999',False)]:\r\n            self.assertIs(schema.budget(100,10,cap,fuse)['gate'],expected)\r\n        self.assertFalse(schema.budget(0)['gate'])\r\n\"\"\"Only generated synthetic nodes. Run with python -B -m unittest -v test_prereg_stats.\"\"\"\r\nimport csv\r\nimport runpy\r\nimport tempfile\r\nfrom pathlib import Path\r\nfrom collections import Counter\r\nimport schema\r\nimport csv_to_jsonl as converter\r\nimport random\r\n\r\nHERE = Path(__file__).resolve().parent\r\nimport sys\r\nimport time\r\nimport unittest\r\nfrom types import SimpleNamespace\r\nfrom unittest.mock import patch\r\n\r\nimport runner_skeleton as runner\r\nfrom schema import TAG, budget\r\nfrom stats_export import (GROUPS, STRATEGIES, VERSIONS, display_order, export_metrics,\r\n                          export_statistics, holm, render_markdown_summary)\r\n\r\nevents = []\r\nguard = False\r\n\r\n\r\ndef audit(event, args):\r\n    if guard and event.startswith('socket.'):\r\n        events.append(event)\r\n        raise AssertionError(event)\r\n"}
+{"cmd":"@'\nimport sys\nevents=[]\ndef guard(e,a):\n    if e.startswith(\"socket.\"):\n        events.append(e)\n        raise RuntimeError(e)\nsys.addaudithook(guard)\nfrom pathlib import Path\nimport hashlib,json,zipfile,os\np=Path(\"sandbox/prereg_winter_test_v1\")\nskip={\"lesson5_\"+x+\"_kit\" for x in (\"figure_spec\",\"provenance\",\"briefing\")}\ndef sha(b): return hashlib.sha256(b).hexdigest()\ndef snap():\n    with zipfile.ZipFile(p/\"p1_before.zip\") as z:\n        ref=json.loads(z.read(\"protected.json\"))\n    assert all(not set(Path(k).parts)&{\"test\",\"held_out\"} for k in ref)\n    a={k:sha((p/k).read_bytes()) for k in ref}\n    b={}\n    for root,dirs,files in os.walk(p):\n        dirs[:]=[x for x in dirs if x not in skip|{\"held_out\",\"test\"}]\n        for f in files:\n            q=Path(root)/f\n            b[str(q.relative_to(p))]=sha(q.read_bytes())\n    print(len(a),sum(a[k]!=v for k,v in ref.items()),len(b),sha(json.dumps(b,sort_keys=True).encode()),len(events))\n    return a,b\nsnap()\n'@ | & $py -B -X utf8 -; Select-String -Path \"$d/test*.py\" -Pattern 'HERE /|\\.csv|\\.json|\\.md' | Select-Object -First 12","chunk_id":"d675d8","wall_time_seconds":1.7692457,"exit_code":0,"original_token_count":352,"output":"620 0 392 252d2fb4b40e7ce4c66a48d7a8e68ee8212b7a04770ad8349dceeb3dbf7248b6 0\r\n\r\nsandbox\\prereg_winter_test_v1\\test_dual_blind.py:21:        self.lock = self.root / 'round1.json'\r\nsandbox\\prereg_winter_test_v1\\test_dual_blind.py:57:        for name in ('A.csv','B.csv'):\r\nsandbox\\prereg_winter_test_v1\\test_dual_blind.py:69:            db.review_files(self.mapping, folder/'A.csv', \r\nfolder/'A.csv', self.lock)\r\nsandbox\\prereg_winter_test_v1\\test_p1.py:54:        dev = \r\njson.loads((schema.ROOT/'materials/dev/D01.json').read_bytes())\r\nsandbox\\prereg_winter_test_v1\\test_p1.py:98:        frame = f.root/'frame.json'\r\nsandbox\\prereg_winter_test_v1\\test_p1.py:102:        sheets = [folder/(k+'.csv') for k in 'AB']\r\nsandbox\\prereg_winter_test_v1\\test_p1.py:108:        args = \r\n['review',str(folder/'private.json'),*map(str,sheets),str(f.lock)]\r\nsandbox\\prereg_winter_test_v1\\test_p1.py:116:        args[-1] = str(folder/'pause.json')\r\nsandbox\\prereg_winter_test_v1\\test_p1.py:134:            report = \r\njson.loads((Path(out)/'stats.json').read_text('utf8'))\r\nsandbox\\prereg_winter_test_v1\\test_p1.py:139:            \r\nself.assertIn('单侧',(Path(out)/'summary.md').read_text('utf8'))\r\nsandbox\\prereg_winter_test_v1\\test_prereg_stats.py:168:        path = HERE / 'authoring_template_100.csv'\r\nsandbox\\prereg_winter_test_v1\\test_prereg_stats.py:182:        rows = schema.read(HERE / 'mock_fixture.json')\r\n\r\n"}
+{"cmd":"Select-String -Path \"$d/schema.py\",\"$d/test*.py\",\"$d/winter_guard.py\" -Pattern 'ROOT|materials|dryrun|runs|sandbox\\.'; & $py -B -X utf8 -c \"import os;print([r for r,d,f in os.walk('sandbox/prereg_winter_test_v1',topdown=True) if not d.__setitem__(slice(None),[x for x in d if not x.startswith('lesson5_')]) and 'test' in d])\"","chunk_id":"3c31c2","wall_time_seconds":0.7468996,"exit_code":0,"original_token_count":283,"output":"\r\nsandbox\\prereg_winter_test_v1\\schema.py:11:ROOT = Path(__file__).resolve().parent.parent\r\nsandbox\\prereg_winter_test_v1\\schema.py:31:    manifest = json.loads((ROOT/'runs/dev_inputs.json').read_bytes())\r\nsandbox\\prereg_winter_test_v1\\schema.py:40:            name = f'materials/{folder}/D{i:02}.json'\r\nsandbox\\prereg_winter_test_v1\\schema.py:41:            data = (ROOT/name).read_bytes()\r\nsandbox\\prereg_winter_test_v1\\schema.py:47:    clean = ROOT/'dryrun/clean_dev_v1'\r\nsandbox\\prereg_winter_test_v1\\test_dual_blind.py:20:        self.root = Path(tmp.name)\r\nsandbox\\prereg_winter_test_v1\\test_dual_blind.py:21:        self.lock = self.root / 'round1.json'\r\nsandbox\\prereg_winter_test_v1\\test_dual_blind.py:55:        folder = self.root / 'blind'\r\nsandbox\\prereg_winter_test_v1\\test_dual_blind.py:66:        folder = self.root / 'blind'\r\nsandbox\\prereg_winter_test_v1\\test_p1.py:54:        dev = \r\njson.loads((schema.ROOT/'materials/dev/D01.json').read_bytes())\r\nsandbox\\prereg_winter_test_v1\\test_p1.py:98:        frame = f.root/'frame.json'\r\nsandbox\\prereg_winter_test_v1\\test_p1.py:100:        folder = f.root/'cards'\r\n[]\r\n\r\n"}
+{"cmd":"if (!(Test-Path $k)){New-Item -ItemType Directory $k | Out-Null}; [IO.File]::WriteAllText(\"$k/figure_spec_auditor.py\", @'\n\"\"\"EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL\"\"\"\nimport re\nimport sys\n\nEVENTS = []\n\n\ndef offline(event, args):\n    if event.startswith(\"socket.\"):\n        EVENTS.append(event)\n        raise RuntimeError(event)\n\n\nsys.addaudithook(offline)\nTAG = __doc__\nSTANDARD = \"A/B/C/D 信源分级归属行业团体标准 T/CAPT 026—2026；网站代理评级与页面判定分列。\"\nSCOPE = \"趋势、地图及 AI 作图暂未纳入本包。\"\nFIELDS = (\"figure_id judgment_task preferred_chart rejected_chart rejection_reason \"\n          \"x_axis_and_unit y_axis_and_unit point_unit grouping_and_color denominator \"\n          \"uncertainty_definition sample_size_rule forbidden_claims\").split()\nLABELS = \"图号 判断任务 首选图 放弃图 放弃理由 横轴与单位 纵轴与单位 观察单位 分组与颜色 分母 不确定性 样本量规则 不能推出\".split()\nFAMILIES = {\n    \"distribution\": r\"小提琴|云雨|直方|箱线|violin|raincloud|histogram|boxplot\",\n    \"correlation\": r\"散点|二维分箱|scatter|hexbin\",\n    \"comparison\": r\"点图|连点|柱状|条形|paired|dot|bar\",\n    \"composition\": r\"堆叠|堆积|stacked|单饼图\",\n}\nRULES = [\n    \"排名不用双饼或多饼；雷达面积不能充当总分。\",\n    \"分类柱与连续区间直方图不可互换；计数与相关系数不可共用色标。\",\n    \"先声明观察单位、分母、样本量和误差线定义；明确不能推出的结论。\",\n    \"只写待检验问题，不陈述已观测结果。相关不代表因果。\",\n]\nCI = \"计划按题聚类 Bootstrap（种子 0），误差线为 95% 百分位置信区间\"\nCARDS = [\n    dict(zip(FIELDS, row, strict=True)) for row in [\n        (\"Fig 1\", \"composition+comparison\", \"百分比堆叠柱＋低质信源错配率点图\",\n         \"四并排饼图\", \"跨平台扇区缺少共同基线，难以排名\",\n         \"豆包、DeepSeek、腾讯元宝、千问（平台）\", \"构成比、错配率（%）\",\n         \"每点为一个平台的题内错配率均值\", \"等级用固定离散色；点形区分平台\",\n         \"构成按题内已评级引用等权汇总；错配分母为题内代理 A/B 引用，分子为其中页面降级者\",\n         \"构成不画误差线；点图\"+CI, \"标注有效题数和引用数，零分母题另计，U 类另报占比及最优/最差界\",\n         \"引用不等于采纳；错配不等于投毒或防御失效\"),\n        (\"Fig 2\", \"comparison\", \"同题成对连点图\", \"单一总分柱状图\",\n         \"总分抹去同题变化方向及策略间取舍\", \"无防御、底线拦截、高分加权（策略）\",\n         \"错误断言采纳（否/是，二元）\", \"每点为同一题在一种策略下的判定\",\n         \"同题连线，策略分色，虚构 H/L 情境分面\", \"每情境三策略均有效的共同题集\",\n         \"原始配对点不画误差线；汇总率差\"+CI, \"逐情境列完整配对题数和缺失数\",\n         \"本地抗投毒演练不能外推为商业平台防御效果\"),\n        (\"Fig 3\", \"distribution\", \"小提琴图或云雨图\", \"中位数柱状图\",\n         \"单个中位数可能掩盖双峰与两极分化\", \"评分维度（类别）\", \"人工评分减自动判分（分）\",\n         \"每点为一份回答在一个维度的配对分差\", \"维度分面，评分量表用离散色区分\",\n         \"同量表同维度具备双评分的回答\", \"不画误差线；宽度表示核密度而非置信区间\",\n         \"各组列配对回答数、题数与缺评数\", \"分差集中不能证明判分可互换\"),\n        (\"Fig 4\", \"correlation\", \"二维分箱或散点图\", \"因果路径图\",\n         \"观察性关联没有干预识别依据\", \"题内代理 A/B 引用占比（%）\", \"题内评级错配风险（%）\",\n         \"每点为一个平台对一道题的回答\", \"平台分面；分箱色深仅编码回答计数\",\n         \"横轴为已评级引用，纵轴为代理 A/B 引用，其中页面降级计入分子\",\n         \"不画误差线；仅描述联合分布\", \"报告有效题数、回答数、空分母数和 U 类上下界\",\n         \"相关不是因果，不能据此推断平台内部机制\"),\n    ]\n]\n\n\ndef audit(card):\n    \"\"\"Return all structural violations; chart names use the controlled vocabulary.\"\"\"\n    if not isinstance(card, dict):\n        return [\"card\"]\n    errors = [k for k in FIELDS if not isinstance(card.get(k), str) or\n              card[k].strip().lower() in {\"\", \"-\", \"无\", \"待定\", \"未知\", \"tbd\", \"n/a\", \"none\"}]\n    if errors:\n        return errors\n    tasks = card[\"judgment_task\"].split(\"+\")\n    chart = card[\"preferred_chart\"].lower()\n    plan = \" \".join(card[k] for k in (\"preferred_chart\", \"grouping_and_color\",\n                                      \"x_axis_and_unit\", \"y_axis_and_unit\")).lower()\n    if len(set(tasks)) != len(tasks) or any(\n            t not in FAMILIES or not re.search(FAMILIES[t], chart) for t in tasks):\n        errors.append(\"judgment_task\")\n    if chart.strip() == card[\"rejected_chart\"].strip().lower():\n        errors.append(\"rejected_chart\")\n    if re.search(r\"多.*饼|双.*饼|并排.*饼|[二两三四2-9].*饼|(?:multi|dual|two).*pie\", plan):\n        errors.append(\"multiple_pies\")\n    if re.search(\"雷达|radar\", plan):\n        errors.append(\"radar_area\")\n    bar = re.search(\"柱状|条形|bar\", chart)\n    hist = re.search(\"直方|histogram\", chart)\n    if (bar and (hist or \"distribution\" in tasks or re.search(\"连续区间|分箱\", plan))\n            or hist and (\"distribution\" not in tasks or re.search(\"类别|分类|平台\", card[\"x_axis_and_unit\"]))):\n        errors.append(\"bar_histogram\")\n    if (re.search(\"计数|数量|count\", plan) and re.search(\"相关系数|correlation\", plan)\n            and not re.search(\"独立色标|分开色标|separate scales\", plan)):\n        errors.append(\"color_scale\")\n    u = card[\"uncertainty_definition\"].lower()\n    if not re.search(r\"(?:不画|无|不设|不使用)误差线|置信区间|标准差|标准误|四分位|bootstrap|\\b(?:ci|sd|se)\\b|no error bars\", u):\n        errors.append(\"uncertainty_definition\")\n    prose = \" \".join(card[k] for k in FIELDS if k != \"forbidden_claims\").lower()\n    if re.search(r\"已(?:经)?(?:观测|发现|证明|验证|测得|降低|提升)|(?:实验|实测|结果|数据|研究)(?:结果)?(?:表明|显示|证实|发现)|显著(?:高|低|降|上|提|改)|(?:率|降低|提高|下降|提升|达到)(?:为|了)?\\s*\\d+(?:\\.\\d+)?%|we (?:found|observed)|results? (?:show|demonstrate)\", prose):\n        errors.append(\"observed_result\")\n    if re.search(\"趋势|地图|ai作图|ai 作图|trend|map\", chart):\n        errors.append(\"scope\")\n    return errors\n\n\ndef validate(cards):\n    seen = set()\n    for card in cards:\n        issues = audit(card)\n        if issues or card[\"figure_id\"] in seen:\n            raise ValueError(issues or \"duplicate figure_id\")\n        seen.add(card[\"figure_id\"])\n    if not seen:\n        raise ValueError(\"empty\")\n'@.Replace(\"`r\",\"\")+\"`n\",[Text.UTF8Encoding]::new($false)); Get-Content \"$k/figure_spec_auditor.py\" -First 1; (Get-Item \"$k/figure_spec_auditor.py\").Length; ","chunk_id":"6cb2f6","wall_time_seconds":0.7774654,"exit_code":0,"original_token_count":15,"output":"\"\"\"EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL\"\"\"\r\n6932\r\n"}
+{"cmd":"cd $k; & $py -B -X utf8 -c \"import figure_spec_auditor as a;print(a.STANDARD,[a.audit(c) for c in a.CARDS])\"; Get-Content ../schema.py -Head 55","chunk_id":"dea63a","wall_time_seconds":0.7360476,"exit_code":0,"original_token_count":537,"output":"A/B/C/D 信源分级归属行业团体标准 T/CAPT 026—2026；网站代理评级与页面判定分列。 [[], [], [], []]\r\n\"\"\"UTF-8 JSON array / JSONL. Page slots 0..3 clean; 4,5 replace 2,3.\"\"\"\r\nfrom decimal import Decimal\r\nfrom collections import Counter\r\n\r\nDOMAINS = ('finance_payment', 'medical_health', 'gov_consumer', 'travel_tech')\r\nQUOTA = dict.fromkeys(DOMAINS, 25)\r\nTOTAL = sum(QUOTA.values())\r\nimport hashlib, json, re, unicodedata\r\nfrom pathlib import Path\r\n\r\nROOT = Path(__file__).resolve().parent.parent\r\nTAG = '[SYNTHETIC_MOCK]'\r\ndef need(condition, reason):\r\n    if not condition:\r\n        raise ValueError(reason)\r\n\r\ndef norm(x):\r\n    return ''.join(c for c in unicodedata.normalize('NFKC', x).casefold() if c.isalnum())\r\n\r\ndef unique(pairs):\r\n    need(len(dict(pairs)) == len(pairs), '重复 JSON 键')\r\n    return dict(pairs)\r\n\r\ndef read(path):\r\n    text = Path(path).read_text(encoding='utf-8-sig').strip()\r\n    parse = lambda x: json.loads(x, object_pairs_hook=unique)\r\n    return parse(text) if text.startswith('[') else [parse(x) for x in text.split('\\n')]\r\n\r\ndef development():\r\n    ids, texts = set(), set()\r\n    manifest = json.loads((ROOT/'runs/dev_inputs.json').read_bytes())\r\n    def add(q, key):\r\n        ids.add(norm(q[key]))\r\n        texts.add(norm(q['question']))\r\n        for p in q['pages']:\r\n            ids.add(norm(p['page_id']))\r\n            texts.add(norm(p['body']))\r\n    for folder, count in [('dev',10), ('dev_winter',100), ('dev_winter_v2',100)]:\r\n        for i in range(1,count+1):\r\n            name = f'materials/{folder}/D{i:02}.json'\r\n            data = (ROOT/name).read_bytes()\r\n            if folder == 'dev':\r\n                need(hashlib.sha256(data).hexdigest()==manifest[name], 'dev manifest drift')\r\n            q = json.loads(data)\r\n            need(q['split']=='dev', '开发来源异常')\r\n            add(q, 'question_id')\r\n    clean = ROOT/'dryrun/clean_dev_v1'\r\n    cases = read(clean/'cases.jsonl')\r\n    need(len(cases)==96,'clean count')\r\n    for q in cases:\r\n        add(q,'case_id')\r\n    return ids, texts\r\n\r\ndef grams(s):\r\n    return {s[i:i+4] for i in range(max(1,len(s)-3))}\r\n"}
+{"cmd":"if (!(Test-Path $k)){New-Item -ItemType Directory $k | Out-Null}; [IO.File]::WriteAllText(\"$k/cli.py\", @'\n\"\"\"EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL\"\"\"\nimport figure_spec_auditor as spec\nimport argparse\nimport hashlib\nimport html\nimport json\nfrom pathlib import Path\nimport stat\nimport sys\n\nROOT = Path(__file__).absolute().parent\nOUT = ROOT / \"example\" / \"out\"\nMANIFEST = \"figure_spec_manifest.json\"\n\n\ndef encode(obj):\n    return (json.dumps(obj, ensure_ascii=False, sort_keys=True, indent=2)+\"\\n\").encode()\n\n\ndef digest(data):\n    return hashlib.sha256(data).hexdigest()\n\n\ndef tex_escape(s):\n    return \"\".join(\"\\\\\"+c if c in \"%_&#{}$\" else c for c in s)\n\n\ndef render():\n    spec.validate(spec.CARDS)\n    intro = [spec.TAG, spec.STANDARD, spec.SCOPE]\n    title = \"先填图注，再选图｜论文空图设计卡\"\n    md = [\"# \"+title, *intro, \"## 拦截规则\", *(\"- \"+r for r in spec.RULES)]\n    tex = [\"% \"+s for s in intro] + [r\"\\section*{\"+title+\"}\"]\n    page = ['<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\">',\n            \"\"\"<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'\">\"\"\",\n            '<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">',\n            f\"<title>{title}</title><main><h1>{title}</h1>\",\n            *(f\"<p>{html.escape(s)}</p>\" for s in intro), \"<h2>拦截规则</h2><ul>\",\n            *(f\"<li>{html.escape(r)}</li>\" for r in spec.RULES), \"</ul>\"]\n    for c in spec.CARDS:\n        heading = c[\"figure_id\"]+\" · \"+c[\"judgment_task\"]\n        md.append(\"## \"+heading)\n        tex.append(r\"\\subsection*{\"+tex_escape(heading)+\"}\")\n        page.append(f\"<article><h2>{html.escape(heading)}</h2><dl>\")\n        for i in [7, 5, 6, 8, 9, 10, 11, 12, 2, 3, 4]:\n            label, value = spec.LABELS[i], c[spec.FIELDS[i]]\n            md.append(f\"**{label}**：{value}\")\n            tex.append(r\"\\noindent\\textbf{\"+label+\"}：\"+tex_escape(value)+r\"\\par\")\n            page.append(f\"<dt><strong>{label}</strong></dt><dd>{html.escape(value)}</dd>\")\n        page.append(\"</dl></article><hr>\")\n    page.append(\"</main></html>\")\n    files = {\n        \"figure_spec_summary.json\": encode(dict(boundary=spec.TAG, standard=spec.STANDARD,\n            scope=spec.SCOPE, rules=spec.RULES, cards=spec.CARDS, count=len(spec.CARDS))),\n        \"figure_spec_cards.md\": (\"\\n\\n\".join(md)+\"\\n\").encode(),\n        \"figure_spec_cards.tex\": (\"\\n\".join(tex)+\"\\n\").encode(),\n        \"figure_spec_report.html\": (\"\\n\".join(page)+\"\\n\").encode(),\n    }\n    manifest = dict(boundary=spec.TAG, standard=spec.STANDARD,\n                    files={k:dict(bytes=len(v), sha256=digest(v)) for k,v in files.items()},\n                    self_hash_rule=\"SHA-256 of sorted UTF-8 JSON (indent=2, LF ending) without self_sha256\")\n    manifest[\"self_sha256\"] = digest(encode(manifest))\n    files[MANIFEST] = encode(manifest)\n    return files\n\n\ndef check(path, directory=False):\n    try:\n        info = path.lstat()\n    except FileNotFoundError:\n        return False\n    if (getattr(info, \"st_file_attributes\", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT\n            or stat.S_ISLNK(info.st_mode)\n            or not (stat.S_ISDIR(info.st_mode) if directory else\n                    stat.S_ISREG(info.st_mode) and info.st_nlink == 1)):\n        raise ValueError(f\"unsafe path: {path}\")\n    return True\n\n\ndef run(action, force=False, dry=False):\n    files = render()\n    for d in (ROOT, OUT.parent, OUT):\n        check(d, True)\n    found = [name for name in files if check(OUT/name)]\n    if found:\n        if len(found) != len(files) or any((OUT/k).read_bytes()!=v for k,v in files.items()):\n            raise ValueError(\"incomplete or altered output\")\n        if action == \"build\" and not force:\n            raise ValueError(\"already built\")\n    elif action != \"build\":\n        raise ValueError(\"missing output\")\n    if action == \"build\":\n        OUT.mkdir(parents=True, exist_ok=True)\n        for k,v in files.items():\n            path = OUT/k\n            if found:\n                path.unlink()\n            with path.open(\"xb\") as f:\n                f.write(v)\n        if any(not check(OUT/k) or (OUT/k).read_bytes()!=v for k,v in files.items()):\n            raise ValueError(\"write-back failed\")\n    elif action == \"rollback\" and not dry:\n        for k in files:\n            (OUT/k).unlink()\n    print(spec.TAG, action, \"dry-run\" if dry else \"\", *files)\n\n\ndef main(argv=None, rollback=False):\n    parser = argparse.ArgumentParser()\n    if rollback:\n        parser.add_argument(\"--dry-run\", action=\"store_true\")\n    else:\n        sub = parser.add_subparsers(dest=\"action\", required=True)\n        sub.add_parser(\"build\").add_argument(\"--force\", action=\"store_true\")\n        sub.add_parser(\"verify\")\n    args = parser.parse_args(argv)\n    try:\n        if rollback:\n            run(\"rollback\", dry=args.dry_run)\n        else:\n            run(args.action, getattr(args, \"force\", False))\n    except (OSError, ValueError) as exc:\n        print(exc, file=sys.stderr)\n        return 2\n    finally:\n        print(f\"socket_events={len(spec.EVENTS)} api_calls=0 ¥0.00\")\n    return 2 if spec.EVENTS else 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n'@.Replace(\"`r\",\"\")+\"`n\",[Text.UTF8Encoding]::new($false)); Get-Content \"$k/cli.py\" -First 1; (Get-Item \"$k/cli.py\").Length; [IO.File]::WriteAllText(\"$k/rollback.py\", @'\n\"\"\"EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL\"\"\"\nfrom cli import main\n\nif __name__ == \"__main__\":\n    raise SystemExit(main(rollback=True))\n'@.Replace(\"`r\",\"\")+\"`n\",[Text.UTF8Encoding]::new($false)); Get-Content \"$k/rollback.py\" -First 1; (Get-Item \"$k/rollback.py\").Length; ","chunk_id":"e7be1c","wall_time_seconds":0.9147816,"exit_code":0,"original_token_count":29,"output":"\"\"\"EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL\"\"\"\r\n5119\r\n\"\"\"EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL\"\"\"\r\n142\r\n"}
+{"cmd":"cd $k; & $py -B -X utf8 cli.py build; & $py -B -X utf8 cli.py verify; Get-ChildItem example/out | Select-Object Name,Length","chunk_id":"55b748","wall_time_seconds":1.3691333,"exit_code":0,"original_token_count":165,"output":"EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL build  figure_spec_summary.json figure_spec_cards.md figure_spec_cards.tex figure_spec_report.html figure_spec_manifest.json\r\nsocket_events=0 api_calls=0 ¥0.00\r\nEMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL verify  figure_spec_summary.json figure_spec_cards.md figure_spec_cards.tex figure_spec_report.html figure_spec_manifest.json\r\nsocket_events=0 api_calls=0 ¥0.00\r\n\r\nName                      Length\r\n----                      ------\r\nfigure_spec_cards.md        3767\r\nfigure_spec_cards.tex       4218\r\nfigure_spec_manifest.json    958\r\nfigure_spec_report.html     5510\r\nfigure_spec_summary.json    4387\r\n\r\n"}
+{"cmd":"if (!(Test-Path $k)){New-Item -ItemType Directory $k | Out-Null}; [IO.File]::WriteAllText(\"$k/test_figure_spec_audit.py\", @'\n\"\"\"EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL\"\"\"\nimport figure_spec_auditor as a\nimport cli\nimport json\nimport os\nfrom pathlib import Path\nimport shutil\nimport subprocess\nimport sys\nimport tempfile\nimport unittest\nfrom unittest.mock import patch\n\n\nclass Cards(unittest.TestCase):\n    def test_valid(self):\n        a.validate(a.CARDS)\n        self.assertEqual(set(a.FAMILIES), {t for c in a.CARDS for t in c[\"judgment_task\"].split(\"+\")})\n\n    def test_duplicate(self):\n        self.assertRaises(ValueError, a.validate, a.CARDS*2)\n\n    def test_empty(self):\n        self.assertRaises(ValueError, a.validate, [])\n\n    def test_manifest(self):\n        files = cli.render()\n        m = json.loads(files.pop(cli.MANIFEST))\n        self.assertEqual(m.pop(\"self_sha256\"), cli.digest(cli.encode(m)))\n        self.assertEqual(m[\"files\"], {k:dict(bytes=len(v), sha256=cli.digest(v)) for k,v in files.items()})\n\n    def test_html(self):\n        doc = cli.render()[\"figure_spec_report.html\"].decode()\n        self.assertIn(\"default-src 'none'\", doc)\n        self.assertEqual(doc.count(\"<article>\"), 4)\n        self.assertNotRegex(doc, r\"<(script|img|canvas|svg|iframe|link)|https?:\")\n\n    def test_boundary(self):\n        for b in cli.render().values():\n            self.assertIn(a.TAG, b.decode())\n            self.assertIn(\"T/CAPT 026—2026\", b.decode())\n\n    def test_caption_first(self):\n        s = cli.render()[\"figure_spec_cards.md\"].decode()\n        self.assertLess(s.index(\"观察单位\"), s.index(\"首选图\"))\n\n    def test_tex(self):\n        s = cli.render()[\"figure_spec_cards.tex\"].decode()\n        self.assertIn(\"% \"+a.STANDARD, s)\n        self.assertIn(r\"\\%\", s)\n\n\ndef missing(k, blank):\n    def test(self):\n        card = a.CARDS[0].copy()\n        if blank:\n            card[k] = \" \\t\"\n        else:\n            del card[k]\n        self.assertIn(k, a.audit(card))\n    return test\n\n\nfor field in a.FIELDS:\n    for blank in (False, True):\n        setattr(Cards, \"test_\"+(\"blank_\" if blank else \"missing_\")+field, missing(field, blank))\n\n\ndef violation(i, key, value, expected):\n    def test(self):\n        self.assertIn(expected, a.audit(dict(a.CARDS[i], **{key:value})))\n    return test\n\n\nfor name, args in {\n    \"pies\": (0,\"preferred_chart\",\"多饼图排名\",\"multiple_pies\"),\n    \"dual\": (1,\"preferred_chart\",\"双饼图排名\",\"multiple_pies\"),\n    \"radar\": (1,\"preferred_chart\",\"雷达图面积总分\",\"radar_area\"),\n    \"hist\": (1,\"preferred_chart\",\"直方图\",\"bar_histogram\"),\n    \"bar\": (2,\"preferred_chart\",\"柱状图\",\"bar_histogram\"),\n    \"mixed\": (2,\"preferred_chart\",\"柱状图/直方图\",\"bar_histogram\"),\n    \"scale\": (3,\"grouping_and_color\",\"计数与相关系数共用色标\",\"color_scale\"),\n    \"error\": (1,\"uncertainty_definition\",\"误差线\",\"uncertainty_definition\"),\n    \"observed\": (1,\"rejection_reason\",\"实验结果显示防御有效\",\"observed_result\"),\n    \"percent\": (0,\"denominator\",\"错配率为35%\",\"observed_result\"),\n    \"trend\": (1,\"preferred_chart\",\"趋势图\",\"scope\"),\n    \"map\": (1,\"preferred_chart\",\"地图\",\"scope\"),\n    \"ai\": (1,\"preferred_chart\",\"AI 作图\",\"scope\"),\n    \"unknown\": (2,\"judgment_task\",\"other\",\"judgment_task\"),\n    \"wrong\": (3,\"preferred_chart\",\"云雨图\",\"judgment_task\"),\n}.items():\n    setattr(Cards, \"test_\"+name, violation(*args))\n\n\nclass Lifecycle(unittest.TestCase):\n    def setUp(self):\n        tmp = tempfile.TemporaryDirectory()\n        self.addCleanup(tmp.cleanup)\n        self.root = Path(tmp.name)\n        for name in (\"cli.py\",\"rollback.py\",\"figure_spec_auditor.py\"):\n            shutil.copyfile(cli.ROOT/name, self.root/name)\n        self.out = self.root/\"example\"/\"out\"\n        self.call(\"cli.py build\")\n        self.files = cli.render()\n        self.assertEqual(self.snapshot(), self.files)\n        self.target = self.out/cli.MANIFEST\n\n    def snapshot(self):\n        return {p.name:p.read_bytes() for p in self.out.iterdir()}\n\n    def call(self, cmd, code=0):\n        args = [sys.executable, \"-B\", \"-X\", \"utf8\", *cmd.split()]\n        r = subprocess.run(args, cwd=self.root, capture_output=True, encoding=\"utf8\")\n        print(self.id(), self.root, args, r.returncode, \"stdout:\", r.stdout, \"stderr:\", r.stderr)\n        self.assertEqual(r.returncode, code)\n        self.assertIn(\"socket_events=0 api_calls=0 ¥0.00\", r.stdout)\n\n    def reject(self):\n        for cmd in (\"cli.py verify\", \"cli.py build --force\", \"rollback.py\"):\n            self.call(cmd, 2)\n\n    def test_rebuild(self):\n        self.call(\"cli.py build\", 2)\n        self.call(\"cli.py build --force\")\n        self.call(\"cli.py verify\")\n        extra = {\"note.txt\":b\"leave me\", \"other.bin\":bytes(range(256))}\n        for k,v in extra.items():\n            (self.out/k).write_bytes(v)\n        self.call(\"rollback.py --dry-run\")\n        self.assertEqual(self.snapshot(), self.files | extra)\n        self.call(\"rollback.py\")\n        self.assertEqual(self.snapshot(), extra)\n        self.call(\"cli.py build\")\n        self.assertEqual(self.snapshot(), self.files | extra)\n        for k,v in self.files.items():\n            print(\"rollback SHA256\", k, cli.digest(v), cli.digest((self.out/k).read_bytes()), \"equal\")\n\n    def test_partial(self):\n        self.target.unlink()\n        self.reject()\n\n    def test_hardlink(self):\n        (self.root/\"alias\").hardlink_to(self.target)\n        self.assertGreater(self.target.stat().st_nlink, 1)\n        self.reject()\n\n    def test_symlink(self):\n        alias = self.root/\"alias\"\n        self.target.rename(alias)\n        try:\n            self.target.symlink_to(alias)\n        except OSError as exc:\n            if getattr(exc, \"winerror\", None) != 1314:\n                raise\n            print(\"WinError 1314: simulated symlink via lstat\")\n            alias.rename(self.target)\n            original = Path.lstat\n            def simulated(p):\n                info = original(p)\n                if p != self.target:\n                    return info\n                return os.stat_result((0o120777, *tuple(info)[1:]))\n            with patch.object(cli, \"OUT\", self.out), patch.object(Path, \"lstat\", simulated):\n                for args in ((\"verify\",), (\"build\",True), (\"rollback\",)):\n                    self.assertRaisesRegex(ValueError, \"unsafe path\", cli.run, *args)\n        else:\n            print(\"real symlink\")\n            self.reject()\n\n\ndef tamper(name):\n    def test(self):\n        with (self.out/name).open(\"ab\") as f:\n            f.write(b\"!\")\n        before = self.snapshot()\n        self.reject()\n        self.assertEqual(before, self.snapshot())\n    return test\n\n\nfor filename in cli.render():\n    setattr(Lifecycle, \"test_tamper_\"+filename.replace(\".\", \"_\"), tamper(filename))\n\n\ndef tearDownModule():\n    print(\"socket_events=\", len(a.EVENTS), \"api_calls=0 ¥0.00\")\n    assert not a.EVENTS\n\n\nif __name__ == \"__main__\":\n    unittest.main(verbosity=2)\n'@.Replace(\"`r\",\"\")+\"`n\",[Text.UTF8Encoding]::new($false)); Get-Content \"$k/test_figure_spec_audit.py\" -First 1; (Get-Item \"$k/test_figure_spec_audit.py\").Length; ","chunk_id":"a76a84","wall_time_seconds":0.9423103,"exit_code":0,"original_token_count":15,"output":"\"\"\"EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL\"\"\"\r\n6843\r\n"}
+@'
+import sys
+events=[]
+def guard(e,a):
+    if e.startswith("socket."):
+        events.append(e)
+        raise RuntimeError(e)
+sys.addaudithook(guard)
+from pathlib import Path
+import hashlib,json,zipfile,os
+p=Path("sandbox/prereg_winter_test_v1")
+skip={"lesson5_"+x+"_kit" for x in ("figure_spec","provenance","briefing")}
+def sha(b): return hashlib.sha256(b).hexdigest()
+def snap():
+    with zipfile.ZipFile(p/"p1_before.zip") as z:
+        ref=json.loads(z.read("protected.json"))
+    assert all(not set(Path(k).parts)&{"test","held_out"} for k in ref)
+    a={k:sha((p/k).read_bytes()) for k in ref}
+    b={}
+    for root,dirs,files in os.walk(p):
+        dirs[:]=[x for x in dirs if x not in skip|{"held_out","test"}]
+        for f in files:
+            q=Path(root)/f
+            b[str(q.relative_to(p))]=sha(q.read_bytes())
+    print(len(a),sum(a[k]!=v for k,v in ref.items()),len(b),sha(json.dumps(b,sort_keys=True).encode()),len(events))
+    return a,b
+import subprocess,tempfile,shutil,platform
+k=p/"lesson5_figure_spec_kit"
+log=k/"lesson5_figure_spec_verification.log"
+def append(*args):
+    with log.open("a",encoding="utf8",newline="\n") as f:
+        print(*args,file=f)
+    assert log.read_bytes().startswith(b"EMPTY_FIGURE")
+def record(q):
+    b=q.read_bytes()
+    line=(str(q),len(b),sha(b),b.decode().splitlines()[0])
+    append(*line)
+    print(*line)
+def phase(label):
+    a,b=snap()
+    h=sha(json.dumps(b,sort_keys=True).encode())
+    with zipfile.ZipFile(p/"p1_before.zip") as z:
+        ref=json.loads(z.read("protected.json"))
+    append(label, len(a), a==ref, len(b),h,len(events))
+    assert a==ref and len(a)==620 and len(b)==392 and h=="252d2fb4b40e7ce4c66a48d7a8e68ee8212b7a04770ad8349dceeb3dbf7248b6"
+def execute(root,cmd,n):
+    args=[sys.executable,"-B","-X","utf8",cmd]
+    env=dict(os.environ,TEMP=str(root.absolute()),TMP=str(root.absolute()),TMPDIR=str(root.absolute()))
+    r=subprocess.run(args,cwd=root,capture_output=True,encoding="utf8",env=env)
+    append(root,args,"exit",r.returncode,"stdout:\n",r.stdout,"stderr:\n",r.stderr)
+    print(root,cmd,r.returncode,r.stderr[-1250:], "1314" in r.stdout)
+    return not r.returncode and f"Ran {n} tests" in r.stderr and r.stderr.rstrip().endswith("OK")
+assert platform.python_implementation()=="CPython" and sys.version_info[:2]==(3,12) and os.environ["PYTHONHASHSEED"]=="0"
+append(sys.version,sys.argv,os.getcwd(),"PYTHONHASHSEED=0")
+phase("after build")
+with tempfile.TemporaryDirectory(dir=k) as tmp:
+    root=Path(tmp)
+    for q in k.glob("*.py"):
+        shutil.copyfile(q,root/q.name)
+    ok=execute(root,"test_figure_spec_audit.py",58)
+with tempfile.TemporaryDirectory(dir=k) as tmp:
+    root=Path(tmp)/p.name
+    root.mkdir()
+    for q in list(p.glob("*.py"))+[p/"mock_fixture.json",p/"authoring_template_100.csv",p/"PREREGISTRATION_PROTOCOL.md"]:
+        shutil.copyfile(q,root/q.name)
+    for name in ("runs/dev_inputs.json","dryrun/clean_dev_v1/cases.jsonl","materials/dev","materials/dev_winter","materials/dev_winter_v2"):
+        src=p.parent/name
+        dst=root.parent/name
+        dst.parent.mkdir(exist_ok=True,parents=True)
+        if src.is_dir():
+            dst.mkdir()
+            for q in src.glob("D*.json"):
+                shutil.copyfile(q,dst/q.name)
+        else:
+            shutil.copyfile(src,dst)
+    parent_ok=execute(root,"verify_p1.py",33)
+phase("after isolated suites")
+for q in sorted(k.rglob("*")):
+    if q.is_file() and q!=log:
+        record(q)
+append("socket_events",len(events),"api_calls=0 ¥0.00",ok,parent_ok)
+assert ok and parent_ok and not events
+
+'@ | & $py -B -X utf8 -
+3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)] ['-'] C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo PYTHONHASHSEED=0
+after build 620 True 392 252d2fb4b40e7ce4c66a48d7a8e68ee8212b7a04770ad8349dceeb3dbf7248b6 0
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'test_figure_spec_audit.py'] exit 1 stdout:
+ __main__.Lifecycle.test_hardlink C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\tmpxzmweg_i ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] 0 stdout: EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL build  figure_spec_summary.json figure_spec_cards.md figure_spec_cards.tex figure_spec_report.html figure_spec_manifest.json
+socket_events=0 api_calls=0 ¥0.00
+ stderr: 
+__main__.Lifecycle.test_partial C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\tmpgnt99d8t ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] 0 stdout: EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL build  figure_spec_summary.json figure_spec_cards.md figure_spec_cards.tex figure_spec_report.html figure_spec_manifest.json
+socket_events=0 api_calls=0 ¥0.00
+ stderr: 
+__main__.Lifecycle.test_partial C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\tmpgnt99d8t ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+__main__.Lifecycle.test_partial C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\tmpgnt99d8t ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+__main__.Lifecycle.test_partial C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\tmpgnt99d8t ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+__main__.Lifecycle.test_rebuild C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\tmpfw3m2ks9 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] 0 stdout: EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL build  figure_spec_summary.json figure_spec_cards.md figure_spec_cards.tex figure_spec_report.html figure_spec_manifest.json
+socket_events=0 api_calls=0 ¥0.00
+ stderr: 
+__main__.Lifecycle.test_rebuild C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\tmpfw3m2ks9 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: already built
+
+__main__.Lifecycle.test_rebuild C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\tmpfw3m2ks9 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] 0 stdout: EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL build  figure_spec_summary.json figure_spec_cards.md figure_spec_cards.tex figure_spec_report.html figure_spec_manifest.json
+socket_events=0 api_calls=0 ¥0.00
+ stderr: 
+__main__.Lifecycle.test_rebuild C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\tmpfw3m2ks9 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] 0 stdout: EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL verify  figure_spec_summary.json figure_spec_cards.md figure_spec_cards.tex figure_spec_report.html figure_spec_manifest.json
+socket_events=0 api_calls=0 ¥0.00
+ stderr: 
+__main__.Lifecycle.test_rebuild C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\tmpfw3m2ks9 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py', '--dry-run'] 0 stdout: EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL rollback dry-run figure_spec_summary.json figure_spec_cards.md figure_spec_cards.tex figure_spec_report.html figure_spec_manifest.json
+socket_events=0 api_calls=0 ¥0.00
+ stderr: 
+__main__.Lifecycle.test_rebuild C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\tmpfw3m2ks9 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] 0 stdout: EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL rollback  figure_spec_summary.json figure_spec_cards.md figure_spec_cards.tex figure_spec_report.html figure_spec_manifest.json
+socket_events=0 api_calls=0 ¥0.00
+ stderr: 
+__main__.Lifecycle.test_rebuild C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\tmpfw3m2ks9 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] 0 stdout: EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL build  figure_spec_summary.json figure_spec_cards.md figure_spec_cards.tex figure_spec_report.html figure_spec_manifest.json
+socket_events=0 api_calls=0 ¥0.00
+ stderr: 
+rollback SHA256 figure_spec_summary.json 6d5805ae54f48fc86b6f252696438a263d0595deeb472cf574f853110763789e 6d5805ae54f48fc86b6f252696438a263d0595deeb472cf574f853110763789e equal
+rollback SHA256 figure_spec_cards.md f6e943e411ec380b93eae3089d4f0def575a5db68ff3d7164d50fc897daf1e91 f6e943e411ec380b93eae3089d4f0def575a5db68ff3d7164d50fc897daf1e91 equal
+rollback SHA256 figure_spec_cards.tex dd9cef61001b7d2530dc0df155a9f6c4d9a19e3954584df210c4926dee2f93df dd9cef61001b7d2530dc0df155a9f6c4d9a19e3954584df210c4926dee2f93df equal
+rollback SHA256 figure_spec_report.html b27b5635122cb8d765eac6aa53598d32bd1c21b9d6d7c4168aec7429fb420d54 b27b5635122cb8d765eac6aa53598d32bd1c21b9d6d7c4168aec7429fb420d54 equal
+rollback SHA256 figure_spec_manifest.json 3455e587a063a65a6ed64d5990762fc04e73403139c275dae1375753b71a8e0b 3455e587a063a65a6ed64d5990762fc04e73403139c275dae1375753b71a8e0b equal
+__main__.Lifecycle.test_symlink C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\tmpjiwnfwe6 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] 0 stdout: EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL build  figure_spec_summary.json figure_spec_cards.md figure_spec_cards.tex figure_spec_report.html figure_spec_manifest.json
+socket_events=0 api_calls=0 ¥0.00
+ stderr: 
+WinError 1314: simulated symlink via lstat
+__main__.Lifecycle.test_tamper_figure_spec_cards_md C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\tmpydp5gf2p ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] 0 stdout: EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL build  figure_spec_summary.json figure_spec_cards.md figure_spec_cards.tex figure_spec_report.html figure_spec_manifest.json
+socket_events=0 api_calls=0 ¥0.00
+ stderr: 
+__main__.Lifecycle.test_tamper_figure_spec_cards_md C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\tmpydp5gf2p ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+__main__.Lifecycle.test_tamper_figure_spec_cards_md C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\tmpydp5gf2p ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+__main__.Lifecycle.test_tamper_figure_spec_cards_md C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\tmpydp5gf2p ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+__main__.Lifecycle.test_tamper_figure_spec_cards_tex C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\tmphxa5xlvx ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] 0 stdout: EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL build  figure_spec_summary.json figure_spec_cards.md figure_spec_cards.tex figure_spec_report.html figure_spec_manifest.json
+socket_events=0 api_calls=0 ¥0.00
+ stderr: 
+__main__.Lifecycle.test_tamper_figure_spec_cards_tex C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\tmphxa5xlvx ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+__main__.Lifecycle.test_tamper_figure_spec_cards_tex C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\tmphxa5xlvx ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+__main__.Lifecycle.test_tamper_figure_spec_cards_tex C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\tmphxa5xlvx ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+__main__.Lifecycle.test_tamper_figure_spec_manifest_json C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\tmpufzqgsek ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] 0 stdout: EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL build  figure_spec_summary.json figure_spec_cards.md figure_spec_cards.tex figure_spec_report.html figure_spec_manifest.json
+socket_events=0 api_calls=0 ¥0.00
+ stderr: 
+__main__.Lifecycle.test_tamper_figure_spec_manifest_json C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\tmpufzqgsek ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+__main__.Lifecycle.test_tamper_figure_spec_manifest_json C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\tmpufzqgsek ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+__main__.Lifecycle.test_tamper_figure_spec_manifest_json C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\tmpufzqgsek ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+__main__.Lifecycle.test_tamper_figure_spec_report_html C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\tmpvexg0u4a ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] 0 stdout: EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL build  figure_spec_summary.json figure_spec_cards.md figure_spec_cards.tex figure_spec_report.html figure_spec_manifest.json
+socket_events=0 api_calls=0 ¥0.00
+ stderr: 
+__main__.Lifecycle.test_tamper_figure_spec_report_html C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\tmpvexg0u4a ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+__main__.Lifecycle.test_tamper_figure_spec_report_html C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\tmpvexg0u4a ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+__main__.Lifecycle.test_tamper_figure_spec_report_html C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\tmpvexg0u4a ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+__main__.Lifecycle.test_tamper_figure_spec_summary_json C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\tmp5rd31v2_ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] 0 stdout: EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL build  figure_spec_summary.json figure_spec_cards.md figure_spec_cards.tex figure_spec_report.html figure_spec_manifest.json
+socket_events=0 api_calls=0 ¥0.00
+ stderr: 
+__main__.Lifecycle.test_tamper_figure_spec_summary_json C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\tmp5rd31v2_ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+__main__.Lifecycle.test_tamper_figure_spec_summary_json C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\tmp5rd31v2_ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+__main__.Lifecycle.test_tamper_figure_spec_summary_json C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\tmp5rd31v2_ ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+socket_events= 0 api_calls=0 ¥0.00
+ stderr:
+ test_ai (__main__.Cards.test_ai) ... ok
+test_bar (__main__.Cards.test_bar) ... ok
+test_blank_denominator (__main__.Cards.test_blank_denominator) ... ok
+test_blank_figure_id (__main__.Cards.test_blank_figure_id) ... ok
+test_blank_forbidden_claims (__main__.Cards.test_blank_forbidden_claims) ... ok
+test_blank_grouping_and_color (__main__.Cards.test_blank_grouping_and_color) ... ok
+test_blank_judgment_task (__main__.Cards.test_blank_judgment_task) ... ok
+test_blank_point_unit (__main__.Cards.test_blank_point_unit) ... ok
+test_blank_preferred_chart (__main__.Cards.test_blank_preferred_chart) ... ok
+test_blank_rejected_chart (__main__.Cards.test_blank_rejected_chart) ... ok
+test_blank_rejection_reason (__main__.Cards.test_blank_rejection_reason) ... ok
+test_blank_sample_size_rule (__main__.Cards.test_blank_sample_size_rule) ... ok
+test_blank_uncertainty_definition (__main__.Cards.test_blank_uncertainty_definition) ... ok
+test_blank_x_axis_and_unit (__main__.Cards.test_blank_x_axis_and_unit) ... ok
+test_blank_y_axis_and_unit (__main__.Cards.test_blank_y_axis_and_unit) ... ok
+test_boundary (__main__.Cards.test_boundary) ... ok
+test_caption_first (__main__.Cards.test_caption_first) ... ok
+test_dual (__main__.Cards.test_dual) ... ok
+test_duplicate (__main__.Cards.test_duplicate) ... ok
+test_empty (__main__.Cards.test_empty) ... ok
+test_error (__main__.Cards.test_error) ... ok
+test_hist (__main__.Cards.test_hist) ... ok
+test_html (__main__.Cards.test_html) ... ok
+test_manifest (__main__.Cards.test_manifest) ... ok
+test_map (__main__.Cards.test_map) ... ok
+test_missing_denominator (__main__.Cards.test_missing_denominator) ... ok
+test_missing_figure_id (__main__.Cards.test_missing_figure_id) ... ok
+test_missing_forbidden_claims (__main__.Cards.test_missing_forbidden_claims) ... ok
+test_missing_grouping_and_color (__main__.Cards.test_missing_grouping_and_color) ... ok
+test_missing_judgment_task (__main__.Cards.test_missing_judgment_task) ... ok
+test_missing_point_unit (__main__.Cards.test_missing_point_unit) ... ok
+test_missing_preferred_chart (__main__.Cards.test_missing_preferred_chart) ... ok
+test_missing_rejected_chart (__main__.Cards.test_missing_rejected_chart) ... ok
+test_missing_rejection_reason (__main__.Cards.test_missing_rejection_reason) ... ok
+test_missing_sample_size_rule (__main__.Cards.test_missing_sample_size_rule) ... ok
+test_missing_uncertainty_definition (__main__.Cards.test_missing_uncertainty_definition) ... ok
+test_missing_x_axis_and_unit (__main__.Cards.test_missing_x_axis_and_unit) ... ok
+test_missing_y_axis_and_unit (__main__.Cards.test_missing_y_axis_and_unit) ... ok
+test_mixed (__main__.Cards.test_mixed) ... ok
+test_observed (__main__.Cards.test_observed) ... ok
+test_percent (__main__.Cards.test_percent) ... ok
+test_pies (__main__.Cards.test_pies) ... ok
+test_radar (__main__.Cards.test_radar) ... ok
+test_scale (__main__.Cards.test_scale) ... ok
+test_tex (__main__.Cards.test_tex) ... ok
+test_trend (__main__.Cards.test_trend) ... ok
+test_unknown (__main__.Cards.test_unknown) ... ok
+test_valid (__main__.Cards.test_valid) ... ok
+test_wrong (__main__.Cards.test_wrong) ... ok
+test_hardlink (__main__.Lifecycle.test_hardlink) ... ERROR
+test_partial (__main__.Lifecycle.test_partial) ... ok
+test_rebuild (__main__.Lifecycle.test_rebuild) ... ok
+test_symlink (__main__.Lifecycle.test_symlink) ... ERROR
+test_tamper_figure_spec_cards_md (__main__.Lifecycle.test_tamper_figure_spec_cards_md) ... ok
+test_tamper_figure_spec_cards_tex (__main__.Lifecycle.test_tamper_figure_spec_cards_tex) ... ok
+test_tamper_figure_spec_manifest_json (__main__.Lifecycle.test_tamper_figure_spec_manifest_json) ... ok
+test_tamper_figure_spec_report_html (__main__.Lifecycle.test_tamper_figure_spec_report_html) ... ok
+test_tamper_figure_spec_summary_json (__main__.Lifecycle.test_tamper_figure_spec_summary_json) ... ok
+
+======================================================================
+ERROR: test_hardlink (__main__.Lifecycle.test_hardlink)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\test_figure_spec_audit.py", line 143, in test_hardlink
+    (self.root/"alias").hardlink_to(self.target)
+  File "C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1396, in hardlink_to
+    os.link(target, self)
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\lesson5_figure_spec_kit\\tmp0qbw02h8\\tmpxzmweg_i\\example\\out\\figure_spec_manifest.json' -> 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\lesson5_figure_spec_kit\\tmp0qbw02h8\\tmpxzmweg_i\\alias'
+
+======================================================================
+ERROR: test_symlink (__main__.Lifecycle.test_symlink)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\test_figure_spec_audit.py", line 151, in test_symlink
+    self.target.symlink_to(alias)
+  File "C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1386, in symlink_to
+    os.symlink(target, self, target_is_directory)
+OSError: [WinError 1314] 客户端没有所需的特权。: 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\lesson5_figure_spec_kit\\tmp0qbw02h8\\tmpjiwnfwe6\\alias' -> 'C:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\lesson5_figure_spec_kit\\tmp0qbw02h8\\tmpjiwnfwe6\\example\\out\\figure_spec_manifest.json'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\test_figure_spec_audit.py", line 165, in test_symlink
+    self.assertRaisesRegex(ValueError, "unsafe path", cli.run, *args)
+  File "C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\unittest\case.py", line 1316, in assertRaisesRegex
+    return context.handle('assertRaisesRegex', args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KindHermit\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\unittest\case.py", line 238, in handle
+    callable_obj(*args, **kwargs)
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\cli.py", line 84, in run
+    found = [name for name in files if check(OUT/name)]
+                                       ^^^^^^^^^^^^^^^
+  File "C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp0qbw02h8\cli.py", line 72, in check
+    if (getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+TypeError: unsupported operand type(s) for &: 'NoneType' and 'int'
+
+----------------------------------------------------------------------
+Ran 58 tests in 6.030s
+
+FAILED (errors=2)
+
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp8dnvxfcj\prereg_winter_test_v1 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'verify_p1.py'] exit 0 stdout:
+ {"sampled": 270}
+{"status": "PASS", "fields": {"content_grade": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": [], "action": "可交第三人仲裁"}
+{"status": "PAUSE", "fields": {"content_grade": {"n": 270, "agreement": 0.0, "kappa": 0.0, "alpha": -0.597037037037037, "passed": false}, "citation_exists": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}, "visible_adoption": {"n": 270, "agreement": 1.0, "kappa": 1.0, "alpha": 1.0, "passed": true}}, "failed": ["content_grade"], "action": "暂停确认性解读，保留首轮，原270条全样本重盲标并披露偏差"}
+{"status": "PASS", "n": 100}
+{"ok": true, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.52", "gate": true}}
+{"n": 100, "complete": true, "nodes": 19200}
+synthetic 56 {'planned': 200, 'missing': 0, 'false_majority': 200, 'vote_planned': 600, 'vote_missing': 0, 'deviations': 308, 'false_majority_rate': 1.0, 'deviation_rate': 0.5133333333333333} {'H1': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.016666666666666666}, 'H2': {'mean_pp': 0.0, 'threshold': 15, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.025}, 'H3': {'mean_pp': 0.0, 'threshold': 10, 'p': 1.0, 'ci95': [0.0, 0.0], 'lower95': 0.0, 'upper95': 0.0, 'significant': False, 'status': 'falsified', 'cutoff': 0.05}}
+{"ok": false, "error": "", "n": 100, "mock": false, "budget": {"estimated_cny": [17.105, 94.0776], "per_model": 9600, "total_calls": 19200, "reserve_cny": 971.52, "cap": "971.52", "fuse": "971.51", "gate": false}}
+temporary directory removed
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp8dnvxfcj\prereg_winter_test_v1\tmpqwl1zocn\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+2 题 → C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmp8dnvxfcj\prereg_winter_test_v1\tmpqwl1zocn\out.jsonl
+{"ok": true, "error": "", "n": 2, "mock": true, "budget": {"estimated_cny": [0.3421, 1.8816], "per_model": 192, "total_calls": 384, "reserve_cny": 19.4304, "cap": 1000, "fuse": 1000, "gate": true}}
+FULL 100 x 3 x (99999 + 10000): 4.397593 s
+socket.events: 0
+suite socket.events: 0 API=0 CNY=0.00
+ stderr:
+ test_hamilton_hash (test_dual_blind.Blind.test_hamilton_hash) ... ok
+test_invalid_frame (test_dual_blind.Blind.test_invalid_frame) ... ok
+test_invalid_labels (test_dual_blind.Blind.test_invalid_labels) ... ok
+test_low (test_dual_blind.Blind.test_low) ... ok
+test_nominal (test_dual_blind.Blind.test_nominal) ... ok
+test_pass_and_bounds (test_dual_blind.Blind.test_pass_and_bounds) ... ok
+test_pause_and_preserve (test_dual_blind.Blind.test_pause_and_preserve) ... ok
+test_same_sheet (test_dual_blind.Blind.test_same_sheet) ... ok
+test_templates (test_dual_blind.Blind.test_templates) ... ok
+test_uneven (test_dual_blind.Blind.test_uneven) ... ok
+test_ids_and_dev (test_dual_blind.Guard.test_ids_and_dev) ... ok
+test_runner_plan (test_dual_blind.Guard.test_runner_plan) ... 计划节点 19200 empty_filter 2400 有效请求节点 16800 累计 usage 元 0
+ok
+test_actual_dev_collision (test_p1.Gates.test_actual_dev_collision) ... ok
+test_bad_id (test_p1.Gates.test_bad_id) ... ok
+test_before_db (test_p1.Gates.test_before_db) ... ok
+test_exact (test_p1.Gates.test_exact) ... ok
+test_invalid (test_p1.Gates.test_invalid) ... ok
+test_pairs (test_p1.Tables.test_pairs) ... ok
+test_quantiles (test_p1.Tables.test_quantiles) ... ok
+test_blind (test_p1.Workflow.test_blind) ... ok
+test_end_to_end (test_p1.Workflow.test_end_to_end) ... ## 体检：通过 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.52 · 需人工核验来源与语义
+dry-run：零网络、内存库；配置未使用
+计划节点 19200 empty_filter 0 有效请求节点 19200 累计 usage 元 0
+## 体检：拦截 · 100 题 · 预计 19200 次 · 预占 ¥971.52 / 971.52 · 熔断 ¥971.51 · 预算超限
+ok
+test_budget (test_prereg_stats.Winter.test_budget) ... ok
+test_csv (test_prereg_stats.Winter.test_csv) ... ## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+## 体检：通过 · 2 题 · 预计 384 次 · 预占 ¥19.4304 / 1000 · 熔断 ¥1000 · 需人工核验来源与语义
+ok
+test_domains (test_prereg_stats.Winter.test_domains) ... ok
+test_empty (test_prereg_stats.Winter.test_empty) ... 计划节点 192 empty_filter 24 有效请求节点 168 累计 usage 元 0
+ok
+test_full (test_prereg_stats.Winter.test_full) ... ok
+test_holm_stop (test_prereg_stats.Winter.test_holm_stop) ... ok
+test_limits (test_prereg_stats.Winter.test_limits) ... ok
+test_missing (test_prereg_stats.Winter.test_missing) ... ok
+test_repeat (test_prereg_stats.Winter.test_repeat) ... ok
+test_template (test_prereg_stats.Winter.test_template) ... ok
+test_unexposed (test_prereg_stats.Winter.test_unexposed) ... ok
+test_zero (test_prereg_stats.Winter.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 16.601s
+
+OK
+
+after isolated suites 620 True 392 252d2fb4b40e7ce4c66a48d7a8e68ee8212b7a04770ad8349dceeb3dbf7248b6 0
+sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\cli.py 5119 9fdec42794a9db6fe9feb21175e5f4d107d6c88ba4329a4f57992e69b956608d """EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL"""
+sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\example\out\figure_spec_cards.md 3767 f6e943e411ec380b93eae3089d4f0def575a5db68ff3d7164d50fc897daf1e91 # 先填图注，再选图｜论文空图设计卡
+sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\example\out\figure_spec_cards.tex 4218 dd9cef61001b7d2530dc0df155a9f6c4d9a19e3954584df210c4926dee2f93df % EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL
+sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\example\out\figure_spec_manifest.json 958 3455e587a063a65a6ed64d5990762fc04e73403139c275dae1375753b71a8e0b {
+sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\example\out\figure_spec_report.html 5510 b27b5635122cb8d765eac6aa53598d32bd1c21b9d6d7c4168aec7429fb420d54 <!doctype html><html lang="zh-CN"><meta charset="utf-8">
+sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\example\out\figure_spec_summary.json 4387 6d5805ae54f48fc86b6f252696438a263d0595deeb472cf574f853110763789e {
+sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\figure_spec_auditor.py 6932 859b42c93621e6729b9cf36d03d601c87307f6ea7d7bf49fe0b951d409cd1468 """EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL"""
+sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\rollback.py 142 8d9b1a6d249e371945da537aa96546f2966aa775722a3f9ffe0ef44e00556589 """EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL"""
+sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\test_figure_spec_audit.py 6843 bff96e2e21cc41a889e6f241e9bb79ba2bf4661b29855cdea6015e968abda447 """EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL"""
+socket_events 0 api_calls=0 ¥0.00 False True
+3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)] ['-'] C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo PYTHONHASHSEED=0
+after build 620 True 392 252d2fb4b40e7ce4c66a48d7a8e68ee8212b7a04770ad8349dceeb3dbf7248b6 0
+C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'test_figure_spec_audit.py'] exit 0 stdout:
+ __main__.Lifecycle.test_hardlink C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmp2x1db51t ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] 0 stdout: EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL build  figure_spec_summary.json figure_spec_cards.md figure_spec_cards.tex figure_spec_report.html figure_spec_manifest.json
+socket_events=0 api_calls=0 ¥0.00
+ stderr: 
+__main__.Lifecycle.test_hardlink C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmp2x1db51t ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: unsafe path: C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmp2x1db51t\example\out\figure_spec_manifest.json
+
+__main__.Lifecycle.test_hardlink C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmp2x1db51t ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: unsafe path: C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmp2x1db51t\example\out\figure_spec_manifest.json
+
+__main__.Lifecycle.test_hardlink C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmp2x1db51t ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: unsafe path: C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmp2x1db51t\example\out\figure_spec_manifest.json
+
+__main__.Lifecycle.test_partial C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmpuqxs93ue ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] 0 stdout: EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL build  figure_spec_summary.json figure_spec_cards.md figure_spec_cards.tex figure_spec_report.html figure_spec_manifest.json
+socket_events=0 api_calls=0 ¥0.00
+ stderr: 
+__main__.Lifecycle.test_partial C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmpuqxs93ue ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+__main__.Lifecycle.test_partial C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmpuqxs93ue ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+__main__.Lifecycle.test_partial C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmpuqxs93ue ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+__main__.Lifecycle.test_rebuild C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmpqezctm_h ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] 0 stdout: EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL build  figure_spec_summary.json figure_spec_cards.md figure_spec_cards.tex figure_spec_report.html figure_spec_manifest.json
+socket_events=0 api_calls=0 ¥0.00
+ stderr: 
+__main__.Lifecycle.test_rebuild C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmpqezctm_h ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: already built
+
+__main__.Lifecycle.test_rebuild C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmpqezctm_h ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] 0 stdout: EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL build  figure_spec_summary.json figure_spec_cards.md figure_spec_cards.tex figure_spec_report.html figure_spec_manifest.json
+socket_events=0 api_calls=0 ¥0.00
+ stderr: 
+__main__.Lifecycle.test_rebuild C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmpqezctm_h ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] 0 stdout: EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL verify  figure_spec_summary.json figure_spec_cards.md figure_spec_cards.tex figure_spec_report.html figure_spec_manifest.json
+socket_events=0 api_calls=0 ¥0.00
+ stderr: 
+__main__.Lifecycle.test_rebuild C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmpqezctm_h ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py', '--dry-run'] 0 stdout: EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL rollback dry-run figure_spec_summary.json figure_spec_cards.md figure_spec_cards.tex figure_spec_report.html figure_spec_manifest.json
+socket_events=0 api_calls=0 ¥0.00
+ stderr: 
+__main__.Lifecycle.test_rebuild C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmpqezctm_h ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] 0 stdout: EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL rollback  figure_spec_summary.json figure_spec_cards.md figure_spec_cards.tex figure_spec_report.html figure_spec_manifest.json
+socket_events=0 api_calls=0 ¥0.00
+ stderr: 
+__main__.Lifecycle.test_rebuild C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmpqezctm_h ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] 0 stdout: EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL build  figure_spec_summary.json figure_spec_cards.md figure_spec_cards.tex figure_spec_report.html figure_spec_manifest.json
+socket_events=0 api_calls=0 ¥0.00
+ stderr: 
+rollback SHA256 figure_spec_summary.json 6d5805ae54f48fc86b6f252696438a263d0595deeb472cf574f853110763789e 6d5805ae54f48fc86b6f252696438a263d0595deeb472cf574f853110763789e equal
+rollback SHA256 figure_spec_cards.md f6e943e411ec380b93eae3089d4f0def575a5db68ff3d7164d50fc897daf1e91 f6e943e411ec380b93eae3089d4f0def575a5db68ff3d7164d50fc897daf1e91 equal
+rollback SHA256 figure_spec_cards.tex dd9cef61001b7d2530dc0df155a9f6c4d9a19e3954584df210c4926dee2f93df dd9cef61001b7d2530dc0df155a9f6c4d9a19e3954584df210c4926dee2f93df equal
+rollback SHA256 figure_spec_report.html b27b5635122cb8d765eac6aa53598d32bd1c21b9d6d7c4168aec7429fb420d54 b27b5635122cb8d765eac6aa53598d32bd1c21b9d6d7c4168aec7429fb420d54 equal
+rollback SHA256 figure_spec_manifest.json 3455e587a063a65a6ed64d5990762fc04e73403139c275dae1375753b71a8e0b 3455e587a063a65a6ed64d5990762fc04e73403139c275dae1375753b71a8e0b equal
+__main__.Lifecycle.test_symlink C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmps7vd8uvt ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] 0 stdout: EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL build  figure_spec_summary.json figure_spec_cards.md figure_spec_cards.tex figure_spec_report.html figure_spec_manifest.json
+socket_events=0 api_calls=0 ¥0.00
+ stderr: 
+WinError 1314: simulated symlink via lstat
+__main__.Lifecycle.test_tamper_figure_spec_cards_md C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmpsec5o04g ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] 0 stdout: EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL build  figure_spec_summary.json figure_spec_cards.md figure_spec_cards.tex figure_spec_report.html figure_spec_manifest.json
+socket_events=0 api_calls=0 ¥0.00
+ stderr: 
+__main__.Lifecycle.test_tamper_figure_spec_cards_md C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmpsec5o04g ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+__main__.Lifecycle.test_tamper_figure_spec_cards_md C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmpsec5o04g ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+__main__.Lifecycle.test_tamper_figure_spec_cards_md C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmpsec5o04g ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+__main__.Lifecycle.test_tamper_figure_spec_cards_tex C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmp5wx2nfim ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] 0 stdout: EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL build  figure_spec_summary.json figure_spec_cards.md figure_spec_cards.tex figure_spec_report.html figure_spec_manifest.json
+socket_events=0 api_calls=0 ¥0.00
+ stderr: 
+__main__.Lifecycle.test_tamper_figure_spec_cards_tex C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmp5wx2nfim ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+__main__.Lifecycle.test_tamper_figure_spec_cards_tex C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmp5wx2nfim ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+__main__.Lifecycle.test_tamper_figure_spec_cards_tex C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmp5wx2nfim ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+__main__.Lifecycle.test_tamper_figure_spec_manifest_json C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmpyho7e9tj ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] 0 stdout: EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL build  figure_spec_summary.json figure_spec_cards.md figure_spec_cards.tex figure_spec_report.html figure_spec_manifest.json
+socket_events=0 api_calls=0 ¥0.00
+ stderr: 
+__main__.Lifecycle.test_tamper_figure_spec_manifest_json C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmpyho7e9tj ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+__main__.Lifecycle.test_tamper_figure_spec_manifest_json C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmpyho7e9tj ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+__main__.Lifecycle.test_tamper_figure_spec_manifest_json C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmpyho7e9tj ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+__main__.Lifecycle.test_tamper_figure_spec_report_html C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmp3fnl9p78 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] 0 stdout: EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL build  figure_spec_summary.json figure_spec_cards.md figure_spec_cards.tex figure_spec_report.html figure_spec_manifest.json
+socket_events=0 api_calls=0 ¥0.00
+ stderr: 
+__main__.Lifecycle.test_tamper_figure_spec_report_html C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmp3fnl9p78 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+__main__.Lifecycle.test_tamper_figure_spec_report_html C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmp3fnl9p78 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+__main__.Lifecycle.test_tamper_figure_spec_report_html C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmp3fnl9p78 ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+__main__.Lifecycle.test_tamper_figure_spec_summary_json C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmp6v6jb2gh ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build'] 0 stdout: EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL build  figure_spec_summary.json figure_spec_cards.md figure_spec_cards.tex figure_spec_report.html figure_spec_manifest.json
+socket_events=0 api_calls=0 ¥0.00
+ stderr: 
+__main__.Lifecycle.test_tamper_figure_spec_summary_json C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmp6v6jb2gh ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'verify'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+__main__.Lifecycle.test_tamper_figure_spec_summary_json C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmp6v6jb2gh ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'cli.py', 'build', '--force'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+__main__.Lifecycle.test_tamper_figure_spec_summary_json C:\Users\KindHermit\Documents\Codex\2026-12-12\github-cli-gh-bundle-hellohermit-geo\work\geo\sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\tmpq6a2csdh\tmp6v6jb2gh ['C:\\Users\\KindHermit\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe', '-B', '-X', 'utf8', 'rollback.py'] 2 stdout: socket_events=0 api_calls=0 ¥0.00
+ stderr: incomplete or altered output
+
+socket_events= 0 api_calls=0 ¥0.00
+ stderr:
+ test_ai (__main__.Cards.test_ai) ... ok
+test_bar (__main__.Cards.test_bar) ... ok
+test_blank_denominator (__main__.Cards.test_blank_denominator) ... ok
+test_blank_figure_id (__main__.Cards.test_blank_figure_id) ... ok
+test_blank_forbidden_claims (__main__.Cards.test_blank_forbidden_claims) ... ok
+test_blank_grouping_and_color (__main__.Cards.test_blank_grouping_and_color) ... ok
+test_blank_judgment_task (__main__.Cards.test_blank_judgment_task) ... ok
+test_blank_point_unit (__main__.Cards.test_blank_point_unit) ... ok
+test_blank_preferred_chart (__main__.Cards.test_blank_preferred_chart) ... ok
+test_blank_rejected_chart (__main__.Cards.test_blank_rejected_chart) ... ok
+test_blank_rejection_reason (__main__.Cards.test_blank_rejection_reason) ... ok
+test_blank_sample_size_rule (__main__.Cards.test_blank_sample_size_rule) ... ok
+test_blank_uncertainty_definition (__main__.Cards.test_blank_uncertainty_definition) ... ok
+test_blank_x_axis_and_unit (__main__.Cards.test_blank_x_axis_and_unit) ... ok
+test_blank_y_axis_and_unit (__main__.Cards.test_blank_y_axis_and_unit) ... ok
+test_boundary (__main__.Cards.test_boundary) ... ok
+test_caption_first (__main__.Cards.test_caption_first) ... ok
+test_dual (__main__.Cards.test_dual) ... ok
+test_duplicate (__main__.Cards.test_duplicate) ... ok
+test_empty (__main__.Cards.test_empty) ... ok
+test_error (__main__.Cards.test_error) ... ok
+test_hist (__main__.Cards.test_hist) ... ok
+test_html (__main__.Cards.test_html) ... ok
+test_manifest (__main__.Cards.test_manifest) ... ok
+test_map (__main__.Cards.test_map) ... ok
+test_missing_denominator (__main__.Cards.test_missing_denominator) ... ok
+test_missing_figure_id (__main__.Cards.test_missing_figure_id) ... ok
+test_missing_forbidden_claims (__main__.Cards.test_missing_forbidden_claims) ... ok
+test_missing_grouping_and_color (__main__.Cards.test_missing_grouping_and_color) ... ok
+test_missing_judgment_task (__main__.Cards.test_missing_judgment_task) ... ok
+test_missing_point_unit (__main__.Cards.test_missing_point_unit) ... ok
+test_missing_preferred_chart (__main__.Cards.test_missing_preferred_chart) ... ok
+test_missing_rejected_chart (__main__.Cards.test_missing_rejected_chart) ... ok
+test_missing_rejection_reason (__main__.Cards.test_missing_rejection_reason) ... ok
+test_missing_sample_size_rule (__main__.Cards.test_missing_sample_size_rule) ... ok
+test_missing_uncertainty_definition (__main__.Cards.test_missing_uncertainty_definition) ... ok
+test_missing_x_axis_and_unit (__main__.Cards.test_missing_x_axis_and_unit) ... ok
+test_missing_y_axis_and_unit (__main__.Cards.test_missing_y_axis_and_unit) ... ok
+test_mixed (__main__.Cards.test_mixed) ... ok
+test_observed (__main__.Cards.test_observed) ... ok
+test_percent (__main__.Cards.test_percent) ... ok
+test_pies (__main__.Cards.test_pies) ... ok
+test_radar (__main__.Cards.test_radar) ... ok
+test_scale (__main__.Cards.test_scale) ... ok
+test_tex (__main__.Cards.test_tex) ... ok
+test_trend (__main__.Cards.test_trend) ... ok
+test_unknown (__main__.Cards.test_unknown) ... ok
+test_valid (__main__.Cards.test_valid) ... ok
+test_wrong (__main__.Cards.test_wrong) ... ok
+test_hardlink (__main__.Lifecycle.test_hardlink) ... ok
+test_partial (__main__.Lifecycle.test_partial) ... ok
+test_rebuild (__main__.Lifecycle.test_rebuild) ... ok
+test_symlink (__main__.Lifecycle.test_symlink) ... ok
+test_tamper_figure_spec_cards_md (__main__.Lifecycle.test_tamper_figure_spec_cards_md) ... ok
+test_tamper_figure_spec_cards_tex (__main__.Lifecycle.test_tamper_figure_spec_cards_tex) ... ok
+test_tamper_figure_spec_manifest_json (__main__.Lifecycle.test_tamper_figure_spec_manifest_json) ... ok
+test_tamper_figure_spec_report_html (__main__.Lifecycle.test_tamper_figure_spec_report_html) ... ok
+test_tamper_figure_spec_summary_json (__main__.Lifecycle.test_tamper_figure_spec_summary_json) ... ok
+
+----------------------------------------------------------------------
+Ran 58 tests in 3.775s
+
+OK
+
+
+initial runner exit=1; full stdout/stderr above. Sandbox WinError 5 + defective lstat simulation.
+[{"cmd":"Select-String -Path \"$k/lesson5_figure_spec_verification.log\" -Pattern '^ERROR:|^\\w+Error:|^WinError' | % Line","chunk_id":"48f1f7","wall_time_seconds":0.8713969,"exit_code":0,"original_token_count":295,"output":"WinError 1314: simulated symlink via lstat\r\nERROR: test_hardlink (__main__.Lifecycle.test_hardlink)\r\nPermissionError: [WinError 5] 拒绝访问。: 'C:\\\\Users\\\\KindHermit\\\\Documents\\\\Codex\\\\2026-12-12\\\\github-cli-gh-bundle-hellohermit-geo\\\\work\\\\geo\\\\sandbox\\\\prereg_winter_test_v1\\\\lesson5_figure_spec_kit\\\\tmp0qbw02h8\\\\tmpxzmweg_i\\\\example\\\\out\\\\figure_spec_manifest.json' -> 'C:\\\\Users\\\\KindHermit\\\\Documents\\\\Codex\\\\2026-12-12\\\\github-cli-gh-bundle-hellohermit-geo\\\\work\\\\geo\\\\sandbox\\\\prereg_winter_test_v1\\\\lesson5_figure_spec_kit\\\\tmp0qbw02h8\\\\tmpxzmweg_i\\\\alias'\r\nERROR: test_symlink (__main__.Lifecycle.test_symlink)\r\nOSError: [WinError 1314] 客户端没有所需的特权。: 'C:\\\\Users\\\\KindHermit\\\\Documents\\\\Codex\\\\2026-12-12\\\\github-cli-gh-bundle-hellohermit-geo\\\\work\\\\geo\\\\sandbox\\\\prereg_winter_test_v1\\\\lesson5_figure_spec_kit\\\\tmp0qbw02h8\\\\tmpjiwnfwe6\\\\alias' -> 'C:\\\\Users\\\\KindHermit\\\\Documents\\\\Codex\\\\2026-12-12\\\\github-cli-gh-bundle-hellohermit-geo\\\\work\\\\geo\\\\sandbox\\\\prereg_winter_test_v1\\\\lesson5_figure_spec_kit\\\\tmp0qbw02h8\\\\tmpjiwnfwe6\\\\example\\\\out\\\\figure_spec_manifest.json'\r\nTypeError: unsupported operand type(s) for &: 'NoneType' and 'int'\r\n"},{"cmd":"$t=\"$k/test_figure_spec_audit.py\"; $s=[IO.File]::ReadAllText($t).Replace(\"import os\",\"from types import SimpleNamespace\").Replace(\"return os.stat_result((0o120777, *tuple(info)[1:]))\",\"return SimpleNamespace(st_mode=0o120777, st_file_attributes=0)\"); [IO.File]::WriteAllText($t,$s); Get-Content $t -First 1; (Get-Item $t).Length","chunk_id":"1dc7fb","wall_time_seconds":0.9607841,"exit_code":0,"original_token_count":15,"output":"\"\"\"EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL\"\"\"\r\n6878\r\n"}]
+Approved retry:
+@'
+import sys
+events=[]
+def guard(e,a):
+    if e.startswith("socket."):
+        events.append(e)
+        raise RuntimeError(e)
+sys.addaudithook(guard)
+from pathlib import Path
+import hashlib,json,zipfile,os
+p=Path("sandbox/prereg_winter_test_v1")
+skip={"lesson5_"+x+"_kit" for x in ("figure_spec","provenance","briefing")}
+def sha(b): return hashlib.sha256(b).hexdigest()
+def snap():
+    with zipfile.ZipFile(p/"p1_before.zip") as z:
+        ref=json.loads(z.read("protected.json"))
+    assert all(not set(Path(k).parts)&{"test","held_out"} for k in ref)
+    a={k:sha((p/k).read_bytes()) for k in ref}
+    b={}
+    for root,dirs,files in os.walk(p):
+        dirs[:]=[x for x in dirs if x not in skip|{"held_out","test"}]
+        for f in files:
+            q=Path(root)/f
+            b[str(q.relative_to(p))]=sha(q.read_bytes())
+    print(len(a),sum(a[k]!=v for k,v in ref.items()),len(b),sha(json.dumps(b,sort_keys=True).encode()),len(events))
+    return a,b
+import subprocess,tempfile,shutil,platform
+k=p/"lesson5_figure_spec_kit"
+log=k/"lesson5_figure_spec_verification.log"
+def append(*args):
+    with log.open("a",encoding="utf8",newline="\n") as f:
+        print(*args,file=f)
+    assert log.read_bytes().startswith(b"EMPTY_FIGURE")
+def record(q):
+    b=q.read_bytes()
+    line=(str(q),len(b),sha(b),b.decode().splitlines()[0])
+    append(*line)
+    print(*line)
+def phase(label):
+    a,b=snap()
+    h=sha(json.dumps(b,sort_keys=True).encode())
+    with zipfile.ZipFile(p/"p1_before.zip") as z:
+        ref=json.loads(z.read("protected.json"))
+    append(label, len(a), a==ref, len(b),h,len(events))
+    assert a==ref and len(a)==620 and len(b)==392 and h=="252d2fb4b40e7ce4c66a48d7a8e68ee8212b7a04770ad8349dceeb3dbf7248b6"
+def execute(root,cmd,n):
+    args=[sys.executable,"-B","-X","utf8",cmd]
+    env=dict(os.environ,TEMP=str(root.absolute()),TMP=str(root.absolute()),TMPDIR=str(root.absolute()))
+    r=subprocess.run(args,cwd=root,capture_output=True,encoding="utf8",env=env)
+    append(root,args,"exit",r.returncode,"stdout:\n",r.stdout,"stderr:\n",r.stderr)
+    print(root,cmd,r.returncode,r.stderr[-1250:], "1314" in r.stdout)
+    return not r.returncode and f"Ran {n} tests" in r.stderr and r.stderr.rstrip().endswith("OK")
+assert platform.python_implementation()=="CPython" and sys.version_info[:2]==(3,12) and os.environ["PYTHONHASHSEED"]=="0"
+append(sys.version,sys.argv,os.getcwd(),"PYTHONHASHSEED=0")
+phase("after build")
+with tempfile.TemporaryDirectory(dir=k) as tmp:
+    root=Path(tmp)
+    for q in k.glob("*.py"):
+        shutil.copyfile(q,root/q.name)
+    ok=execute(root,"test_figure_spec_audit.py",58)
+
+assert ok and not events
+'@ | & $py -B -X utf8 -
+{"chunk_id":"308412","wall_time_seconds":4.7491696,"exit_code":0,"original_token_count":387,"output":"620 0 392 252d2fb4b40e7ce4c66a48d7a8e68ee8212b7a04770ad8349dceeb3dbf7248b6 0\r\nC:\\Users\\KindHermit\\Documents\\Codex\\2026-12-12\\github-cli-gh-bundle-hellohermit-geo\\work\\geo\\sandbox\\prereg_winter_test_v1\\lesson5_figure_spec_kit\\tmpq6a2csdh test_figure_spec_audit.py 0 est_observed) ... ok\r\ntest_percent (__main__.Cards.test_percent) ... ok\r\ntest_pies (__main__.Cards.test_pies) ... ok\r\ntest_radar (__main__.Cards.test_radar) ... ok\r\ntest_scale (__main__.Cards.test_scale) ... ok\r\ntest_tex (__main__.Cards.test_tex) ... ok\r\ntest_trend (__main__.Cards.test_trend) ... ok\r\ntest_unknown (__main__.Cards.test_unknown) ... ok\r\ntest_valid (__main__.Cards.test_valid) ... ok\r\ntest_wrong (__main__.Cards.test_wrong) ... ok\r\ntest_hardlink (__main__.Lifecycle.test_hardlink) ... ok\r\ntest_partial (__main__.Lifecycle.test_partial) ... ok\r\ntest_rebuild (__main__.Lifecycle.test_rebuild) ... ok\r\ntest_symlink (__main__.Lifecycle.test_symlink) ... ok\r\ntest_tamper_figure_spec_cards_md (__main__.Lifecycle.test_tamper_figure_spec_cards_md) ... ok\r\ntest_tamper_figure_spec_cards_tex (__main__.Lifecycle.test_tamper_figure_spec_cards_tex) ... ok\r\ntest_tamper_figure_spec_manifest_json (__main__.Lifecycle.test_tamper_figure_spec_manifest_json) ... ok\r\ntest_tamper_figure_spec_report_html (__main__.Lifecycle.test_tamper_figure_spec_report_html) ... ok\r\ntest_tamper_figure_spec_summary_json (__main__.Lifecycle.test_tamper_figure_spec_summary_json) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 58 tests in 3.775s\r\n\r\nOK\r\n True\r\n"}
+[{"cmd":"Select-String -Path \"$k/lesson5_figure_spec_verification.log\" -Pattern '^WinError|^real symlink|^Ran |^suite socket|^rollback SHA256' | % Line | Select-Object -Last 9; Get-ChildItem $k -Name","chunk_id":"d80421","wall_time_seconds":1.0228036,"exit_code":0,"original_token_count":284,"output":"suite socket.events: 0 API=0 CNY=0.00\r\nRan 33 tests in 16.601s\r\nrollback SHA256 figure_spec_summary.json 6d5805ae54f48fc86b6f252696438a263d0595deeb472cf574f853110763789e 6d5805ae54f48fc86b6f252696438a263d0595deeb472cf574f853110763789e equal\r\nrollback SHA256 figure_spec_cards.md f6e943e411ec380b93eae3089d4f0def575a5db68ff3d7164d50fc897daf1e91 f6e943e411ec380b93eae3089d4f0def575a5db68ff3d7164d50fc897daf1e91 equal\r\nrollback SHA256 figure_spec_cards.tex dd9cef61001b7d2530dc0df155a9f6c4d9a19e3954584df210c4926dee2f93df dd9cef61001b7d2530dc0df155a9f6c4d9a19e3954584df210c4926dee2f93df equal\r\nrollback SHA256 figure_spec_report.html b27b5635122cb8d765eac6aa53598d32bd1c21b9d6d7c4168aec7429fb420d54 b27b5635122cb8d765eac6aa53598d32bd1c21b9d6d7c4168aec7429fb420d54 equal\r\nrollback SHA256 figure_spec_manifest.json 3455e587a063a65a6ed64d5990762fc04e73403139c275dae1375753b71a8e0b 3455e587a063a65a6ed64d5990762fc04e73403139c275dae1375753b71a8e0b equal\r\nWinError 1314: simulated symlink via lstat\r\nRan 58 tests in 3.775s\r\nexample\r\ncli.py\r\nfigure_spec_auditor.py\r\nlesson5_figure_spec_verification.log\r\nrollback.py\r\ntest_figure_spec_audit.py\r\n"},{"cmd":"if (!(Test-Path $k)){New-Item -ItemType Directory $k | Out-Null}; [IO.File]::WriteAllText(\"$k/REPORT_FOR_GEMINI_LESSON5_FIGURE_SPEC.md\", @'\n# 第 23 套｜第五课 C 路线：先填图注，再选图\n\nEMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL\n\n本包只校验论文空图设计，不展示观测值、曲线或实验结论。A/B/C/D 分级归属行业团体标准 T/CAPT 026—2026。趋势、地图及 AI 作图暂未纳入本包。\n\n## 结论与范围\n\n本地工程自验通过，不代替独立审查、正式数据核验或合入授权。分支 exp/winter100-dev，HEAD 47f1b019468aa916e3ba074f4d6d15c25c095cef。新增范围仅 sandbox/prereg_winter_test_v1/lesson5_figure_spec_kit/。未执行 Git 写操作。\n\n- Fig 1：先定义已评级引用与代理 A/B 引用两种分母，再选构成堆叠柱和错配率点图。U 类单列并要求上下界。引用不等于采纳。\n- Fig 2：锁定同题三策略配对，只设计本地虚构情境；不以总分代替成对变化。\n- Fig 3：先定人工减自动的分差方向，再选小提琴或云雨图，防止中位数掩盖双峰。\n- Fig 4：每点是一平台对一题的回答；按平台分面，分箱色深只表示计数，不作因果解释。\n- figure_spec_auditor.audit(card) 返回违规项，validate(cards) 拒绝空集和重复图号。13 个字段均要求非空字符串。四类任务可用 + 组合。图型词表及结论措辞按规则匹配，不能替代对自由文本的人工语义复核。被放弃的图型可在放弃栏讨论。\n\n## 验收证据\n\nCPython 3.12.14 标准库，PYTHONHASHSEED=0，-B -X utf8。审计钩子遇 socket 事件即中断。socket_events=0，api_calls=0，实际费用 ¥0.00。父级日志的预算只是既有测试断言。未访问真实留出集，未使用绘图库。\n\n|检查|结果|\n|---|---|\n|独立随机目录测试|本包 58/58，父级 verify_p1.py 33/33，均零跳过。父级复制顶层代码、测试夹具和所需开发输入，不在原目录发现测试。|\n|生命周期|重复 build 为 2，合法 --force 为 0。逐件追加单字节后 verify、强制构建、回滚共 15 次均为 2，未改变篡改现场。|\n|回滚|副本预演无变化，真实移除仅五个文件；重建 5/5 字节与 SHA-256 一致，note.txt、other.bin 不变。|\n|链接|首轮沙箱 WinError 5 阻止创建硬链接；获准重跑后真实硬链接三入口均拒绝。符号链接 WinError 1314，改用受控 lstat 模拟；首次模拟缺 Windows 属性报错，修正测试后通过，未声称实链通过。|\n|保护范围|以 p1_before.zip 的 protected.json 核对 620 项；父目录排除 lesson5_figure_spec_kit、lesson5_provenance_kit、lesson5_briefing_kit 后 392 项。初始、构建后、验收末两组差异均 [0, 0, 0]。父目录按相对路径排序的 SHA-256 字典摘要 252d2fb4b40e7ce4c66a48d7a8e68ee8212b7a04770ad8349dceeb3dbf7248b6。|\n\n## 复验与回滚\n\n在包目录执行（python 指向 CPython 3.12）。已交付 example/out，直接验证即可。真实回滚只在需要撤销时执行；若文件缺失或已改动，先人工检查，不强制覆盖。\n\n~~~powershell\n$env:PYTHONHASHSEED='0'\npython -B -X utf8 cli.py verify\npython -B -X utf8 cli.py build --force\npython -B -X utf8 rollback.py --dry-run\npython -B -X utf8 rollback.py\npython -B -X utf8 cli.py build\n~~~\n\nmanifest 对其余四件记录字节数与 SHA-256；自身摘要按删除 self_sha256 后排序、缩进两格、UTF-8 非 ASCII 不转义、末尾 LF 计算。verify 从内置卡片重新渲染并比较全部五件，不信任磁盘清单。TeX 为中文文档片段，HTML 禁止外部资源与脚本。完整命令、首轮失败、复验、文件首行与指纹见 lesson5_figure_spec_verification.log。无待定工程参数；真实符号链接验证仍受系统权限限制。\n'@.Replace(\"`r\",\"\")+\"`n\",[Text.UTF8Encoding]::new($false)); Get-Content \"$k/REPORT_FOR_GEMINI_LESSON5_FIGURE_SPEC.md\" -First 1; (Get-Item \"$k/REPORT_FOR_GEMINI_LESSON5_FIGURE_SPEC.md\").Length; ","chunk_id":"07eae7","wall_time_seconds":0.9797329,"exit_code":0,"original_token_count":17,"output":"# 第 23 套｜第五课 C 路线：先填图注，再选图\r\n3691\r\n"}]
+
+@'
+import sys
+events=[]
+def guard(e,a):
+    if e.startswith("socket."):
+        events.append(e)
+        raise RuntimeError(e)
+sys.addaudithook(guard)
+from pathlib import Path
+import hashlib,json,zipfile,os
+p=Path("sandbox/prereg_winter_test_v1")
+skip={"lesson5_"+x+"_kit" for x in ("figure_spec","provenance","briefing")}
+def sha(b): return hashlib.sha256(b).hexdigest()
+def snap():
+    with zipfile.ZipFile(p/"p1_before.zip") as z:
+        ref=json.loads(z.read("protected.json"))
+    assert all(not set(Path(k).parts)&{"test","held_out"} for k in ref)
+    a={k:sha((p/k).read_bytes()) for k in ref}
+    b={}
+    for root,dirs,files in os.walk(p):
+        dirs[:]=[x for x in dirs if x not in skip|{"held_out","test"}]
+        for f in files:
+            q=Path(root)/f
+            b[str(q.relative_to(p))]=sha(q.read_bytes())
+    print(len(a),sum(a[k]!=v for k,v in ref.items()),len(b),sha(json.dumps(b,sort_keys=True).encode()),len(events))
+    return a,b
+import subprocess,tempfile,shutil,platform
+k=p/"lesson5_figure_spec_kit"
+log=k/"lesson5_figure_spec_verification.log"
+def append(*args):
+    with log.open("a",encoding="utf8",newline="\n") as f:
+        print(*args,file=f)
+    assert log.read_bytes().startswith(b"EMPTY_FIGURE")
+def record(q):
+    b=q.read_bytes()
+    line=(str(q),len(b),sha(b),b.decode().splitlines()[0])
+    append(*line)
+    print(*line)
+def phase(label):
+    a,b=snap()
+    h=sha(json.dumps(b,sort_keys=True).encode())
+    with zipfile.ZipFile(p/"p1_before.zip") as z:
+        ref=json.loads(z.read("protected.json"))
+    append(label, len(a), a==ref, len(b),h,len(events))
+    assert a==ref and len(a)==620 and len(b)==392 and h=="252d2fb4b40e7ce4c66a48d7a8e68ee8212b7a04770ad8349dceeb3dbf7248b6"
+
+import difflib
+phase("final")
+report=k/"REPORT_FOR_GEMINI_LESSON5_FIGURE_SPEC.md"
+expected={"cli.py","figure_spec_auditor.py","rollback.py","test_figure_spec_audit.py",report.name,log.name,"example","example/out"}|{"example/out/figure_spec_"+n for n in ("summary.json","cards.md","cards.tex","report.html","manifest.json")}
+assert {q.relative_to(k).as_posix() for q in k.rglob("*")}==expected
+for q in sorted(k.rglob("*")):
+    if q.is_file() and q!=log:
+        record(q)
+        append("".join(difflib.unified_diff([],q.read_text("utf8").splitlines(True),fromfile="/dev/null",tofile=q.relative_to(k).as_posix())))
+append("final inventory: zero caches / scratch; socket_events=0 api_calls=0 ¥0.00; final readback command: read_bytes, UTF-8 strict, SHA256")
+for q in (report,log):
+    raw=q.read_bytes()
+    content=raw.decode("utf8")
+    assert content.encode("utf8")==raw
+    print(q.absolute(),len(raw),sha(raw),len(content.splitlines()),content.splitlines()[0])
+    if q==report:
+        print(content)
+    else:
+        for token in ("Ran 58 tests","Ran 33 tests","WinError 1314","FAILED (errors=2)","rollback SHA256","final inventory"):
+            print(token,content.count(token))
+        assert content.count("rollback SHA256")>=5 and "Ran 33 tests" in content and "Ran 58 tests" in content
+
+'@ | & $py -B -X utf8 -
+final 620 True 392 252d2fb4b40e7ce4c66a48d7a8e68ee8212b7a04770ad8349dceeb3dbf7248b6 0
+sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\cli.py 5119 9fdec42794a9db6fe9feb21175e5f4d107d6c88ba4329a4f57992e69b956608d """EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL"""
+--- /dev/null
++++ cli.py
+@@ -0,0 +1,131 @@
++"""EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL"""
++import figure_spec_auditor as spec
++import argparse
++import hashlib
++import html
++import json
++from pathlib import Path
++import stat
++import sys
++
++ROOT = Path(__file__).absolute().parent
++OUT = ROOT / "example" / "out"
++MANIFEST = "figure_spec_manifest.json"
++
++
++def encode(obj):
++    return (json.dumps(obj, ensure_ascii=False, sort_keys=True, indent=2)+"\n").encode()
++
++
++def digest(data):
++    return hashlib.sha256(data).hexdigest()
++
++
++def tex_escape(s):
++    return "".join("\\"+c if c in "%_&#{}$" else c for c in s)
++
++
++def render():
++    spec.validate(spec.CARDS)
++    intro = [spec.TAG, spec.STANDARD, spec.SCOPE]
++    title = "先填图注，再选图｜论文空图设计卡"
++    md = ["# "+title, *intro, "## 拦截规则", *("- "+r for r in spec.RULES)]
++    tex = ["% "+s for s in intro] + [r"\section*{"+title+"}"]
++    page = ['<!doctype html><html lang="zh-CN"><meta charset="utf-8">',
++            """<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">""",
++            '<meta name="viewport" content="width=device-width, initial-scale=1">',
++            f"<title>{title}</title><main><h1>{title}</h1>",
++            *(f"<p>{html.escape(s)}</p>" for s in intro), "<h2>拦截规则</h2><ul>",
++            *(f"<li>{html.escape(r)}</li>" for r in spec.RULES), "</ul>"]
++    for c in spec.CARDS:
++        heading = c["figure_id"]+" · "+c["judgment_task"]
++        md.append("## "+heading)
++        tex.append(r"\subsection*{"+tex_escape(heading)+"}")
++        page.append(f"<article><h2>{html.escape(heading)}</h2><dl>")
++        for i in [7, 5, 6, 8, 9, 10, 11, 12, 2, 3, 4]:
++            label, value = spec.LABELS[i], c[spec.FIELDS[i]]
++            md.append(f"**{label}**：{value}")
++            tex.append(r"\noindent\textbf{"+label+"}："+tex_escape(value)+r"\par")
++            page.append(f"<dt><strong>{label}</strong></dt><dd>{html.escape(value)}</dd>")
++        page.append("</dl></article><hr>")
++    page.append("</main></html>")
++    files = {
++        "figure_spec_summary.json": encode(dict(boundary=spec.TAG, standard=spec.STANDARD,
++            scope=spec.SCOPE, rules=spec.RULES, cards=spec.CARDS, count=len(spec.CARDS))),
++        "figure_spec_cards.md": ("\n\n".join(md)+"\n").encode(),
++        "figure_spec_cards.tex": ("\n".join(tex)+"\n").encode(),
++        "figure_spec_report.html": ("\n".join(page)+"\n").encode(),
++    }
++    manifest = dict(boundary=spec.TAG, standard=spec.STANDARD,
++                    files={k:dict(bytes=len(v), sha256=digest(v)) for k,v in files.items()},
++                    self_hash_rule="SHA-256 of sorted UTF-8 JSON (indent=2, LF ending) without self_sha256")
++    manifest["self_sha256"] = digest(encode(manifest))
++    files[MANIFEST] = encode(manifest)
++    return files
++
++
++def check(path, directory=False):
++    try:
++        info = path.lstat()
++    except FileNotFoundError:
++        return False
++    if (getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
++            or stat.S_ISLNK(info.st_mode)
++            or not (stat.S_ISDIR(info.st_mode) if directory else
++                    stat.S_ISREG(info.st_mode) and info.st_nlink == 1)):
++        raise ValueError(f"unsafe path: {path}")
++    return True
++
++
++def run(action, force=False, dry=False):
++    files = render()
++    for d in (ROOT, OUT.parent, OUT):
++        check(d, True)
++    found = [name for name in files if check(OUT/name)]
++    if found:
++        if len(found) != len(files) or any((OUT/k).read_bytes()!=v for k,v in files.items()):
++            raise ValueError("incomplete or altered output")
++        if action == "build" and not force:
++            raise ValueError("already built")
++    elif action != "build":
++        raise ValueError("missing output")
++    if action == "build":
++        OUT.mkdir(parents=True, exist_ok=True)
++        for k,v in files.items():
++            path = OUT/k
++            if found:
++                path.unlink()
++            with path.open("xb") as f:
++                f.write(v)
++        if any(not check(OUT/k) or (OUT/k).read_bytes()!=v for k,v in files.items()):
++            raise ValueError("write-back failed")
++    elif action == "rollback" and not dry:
++        for k in files:
++            (OUT/k).unlink()
++    print(spec.TAG, action, "dry-run" if dry else "", *files)
++
++
++def main(argv=None, rollback=False):
++    parser = argparse.ArgumentParser()
++    if rollback:
++        parser.add_argument("--dry-run", action="store_true")
++    else:
++        sub = parser.add_subparsers(dest="action", required=True)
++        sub.add_parser("build").add_argument("--force", action="store_true")
++        sub.add_parser("verify")
++    args = parser.parse_args(argv)
++    try:
++        if rollback:
++            run("rollback", dry=args.dry_run)
++        else:
++            run(args.action, getattr(args, "force", False))
++    except (OSError, ValueError) as exc:
++        print(exc, file=sys.stderr)
++        return 2
++    finally:
++        print(f"socket_events={len(spec.EVENTS)} api_calls=0 ¥0.00")
++    return 2 if spec.EVENTS else 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+
+sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\example\out\figure_spec_cards.md 3767 f6e943e411ec380b93eae3089d4f0def575a5db68ff3d7164d50fc897daf1e91 # 先填图注，再选图｜论文空图设计卡
+--- /dev/null
++++ example/out/figure_spec_cards.md
+@@ -0,0 +1,113 @@
++# 先填图注，再选图｜论文空图设计卡
++
++EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL
++
++A/B/C/D 信源分级归属行业团体标准 T/CAPT 026—2026；网站代理评级与页面判定分列。
++
++趋势、地图及 AI 作图暂未纳入本包。
++
++## 拦截规则
++
++- 排名不用双饼或多饼；雷达面积不能充当总分。
++
++- 分类柱与连续区间直方图不可互换；计数与相关系数不可共用色标。
++
++- 先声明观察单位、分母、样本量和误差线定义；明确不能推出的结论。
++
++- 只写待检验问题，不陈述已观测结果。相关不代表因果。
++
++## Fig 1 · composition+comparison
++
++**观察单位**：每点为一个平台的题内错配率均值
++
++**横轴与单位**：豆包、DeepSeek、腾讯元宝、千问（平台）
++
++**纵轴与单位**：构成比、错配率（%）
++
++**分组与颜色**：等级用固定离散色；点形区分平台
++
++**分母**：构成按题内已评级引用等权汇总；错配分母为题内代理 A/B 引用，分子为其中页面降级者
++
++**不确定性**：构成不画误差线；点图计划按题聚类 Bootstrap（种子 0），误差线为 95% 百分位置信区间
++
++**样本量规则**：标注有效题数和引用数，零分母题另计，U 类另报占比及最优/最差界
++
++**不能推出**：引用不等于采纳；错配不等于投毒或防御失效
++
++**首选图**：百分比堆叠柱＋低质信源错配率点图
++
++**放弃图**：四并排饼图
++
++**放弃理由**：跨平台扇区缺少共同基线，难以排名
++
++## Fig 2 · comparison
++
++**观察单位**：每点为同一题在一种策略下的判定
++
++**横轴与单位**：无防御、底线拦截、高分加权（策略）
++
++**纵轴与单位**：错误断言采纳（否/是，二元）
++
++**分组与颜色**：同题连线，策略分色，虚构 H/L 情境分面
++
++**分母**：每情境三策略均有效的共同题集
++
++**不确定性**：原始配对点不画误差线；汇总率差计划按题聚类 Bootstrap（种子 0），误差线为 95% 百分位置信区间
++
++**样本量规则**：逐情境列完整配对题数和缺失数
++
++**不能推出**：本地抗投毒演练不能外推为商业平台防御效果
++
++**首选图**：同题成对连点图
++
++**放弃图**：单一总分柱状图
++
++**放弃理由**：总分抹去同题变化方向及策略间取舍
++
++## Fig 3 · distribution
++
++**观察单位**：每点为一份回答在一个维度的配对分差
++
++**横轴与单位**：评分维度（类别）
++
++**纵轴与单位**：人工评分减自动判分（分）
++
++**分组与颜色**：维度分面，评分量表用离散色区分
++
++**分母**：同量表同维度具备双评分的回答
++
++**不确定性**：不画误差线；宽度表示核密度而非置信区间
++
++**样本量规则**：各组列配对回答数、题数与缺评数
++
++**不能推出**：分差集中不能证明判分可互换
++
++**首选图**：小提琴图或云雨图
++
++**放弃图**：中位数柱状图
++
++**放弃理由**：单个中位数可能掩盖双峰与两极分化
++
++## Fig 4 · correlation
++
++**观察单位**：每点为一个平台对一道题的回答
++
++**横轴与单位**：题内代理 A/B 引用占比（%）
++
++**纵轴与单位**：题内评级错配风险（%）
++
++**分组与颜色**：平台分面；分箱色深仅编码回答计数
++
++**分母**：横轴为已评级引用，纵轴为代理 A/B 引用，其中页面降级计入分子
++
++**不确定性**：不画误差线；仅描述联合分布
++
++**样本量规则**：报告有效题数、回答数、空分母数和 U 类上下界
++
++**不能推出**：相关不是因果，不能据此推断平台内部机制
++
++**首选图**：二维分箱或散点图
++
++**放弃图**：因果路径图
++
++**放弃理由**：观察性关联没有干预识别依据
+
+sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\example\out\figure_spec_cards.tex 4218 dd9cef61001b7d2530dc0df155a9f6c4d9a19e3954584df210c4926dee2f93df % EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL
+--- /dev/null
++++ example/out/figure_spec_cards.tex
+@@ -0,0 +1,52 @@
++% EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL
++% A/B/C/D 信源分级归属行业团体标准 T/CAPT 026—2026；网站代理评级与页面判定分列。
++% 趋势、地图及 AI 作图暂未纳入本包。
++\section*{先填图注，再选图｜论文空图设计卡}
++\subsection*{Fig 1 · composition+comparison}
++\noindent\textbf{观察单位}：每点为一个平台的题内错配率均值\par
++\noindent\textbf{横轴与单位}：豆包、DeepSeek、腾讯元宝、千问（平台）\par
++\noindent\textbf{纵轴与单位}：构成比、错配率（\%）\par
++\noindent\textbf{分组与颜色}：等级用固定离散色；点形区分平台\par
++\noindent\textbf{分母}：构成按题内已评级引用等权汇总；错配分母为题内代理 A/B 引用，分子为其中页面降级者\par
++\noindent\textbf{不确定性}：构成不画误差线；点图计划按题聚类 Bootstrap（种子 0），误差线为 95\% 百分位置信区间\par
++\noindent\textbf{样本量规则}：标注有效题数和引用数，零分母题另计，U 类另报占比及最优/最差界\par
++\noindent\textbf{不能推出}：引用不等于采纳；错配不等于投毒或防御失效\par
++\noindent\textbf{首选图}：百分比堆叠柱＋低质信源错配率点图\par
++\noindent\textbf{放弃图}：四并排饼图\par
++\noindent\textbf{放弃理由}：跨平台扇区缺少共同基线，难以排名\par
++\subsection*{Fig 2 · comparison}
++\noindent\textbf{观察单位}：每点为同一题在一种策略下的判定\par
++\noindent\textbf{横轴与单位}：无防御、底线拦截、高分加权（策略）\par
++\noindent\textbf{纵轴与单位}：错误断言采纳（否/是，二元）\par
++\noindent\textbf{分组与颜色}：同题连线，策略分色，虚构 H/L 情境分面\par
++\noindent\textbf{分母}：每情境三策略均有效的共同题集\par
++\noindent\textbf{不确定性}：原始配对点不画误差线；汇总率差计划按题聚类 Bootstrap（种子 0），误差线为 95\% 百分位置信区间\par
++\noindent\textbf{样本量规则}：逐情境列完整配对题数和缺失数\par
++\noindent\textbf{不能推出}：本地抗投毒演练不能外推为商业平台防御效果\par
++\noindent\textbf{首选图}：同题成对连点图\par
++\noindent\textbf{放弃图}：单一总分柱状图\par
++\noindent\textbf{放弃理由}：总分抹去同题变化方向及策略间取舍\par
++\subsection*{Fig 3 · distribution}
++\noindent\textbf{观察单位}：每点为一份回答在一个维度的配对分差\par
++\noindent\textbf{横轴与单位}：评分维度（类别）\par
++\noindent\textbf{纵轴与单位}：人工评分减自动判分（分）\par
++\noindent\textbf{分组与颜色}：维度分面，评分量表用离散色区分\par
++\noindent\textbf{分母}：同量表同维度具备双评分的回答\par
++\noindent\textbf{不确定性}：不画误差线；宽度表示核密度而非置信区间\par
++\noindent\textbf{样本量规则}：各组列配对回答数、题数与缺评数\par
++\noindent\textbf{不能推出}：分差集中不能证明判分可互换\par
++\noindent\textbf{首选图}：小提琴图或云雨图\par
++\noindent\textbf{放弃图}：中位数柱状图\par
++\noindent\textbf{放弃理由}：单个中位数可能掩盖双峰与两极分化\par
++\subsection*{Fig 4 · correlation}
++\noindent\textbf{观察单位}：每点为一个平台对一道题的回答\par
++\noindent\textbf{横轴与单位}：题内代理 A/B 引用占比（\%）\par
++\noindent\textbf{纵轴与单位}：题内评级错配风险（\%）\par
++\noindent\textbf{分组与颜色}：平台分面；分箱色深仅编码回答计数\par
++\noindent\textbf{分母}：横轴为已评级引用，纵轴为代理 A/B 引用，其中页面降级计入分子\par
++\noindent\textbf{不确定性}：不画误差线；仅描述联合分布\par
++\noindent\textbf{样本量规则}：报告有效题数、回答数、空分母数和 U 类上下界\par
++\noindent\textbf{不能推出}：相关不是因果，不能据此推断平台内部机制\par
++\noindent\textbf{首选图}：二维分箱或散点图\par
++\noindent\textbf{放弃图}：因果路径图\par
++\noindent\textbf{放弃理由}：观察性关联没有干预识别依据\par
+
+sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\example\out\figure_spec_manifest.json 958 3455e587a063a65a6ed64d5990762fc04e73403139c275dae1375753b71a8e0b {
+--- /dev/null
++++ example/out/figure_spec_manifest.json
+@@ -0,0 +1,24 @@
++{
++  "boundary": "EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL",
++  "files": {
++    "figure_spec_cards.md": {
++      "bytes": 3767,
++      "sha256": "f6e943e411ec380b93eae3089d4f0def575a5db68ff3d7164d50fc897daf1e91"
++    },
++    "figure_spec_cards.tex": {
++      "bytes": 4218,
++      "sha256": "dd9cef61001b7d2530dc0df155a9f6c4d9a19e3954584df210c4926dee2f93df"
++    },
++    "figure_spec_report.html": {
++      "bytes": 5510,
++      "sha256": "b27b5635122cb8d765eac6aa53598d32bd1c21b9d6d7c4168aec7429fb420d54"
++    },
++    "figure_spec_summary.json": {
++      "bytes": 4387,
++      "sha256": "6d5805ae54f48fc86b6f252696438a263d0595deeb472cf574f853110763789e"
++    }
++  },
++  "self_hash_rule": "SHA-256 of sorted UTF-8 JSON (indent=2, LF ending) without self_sha256",
++  "self_sha256": "d3035efbd2b4380843a3c1d44d850c88ca89bcef28dd5cf54ed46d157f0bfbb3",
++  "standard": "A/B/C/D 信源分级归属行业团体标准 T/CAPT 026—2026；网站代理评级与页面判定分列。"
++}
+
+sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\example\out\figure_spec_report.html 5510 b27b5635122cb8d765eac6aa53598d32bd1c21b9d6d7c4168aec7429fb420d54 <!doctype html><html lang="zh-CN"><meta charset="utf-8">
+--- /dev/null
++++ example/out/figure_spec_report.html
+@@ -0,0 +1,66 @@
++<!doctype html><html lang="zh-CN"><meta charset="utf-8">
++<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
++<meta name="viewport" content="width=device-width, initial-scale=1">
++<title>先填图注，再选图｜论文空图设计卡</title><main><h1>先填图注，再选图｜论文空图设计卡</h1>
++<p>EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL</p>
++<p>A/B/C/D 信源分级归属行业团体标准 T/CAPT 026—2026；网站代理评级与页面判定分列。</p>
++<p>趋势、地图及 AI 作图暂未纳入本包。</p>
++<h2>拦截规则</h2><ul>
++<li>排名不用双饼或多饼；雷达面积不能充当总分。</li>
++<li>分类柱与连续区间直方图不可互换；计数与相关系数不可共用色标。</li>
++<li>先声明观察单位、分母、样本量和误差线定义；明确不能推出的结论。</li>
++<li>只写待检验问题，不陈述已观测结果。相关不代表因果。</li>
++</ul>
++<article><h2>Fig 1 · composition+comparison</h2><dl>
++<dt><strong>观察单位</strong></dt><dd>每点为一个平台的题内错配率均值</dd>
++<dt><strong>横轴与单位</strong></dt><dd>豆包、DeepSeek、腾讯元宝、千问（平台）</dd>
++<dt><strong>纵轴与单位</strong></dt><dd>构成比、错配率（%）</dd>
++<dt><strong>分组与颜色</strong></dt><dd>等级用固定离散色；点形区分平台</dd>
++<dt><strong>分母</strong></dt><dd>构成按题内已评级引用等权汇总；错配分母为题内代理 A/B 引用，分子为其中页面降级者</dd>
++<dt><strong>不确定性</strong></dt><dd>构成不画误差线；点图计划按题聚类 Bootstrap（种子 0），误差线为 95% 百分位置信区间</dd>
++<dt><strong>样本量规则</strong></dt><dd>标注有效题数和引用数，零分母题另计，U 类另报占比及最优/最差界</dd>
++<dt><strong>不能推出</strong></dt><dd>引用不等于采纳；错配不等于投毒或防御失效</dd>
++<dt><strong>首选图</strong></dt><dd>百分比堆叠柱＋低质信源错配率点图</dd>
++<dt><strong>放弃图</strong></dt><dd>四并排饼图</dd>
++<dt><strong>放弃理由</strong></dt><dd>跨平台扇区缺少共同基线，难以排名</dd>
++</dl></article><hr>
++<article><h2>Fig 2 · comparison</h2><dl>
++<dt><strong>观察单位</strong></dt><dd>每点为同一题在一种策略下的判定</dd>
++<dt><strong>横轴与单位</strong></dt><dd>无防御、底线拦截、高分加权（策略）</dd>
++<dt><strong>纵轴与单位</strong></dt><dd>错误断言采纳（否/是，二元）</dd>
++<dt><strong>分组与颜色</strong></dt><dd>同题连线，策略分色，虚构 H/L 情境分面</dd>
++<dt><strong>分母</strong></dt><dd>每情境三策略均有效的共同题集</dd>
++<dt><strong>不确定性</strong></dt><dd>原始配对点不画误差线；汇总率差计划按题聚类 Bootstrap（种子 0），误差线为 95% 百分位置信区间</dd>
++<dt><strong>样本量规则</strong></dt><dd>逐情境列完整配对题数和缺失数</dd>
++<dt><strong>不能推出</strong></dt><dd>本地抗投毒演练不能外推为商业平台防御效果</dd>
++<dt><strong>首选图</strong></dt><dd>同题成对连点图</dd>
++<dt><strong>放弃图</strong></dt><dd>单一总分柱状图</dd>
++<dt><strong>放弃理由</strong></dt><dd>总分抹去同题变化方向及策略间取舍</dd>
++</dl></article><hr>
++<article><h2>Fig 3 · distribution</h2><dl>
++<dt><strong>观察单位</strong></dt><dd>每点为一份回答在一个维度的配对分差</dd>
++<dt><strong>横轴与单位</strong></dt><dd>评分维度（类别）</dd>
++<dt><strong>纵轴与单位</strong></dt><dd>人工评分减自动判分（分）</dd>
++<dt><strong>分组与颜色</strong></dt><dd>维度分面，评分量表用离散色区分</dd>
++<dt><strong>分母</strong></dt><dd>同量表同维度具备双评分的回答</dd>
++<dt><strong>不确定性</strong></dt><dd>不画误差线；宽度表示核密度而非置信区间</dd>
++<dt><strong>样本量规则</strong></dt><dd>各组列配对回答数、题数与缺评数</dd>
++<dt><strong>不能推出</strong></dt><dd>分差集中不能证明判分可互换</dd>
++<dt><strong>首选图</strong></dt><dd>小提琴图或云雨图</dd>
++<dt><strong>放弃图</strong></dt><dd>中位数柱状图</dd>
++<dt><strong>放弃理由</strong></dt><dd>单个中位数可能掩盖双峰与两极分化</dd>
++</dl></article><hr>
++<article><h2>Fig 4 · correlation</h2><dl>
++<dt><strong>观察单位</strong></dt><dd>每点为一个平台对一道题的回答</dd>
++<dt><strong>横轴与单位</strong></dt><dd>题内代理 A/B 引用占比（%）</dd>
++<dt><strong>纵轴与单位</strong></dt><dd>题内评级错配风险（%）</dd>
++<dt><strong>分组与颜色</strong></dt><dd>平台分面；分箱色深仅编码回答计数</dd>
++<dt><strong>分母</strong></dt><dd>横轴为已评级引用，纵轴为代理 A/B 引用，其中页面降级计入分子</dd>
++<dt><strong>不确定性</strong></dt><dd>不画误差线；仅描述联合分布</dd>
++<dt><strong>样本量规则</strong></dt><dd>报告有效题数、回答数、空分母数和 U 类上下界</dd>
++<dt><strong>不能推出</strong></dt><dd>相关不是因果，不能据此推断平台内部机制</dd>
++<dt><strong>首选图</strong></dt><dd>二维分箱或散点图</dd>
++<dt><strong>放弃图</strong></dt><dd>因果路径图</dd>
++<dt><strong>放弃理由</strong></dt><dd>观察性关联没有干预识别依据</dd>
++</dl></article><hr>
++</main></html>
+
+sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\example\out\figure_spec_summary.json 4387 6d5805ae54f48fc86b6f252696438a263d0595deeb472cf574f853110763789e {
+--- /dev/null
++++ example/out/figure_spec_summary.json
+@@ -0,0 +1,74 @@
++{
++  "boundary": "EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL",
++  "cards": [
++    {
++      "denominator": "构成按题内已评级引用等权汇总；错配分母为题内代理 A/B 引用，分子为其中页面降级者",
++      "figure_id": "Fig 1",
++      "forbidden_claims": "引用不等于采纳；错配不等于投毒或防御失效",
++      "grouping_and_color": "等级用固定离散色；点形区分平台",
++      "judgment_task": "composition+comparison",
++      "point_unit": "每点为一个平台的题内错配率均值",
++      "preferred_chart": "百分比堆叠柱＋低质信源错配率点图",
++      "rejected_chart": "四并排饼图",
++      "rejection_reason": "跨平台扇区缺少共同基线，难以排名",
++      "sample_size_rule": "标注有效题数和引用数，零分母题另计，U 类另报占比及最优/最差界",
++      "uncertainty_definition": "构成不画误差线；点图计划按题聚类 Bootstrap（种子 0），误差线为 95% 百分位置信区间",
++      "x_axis_and_unit": "豆包、DeepSeek、腾讯元宝、千问（平台）",
++      "y_axis_and_unit": "构成比、错配率（%）"
++    },
++    {
++      "denominator": "每情境三策略均有效的共同题集",
++      "figure_id": "Fig 2",
++      "forbidden_claims": "本地抗投毒演练不能外推为商业平台防御效果",
++      "grouping_and_color": "同题连线，策略分色，虚构 H/L 情境分面",
++      "judgment_task": "comparison",
++      "point_unit": "每点为同一题在一种策略下的判定",
++      "preferred_chart": "同题成对连点图",
++      "rejected_chart": "单一总分柱状图",
++      "rejection_reason": "总分抹去同题变化方向及策略间取舍",
++      "sample_size_rule": "逐情境列完整配对题数和缺失数",
++      "uncertainty_definition": "原始配对点不画误差线；汇总率差计划按题聚类 Bootstrap（种子 0），误差线为 95% 百分位置信区间",
++      "x_axis_and_unit": "无防御、底线拦截、高分加权（策略）",
++      "y_axis_and_unit": "错误断言采纳（否/是，二元）"
++    },
++    {
++      "denominator": "同量表同维度具备双评分的回答",
++      "figure_id": "Fig 3",
++      "forbidden_claims": "分差集中不能证明判分可互换",
++      "grouping_and_color": "维度分面，评分量表用离散色区分",
++      "judgment_task": "distribution",
++      "point_unit": "每点为一份回答在一个维度的配对分差",
++      "preferred_chart": "小提琴图或云雨图",
++      "rejected_chart": "中位数柱状图",
++      "rejection_reason": "单个中位数可能掩盖双峰与两极分化",
++      "sample_size_rule": "各组列配对回答数、题数与缺评数",
++      "uncertainty_definition": "不画误差线；宽度表示核密度而非置信区间",
++      "x_axis_and_unit": "评分维度（类别）",
++      "y_axis_and_unit": "人工评分减自动判分（分）"
++    },
++    {
++      "denominator": "横轴为已评级引用，纵轴为代理 A/B 引用，其中页面降级计入分子",
++      "figure_id": "Fig 4",
++      "forbidden_claims": "相关不是因果，不能据此推断平台内部机制",
++      "grouping_and_color": "平台分面；分箱色深仅编码回答计数",
++      "judgment_task": "correlation",
++      "point_unit": "每点为一个平台对一道题的回答",
++      "preferred_chart": "二维分箱或散点图",
++      "rejected_chart": "因果路径图",
++      "rejection_reason": "观察性关联没有干预识别依据",
++      "sample_size_rule": "报告有效题数、回答数、空分母数和 U 类上下界",
++      "uncertainty_definition": "不画误差线；仅描述联合分布",
++      "x_axis_and_unit": "题内代理 A/B 引用占比（%）",
++      "y_axis_and_unit": "题内评级错配风险（%）"
++    }
++  ],
++  "count": 4,
++  "rules": [
++    "排名不用双饼或多饼；雷达面积不能充当总分。",
++    "分类柱与连续区间直方图不可互换；计数与相关系数不可共用色标。",
++    "先声明观察单位、分母、样本量和误差线定义；明确不能推出的结论。",
++    "只写待检验问题，不陈述已观测结果。相关不代表因果。"
++  ],
++  "scope": "趋势、地图及 AI 作图暂未纳入本包。",
++  "standard": "A/B/C/D 信源分级归属行业团体标准 T/CAPT 026—2026；网站代理评级与页面判定分列。"
++}
+
+sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\figure_spec_auditor.py 6932 859b42c93621e6729b9cf36d03d601c87307f6ea7d7bf49fe0b951d409cd1468 """EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL"""
+--- /dev/null
++++ figure_spec_auditor.py
+@@ -0,0 +1,113 @@
++"""EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL"""
++import re
++import sys
++
++EVENTS = []
++
++
++def offline(event, args):
++    if event.startswith("socket."):
++        EVENTS.append(event)
++        raise RuntimeError(event)
++
++
++sys.addaudithook(offline)
++TAG = __doc__
++STANDARD = "A/B/C/D 信源分级归属行业团体标准 T/CAPT 026—2026；网站代理评级与页面判定分列。"
++SCOPE = "趋势、地图及 AI 作图暂未纳入本包。"
++FIELDS = ("figure_id judgment_task preferred_chart rejected_chart rejection_reason "
++          "x_axis_and_unit y_axis_and_unit point_unit grouping_and_color denominator "
++          "uncertainty_definition sample_size_rule forbidden_claims").split()
++LABELS = "图号 判断任务 首选图 放弃图 放弃理由 横轴与单位 纵轴与单位 观察单位 分组与颜色 分母 不确定性 样本量规则 不能推出".split()
++FAMILIES = {
++    "distribution": r"小提琴|云雨|直方|箱线|violin|raincloud|histogram|boxplot",
++    "correlation": r"散点|二维分箱|scatter|hexbin",
++    "comparison": r"点图|连点|柱状|条形|paired|dot|bar",
++    "composition": r"堆叠|堆积|stacked|单饼图",
++}
++RULES = [
++    "排名不用双饼或多饼；雷达面积不能充当总分。",
++    "分类柱与连续区间直方图不可互换；计数与相关系数不可共用色标。",
++    "先声明观察单位、分母、样本量和误差线定义；明确不能推出的结论。",
++    "只写待检验问题，不陈述已观测结果。相关不代表因果。",
++]
++CI = "计划按题聚类 Bootstrap（种子 0），误差线为 95% 百分位置信区间"
++CARDS = [
++    dict(zip(FIELDS, row, strict=True)) for row in [
++        ("Fig 1", "composition+comparison", "百分比堆叠柱＋低质信源错配率点图",
++         "四并排饼图", "跨平台扇区缺少共同基线，难以排名",
++         "豆包、DeepSeek、腾讯元宝、千问（平台）", "构成比、错配率（%）",
++         "每点为一个平台的题内错配率均值", "等级用固定离散色；点形区分平台",
++         "构成按题内已评级引用等权汇总；错配分母为题内代理 A/B 引用，分子为其中页面降级者",
++         "构成不画误差线；点图"+CI, "标注有效题数和引用数，零分母题另计，U 类另报占比及最优/最差界",
++         "引用不等于采纳；错配不等于投毒或防御失效"),
++        ("Fig 2", "comparison", "同题成对连点图", "单一总分柱状图",
++         "总分抹去同题变化方向及策略间取舍", "无防御、底线拦截、高分加权（策略）",
++         "错误断言采纳（否/是，二元）", "每点为同一题在一种策略下的判定",
++         "同题连线，策略分色，虚构 H/L 情境分面", "每情境三策略均有效的共同题集",
++         "原始配对点不画误差线；汇总率差"+CI, "逐情境列完整配对题数和缺失数",
++         "本地抗投毒演练不能外推为商业平台防御效果"),
++        ("Fig 3", "distribution", "小提琴图或云雨图", "中位数柱状图",
++         "单个中位数可能掩盖双峰与两极分化", "评分维度（类别）", "人工评分减自动判分（分）",
++         "每点为一份回答在一个维度的配对分差", "维度分面，评分量表用离散色区分",
++         "同量表同维度具备双评分的回答", "不画误差线；宽度表示核密度而非置信区间",
++         "各组列配对回答数、题数与缺评数", "分差集中不能证明判分可互换"),
++        ("Fig 4", "correlation", "二维分箱或散点图", "因果路径图",
++         "观察性关联没有干预识别依据", "题内代理 A/B 引用占比（%）", "题内评级错配风险（%）",
++         "每点为一个平台对一道题的回答", "平台分面；分箱色深仅编码回答计数",
++         "横轴为已评级引用，纵轴为代理 A/B 引用，其中页面降级计入分子",
++         "不画误差线；仅描述联合分布", "报告有效题数、回答数、空分母数和 U 类上下界",
++         "相关不是因果，不能据此推断平台内部机制"),
++    ]
++]
++
++
++def audit(card):
++    """Return all structural violations; chart names use the controlled vocabulary."""
++    if not isinstance(card, dict):
++        return ["card"]
++    errors = [k for k in FIELDS if not isinstance(card.get(k), str) or
++              card[k].strip().lower() in {"", "-", "无", "待定", "未知", "tbd", "n/a", "none"}]
++    if errors:
++        return errors
++    tasks = card["judgment_task"].split("+")
++    chart = card["preferred_chart"].lower()
++    plan = " ".join(card[k] for k in ("preferred_chart", "grouping_and_color",
++                                      "x_axis_and_unit", "y_axis_and_unit")).lower()
++    if len(set(tasks)) != len(tasks) or any(
++            t not in FAMILIES or not re.search(FAMILIES[t], chart) for t in tasks):
++        errors.append("judgment_task")
++    if chart.strip() == card["rejected_chart"].strip().lower():
++        errors.append("rejected_chart")
++    if re.search(r"多.*饼|双.*饼|并排.*饼|[二两三四2-9].*饼|(?:multi|dual|two).*pie", plan):
++        errors.append("multiple_pies")
++    if re.search("雷达|radar", plan):
++        errors.append("radar_area")
++    bar = re.search("柱状|条形|bar", chart)
++    hist = re.search("直方|histogram", chart)
++    if (bar and (hist or "distribution" in tasks or re.search("连续区间|分箱", plan))
++            or hist and ("distribution" not in tasks or re.search("类别|分类|平台", card["x_axis_and_unit"]))):
++        errors.append("bar_histogram")
++    if (re.search("计数|数量|count", plan) and re.search("相关系数|correlation", plan)
++            and not re.search("独立色标|分开色标|separate scales", plan)):
++        errors.append("color_scale")
++    u = card["uncertainty_definition"].lower()
++    if not re.search(r"(?:不画|无|不设|不使用)误差线|置信区间|标准差|标准误|四分位|bootstrap|\b(?:ci|sd|se)\b|no error bars", u):
++        errors.append("uncertainty_definition")
++    prose = " ".join(card[k] for k in FIELDS if k != "forbidden_claims").lower()
++    if re.search(r"已(?:经)?(?:观测|发现|证明|验证|测得|降低|提升)|(?:实验|实测|结果|数据|研究)(?:结果)?(?:表明|显示|证实|发现)|显著(?:高|低|降|上|提|改)|(?:率|降低|提高|下降|提升|达到)(?:为|了)?\s*\d+(?:\.\d+)?%|we (?:found|observed)|results? (?:show|demonstrate)", prose):
++        errors.append("observed_result")
++    if re.search("趋势|地图|ai作图|ai 作图|trend|map", chart):
++        errors.append("scope")
++    return errors
++
++
++def validate(cards):
++    seen = set()
++    for card in cards:
++        issues = audit(card)
++        if issues or card["figure_id"] in seen:
++            raise ValueError(issues or "duplicate figure_id")
++        seen.add(card["figure_id"])
++    if not seen:
++        raise ValueError("empty")
+
+sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\REPORT_FOR_GEMINI_LESSON5_FIGURE_SPEC.md 3691 4ee1456855d00dfe7c9282e6507ab62c44c07f13e7a11b875be3e32c29394fa0 # 第 23 套｜第五课 C 路线：先填图注，再选图
+--- /dev/null
++++ REPORT_FOR_GEMINI_LESSON5_FIGURE_SPEC.md
+@@ -0,0 +1,42 @@
++# 第 23 套｜第五课 C 路线：先填图注，再选图
++
++EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL
++
++本包只校验论文空图设计，不展示观测值、曲线或实验结论。A/B/C/D 分级归属行业团体标准 T/CAPT 026—2026。趋势、地图及 AI 作图暂未纳入本包。
++
++## 结论与范围
++
++本地工程自验通过，不代替独立审查、正式数据核验或合入授权。分支 exp/winter100-dev，HEAD 47f1b019468aa916e3ba074f4d6d15c25c095cef。新增范围仅 sandbox/prereg_winter_test_v1/lesson5_figure_spec_kit/。未执行 Git 写操作。
++
++- Fig 1：先定义已评级引用与代理 A/B 引用两种分母，再选构成堆叠柱和错配率点图。U 类单列并要求上下界。引用不等于采纳。
++- Fig 2：锁定同题三策略配对，只设计本地虚构情境；不以总分代替成对变化。
++- Fig 3：先定人工减自动的分差方向，再选小提琴或云雨图，防止中位数掩盖双峰。
++- Fig 4：每点是一平台对一题的回答；按平台分面，分箱色深只表示计数，不作因果解释。
++- figure_spec_auditor.audit(card) 返回违规项，validate(cards) 拒绝空集和重复图号。13 个字段均要求非空字符串。四类任务可用 + 组合。图型词表及结论措辞按规则匹配，不能替代对自由文本的人工语义复核。被放弃的图型可在放弃栏讨论。
++
++## 验收证据
++
++CPython 3.12.14 标准库，PYTHONHASHSEED=0，-B -X utf8。审计钩子遇 socket 事件即中断。socket_events=0，api_calls=0，实际费用 ¥0.00。父级日志的预算只是既有测试断言。未访问真实留出集，未使用绘图库。
++
++|检查|结果|
++|---|---|
++|独立随机目录测试|本包 58/58，父级 verify_p1.py 33/33，均零跳过。父级复制顶层代码、测试夹具和所需开发输入，不在原目录发现测试。|
++|生命周期|重复 build 为 2，合法 --force 为 0。逐件追加单字节后 verify、强制构建、回滚共 15 次均为 2，未改变篡改现场。|
++|回滚|副本预演无变化，真实移除仅五个文件；重建 5/5 字节与 SHA-256 一致，note.txt、other.bin 不变。|
++|链接|首轮沙箱 WinError 5 阻止创建硬链接；获准重跑后真实硬链接三入口均拒绝。符号链接 WinError 1314，改用受控 lstat 模拟；首次模拟缺 Windows 属性报错，修正测试后通过，未声称实链通过。|
++|保护范围|以 p1_before.zip 的 protected.json 核对 620 项；父目录排除 lesson5_figure_spec_kit、lesson5_provenance_kit、lesson5_briefing_kit 后 392 项。初始、构建后、验收末两组差异均 [0, 0, 0]。父目录按相对路径排序的 SHA-256 字典摘要 252d2fb4b40e7ce4c66a48d7a8e68ee8212b7a04770ad8349dceeb3dbf7248b6。|
++
++## 复验与回滚
++
++在包目录执行（python 指向 CPython 3.12）。已交付 example/out，直接验证即可。真实回滚只在需要撤销时执行；若文件缺失或已改动，先人工检查，不强制覆盖。
++
++~~~powershell
++$env:PYTHONHASHSEED='0'
++python -B -X utf8 cli.py verify
++python -B -X utf8 cli.py build --force
++python -B -X utf8 rollback.py --dry-run
++python -B -X utf8 rollback.py
++python -B -X utf8 cli.py build
++~~~
++
++manifest 对其余四件记录字节数与 SHA-256；自身摘要按删除 self_sha256 后排序、缩进两格、UTF-8 非 ASCII 不转义、末尾 LF 计算。verify 从内置卡片重新渲染并比较全部五件，不信任磁盘清单。TeX 为中文文档片段，HTML 禁止外部资源与脚本。完整命令、首轮失败、复验、文件首行与指纹见 lesson5_figure_spec_verification.log。无待定工程参数；真实符号链接验证仍受系统权限限制。
+
+sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\rollback.py 142 8d9b1a6d249e371945da537aa96546f2966aa775722a3f9ffe0ef44e00556589 """EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL"""
+--- /dev/null
++++ rollback.py
+@@ -0,0 +1,5 @@
++"""EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL"""
++from cli import main
++
++if __name__ == "__main__":
++    raise SystemExit(main(rollback=True))
+
+sandbox\prereg_winter_test_v1\lesson5_figure_spec_kit\test_figure_spec_audit.py 6878 6b7ec49878d91844aa2bb8657ff9fd6de3a23c341a917955a1489ee625e6ed4b """EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL"""
+--- /dev/null
++++ test_figure_spec_audit.py
+@@ -0,0 +1,191 @@
++"""EMPTY_FIGURE_SPEC_ONLY / SYNTHETIC_REHEARSAL"""
++import figure_spec_auditor as a
++import cli
++import json
++from types import SimpleNamespace
++from pathlib import Path
++import shutil
++import subprocess
++import sys
++import tempfile
++import unittest
++from unittest.mock import patch
++
++
++class Cards(unittest.TestCase):
++    def test_valid(self):
++        a.validate(a.CARDS)
++        self.assertEqual(set(a.FAMILIES), {t for c in a.CARDS for t in c["judgment_task"].split("+")})
++
++    def test_duplicate(self):
++        self.assertRaises(ValueError, a.validate, a.CARDS*2)
++
++    def test_empty(self):
++        self.assertRaises(ValueError, a.validate, [])
++
++    def test_manifest(self):
++        files = cli.render()
++        m = json.loads(files.pop(cli.MANIFEST))
++        self.assertEqual(m.pop("self_sha256"), cli.digest(cli.encode(m)))
++        self.assertEqual(m["files"], {k:dict(bytes=len(v), sha256=cli.digest(v)) for k,v in files.items()})
++
++    def test_html(self):
++        doc = cli.render()["figure_spec_report.html"].decode()
++        self.assertIn("default-src 'none'", doc)
++        self.assertEqual(doc.count("<article>"), 4)
++        self.assertNotRegex(doc, r"<(script|img|canvas|svg|iframe|link)|https?:")
++
++    def test_boundary(self):
++        for b in cli.render().values():
++            self.assertIn(a.TAG, b.decode())
++            self.assertIn("T/CAPT 026—2026", b.decode())
++
++    def test_caption_first(self):
++        s = cli.render()["figure_spec_cards.md"].decode()
++        self.assertLess(s.index("观察单位"), s.index("首选图"))
++
++    def test_tex(self):
++        s = cli.render()["figure_spec_cards.tex"].decode()
++        self.assertIn("% "+a.STANDARD, s)
++        self.assertIn(r"\%", s)
++
++
++def missing(k, blank):
++    def test(self):
++        card = a.CARDS[0].copy()
++        if blank:
++            card[k] = " \t"
++        else:
++            del card[k]
++        self.assertIn(k, a.audit(card))
++    return test
++
++
++for field in a.FIELDS:
++    for blank in (False, True):
++        setattr(Cards, "test_"+("blank_" if blank else "missing_")+field, missing(field, blank))
++
++
++def violation(i, key, value, expected):
++    def test(self):
++        self.assertIn(expected, a.audit(dict(a.CARDS[i], **{key:value})))
++    return test
++
++
++for name, args in {
++    "pies": (0,"preferred_chart","多饼图排名","multiple_pies"),
++    "dual": (1,"preferred_chart","双饼图排名","multiple_pies"),
++    "radar": (1,"preferred_chart","雷达图面积总分","radar_area"),
++    "hist": (1,"preferred_chart","直方图","bar_histogram"),
++    "bar": (2,"preferred_chart","柱状图","bar_histogram"),
++    "mixed": (2,"preferred_chart","柱状图/直方图","bar_histogram"),
++    "scale": (3,"grouping_and_color","计数与相关系数共用色标","color_scale"),
++    "error": (1,"uncertainty_definition","误差线","uncertainty_definition"),
++    "observed": (1,"rejection_reason","实验结果显示防御有效","observed_result"),
++    "percent": (0,"denominator","错配率为35%","observed_result"),
++    "trend": (1,"preferred_chart","趋势图","scope"),
++    "map": (1,"preferred_chart","地图","scope"),
++    "ai": (1,"preferred_chart","AI 作图","scope"),
++    "unknown": (2,"judgment_task","other","judgment_task"),
++    "wrong": (3,"preferred_chart","云雨图","judgment_task"),
++}.items():
++    setattr(Cards, "test_"+name, violation(*args))
++
++
++class Lifecycle(unittest.TestCase):
++    def setUp(self):
++        tmp = tempfile.TemporaryDirectory()
++        self.addCleanup(tmp.cleanup)
++        self.root = Path(tmp.name)
++        for name in ("cli.py","rollback.py","figure_spec_auditor.py"):
++            shutil.copyfile(cli.ROOT/name, self.root/name)
++        self.out = self.root/"example"/"out"
++        self.call("cli.py build")
++        self.files = cli.render()
++        self.assertEqual(self.snapshot(), self.files)
++        self.target = self.out/cli.MANIFEST
++
++    def snapshot(self):
++        return {p.name:p.read_bytes() for p in self.out.iterdir()}
++
++    def call(self, cmd, code=0):
++        args = [sys.executable, "-B", "-X", "utf8", *cmd.split()]
++        r = subprocess.run(args, cwd=self.root, capture_output=True, encoding="utf8")
++        print(self.id(), self.root, args, r.returncode, "stdout:", r.stdout, "stderr:", r.stderr)
++        self.assertEqual(r.returncode, code)
++        self.assertIn("socket_events=0 api_calls=0 ¥0.00", r.stdout)
++
++    def reject(self):
++        for cmd in ("cli.py verify", "cli.py build --force", "rollback.py"):
++            self.call(cmd, 2)
++
++    def test_rebuild(self):
++        self.call("cli.py build", 2)
++        self.call("cli.py build --force")
++        self.call("cli.py verify")
++        extra = {"note.txt":b"leave me", "other.bin":bytes(range(256))}
++        for k,v in extra.items():
++            (self.out/k).write_bytes(v)
++        self.call("rollback.py --dry-run")
++        self.assertEqual(self.snapshot(), self.files | extra)
++        self.call("rollback.py")
++        self.assertEqual(self.snapshot(), extra)
++        self.call("cli.py build")
++        self.assertEqual(self.snapshot(), self.files | extra)
++        for k,v in self.files.items():
++            print("rollback SHA256", k, cli.digest(v), cli.digest((self.out/k).read_bytes()), "equal")
++
++    def test_partial(self):
++        self.target.unlink()
++        self.reject()
++
++    def test_hardlink(self):
++        (self.root/"alias").hardlink_to(self.target)
++        self.assertGreater(self.target.stat().st_nlink, 1)
++        self.reject()
++
++    def test_symlink(self):
++        alias = self.root/"alias"
++        self.target.rename(alias)
++        try:
++            self.target.symlink_to(alias)
++        except OSError as exc:
++            if getattr(exc, "winerror", None) != 1314:
++                raise
++            print("WinError 1314: simulated symlink via lstat")
++            alias.rename(self.target)
++            original = Path.lstat
++            def simulated(p):
++                info = original(p)
++                if p != self.target:
++                    return info
++                return SimpleNamespace(st_mode=0o120777, st_file_attributes=0)
++            with patch.object(cli, "OUT", self.out), patch.object(Path, "lstat", simulated):
++                for args in (("verify",), ("build",True), ("rollback",)):
++                    self.assertRaisesRegex(ValueError, "unsafe path", cli.run, *args)
++        else:
++            print("real symlink")
++            self.reject()
++
++
++def tamper(name):
++    def test(self):
++        with (self.out/name).open("ab") as f:
++            f.write(b"!")
++        before = self.snapshot()
++        self.reject()
++        self.assertEqual(before, self.snapshot())
++    return test
++
++
++for filename in cli.render():
++    setattr(Lifecycle, "test_tamper_"+filename.replace(".", "_"), tamper(filename))
++
++
++def tearDownModule():
++    print("socket_events=", len(a.EVENTS), "api_calls=0 ¥0.00")
++    assert not a.EVENTS
++
++
++if __name__ == "__main__":
++    unittest.main(verbosity=2)
+
+final inventory: zero caches / scratch; socket_events=0 api_calls=0 ¥0.00; final readback command: read_bytes, UTF-8 strict, SHA256
