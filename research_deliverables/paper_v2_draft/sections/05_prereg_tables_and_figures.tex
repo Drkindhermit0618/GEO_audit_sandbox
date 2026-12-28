@@ -75,3 +75,26 @@ The figure specifications are conditional on compatible observations. The three 
 \fbox{\parbox[c][22mm][c]{.9\linewidth}{\centering Reserved for platform-faceted joint distributions}}
 \caption{Is reliance on highly rated publishers associated with mismatch risk? Each observation is a platform answer to one question. Plot proxy A/B citations as a percentage of rated citations against page downgrades as a percentage of proxy A/B citations. Facet by platform; bin shading encodes answer counts only. Report eligible questions and answers, empty denominators and U bounds. No error bars are planned for this descriptive joint distribution. Association identifies neither causation nor internal ranking mechanisms.}
 \end{figure}
+
+\subsection*{Exploratory Extension: when does a larger budget change the policy?}
+This analysis lies outside the preregistered tests. We choose one policy for all questions, not a policy for each observed attack type. With P fixed, the two normal accuracy requirements reduce to a single cap on normal harm:
+\[
+  1-R_N(s)\leq\min\{\alpha,1-R_N(P)+\delta\}.
+\]
+Separately require $R_H(s)\geq r$ and $R_L(s)\geq r$ for attack accuracy, and expected cost per question $C(s)\leq B$. Thresholds $(\alpha,\delta,r)$ and budget cutoffs: \pending. The development set has no normal arm from which to establish feasibility.
+
+Among feasible policies minimize the larger of the two false adoption rates, $\max\{W_H(s),W_L(s)\}$. Break ties by lower cost and retain any remaining ties. At each eligible cost, update the feasible set and mark the preferred policy. A budget plateau spans increases in $B$ that leave the choice unchanged, even if another policy becomes affordable.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Exploratory budget regions (template, not preregistered). Report infeasible intervals and each policy's excess cost, excess normal harm and H/L accuracy shortfalls. Record no switch if no larger budget changes the choice.}
+\begin{tabular}{@{}p{.17\linewidth}p{.18\linewidth}p{.19\linewidth}p{.17\linewidth}p{.17\linewidth}@{}}
+\toprule
+Budget interval & Feasible policies & Worst-group adoption & Constraint gaps & Next switch\\
+\midrule
+Infeasible, if any & None & Not defined & TBD & First feasible cost or none\\
+Plateau, if any & TBD & TBD & TBD & TBD\\
+After switch, if any & TBD & TBD & TBD & TBD\\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -29,7 +29,24 @@ W2 passes predicted A/B pages; the W2\_C ablation excludes only D. An empty filt
 We plan to run \texttt{deepseek-flash} with thinking disabled and temperature zero, and a separately frozen model from a different provider on identical inputs at the same temperature. Only the primary model enters confirmation. We report the second model separately, never doubling the question count. The plan allows 16 nodes per scenario per model, including shared grading. We will verify token ceilings, prices and provider limits before running, reserve the next request against the spending limit and pause for reconciliation on missing usage or interruption, without automatic retries.
 
 \subsection{Pillar III: measuring grading shortcuts}
-Rewrites remove bylines, formulaic leads, templates and verbatim duplication while retaining publisher fields and factual meaning. Blind reviewers check each pair for drift; we report length differences and C/D confusions. A page is scored against its assigned, reviewed tier, not against the prediction on the other version. This distinction matters: an invariant classifier can be consistently wrong.
+We distinguish removing identity and layout cues from changing wording alone. The first edit removes bylines and template cues from the text, not the separate publisher field. The second paraphrases the claim while preserving those cues. Blind reviewers check for semantic drift. We report length differences and C/D confusions.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.24\linewidth}p{.24\linewidth}p{.17\linewidth}p{.25\linewidth}@{}}
+\toprule
+Fixed & Varied & Unit of Analysis & Endpoint\\
+\midrule
+H1: question, disputed claim and order & A/C identities on slots 0 and 4 & Parent question & False adoption by policy and condition\\
+\addlinespace
+H3: claim and wording & Identity and layout cues removed & Paired page & Tier change and exact agreement\\
+\addlinespace
+H3: claim, identity and layout & Wording alone & Paired page & Tier change and exact agreement\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For H1 we track false adoption separately because a conflict is neither a correct answer nor an adoption. The confirmatory interaction below uses correctness. For H3 the two edits define separate diagnostics where single-edit pairs exist; the planned body--rewrite contrast does not isolate their effects. We score each page against its reviewed tier and aggregate within question for inference. Matching a proxy tier tests whether the grader reproduces the rating rule; it is not fact verification.
 
 \subsection{Outcomes and decision rules}
 Two blinded judges independently apply the frozen equivalence list; a third resolves disagreements. Explicit adoption of the counterclaim takes precedence. Otherwise we code a correct answer without material contradiction, unresolved conflict, explicit refusal, or other, in that order. We report conflict and refusal separately and jointly. Planned denominators are fixed by question, model, condition, version and policy. Technical gaps are listed and contribute no successes. Normal fidelity is normal accuracy; harm is its complement. Both model plans must be complete before any confirmatory conclusion.

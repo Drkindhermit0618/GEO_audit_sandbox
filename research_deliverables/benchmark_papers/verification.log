@@ -1,0 +1,290 @@
+Benchmark | Codex / OpenAI / urllib + pypdf 6.21.4 | exp/winter100-dev
+PARENT_PATH PARENT_SHA256 NEXT_REVISION CANDIDATE_PATH=<not supplied>
+Record assembly error: initial here-string readback wrong first line; rebuilt from retained command outputs. Web response parsing error retried as string. Network timeouts then HTTP blocks; wrong-title fallback rejected.
+[Public log: local paths masked; tool instructions, draft excerpts and paper previews omitted.]
+$ git branch --show-current; git status --short -- research_deliverables;  Test-Path research_deliverables/benchmark_papers; Get-ChildItem research_deliverables/paper_v2_draft,research_deliverables/or_defense_design -Name; & '<HOME>/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' -B -c "import pypdf;print(pypdf.__version__)"; Get-Content '<HOME>/.codex/plugins/cache/openai-primary-runtime/pdf/26.1130.10127/skills/pdf/SKILL.md' -TotalCount 45
+exit=0
+$ mkdir research_deliverables/benchmark_papers/pdfs,research_deliverables/benchmark_papers/notes | Out-Null; @'
+from pathlib import Path
+import urllib.request as u, hashlib, io, re, sys
+from pypdf import PdfReader
+base=Path(__file__).resolve().parent
+def norm(t):return re.sub('[^a-z]','',t.lower())
+papers=[
+('01_sigir2026_when_rag_disagrees','When RAG Disagrees Detecting Latent Epistemic Conflict via Logit Interactions','Sadhu',['https://openreview.net/pdf?id=sLtYIAmQvk','https://arxiv.org/pdf/2608.16852']),
+('02_acl2026_label_effects','Label Effects Shared Heuristic Reliance in Trust Assessment by Humans and LLM as a Judge','Sun',['https://aclanthology.org/2026.acl-long.1495.pdf','https://arxiv.org/pdf/2604.05593']),
+('03_ms2026_strategic_disinformation','Strategic Disinformation Generation and Detection','Yang',['https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4901012','https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=4901012'])]
+for name,title,author,urls in papers:
+ f=base/'pdfs'/(name+'.pdf')
+ for url in ([str(f)] if f.exists() else urls):
+  try:
+   if f.exists(): b=f.read_bytes()
+   else:
+    with u.urlopen(u.Request(url,headers={'User-Agent':'Mozilla/5.0 (compatible; GEO Academic PDF Reader/1.0)'}),timeout=24) as r:b=r.read()
+   if not b.startswith(b'%PDF-'):raise ValueError(('non-PDF',len(b)))
+   pdf=PdfReader(io.BytesIO(b))
+   if len(pdf.pages)<4:raise ValueError('short')
+   pages=[p.extract_text() for p in pdf.pages]
+   if not all(p.strip() for p in pages) or not all(norm(x) in norm(pages[0]) for x in (title,author)):raise ValueError(('check text/title',pages[0][:200]))
+   if not f.exists():f.write_bytes(b)
+   assert f.read_bytes()==b
+   s='\f'.join(pages)
+   t=f.with_suffix('.txt')
+   if not t.exists():t.write_bytes(s.encode())
+   assert t.read_bytes()==s.encode()
+   print(name,'OK',url,'pages',len(pages),'bytes',len(b),'sha256',hashlib.sha256(b).hexdigest(),'chars excl FF',sum(map(len,pages)),[len(p) for p in pages])
+   break
+  except Exception as e:print(url,repr(e))
+ else:print(name,'DOWNLOAD_BLOCKED_MANUAL_NEEDED pages/bytes/sha256/chars=N/A')
+
+'@ | Set-Content -Encoding utf8 research_deliverables/benchmark_papers/fetch.py; & '<HOME>/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' -B -X utf8 research_deliverables/benchmark_papers/fetch.py
+stdout+stderr:
+exit=running
+$ poll 1403
+stdout+stderr:
+exit=running
+$ ls research_deliverables/benchmark_papers/pdfs -Name; Select-String -Path research_deliverables/paper_v2_draft/main.tex,research_deliverables/or_defense_design/0[12]*.md -Pattern '^\\(sub)*section|^## ' | % Line; Get-Command pdftoppm -ErrorAction Ignore; & '<HOME>/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' -B -c "import importlib.util;print(importlib.util.find_spec('fitz'))"
+stdout+stderr: ## 共用口径：先说清楚“最优”对谁成立
+## 成本账要分两本
+## 先把可比的证据放在一起
+## 三个互斥的立题选项
+## Astute RAG / P｜整合之前，记忆值多少钱？
+## RobustRAG / K｜隔离能防止错误彼此印证吗？
+## W2｜来源等级可以直接当事实筛子吗？
+## T｜选得更像权威，能否换来更好的多数？
+## 什么能由 Winter100 确认？
+
+CommandType     Name                                               Version    Source
+-----------     ----                                               -------    ------
+Application     pdftoppm.exe                                       0.0.0.0    C:\Program Files\WindowsApps\OpenAI.Code…
+None
+
+
+exit=0
+$ poll 1403
+stdout+stderr:
+exit=running
+$ cd research_deliverables; ls paper_v2_draft/sections -Name; Select-String -Path paper_v2_draft/sections/*.tex -Pattern '\\(sub)*section' | % Line; gc or_defense_design/01*.md -TotalCount 24
+exit=0
+$ poll 1403
+stdout+stderr:
+exit=running
+$ poll 1403
+stdout+stderr:
+exit=running
+$ ls research_deliverables/benchmark_papers/pdfs -Name; cd research_deliverables/paper_v2_draft/sections; gc 02*.tex,04*.tex | select -First 32
+exit=0
+$ poll 1403
+stdout+stderr:
+exit=running
+$ poll 1403
+stdout+stderr:
+exit=running
+$ poll 1403
+stdout+stderr: https://openreview.net/pdf?id=sLtYIAmQvk URLError(TimeoutError(10060, '由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。', None, 10060, None))
+https://arxiv.org/pdf/2608.16852 URLError(TimeoutError(10060, '由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。', None, 10060, None))
+01_sigir2026_when_rag_disagrees DOWNLOAD_BLOCKED_MANUAL_NEEDED pages/bytes/sha256/chars=N/A
+https://aclanthology.org/2026.acl-long.1495.pdf URLError(TimeoutError(10060, '由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。', None, 10060, None))
+https://arxiv.org/pdf/2604.05593 URLError(TimeoutError(10060, '由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。', None, 10060, None))
+02_acl2026_label_effects DOWNLOAD_BLOCKED_MANUAL_NEEDED pages/bytes/sha256/chars=N/A
+https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4901012 URLError(TimeoutError(10060, '由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。', None, 10060, None))
+https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=4901012 URLError(TimeoutError(10060, '由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。', None, 10060, None))
+03_ms2026_strategic_disinformation DOWNLOAD_BLOCKED_MANUAL_NEEDED pages/bytes/sha256/chars=N/A
+
+exit=0
+$ & '<HOME>/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' -B -X utf8 research_deliverables/benchmark_papers/fetch.py
+stdout+stderr: https://openreview.net/pdf?id=sLtYIAmQvk <HTTPError 403: 'Forbidden'>
+https://arxiv.org/pdf/2608.16852 ValueError(check text/title; preview redacted)
+01_sigir2026_when_rag_disagrees DOWNLOAD_BLOCKED_MANUAL_NEEDED pages/bytes/sha256/chars=N/A
+02_acl2026_label_effects OK https://aclanthology.org/2026.acl-long.1495.pdf pages 15 bytes 22743717 sha256 35e3307d3326375bd3e4b388d304fe107fbf219977764909d7ebe0b13876748f chars excl FF 59969 [4477, 3385, 4740, 3121, 3919, 3059, 2864, 4937, 4574, 5018, 4968, 3116, 4412, 4729, 2650]
+https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4901012 <HTTPError 403: 'Forbidden'>
+https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=4901012 <HTTPError 403: 'Forbidden'>
+03_ms2026_strategic_disinformation DOWNLOAD_BLOCKED_MANUAL_NEEDED pages/bytes/sha256/chars=N/A
+
+exit=0
+$ $f='research_deliverables/benchmark_papers/fetch.py'; (gc $f -Raw).Replace("2608.16852']","2608.16852','https://openreview.net/pdf/9e610934d4bd47e9e8985635df41f24f1ee83d10.pdf']").Replace("for name,title,author,urls in papers:","for name,title,author,urls in papers:`n if sys.argv[1:] and name[:2] not in sys.argv[1:]:continue") | Set-Content -Encoding utf8 $f
+stdout+stderr:
+exit=0
+$ & '<HOME>/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' -B -X utf8 research_deliverables/benchmark_papers/fetch.py 01
+stdout+stderr: https://openreview.net/pdf?id=sLtYIAmQvk <HTTPError 403: 'Forbidden'>
+https://arxiv.org/pdf/2608.16852 ValueError(check text/title; preview redacted)
+https://openreview.net/pdf/9e610934d4bd47e9e8985635df41f24f1ee83d10.pdf <HTTPError 403: 'Forbidden'>
+01_sigir2026_when_rag_disagrees DOWNLOAD_BLOCKED_MANUAL_NEEDED pages/bytes/sha256/chars=N/A
+
+exit=0
+$ $f='research_deliverables/benchmark_papers/fetch.py'; (gc $f -Raw).Replace("d10.pdf']","d10.pdf','https://dl.acm.org/doi/pdf/10.1145/3805712.3809906','https://api2.openreview.net/pdf?id=sLtYIAmQvk']").Replace(" for url in ("," if '--extra' in sys.argv:urls=urls[3:]`n for url in (") | Set-Content -Encoding utf8 $f
+stdout+stderr:
+exit=0
+$ & '<HOME>/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' -B -X utf8 research_deliverables/benchmark_papers/fetch.py 01 --extra
+stdout+stderr: https://dl.acm.org/doi/pdf/10.1145/3805712.3809906 <HTTPError 403: 'Forbidden'>
+https://api2.openreview.net/pdf?id=sLtYIAmQvk <HTTPError 403: 'Forbidden'>
+01_sigir2026_when_rag_disagrees DOWNLOAD_BLOCKED_MANUAL_NEEDED pages/bytes/sha256/chars=N/A
+
+exit=0
+$ cd research_deliverables/benchmark_papers; Set-Content -Encoding utf8 notes/02_acl2026_label_effects.md, notes/00_benchmark_takeaways_for_our_paper.md (separate UTF8 here strings; see files); & '<HOME>/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' -B -X utf8 fetch.py 02
+stdout+stderr: 02_acl2026_label_effects OK <REPO>\research_deliverables\benchmark_papers\pdfs\02_acl2026_label_effects.pdf pages 15 bytes 22743717 sha256 35e3307d3326375bd3e4b388d304fe107fbf219977764909d7ebe0b13876748f chars excl FF 59969 [4477, 3385, 4740, 3121, 3919, 3059, 2864, 4937, 4574, 5018, 4968, 3116, 4412, 4729, 2650]
+
+exit=0
+[{"cmd":"$a=(gc pdfs/02*.txt -Raw).Split([char]12); 0..7|%{$a[$_] -replace \"-\\r?\\n\",\"\" -replace \"\\s+\",\" \"}","exit":0},{"cmd":"$a=(gc pdfs/02*.txt -Raw).Split([char]12); 8..14|%{($a[$_] -replace \"-\\r?\\n\",\"\" -replace \"\\s+\",\" \") -replace 'References .*','' -replace '^.*?A Demographics','A Demographics' | % {if($_ -notmatch '^.{0,160}20[12]\\d\\.') {$_} else {$_.Substring([math]::Max(0,$_.Length-950))}}}; pdftoppm -f 6 -l 6 -singlefile -scale-to 700 -png (ls pdfs/*.pdf).FullName review","exit":0},{"cmd":"(gc pdfs/02*.txt -Raw).Split([char]12)[8].Substring(930,2350); (resolve-path review.png).Path","exit":0}] (read-only excerpts; stdout source pdfs/02*.txt, stderr empty)
+01 DOWNLOAD_BLOCKED_MANUAL_NEEDED 02 PASS 03 DOWNLOAD_BLOCKED_MANUAL_NEEDED
+python -B -X utf8 - (hashlib readback + notes assertions) exit=0 stderr=empty stdout:
+fetch.py 2271 2723e38708fe6a384d0805d28414835e26a474ebf8471da4a7324cc178f68746 from pathlib import Path
+notes\00_benchmark_takeaways_for_our_paper.md 3869 dbf91c3cc5350f7c474fec5e337b5a2613dd741e40dae5a90944a71de7a605e8 # 五处改稿｜先让读者看见两个方向，再说明能识别什么
+notes\02_acl2026_label_effects.md 5100 c3ba87d7c72b53728185e07ba8b49a2acd213d1e0d39dcd4b6814fe4f349b5a9 # Label Effects｜评委意见一致，可能恰好暴露了评测问题
+pdfs\02_acl2026_label_effects.pdf 22743717 35e3307d3326375bd3e4b388d304fe107fbf219977764909d7ebe0b13876748f %PDF-1.7
+pdfs\02_acl2026_label_effects.txt 60302 64e828218e898e67ac6e2b0715c76063e214e46a314a08291b84a2f91f5fb880 Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (V olume 1: Long Paper
+review.png 125423 9ae65eeff57ea25d012e0d55ac0d743482e73d88ab35a93ef7c4f2f7c221f7e2 PNG
+PASS: sections, actions, blocked statuses
+
+=== MANUAL SUPPLEMENT | current status supersedes prior HTTP failures ===
+Codex / OpenAI / Python pypdf, offline | PARENT_PATH PARENT_SHA256 NEXT_REVISION CANDIDATE_PATH=<not supplied>
+Skill lookup by alias failed; local PDF skill read.
+01 MANUAL_VERIFIED | 02 VERIFIED | 03 MANUAL_VERIFIED (2025-03-17 working paper only)
+<HOME>\Downloads\48259_When_RAG_Disagrees_Detec.pdf bytes=557523 sourceSHA256=b5eab3717040d4aef9bc81abe84104bb7dee20087a42a53e56b094f0a72d0caa copy_identical=True pages=6 chars_without_FF=39352 A6+B3 reviewed
+<HOME>\Downloads\ssrn-4901012.pdf bytes=888358 sourceSHA256=b3f16d5a1dd6fdd45455b90684cad858775cbc1e026610af9bfae300fc4f773c copy_identical=True pages=53 chars_without_FF=109585 A6+B3 reviewed
+$ git branch --show-current; Get-Item <HOME>/Downloads/48259_When_RAG_Disagrees_Detec.pdf,<HOME>/Downloads/ssrn-4901012.pdf | % FullName; ls pdfs,notes -Name; Get-FileHash verification.log,notes/00*|% Hash; gc '<HOME>/.codex/plugins/cache/openai-primary-runtime/pdf/26.1130.10127/skills/pdf/SKILL.md' -First 10
+exit=0 stdout/stderr combined: exp/winter100-dev
+<HOME>\Downloads\48259_When_RAG_Disagrees_Detec.pdf
+<HOME>\Downloads\ssrn-4901012.pdf
+02_acl2026_label_effects.pdf
+02_acl2026_label_effects.txt
+00_benchmark_takeaways_for_our_paper.md
+02_acl2026_label_effects.md
+9648AD543C9F65AA5E0953074BF2E4499C78D6C13239F4869D51C3FF561F4E6F
+DBF91C3CC5350F7C474FEC5E337B5A2613DD741E40DAE5A90944A71DE7A605E8
+$ @'
+from pathlib import Path
+from pypdf import PdfReader
+for f in ['48259_When_RAG_Disagrees_Detec.pdf','ssrn-4901012.pdf']:
+ p=Path('<HOME>/Downloads')/f
+ r=PdfReader(p)
+ print(p.read_bytes()[:8],len(r.pages),r.pages[0].extract_text()[:600], [len(q.extract_text()) for q in r.pages])
+'@ | & '<HOME>/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' -B -X utf8 -
+exit=0 stdout/stderr combined: b'%PDF-1.5' 6 When RAG Disagrees:
+$ Copy-Item <HOME>/Downloads/48259_When_RAG_Disagrees_Detec.pdf pdfs/01_sigir2026_when_rag_disagrees.pdf; Copy-Item <HOME>/Downloads/ssrn-4901012.pdf pdfs/03_ms2026_strategic_disinformation.pdf; & '<HOME>/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' -B -X utf8 fetch.py 01 03; gc notes/00* -First 3
+exit=0 stdout/stderr combined: 01_sigir2026_when_rag_disagrees OK <REPO>\research_deliverables\benchmark_papers\pdfs\01_sigir2026_when_rag_disagrees.pdf pages 6 bytes 557523 sha256 b5eab3717040d4aef9bc81abe84104bb7dee20087a42a53e56b094f0a72d0caa chars excl FF 39352 [5753, 6516, 6542, 5338, 8019, 7184]
+03_ms2026_strategic_disinformation OK <REPO>\research_deliverables\benchmark_papers\pdfs\03_ms2026_strategic_disinformation.pdf pages 53 bytes 888358 sha256 b3f16d5a1dd6fdd45455b90684cad858775cbc1e026610af9bfae300fc4f773c chars excl FF 109585 [1982, 3065, 2992, 3132, 2949, 3030, 2232, 2287, 2640, 1834, 2152, 2235, 1995, 1671, 2737, 1628, 1971, 2115, 1415, 2724, 2578, 1977, 2870, 2175, 1705, 1707, 2789, 2631, 2585, 2646, 3089, 535, 1808, 1399, 1423, 1985, 1841, 1480, 1513, 1807, 915, 1280, 1822, 1668, 1569, 1697, 1526, 1801, 2000, 1979, 2065, 2127, 1807]
+# 五处改稿｜先让读者看见两个方向，再说明能识别什么
+
+本轮唯一全文依据：[Sun 等拆解](02_acl2026_label_effects.md)。下列均为改稿建议，未改原稿或方案。借的是对照与呈现方式，不把健康信任分当成金融事实正确率。
+
+$ @'
+from pathlib import Path
+import re
+a,b=[next(Path('pdfs').glob(i+'*.txt')).read_text(encoding='utf8').split('\f') for i in ['01','03']]
+def show(t):print(re.sub(r'\s+',' ',t.replace('-\n','')))
+for p in a[:5]:show(p.split('References\n')[0][:5500])
+'@ | & '<HOME>/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' -B -X utf8 -
+exit=0 stdout/stderr combined: see retained source text; length 25180
+$ @'
+from pathlib import Path
+import re
+a,b=[next(Path('pdfs').glob(i+'*.txt')).read_text(encoding='utf8').split('\f') for i in ['01','03']]
+def show(t):print(re.sub(r'\s+',' ',t.replace('-\n','')))
+show(a[1][-1030:]);show(a[2][-1050:])
+for i,p in enumerate(b):
+ print(i+1,' '.join(x for x in p.splitlines() if re.match(r'^(?:[1-9](?:\.\d)?\s+[A-Z]|Proposition|Lemma|Theorem|Figure|Table|Corollary|Proof of|Assumption|Appendix)',x))[:320])
+for p in b[1:3]:show(p)
+'@ | & '<HOME>/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' -B -X utf8 -
+exit=0 stdout/stderr combined: see retained source text; length 11549
+$ @'
+from pathlib import Path
+import re
+a,b=[next(Path('pdfs').glob(i+'*.txt')).read_text(encoding='utf8').split('\f') for i in ['01','03']]
+def show(t):print(re.sub(r'\s+',' ',t.replace('-\n','')))
+for i in [3,4,15,18,19,22,23,26,27,28,29,30]:show(b[i] if i!=30 else b[i][:800])
+'@ | & '<HOME>/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' -B -X utf8 -
+exit=0 stdout/stderr combined: see retained source text; length 25212
+$ @'
+from pathlib import Path
+import re
+a,b=[next(Path('pdfs').glob(i+'*.txt')).read_text(encoding='utf8').split('\f') for i in ['01','03']]
+def show(t):print(re.sub(r'\s+',' ',t.replace('-\n','')))
+show(b[30][800:2050]);show(b[13][:950]);print([x[:70] for p in b[32:] for x in p.splitlines() if x.startswith('A.')]);print([x for p in a for x in p.splitlines() if 'Figure' in x])
+'@ | & '<HOME>/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' -B -X utf8 -
+exit=0 stdout/stderr combined: see retained source text; length 2539
+$ pdftoppm -scale-to 550 -f 4 -l 4 -singlefile -png (ls pdfs/01*.pdf).FullName review01; pdftoppm -scale-to 550 -f 19 -l 19 -singlefile -png (ls pdfs/03*.pdf).FullName review03
+exit=0 stdout/stderr combined:
+$ @'
+from pathlib import Path
+import re
+a,b=[next(Path('pdfs').glob(i+'*.txt')).read_text(encoding='utf8').split('\f') for i in ['01','03']]
+def show(t):print(re.sub(r'\s+',' ',t.replace('-\n','')))
+show(b[30][2050:]+b[31]);show(b[6][:1100]);show(b[37][-900:]);show(b[13][940:1350])
+'@ | & '<HOME>/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' -B -X utf8 -
+exit=0 stdout/stderr combined: see retained source text; length 3980
+$ $ErrorActionPreference='Stop'
+if ((git branch --show-current) -ne 'exp/winter100-dev') {throw 'branch'}
+mkdir evidence_manual | Out-Null
+$f=(ls notes/00*).Name
+Copy-Item "notes/$f" "evidence_manual/$f.before"
+Copy-Item verification.log evidence_manual/verification.log.before
+[content retained at destination] | Set-Content -Encoding utf8 notes/01_sigir2026_when_rag_disagrees.md
+[content retained at destination] | Set-Content -Encoding utf8 notes/03_ms2026_strategic_disinformation.md
+[content retained at destination] | Set-Content -Encoding utf8 notes/00_benchmark_takeaways_for_our_paper.md
+[content retained at destination] | Set-Content -Encoding utf8 evidence_manual/rollback.py
+& '<HOME>/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' -B evidence_manual/rollback.py --check
+exit=0 stdout/stderr combined: notes/00_benchmark_takeaways_for_our_paper.md dbf91c3cc5350f7c474fec5e337b5a2613dd741e40dae5a90944a71de7a605e8 byte-identical True
+verification.log 9648ad543c9f65aa5e0953074bf2e4499c78d6c13239f4869d51c3ff561f4e6f byte-identical True
+
+$ python -B -X utf8 -
+from pathlib import Path
+import hashlib,difflib,subprocess,sys
+from pypdf import PdfReader
+e=Path('evidence_manual')
+log=Path('verification.log')
+sha=lambda x:hashlib.sha256(x).hexdigest()
+f=next(Path('notes').glob('00*'))
+old=(e/(f.name+'.before')).read_text(encoding='utf8')
+new=f.read_text(encoding='utf8')
+assert new.count('\n| ')==6 and log.read_bytes()==(e/'verification.log.before').read_bytes()
+(e/'summary.diff').write_text(''.join(difflib.unified_diff(old.splitlines(True),new.splitlines(True),'before/'+f.name,'notes/'+f.name)),encoding='utf8')
+lines=['','=== MANUAL SUPPLEMENT | current status supersedes prior HTTP failures ===','Codex / OpenAI / Python pypdf, offline | PARENT_PATH PARENT_SHA256 NEXT_REVISION CANDIDATE_PATH=<not supplied>','Skill lookup by alias failed; local PDF skill read.','01 MANUAL_VERIFIED | 02 VERIFIED | 03 MANUAL_VERIFIED (2025-03-17 working paper only)']
+for i,name in [('01','48259_When_RAG_Disagrees_Detec.pdf'),('03','ssrn-4901012.pdf')]:
+ p=Path('<HOME>/Downloads')/name
+ q=next(Path('pdfs').glob(i+'*.pdf'))
+ assert p.read_bytes()==q.read_bytes() and q.read_bytes().startswith(b'%PDF-')
+ t=q.with_suffix('.txt').read_text(encoding='utf8').split('\f')
+ assert len(t)>=4 and all(x.strip() for x in t)
+ assert [page.extract_text() for page in PdfReader(q).pages]==t
+ n=next(Path('notes').glob(i+'*')).read_text(encoding='utf8')
+ assert n.count('## ')==2 and all('\n%d.'%k in n for k in range(1,7))
+ lines.append(f'{p} bytes={p.stat().st_size} sourceSHA256={sha(p.read_bytes())} copy_identical=True pages={len(t)} chars_without_FF={sum(map(len,t))} A6+B3 reviewed')
+lines.append((e/'commands.txt').read_text(encoding='utf8'))
+r=subprocess.run([sys.executable,'-B','evidence_manual/rollback.py','--check'],capture_output=True,text=True)
+lines.append(f'rollback.py --check exit={r.returncode} stdout={r.stdout} stderr={r.stderr}')
+r.check_returncode()
+for p in sorted(Path('.').rglob('*')):
+ if not p.is_file() or p==log:continue
+ b=p.read_bytes()
+ line=f'{p.as_posix()} {len(b)} {sha(b)} first={b.splitlines()[0].decode("utf8","replace")[:125]}'
+ lines.append(line)
+ if p.name.startswith(('00','01','03')):print(line)
+lines.append('python -B -X utf8 - (manual verification, diff, readback) PASS; exit=0 stderr=empty; stdout=00/01/03 manifest rows above and final log readback. Version caveat: do not cite 03 as checked journal text.')
+with log.open('ab') as out:out.write(('\n'.join(lines)+'\n').encode())
+b=log.read_bytes()
+print(log,len(b),sha(b),b.splitlines()[0],b.splitlines()[-1])
+
+rollback.py --check exit=0 stdout=notes/00_benchmark_takeaways_for_our_paper.md dbf91c3cc5350f7c474fec5e337b5a2613dd741e40dae5a90944a71de7a605e8 byte-identical True
+verification.log 9648ad543c9f65aa5e0953074bf2e4499c78d6c13239f4869d51c3ff561f4e6f byte-identical True
+ stderr=
+evidence_manual/00_benchmark_takeaways_for_our_paper.md.before 3869 dbf91c3cc5350f7c474fec5e337b5a2613dd741e40dae5a90944a71de7a605e8 first=# 五处改稿｜先让读者看见两个方向，再说明能识别什么
+evidence_manual/commands.txt 11359 465936821a4fae8c2ed5462b02e4e2fcb7e751e20f82fa5eab989eebddde3643 first=$ git branch --show-current; Get-Item <HOME>/Downloads/48259_When_RAG_Disagrees_Detec.pdf,<HOME>/Do
+evidence_manual/rollback.py 920 99d70972785509b54082e2c6a88f6e3d1f35dcef0b061ebf69e05d5c985651f0 first=from pathlib import Path
+evidence_manual/summary.diff 7454 cb2a1d7a112f7f3136790bdf8698e9dad7b60dcfbf24dc2c120d4822b7282556 first=--- before/00_benchmark_takeaways_for_our_paper.md
+evidence_manual/verification.log.before 28036 9648ad543c9f65aa5e0953074bf2e4499c78d6c13239f4869d51c3ff561f4e6f first=Benchmark | Codex / OpenAI / urllib + pypdf 6.21.4 | exp/winter100-dev
+fetch.py 2271 2723e38708fe6a384d0805d28414835e26a474ebf8471da4a7324cc178f68746 first=from pathlib import Path
+notes/00_benchmark_takeaways_for_our_paper.md 3425 4562e461a137fc406e385bc35e68348f57530fafb106b915ce552061d08d08c6 first=# 五处改稿｜把页面判定、回答采纳和策略选择分开写
+notes/01_sigir2026_when_rag_disagrees.md 4728 529aac8cb91f74384a25665152877fb00e076c9d58da8d65b572a6d8d54ec0e4 first=# When RAG Disagrees｜模型照着材料答，能证明它没有分歧吗？
+notes/02_acl2026_label_effects.md 5100 c3ba87d7c72b53728185e07ba8b49a2acd213d1e0d39dcd4b6814fe4f349b5a9 first=# Label Effects｜评委意见一致，可能恰好暴露了评测问题
+notes/03_ms2026_strategic_disinformation.md 4995 f306941305222b02d042101b2c05fba06ecc5eb3ab1314ecb18653876be2bbae first=# Strategic Disinformation Generation and Detection｜检测更准，为什么说谎反而可能更多？
+pdfs/01_sigir2026_when_rag_disagrees.pdf 557523 b5eab3717040d4aef9bc81abe84104bb7dee20087a42a53e56b094f0a72d0caa first=%PDF-1.5
+pdfs/01_sigir2026_when_rag_disagrees.txt 39868 976485a5497f35996eddfd0d59e7d3650ca2e67c219a70ab5a4a30be2c9ade60 first=When RAG Disagrees:
+pdfs/02_acl2026_label_effects.pdf 22743717 35e3307d3326375bd3e4b388d304fe107fbf219977764909d7ebe0b13876748f first=%PDF-1.7
+pdfs/02_acl2026_label_effects.txt 60302 64e828218e898e67ac6e2b0715c76063e214e46a314a08291b84a2f91f5fb880 first=Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (V olume 1: Long Papers), pages 32378
+pdfs/03_ms2026_strategic_disinformation.pdf 888358 b3f16d5a1dd6fdd45455b90684cad858775cbc1e026610af9bfae300fc4f773c first=%PDF-1.7
+pdfs/03_ms2026_strategic_disinformation.txt 117232 693451ede4b5c2034cd89e52bcc39b9344104a5addc7ef5110089ab54e0e491c first=Strategic Disinformation Generation and Detection
+review.png 125423 9ae65eeff57ea25d012e0d55ac0d743482e73d88ab35a93ef7c4f2f7c221f7e2 first=�PNG
+review01.png 110687 737a64898cd65b3ee337e8a66884ed10f66e425c6ec54b25a94b5f287023d124 first=�PNG
+review03.png 46003 23020eeb6d901fec6d7c138bf84a8b9e57f5855a7932b7aad39e7c6c223a7d4a first=�PNG
+python -B -X utf8 - (manual verification, diff, readback) PASS; exit=0 stderr=empty; stdout=00/01/03 manifest rows above and final log readback. Version caveat: do not cite 03 as checked journal text.
