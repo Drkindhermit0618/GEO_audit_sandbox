@@ -28,3 +28,4 @@
 - [导师汇报包](research_deliverables/advisor_briefing_pack/)：三分钟汇报、追问答辩卡和四周排期。
 - [论文 v2](research_deliverables/paper_v2_draft/)：已完成摘要、引言、开发集发现、局限与伦理及结论的顶刊叙事改稿。Route B 仅作探索性证据，独立结果保留占位。
 - [预试包](research_deliverables/winter100_pilot_pack/)：15 题清单、设计说明与团队启动指南。预试设计不等于完成采集或获得实采授权。
+- 新增两份 YMYC 方法论科研产出包：[运筹学答辩设计](research_deliverables/or_defense_design/)（3 份文档 + 验证日志）与[文献检索及中文治理稿](research_deliverables/ymyc_literature_and_cn_pack/)（3 份文档 + 验证记录）。维持“离线工具链 40 套封刀、仅推进真实科研产出”状态。
