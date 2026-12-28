@@ -15,7 +15,7 @@
 
 P 和 T_auto 判对数相同，错采却不同。只看错采会漏掉冲突，只看答对又会漏掉明确给错答案的代价。K 的待核也不能当作安全回答。旧场有正常题，但实现、温度和样本不同，不能拿来补本表的正常误伤。
 
-**四项 No-Go 的出处。** 本轮给定四个反事实方案均不再推进。指定总账没有逐项名称或裁决表，另查的[开发反事实摘要](../../sandbox/dryrun/conflict_counterfactual_v1/day3_summary.json)也不能把四个编号直接认作四项裁决。原案名称及对应依据：[待原始裁决表核对]。因此不提出改写冲突页、改票键或重做多数裁决的变体，以下仅在固定基线外选择策略、分配预算。未核清前不声称已逐项排重。
+**四项 No-Go 的出处。** 本轮给定四个反事实方案均不再推进。指定总账没有逐项名称或裁决表，另查的[开发反事实摘要](../../sandbox/dryrun/conflict_counterfactual_v1/day3_summary.json)也不能把四个编号直接认作四项裁决。原案名称及对应依据：[待原始裁决表核对]（NOT_FOUND_IN_REPO；已查 sandbox/runs/route_b_summary/ROUTE_B_MASTER_REPORT.md、sandbox/dryrun/conflict_counterfactual_v1/ 下的 day3_summary.json、day2_score.py、day3_score.py 及当前分支历史 Markdown；编号与统计结果不能替代逐案裁决）。因此不提出改写冲突页、改票键或重做多数裁决的变体，以下仅在固定基线外选择策略、分配预算。未核清前不声称已逐项排重。
 
 ## 三个互斥的立题选项
 

@@ -1,6 +1,12 @@
 # 作者合稿说明
 
-从本目录编译 main.tex。作者栏暂匿名。在 02 与 03 之间的注释处合入原 7 页稿 Related Work；取回原 20 条 BibTeX 为 references.bib，逐项核查 references_checklist.md 后恢复正文引用和主文件末尾两行。未读原稿或外部标准。协议 §1 明列 A/B/C/D；U 按未覆盖或未决编码处理，正式归属请双人核对标准条文，勿称自创。
+从本目录编译 main.tex，作者栏暂匿名。主文件只加载 references.bib；refs.bib 是原有 20 条来源快照，勿同时加载。
+
+## 原稿与书目交接
+
+- 七页完整源稿及其独立核验的 20 篇清单：均为 NOT_FOUND_IN_REPO。检索工作树（含未跟踪文件，排除封存区）及当前分支可达历史的 .tex、.bib；另查 docs/resources/references.ris、references_checklist.md、MERGE_RELATED_WORK_REPORT.md、PAPER_V2_TAIL_CHECK_REPORT.md。历史报告引用的 Downloads 文件不在仓库内。
+- 作者取得原稿后，请在 02 引言与 03 方法之间的现有入口 sections/related_work.tex 逐段核对、补入缺段，不要重复插入整节。现有两段据合稿报告摘自 v1 第 74–80 行。标准归属不变，U 仍按未覆盖或未决编码，正式条款待双人核对。
+- 旧库按尾项报告为原稿 5 条加阅读清单去重后 15 条（含网络资源），非原稿 20 篇的复原。请对照原清单核实版本和缺项。另据作者本轮提供的核实字段加入 sadhu2026disagrees、sun2026label、yang2026strategic；后者仅拆解 2025-03-17 SSRN 4901012 工作稿，见刊终版正文待核。书目入库不等于已在正文引用。
 
 ## 路线 B 数字索引
 
