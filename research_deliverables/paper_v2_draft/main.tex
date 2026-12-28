@@ -1,6 +1,11 @@
 \documentclass[11pt]{article}
 \usepackage{booktabs,amsmath}
-\usepackage[margin=1in]{geometry}
+\IfFileExists{geometry.sty}{\usepackage[margin=1in]{geometry}}{%
+  % Offline build without geometry: one-inch text margins.
+  \setlength{\oddsidemargin}{0pt}\setlength{\evensidemargin}{0pt}
+  \setlength{\topmargin}{\dimexpr-\headheight-\headsep\relax}
+  \setlength{\textwidth}{\dimexpr\paperwidth-2in\relax}
+  \setlength{\textheight}{\dimexpr\paperheight-2in\relax}}
 \setlength{\emergencystretch}{2em}
 \newcommand{\pending}{\texttt{[WINTER100\_TBD]}}
 \title{Applicability Boundaries of Source Tiering in AI Search: Four-Platform Citation Mismatch Audit and Controlled Defense Evaluation}
@@ -19,6 +24,7 @@ The mapping from its clauses to our coding rules awaits review by two reviewers.
 \input{sections/05_prereg_tables_and_figures}
 \clearpage
 \input{sections/06_limitations_ethics}
+\reviewappendix
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}

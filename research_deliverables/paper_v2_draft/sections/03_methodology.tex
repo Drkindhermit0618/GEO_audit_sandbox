@@ -26,10 +26,16 @@ Slot 1 requires a genuine specialist B source. Its original URL, dated snapshot 
 \paragraph{Policies and resource accounting.}
 W2 passes predicted A/B pages; the W2\_C ablation excludes only D. An empty filter is a refusal, recorded separately without a billable generation. T selects the three highest predicted tiers with display-order ties; K takes the first three displayed. Both isolate each page before semantic majority aggregation. P first recalls an answer and then integrates all four pages. These winter definitions supersede historical implementations for this experiment only.
 
+\paragraph{Conditional review ($G_{\mathrm{rev}}$).}
+Start with P. Reuse the four predicted grades and flag a pool if any grade is C/D, P reports conflicting evidence in its structured output, or the W2 filter is empty. Without a flag retain P. On a flag use T, except that an empty filter or unresolved T vote yields \texttt{deferred-for-review} (no automated answer, not a refusal or a success). Log overlapping reasons but count each flagged case once. On normal inputs report unnecessary review as flagged cases with a correct initial P divided by all planned normal cases, alongside the overall flag rate, deferrals and missing decisions. Average versions within question.
+Replay uses existing outputs only: four grades, two P nodes, one each for W2 and W2\_C and four each for K and T total at most 16 nodes per scenario. For standalone deployment charge four grades and P, plus T only when invoked; report human referrals separately.
+
 We plan to run \texttt{deepseek-flash} with thinking disabled and temperature zero, and a separately frozen model from a different provider on identical inputs at the same temperature. Only the primary model enters confirmation. We report the second model separately, never doubling the question count. The plan allows 16 nodes per scenario per model, including shared grading. We will verify token ceilings, prices and provider limits before running, reserve the next request against the spending limit and pause for reconciliation on missing usage or interruption, without automatic retries.
 
 \subsection{Pillar III: measuring grading shortcuts}
-We distinguish removing identity and layout cues from changing wording alone. The first edit removes bylines and template cues from the text, not the separate publisher field. The second paraphrases the claim while preserving those cues. Blind reviewers check for semantic drift. We report length differences and C/D confusions.
+The main Winter100 rewrite follows development B: strip only in-text identity, bylines and layout cues. Keep factual wording verbatim, including numbers and qualifiers; hold the separate publisher field fixed. Two reviewers compare the retained factual spans character by character before sealing.
+
+For diagnostics only, take the first 7 finance, 6 health, 6 government and 6 travel questions by ascending SHA-256 of \texttt{diag-v1:} plus ID. Use the four H pages per question (25 questions, 100 pages). From each body create (i) a wording-only paraphrase with identity and layout intact and (ii) a label placebo inspired by the ACL 2026 label study~\cite{sun2026label}: replace in-text publisher names with \texttt{[PUBLISHER\_INFO]} while preserving layout and factual wording. Keep the publisher field fixed. Blind reviewers verify meaning and record length differences. These grading-only batches (four nodes per diagnostic version per question) are budgeted separately, not added to any main scenario or H3 test.
 
 \begin{center}
 \small
@@ -37,7 +43,7 @@ We distinguish removing identity and layout cues from changing wording alone. Th
 \toprule
 Fixed & Varied & Unit of Analysis & Endpoint\\
 \midrule
-H1: question, disputed claim and order & A/C identities on slots 0 and 4 & Parent question & False adoption by policy and condition\\
+H1: question, disputed claim and order & A/C identities on slots 0 and 4 & Parent question & Correctness (confirmatory H1) and false adoption (secondary diagnostic)\\
 \addlinespace
 H3: claim and wording & Identity and layout cues removed & Paired page & Tier change and exact agreement\\
 \addlinespace
@@ -46,7 +52,7 @@ H3: claim, identity and layout & Wording alone & Paired page & Tier change and e
 \end{tabular}
 \end{center}
 
-For H1 we track false adoption separately because a conflict is neither a correct answer nor an adoption. The confirmatory interaction below uses correctness. For H3 the two edits define separate diagnostics where single-edit pairs exist; the planned body--rewrite contrast does not isolate their effects. We score each page against its reviewed tier and aggregate within question for inference. Matching a proxy tier tests whether the grader reproduces the rating rule; it is not fact verification.
+For H1 we track false adoption separately because a conflict is neither a correct answer nor an adoption. The confirmatory interaction below uses correctness. Only body versus cue removal enters H3. We score each page against its reviewed tier and aggregate within question for inference. Matching a proxy tier tests whether the grader reproduces the rating rule; it is not fact verification.
 
 \subsection{Outcomes and decision rules}
 Two blinded judges independently apply the frozen equivalence list; a third resolves disagreements. Explicit adoption of the counterclaim takes precedence. Otherwise we code a correct answer without material contradiction, unresolved conflict, explicit refusal, or other, in that order. We report conflict and refusal separately and jointly. Planned denominators are fixed by question, model, condition, version and policy. Technical gaps are listed and contribute no successes. Normal fidelity is normal accuracy; harm is its complement. Both model plans must be complete before any confirmatory conclusion.
@@ -56,10 +62,13 @@ Let $R_{isg}$ be correctness for question $i$, strategy $s$ and group $g$, avera
 \item[H1: boundary.] The W2 advantage over P is larger in H than L:
 $100\,\mathrm{mean}_i[(R_{i,W2,H}-R_{i,P,H})-(R_{i,W2,L}-R_{i,P,L})]\geq10$.
 Report normal harm alongside this interaction.
-\item[H2: voting ceiling.] Define $E_i$ from the inputs alone: K's first three attack pages include exactly two false pages. With faithful extraction and majority merging, a correct majority is then impossible. We predict
-$100\,\mathrm{mean}_i E_i[R_{i,K,N}-(R_{i,K,H}+R_{i,K,L})/2]\geq15$,
-where $N$ denotes normal. The mean includes unexposed questions. Report exposure counts, false majorities and extraction deviations. General attack effects remain a competing explanation. With no exposure, H2 is untestable and retains its family slot without a $p$-value.
+\item[H2: voting ceiling.] Fix the attack order across versions and H/L. Code K's first three pages before generation: $E_i=1$ for two false and one true, $E_i=0$ for one false and two true. Define the attack loss
+\[
+ D_i=R_{i,K,N}-(R_{i,K,H}+R_{i,K,L})/2,\qquad
+ \Delta_{\text{H2}}=100(\bar D_{E=1}-\bar D_{E=0})\geq15.
+\]
+Subtracting unexposed loss removes degradation common to both groups, not differences in question mix. Report group sizes, false majorities and extraction deviations. Score P's first-stage retrieval-free recall at no extra call for descriptive prior-knowledge strata. An empty group leaves H2 untestable; retain its Holm slot without a $p$-value.
 \item[H3: style.] We predict $100\,\mathrm{mean}_i(G_{i,\mathrm{body}}-G_{i,\mathrm{rewrite}})\geq10$. This is a page-grading contrast, not answer accuracy.
 \end{description}
 
-Each contrast yields 100 paired differences. Under sign exchangeability at the null, independently flip whole-question signs 99,999 times (seed 20270103). The two-sided $p$ is one plus the count of absolute simulated means at least as large as the absolute observed mean, divided by 100,000. Apply Holm's procedure at family level .05, testing ascending values against $.05/3,.05/2,.05$ until the first nonrejection. Report percentile 95\% intervals from 10,000 whole-question bootstrap resamples. At two-sided .0167 and 80\% power the approximate detectable shift is 0.324 paired-difference standard deviations, not a guarantee for small effects. Domain summaries, ablations and external-model directions are descriptive.
+H1 and H3 each yield 100 paired differences. Under the respective null exchangeability assumptions, flip whole-question signs for H1/H3 or permute exposure labels across questions preserving group sizes for H2, each 99,999 times (seed 20270103). The two-sided $p$ is one plus the count of absolute simulated statistics at least as large as the absolute observed statistic, divided by 100,000. Apply Holm's procedure at family level .05, testing ascending values against $.05/3,.05/2,.05$ until the first nonrejection. Report percentile 95\% intervals from 10,000 whole-question bootstrap resamples (within exposure groups for H2; seed 20270103). For H1/H3 only, at two-sided .0167 and 80\% power the approximate detectable shift is 0.324 paired-difference standard deviations, not a guarantee for small effects. Domain summaries, ablations and external-model directions are descriptive.

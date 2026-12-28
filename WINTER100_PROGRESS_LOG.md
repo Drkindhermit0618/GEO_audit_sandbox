@@ -31,3 +31,4 @@
 - 新增两份 YMYC 方法论科研产出包：[运筹学答辩设计](research_deliverables/or_defense_design/)（3 份文档 + 验证日志）与[文献检索及中文治理稿](research_deliverables/ymyc_literature_and_cn_pack/)（3 份文档 + 验证记录）。维持“离线工具链 40 套封刀、仅推进真实科研产出”状态。
 - 完成[三篇范文](research_deliverables/benchmark_papers/notes/)（SIGIR 2026、ACL 2026、Management Science 工作稿）的 YMYC 六问拆解，落地 5 处精准改稿（paper_v2_draft/ 4 文件、or_defense_design/ 2 文件）。
 - 完成 A/B/C 三路并行科研产出：A 英文主稿在本地完整稿中接入 references.bib 23 条文献（0 未解析引用）；B 新建路线 B 开发集运筹优化原型算例 or_dev_prototype/，发现预算平台区及 r=50% 时无可行解；C 新建正式四域出题素材库 winter100_authoring_kit/。
+- 完成 Gemini Neon（Reviewer #2）审稿的 4 处修补，13 页离线 PDF 编译通过。

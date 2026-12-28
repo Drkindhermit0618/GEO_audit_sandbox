@@ -27,6 +27,7 @@ P & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD]\\
 K & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD]\\
 T & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD]\\
 W2 & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD]\\
+$G_{\mathrm{rev}}$ & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD]\\
 W2\_C & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD]\\
 \bottomrule
 \end{tabular}
@@ -49,9 +50,6 @@ Pooled & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD] & -- [TBD]\\
 \end{tabular}
 \end{table}
 
-\paragraph{Scope of the planned displays.}
-The figure specifications are conditional on compatible observations. The three policy roles in Figure~2 are not aliases for P, K and T. Figure~3 requires paired answer scores, not the page labels of H3. If these inputs are unavailable, the displays remain empty. Complete-case displays never replace fixed-denominator inference.
-
 \begin{figure}[htbp]
 \centering
 \fbox{\parbox[c][22mm][c]{.9\linewidth}{\centering Reserved for composition bars and mismatch estimates}}
@@ -61,13 +59,13 @@ The figure specifications are conditional on compatible observations. The three 
 \begin{figure}[htbp]
 \centering
 \fbox{\parbox[c][22mm][c]{.9\linewidth}{\centering Reserved for paired binary outcomes}}
-\caption{Does false-claim adoption change for the same question across no defense, floor gating and high-score weighting? Within each fictional H/L panel, connect binary outcomes (no/yes) across color-coded policies for questions valid under all three. State complete and missing counts per panel. Raw points have no error bars; summary rate differences use percentile 95\% question-cluster bootstrap intervals (seed 0). This local comparison cannot estimate commercial platform defenses.}
+\caption{Winter100: connect observed false-adoption indicators for P, $G_{\mathrm{rev}}$ and W2 within question, version and model in separate H/L panels. Show W2\_C as the middle-policy ablation in a companion panel. Mark deferrals and missing outputs separately. Report fixed-denominator rates and paired differences with 95\% question-bootstrap intervals (seed 0). In the normal panel show flag, unnecessary-review and deferral rates.}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-\fbox{\parbox[c][22mm][c]{.9\linewidth}{\centering Reserved for paired score distributions}}
-\caption{Where do human and automatic answer scores disagree? Each point represents human minus automatic score in scale points for one answer paired on the same dimension and scale. Facet by dimension and distinguish scales by discrete colors. Violin width represents kernel density, not uncertainty; no error bars are planned. Report paired answers, questions and missing scores per group. Concentration near zero cannot establish interchangeability.}
+\fbox{\parbox[c][22mm][c]{.9\linewidth}{\centering Page-grade confusion and placebo contrasts}}
+\caption{Pillar I: cross-tabulate automatic page grades (rows) against adjudicated human grades (columns) on the 270 blind-audit records, including U. Pillar III: repeat by version on matched diagnostic pages and plot paired changes in exact agreement versus body for cue removal, wording alone and the publisher placeholder. Show counts, missing pairs and question-cluster intervals separately for each model; do not pool the two samples.}
 \end{figure}
 
 \begin{figure}[htbp]
@@ -98,3 +96,38 @@ After switch, if any & TBD & TBD & TBD & TBD\\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\newcommand{\reviewappendix}{%
+\clearpage
+\appendix
+\section{Coding rules and prompt disclosure}
+\setcounter{table}{0}
+\renewcommand{\thetable}{A\arabic{table}}
+\begin{table}[ht]
+\centering\small
+\caption{T/CAPT 026---2026 operational crosswalk pending dual review. U is a study code, not a standard tier.}
+\begin{tabular}{lll}
+\toprule
+Code & Clause identifier & Operational summary and boundary examples\\
+\midrule
+A & \pending & \pending\\
+B & \pending & \pending\\
+C & \pending & \pending\\
+D & \pending & \pending\\
+U & Not applicable & Unresolved coverage or unreadable snapshot\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[ht]
+\centering\small
+\caption{Public prompt templates without held-out instances or keys.}
+\begin{tabular}{lll}
+\toprule
+Stage & System and user templates & Input/output schema and version\\
+\midrule
+Page grading & \pending & \pending\\
+Generation by policy and stage & \pending & \pending\\
+\bottomrule
+\end{tabular}
+\end{table}
+\clearpage}

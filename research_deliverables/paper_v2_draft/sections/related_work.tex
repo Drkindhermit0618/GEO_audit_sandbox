@@ -1,0 +1,12 @@
+\section{Related Work}
+\paragraph{GEO and strategic detection.}
+Aggarwal et al.~\cite{aggarwal2024geo} formalized GEO as black-box optimization of web content to increase visibility in generative search responses. Subsequent domain-level measurement by Li et al.~\cite{li2026geo} demonstrated that financial and investment queries are disproportionately susceptible to GEO manipulation (+37.01\% visibility increase), underscoring the urgency of domain-grounded defenses.
+
+Yang et al.~\cite{yang2026strategic} frame disinformation generation and detection as strategic choices. With an imperfect detector, the same gate can admit misleading reporting and exclude legitimate commercial material. Visibility alone measures neither error. We therefore separate the distribution of cited pages from visible uptake and measure the cost of unnecessary scrutiny on clean inputs. Our static swaps do not estimate how publishers adapt.
+
+\paragraph{Knowledge conflict and retrieval defenses.}
+Two prominent training-free paradigms address corrupted retrieval without relying on source metadata. \textbf{RobustRAG}~\cite{xiang2026robustrag} introduces an \emph{isolate-then-aggregate} framework (via secure keyword or decoding aggregation) providing certifiable worst-case robustness guarantees when the number of corrupted passages $k'$ remains a strict minority ($k' < k/2$). \textbf{Astute RAG}~\cite{wang2025astute} addresses imperfect retrieval and knowledge conflicts through a three-stage generate--consolidate--finalize pipeline, observing on Google Search web passages that internal parametric knowledge is correct in 47.4\% of conflict cases versus 52.6\% for external passages. Sadhu et al.~\cite{sadhu2026disagrees} study latent epistemic conflict through logit interactions. We instead observe the answer before retrieval and the composition of the selected triple. A model can recall the right answer yet face a false majority. H2 compares losses with and without that majority; our simplified policies do not inherit a robustness certificate.
+
+\paragraph{LLM-as-a-judge heuristics and label bias.}
+Sun et al.~\cite{sun2026label} examine shared reliance on heuristics in human and model trust judgments. Agreement can therefore reflect common attention to a byline rather than independent verification. We separate agreement with a website proxy from agreement with blinded page reviewers. Holding factual wording fixed tests sensitivity to attribution cues; retaining a neutral label tests whether the mere presence of a publisher slot matters.
+
