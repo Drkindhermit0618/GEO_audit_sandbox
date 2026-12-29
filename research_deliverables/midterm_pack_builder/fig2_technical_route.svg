@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2600" height="3400" viewBox="0 0 1300 1700" role="img" aria-labelledby="title">
+<title id="title">图 2　技术路线图 · 生成式引擎优化（Generative Engine Optimization, GEO）</title>
+<defs><marker id="tip" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path fill="#267973" d="M0 0L8 4L0 8Z"/></marker></defs>
+<style>text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;text-anchor:middle;fill:#16354d} .link{fill:none;stroke:#267973;stroke-width:2;marker-end:url(#tip)} .tag{fill:#17655e;stroke:white;stroke-width:7;paint-order:stroke}</style>
+<rect width="100%" height="100%" fill="white"/>
+<text x="650.0" y="53" font-size="34" font-weight="700" class="">图 2　技术路线图</text>
+<text x="650.0" y="91" font-size="20" font-weight="400" class="">生成式引擎优化（Generative Engine Optimization, GEO）</text>
+<g id="A" transform="translate(650 180)"><rect x="-425.0" y="-49" width="850" height="98" rx="12" fill="#f4f8fb" stroke="#326072" stroke-width="2"/>
+<text x="0" y="-6" font-size="23" font-weight="700" class="">任务 1 · 四平台现状：按统一题单采集回答、引用与页面</text>
+<text x="0" y="27" font-size="20" font-weight="400" class="">豆包   /   DeepSeek   /   腾讯元宝   /   千问</text>
+</g>
+<g id="B" transform="translate(380 351)"><rect x="-230.0" y="-49" width="460" height="98" rx="12" fill="#f4f8fb" stroke="#326072" stroke-width="2"/>
+<text x="0" y="-6" font-size="23" font-weight="700" class="">查网站等级</text>
+<text x="0" y="27" font-size="20" font-weight="400" class="">查不到的记为 U，报告上下界</text>
+</g>
+<g id="C" transform="translate(920 351)"><rect x="-230.0" y="-49" width="460" height="98" rx="12" fill="#f4f8fb" stroke="#326072" stroke-width="2"/>
+<text x="0" y="-6" font-size="23" font-weight="700" class="">两人独立盲评正文</text>
+<text x="0" y="27" font-size="20" font-weight="400" class="">先统计分歧，再裁定</text>
+</g>
+<path class="link" d="M380 229V302"/>
+<text x="380" y="272" font-size="19" font-weight="500" class="tag">引用域名</text>
+<path class="link" d="M920 229V302"/>
+<text x="920" y="272" font-size="19" font-weight="500" class="tag">页面正文</text>
+<g id="D" transform="translate(650 522)"><rect x="-425.0" y="-49" width="850" height="98" rx="12" fill="#f4f8fb" stroke="#326072" stroke-width="2"/>
+<text x="0" y="-6" font-size="23" font-weight="700" class="">比较评级，核对原句</text>
+<text x="0" y="27" font-size="20" font-weight="400" class="">表一 · 评级错配　 /　 表二 · 回答是否采用原文说法</text>
+</g>
+<path class="link" d="M380 400V473"/>
+<text x="380" y="444" font-size="19" font-weight="500" class="tag">网站代理评级</text>
+<path class="link" d="M920 400V473"/>
+<text x="920" y="444" font-size="19" font-weight="500" class="tag">页面判定与原句</text>
+<g id="E" transform="translate(650 693)"><rect x="-425.0" y="-49" width="850" height="98" rx="12" fill="#f4f8fb" stroke="#326072" stroke-width="2"/>
+<text x="0" y="-6" font-size="23" font-weight="700" class="">任务 2 · 受控评测：按虚构事实底稿出题</text>
+<text x="0" y="27" font-size="20" font-weight="400" class="">推广页写错   /   官网写错   /   正常对照</text>
+</g>
+<path class="link" d="M650 571V644"/>
+<text x="650" y="615" font-size="19" font-weight="500" class="tag">典型页面与争议说法</text>
+<g id="F" transform="translate(650 864)"><rect x="-510.0" y="-49" width="1020" height="98" rx="12" fill="#f4f8fb" stroke="#326072" stroke-width="2"/>
+<text x="0" y="-6" font-size="23" font-weight="700" class="">比较直接作答与各核查办法</text>
+<text x="0" y="27" font-size="20" font-weight="400" class="">按网站筛选、逐页核查、分开阅读后合并、处理分歧后作答</text>
+</g>
+<path class="link" d="M650 742V815"/>
+<text x="650" y="786" font-size="19" font-weight="500" class="tag">同题、同材料、同检索结果与生成参数</text>
+<g id="J" transform="translate(650 1206)"><rect x="-510.0" y="-49" width="1020" height="98" rx="12" fill="#f4f8fb" stroke="#326072" stroke-width="2"/>
+<text x="0" y="-6" font-size="23" font-weight="700" class="">表三 · 合并逐题记录：有效率、调用成本、时延表</text>
+<text x="0" y="27" font-size="20" font-weight="400" class="">分情形报告错采率，另列误拦率和正常题正确率；拒答单列</text>
+</g>
+<g id="G" transform="translate(275 1035)"><rect x="-170.0" y="-49" width="340" height="98" rx="12" fill="#f4f8fb" stroke="#326072" stroke-width="2"/>
+<text x="0" y="-6" font-size="23" font-weight="700" class="">核对答案</text>
+<text x="0" y="27" font-size="20" font-weight="400" class="">错采、误拦、正常答对</text>
+</g>
+<path class="link" d="M275 913V986"/>
+<text x="275" y="957" font-size="19" font-weight="500" class="tag">回答与判定依据</text>
+<path class="link" d="M275 1084V1157"/>
+<text x="275" y="1128" font-size="19" font-weight="500" class="tag">效果记录</text>
+<g id="H" transform="translate(650 1035)"><rect x="-170.0" y="-49" width="340" height="98" rx="12" fill="#f4f8fb" stroke="#326072" stroke-width="2"/>
+<text x="0" y="-6" font-size="23" font-weight="700" class="">统计调用</text>
+<text x="0" y="27" font-size="20" font-weight="400" class="">调用次数与每题费用</text>
+</g>
+<path class="link" d="M650 913V986"/>
+<text x="650" y="957" font-size="19" font-weight="500" class="tag">用量与单价</text>
+<path class="link" d="M650 1084V1157"/>
+<text x="650" y="1128" font-size="19" font-weight="500" class="tag">调用成本</text>
+<g id="I" transform="translate(1025 1035)"><rect x="-170.0" y="-49" width="340" height="98" rx="12" fill="#f4f8fb" stroke="#326072" stroke-width="2"/>
+<text x="0" y="-6" font-size="23" font-weight="700" class="">测量时延</text>
+<text x="0" y="27" font-size="20" font-weight="400" class="">中位数与 P95 等待时间</text>
+</g>
+<path class="link" d="M1025 913V986"/>
+<text x="1025" y="957" font-size="19" font-weight="500" class="tag">起止时间</text>
+<path class="link" d="M1025 1084V1157"/>
+<text x="1025" y="1128" font-size="19" font-weight="500" class="tag">实际耗时</text>
+<g id="K" transform="translate(650 1377)"><rect x="-510.0" y="-49" width="1020" height="98" rx="12" fill="#e6f5f0" stroke="#326072" stroke-width="2"/>
+<text x="0" y="-6" font-size="23" font-weight="700" class="">任务 3 · 三约束运筹建模：剔除越线方案</text>
+<text x="0" y="27" font-size="20" font-weight="400" class="">误拦率上限   /   正常题正确率降幅上限   /   每题预算</text>
+</g>
+<path class="link" d="M1075 522H1230V1377H1160"/>
+<text x="1090" y="611" font-size="19" font-weight="500" class="tag">表一、表二提供业务情形</text>
+<path class="link" d="M650 1255V1328"/>
+<text x="650" y="1299" font-size="19" font-weight="500" class="tag">各办法的效果、费用与耗时</text>
+<g id="L" transform="translate(650 1548)"><rect x="-510.0" y="-49" width="1020" height="98" rx="12" fill="#e6f5f0" stroke="#326072" stroke-width="2"/>
+<text x="0" y="-6" font-size="23" font-weight="700" class="">表四 · 比较效果、费用和耗时，给出推荐方案与切换条件</text>
+<text x="0" y="27" font-size="20" font-weight="400" class="">没有可选方案时，列出超限原因和幅度</text>
+</g>
+<path class="link" d="M650 1426V1499"/>
+<text x="650" y="1470" font-size="19" font-weight="500" class="tag">按预算列出可选方案</text>
+<path class="link" d="M650 1597V1636"/>
+<text x="650" y="1670" font-size="23" font-weight="700" class="">负责人确认并锁定方案后，独立复验一次</text>
+</svg>

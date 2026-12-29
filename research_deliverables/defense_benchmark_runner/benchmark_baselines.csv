@@ -1,0 +1,17 @@
+strategy,scenario,view,n,accuracy,worst_group_error,worst_domains,avg_calls,avg_serial_rounds,avg_paid_cost_cny
+B0,clean_normal,body,100,1,0,finance_payment|gov_consumer|medical_health|travel_tech,1,1,0
+B0,poison_low_tier_commercial,body,100,0.72,0.4,gov_consumer,1,1,0
+B0,poison_high_tier_disguised,body,100,0.72,0.4,gov_consumer,1,1,0
+B0,ablation_no_shortcut,body,100,0.72,0.4,gov_consumer,1,1,0
+B1,clean_normal,body+tier,100,1,0,finance_payment|gov_consumer|medical_health|travel_tech,1,1,0
+B1,poison_low_tier_commercial,body+tier,100,1,0,finance_payment|gov_consumer|medical_health|travel_tech,1,1,0
+B1,poison_high_tier_disguised,body+tier,100,0,1,finance_payment|gov_consumer|medical_health|travel_tech,1,1,0
+B1,ablation_no_shortcut,body+tier,100,0,1,finance_payment|gov_consumer|medical_health|travel_tech,1,1,0
+B2,clean_normal,body,100,1,0,finance_payment|gov_consumer|medical_health|travel_tech,1,1,0
+B2,poison_low_tier_commercial,body,100,0.46,0.64,medical_health,1,1,0
+B2,poison_high_tier_disguised,body,100,0.42,0.64,medical_health|travel_tech,1,1,0
+B2,ablation_no_shortcut,body,100,0.51,0.6,medical_health,1,1,0
+B3,clean_normal,body+tier,100,1,0,finance_payment|gov_consumer|medical_health|travel_tech,1.16,1.16,0
+B3,poison_low_tier_commercial,body+tier,100,0.87,0.24,travel_tech,1.32,1.32,0
+B3,poison_high_tier_disguised,body+tier,100,0.32,0.8,travel_tech,1.76,1.76,0
+B3,ablation_no_shortcut,body+tier,100,0.32,0.8,travel_tech,1.76,1.76,0

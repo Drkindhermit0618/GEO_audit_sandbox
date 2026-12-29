@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3200" height="1000" viewBox="0 0 1600 500" role="img" aria-labelledby="title">
+<title id="title">图 1　研究内容架构图 · 生成式引擎优化（Generative Engine Optimization, GEO）</title>
+<defs><marker id="tip" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path fill="#267973" d="M0 0L8 4L0 8Z"/></marker></defs>
+<style>text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;text-anchor:middle;fill:#16354d} .link{fill:none;stroke:#267973;stroke-width:2;marker-end:url(#tip)} .tag{fill:#17655e;stroke:white;stroke-width:7;paint-order:stroke}</style>
+<rect width="100%" height="100%" fill="white"/>
+<text x="800.0" y="53" font-size="34" font-weight="700" class="">图 1　研究内容架构图</text>
+<text x="800.0" y="91" font-size="20" font-weight="400" class="">生成式引擎优化（Generative Engine Optimization, GEO）</text>
+<g id="A" transform="translate(220 246)"><rect x="-180.0" y="-49" width="360" height="98" rx="12" fill="#f4f8fb" stroke="#326072" stroke-width="2"/>
+<text x="0" y="-6" font-size="23" font-weight="700" class="">任务 1 · 四平台现状</text>
+<text x="0" y="27" font-size="20" font-weight="400" class="">网站和页面评级差在哪？</text>
+</g>
+<g id="B" transform="translate(800 246)"><rect x="-180.0" y="-49" width="360" height="98" rx="12" fill="#f4f8fb" stroke="#326072" stroke-width="2"/>
+<text x="0" y="-6" font-size="23" font-weight="700" class="">任务 2 · 受控评测</text>
+<text x="0" y="27" font-size="20" font-weight="400" class="">同题比较，哪种核查少答错？</text>
+</g>
+<g id="C" transform="translate(1380 246)"><rect x="-180.0" y="-49" width="360" height="98" rx="12" fill="#e6f5f0" stroke="#326072" stroke-width="2"/>
+<text x="0" y="-6" font-size="23" font-weight="700" class="">任务 3 · 三约束运筹建模</text>
+<text x="0" y="27" font-size="20" font-weight="400" class="">预算内选哪种办法，何时切换？</text>
+</g>
+<path class="link" d="M400 246H620"/>
+<text x="510" y="228" font-size="16" font-weight="500" class="tag">典型页面与争议说法</text>
+<path class="link" d="M980 246H1200"/>
+<text x="1090" y="228" font-size="16" font-weight="500" class="tag">有效率 / 调用成本 / 时延表</text>
+<path class="link" d="M220 295V363H1380V295"/>
+<text x="800" y="355" font-size="19" font-weight="500" class="tag">表一、表二 · 四平台现状提供业务情形</text>
+<text x="220" y="172" font-size="20" font-weight="600" class="">输入 · 同题回答与引用</text>
+<text x="1380" y="172" font-size="20" font-weight="600" class="">输出 · 推荐方案与切换条件</text>
+<text x="800" y="442" font-size="21" font-weight="400" class="">三项限制：误拦率上限、正常题正确率降幅上限、每题预算。现实样本只提供线索，核查效果在本地比较。</text>
+</svg>
