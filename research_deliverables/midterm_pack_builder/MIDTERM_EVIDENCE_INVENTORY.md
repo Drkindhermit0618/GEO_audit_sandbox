@@ -10,17 +10,34 @@
 |热身示范题（不并入母题）|15 / 15|100.00%|0|
 |旧版有据题|40 / 40|100.00%|0|
 |现版有据题|100 / 100|100.00%|0|
-|现版未标待复核（不等于签发）|78 / 100|78.00%|22|
 |finance_payment 有据题|25 / 25|100.00%|0|
 |medical_health 有据题|25 / 25|100.00%|0|
 |gov_consumer 有据题|25 / 25|100.00%|0|
 |travel_tech 有据题|25 / 25|100.00%|0|
 |快照有记录（按题）|100 / 100|100.00%|0|
-|抓取成功且有摘要、哈希|80 / 100|80.00%|20|
+|官方证据覆盖（脚本与人工按题去重）|100 / 100|100.00%|0|
 |候选域名|120 / 120|100.00%|0|
-|探测有记录|120 / 120|100.00%|0|
-|探测标为可达（非评级）|30 / 120|25.00%|90|
+|v2 探测有记录|120 / 120|100.00%|0|
 |候选域名已作人工决定|0 / 120|0.00%|120|
+
+快照须与现版题号、官方网址一致，抓取成功、有非空摘要及 64 位十六进制哈希。
+原有 80 题；补采 8 个网址（17 行），成功 3 页，新增 6 题。
+
+自动脚本抓取 86 题 + 浏览器人工核验 14 题 = 100/100（按题去重，自动优先）。
+
+[浏览器核验记录](../data_sourcing/local_collectors/manual_6_official_recovery.md)：W018、W019、W020、W021、W022、W023、W025、W045、W061、W062、W086、W087、W088、W090。
+原题库保留 22 题复核标记；其中 W025、W045、W061、W088 已由官方原文核实。换源、标题与解除标记待负责人核准，见[补丁预览](../data_sourcing/local_collectors/question_bank_patch_preview.csv)。人工记录不回填脚本快照。
+
+- [湖北公安](https://gat.hubei.gov.cn/bmdt/ztzl/2022n/hjhz/flfg_hjhz/202212/t20221202_4436002.shtml)：新增 W071、W072
+- [国家医保局](https://www.nhsa.gov.cn/art/2024/5/8/art_14_12622.html)：新增 W047、W048、W049
+- [国家医保局](https://www.nhsa.gov.cn/art/2025/3/16/art_52_16011.html)：新增 W046
+
+**120 个域名（仅 v2）**：实测 OK 60 个（50.00%）；疑似反爬拦截 6 个（5.00%）；其他探测异常 54 个（45.00%）。
+按最终 is_reachable 为真计 OK；其余 HTTP 403/412/418/429 计疑似拦截，其他失败归探测异常。状态码不能证实拦截原因或网站失效。
+
+- 疑似反爬拦截：403 × 3、412 × 2、418 × 1
+- 其他探测异常：200 × 9、202 × 1、301 × 1、302 × 1、404 × 3、417 × 1、502 × 2、521 × 2、553 × 2、无状态码 × 32
+- 其他异常中有 8 个提示空正文或疑似验证/错误页，无法单凭该提示判为拦截。
 
 ## 二、四平台批次与质检
 
@@ -101,11 +118,7 @@
 
 ## 六、缺口清单
 
-- 现版未标待复核（不等于签发）：缺 22
-- 待复核题号：W001、W012、W015、W016、W024、W025、W026、W030、W031、W038、W041、W043、W045、W050、W061、W068、W070、W073、W088、W089、W097、W100
-- 抓取成功且有摘要、哈希：缺 20
-- 需补快照：W018、W019、W020、W021、W022、W023、W025、W045、W046、W047、W048、W049、W061、W062、W071、W072、W086、W087、W088、W090
-- 探测标为可达（非评级）：缺 90
+- 原标记中未纳入浏览器核验的题（含脚本预审建议通过项）：W001、W012、W015、W016、W024、W026、W030、W031、W038、W041、W043、W050、W068、W070、W073、W089、W097、W100
 - 候选域名已作人工决定：缺 120
 - daily_capture_batch01 有效实采：缺 32
 - daily_capture_batch02 有效实采：缺 32
@@ -159,10 +172,14 @@ CSV 不含表头，JSONL 按非空记录。未列计划的文件只报存量。
 - data_sourcing/cleaned_public_sets/policybench_china_sample150_clean.jsonl：150 条
 - data_sourcing/domain_expansion/domain_tier_candidates_v2.csv：120 条
 - data_sourcing/human_review_and_provenance/review_120_domains_pack.csv：120 条
+- data_sourcing/local_collectors/domain_120_probe_results_v2.csv：120 条
 - data_sourcing/local_collectors/external_benchmarks_aligned.jsonl：2937 条
-- data_sourcing/public_web_snapshots/domain_120_probe_results.csv：120 条
+- data_sourcing/local_collectors/question_bank_patch_preview.csv：14 条（单列，不并入主表）
+- data_sourcing/local_collectors/retry_8_results.jsonl：17 条
+- data_sourcing/public_web_snapshots/domain_120_probe_results.csv：120 条（单列，不并入主表）
 - data_sourcing/public_web_snapshots/official_sources_100_snapshots.jsonl：100 条
 - defense_benchmark_runner/benchmark_baselines.csv：16 条
+- external_generalization_eval/external_vs_winter100_profile.csv：9 条（单列，不并入主表）
 - or_defense_v2_three_constraints/robust_bounds.csv：4860 条
 - or_defense_v2_three_constraints/sensitivity_grid.csv：3900 条
 - winter100_controlled_corpus/clean_eval_v2/body_changes.jsonl：313 条（单列，不并入主表）

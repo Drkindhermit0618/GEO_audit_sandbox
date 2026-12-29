@@ -1,13 +1,16 @@
-"""离线盘点；仅写同目录 MIDTERM_EVIDENCE_INVENTORY.md。Python 3.10+"""
+"""离线盘点；生成同目录总账与导师简报。Python 3.10+"""
 import csv
 import json
 import os
+import sys
 import re
 from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+sys.path.insert(0, str(ROOT / "data_sourcing/local_collectors"))
+from apply_official_recovery_patch import SOURCE, recovery
 OUT = HERE / "MIDTERM_EVIDENCE_INVENTORY.md"
 SKIP = {HERE.name, "held_out", "test", "raw_cache_local", "_offline_blocked_backup",
         "__pycache__", "deps", "node_modules", ".git"}
@@ -54,7 +57,27 @@ def valid(r):
         url and title and rank.isdecimal() and int(rank) > 0))
 
 
-def build(root):
+BRIEF = HERE / "ADVISOR_STATUS_BRIEF.md"
+BLOCK_CODES = ("403", "412", "418", "429")
+
+
+def snapshots(records, bank):
+    return {r["question_id"]: r["official_source_url"] for r in records
+            if r["question_id"] in bank
+            and r["official_source_url"] == bank[r["question_id"]]["official_source_url"]
+            and str(r["fetch_ok"]).lower() == "true" and (r["excerpt_300chars"] or "").strip()
+            and re.fullmatch("[a-fA-F0-9]{64}", r["content_sha256"] or "")}
+
+
+def classify(r):
+    if r["is_reachable"].lower() == "true":
+        return "实测 OK"
+    if r["http_status"] in BLOCK_CODES:
+        return "疑似反爬拦截"
+    return "其他探测异常"
+
+
+def reports(root):
     paths = dict(discover(root))
     data = {k: list(read(p)) for k, p in paths.items()
             if k.endswith((".csv", ".jsonl")) and not k.startswith("paper_v2_draft/")}
@@ -96,25 +119,39 @@ def build(root):
                 all(r[k] for k in ("question_text", "official_answer", "official_source_url"))}
         metric("旧版有据题" if n == 40 else "现版有据题", len(good), n)
     clear = {q for q, r in good.items() if r["needs_human_double_check"].lower() == "false"}
-    metric("现版未标待复核（不等于签发）", len(clear), 100)
     detail("缺题或依据", Q-good.keys())
-    detail("待复核题号", good.keys()-clear)
+    _, manual = recovery(root)
+    flagged = good.keys() - clear
+    detail("原标记中未纳入浏览器核验的题（含脚本预审建议通过项）", flagged - manual.keys())
     counts = Counter(r["domain"] for r in good.values())
     for d in ("finance_payment", "medical_health", "gov_consumer", "travel_tech"):
         metric(d + " 有据题", counts[d], 25)
     snap = rows(web + "official_sources_100_snapshots.jsonl")
-    ok = {r["question_id"] for r in snap if str(r["fetch_ok"]).lower()=="true" and r["excerpt_300chars"]
-          and re.fullmatch("[a-fA-F0-9]{64}", r["content_sha256"] or "")} & Q
-    metric("快照有记录（按题）", len(Q & {r["question_id"] for r in snap}), 100)
-    metric("抓取成功且有摘要、哈希", len(ok), 100)
-    detail("需补快照", Q-ok)
+    local = ds + "local_collectors/"
+    retry = rows(local + "retry_8_results.jsonl")
+    original, recovered = snapshots(snap, good), snapshots(retry, good)
+    added = recovered.keys() - original.keys()
+    auto = original.keys() | recovered.keys()
+    extra = manual.keys() - auto
+    ok = auto | extra
+    summary = (f"自动脚本抓取 {len(auto)} 题 + 浏览器人工核验 {len(extra)} 题 = {len(ok)}/100"
+               "（按题去重，自动优先）。")
+    evidence = f"[浏览器核验记录](../{SOURCE})"
+    preview = "[补丁预览](../data_sourcing/local_collectors/question_bank_patch_preview.csv)"
+    urls = {r["official_source_url"] for r in retry}
+    metric("快照有记录（按题）", len(Q & {r["question_id"] for r in snap + retry}), 100)
+    metric("官方证据覆盖（脚本与人工按题去重）", len(ok), 100)
+    detail("需补官方证据", Q-ok)
     candidates = rows(ds+"domain_expansion/domain_tier_candidates_v2.csv")
     domains = {r["domain"] for r in candidates if r["domain"]}
     metric("候选域名", len(domains), 120)
-    probe = rows(web+"domain_120_probe_results.csv")
-    metric("探测有记录", len(domains & {r["domain"] for r in probe}), 120)
-    metric("探测标为可达（非评级）", len(domains & {r["domain"] for r in probe
-                                          if r["is_reachable"].lower()=="true"}), 120)
+    probe = rows(local + "domain_120_probe_results_v2.csv")
+    if len(domains) != 120 or len(probe) != 120 or {r["domain"] for r in probe} != domains:
+        raise ValueError("v2 须与 120 个候选域名逐一对应")
+    metric("v2 探测有记录", len(probe), 120)
+    groups = Counter(map(classify, probe))
+    distribution = "；".join(f"{label} {groups[label]} 个（{groups[label]/len(probe):.2%}）"
+                            for label in ("实测 OK", "疑似反爬拦截", "其他探测异常"))
     decisions = rows(ds+"human_review_and_provenance/review_120_domains_pack.csv")
     reviewed = set()
     for r in decisions:
@@ -123,6 +160,29 @@ def build(root):
                 or (d=="edit" and t in {"A","B","C","D"})):
             reviewed.add(r["domain"])
     metric("候选域名已作人工决定", len(domains & reviewed), 120)
+
+    lines += ["", "快照须与现版题号、官方网址一致，抓取成功、有非空摘要及 64 位十六进制哈希。",
+              f"原有 {len(original)} 题；补采 {len(urls)} 个网址（{len(retry)} 行），"
+              f"成功 {len(set(recovered.values()))} 页，新增 {len(added)} 题。", ""]
+    lines += [summary, "", f"{evidence}：{'、'.join(sorted(manual))}。",
+              f"原题库保留 {len(flagged)} 题复核标记；其中 {'、'.join(sorted(flagged & manual.keys()))} 已由官方原文核实。"
+              f"换源、标题与解除标记待负责人核准，见{preview}。人工记录不回填脚本快照。", ""]
+    for url in sorted(set(recovered.values())):
+        name = {"www.nhsa.gov.cn": "国家医保局", "gat.hubei.gov.cn": "湖北公安"}
+        host = url.split("/")[2]
+        ids = sorted(q for q in added if recovered[q] == url)
+        lines.append(f"- [{name.get(host, host)}]({url})：新增 " + ("、".join(ids) or "0 题"))
+    lines += ["", "**120 个域名（仅 v2）**：" + distribution + "。",
+              "按最终 is_reachable 为真计 OK；其余 HTTP " + "/".join(BLOCK_CODES) +
+              " 计疑似拦截，其他失败归探测异常。状态码不能证实拦截原因或网站失效。", ""]
+    for label in ("疑似反爬拦截", "其他探测异常"):
+        codes = Counter(r["http_status"] or "无状态码" for r in probe if classify(r) == label)
+        lines.append("- " + label + "：" + "、".join(f"{k} × {v}" for k,v in sorted(codes.items())))
+
+    ambiguous = sum(classify(r) == "其他探测异常" and "疑似验证" in r["error_note"] for r in probe)
+    lines += [f"- 其他异常中有 {ambiguous} 个提示空正文或疑似验证/错误页，无法单凭该提示判为拦截。"]
+    missing404 = {r["question_id"] for r in snap if str(r["http_status"]) == "404"} & (Q-ok)
+    detail("其中原址返回 404，需查找替代官方页", missing404)
 
     section("二、四平台批次与质检")
     plan = {(q,p) for q in Q for p in PLAT}
@@ -224,14 +284,33 @@ def build(root):
         if k.startswith("or_") and k.endswith((".md",".py")) and not Path(k).name.startswith("rollback"):
             lines.append("- "+k)
     lines.extend("- 缺文件："+k for k in sorted(used-data.keys()))
-    return "\n".join(lines)+"\n"
+    brief = f"""# AI 搜索信源分级研究｜中期进度
+
+张老师，官方证据覆盖：**{summary}**
+
+脚本首轮覆盖 {len(original)} 题，补采新增 {len(added)} 题。{evidence}另列逐题原文和哈希，含民航局旧址失效后的替代出处。证据覆盖不等于全部答案已签发。
+
+**候选域名**：{distribution}。疑似拦截按 HTTP {"/".join(BLOCK_CODES)} 归类，探测失败不等于网站失效。
+
+**四平台采集**：已排期 {len(scheduled)} 个题目与平台组合，有效记录 {len(done)} 个。快照用于核对答案，不计入平台回答。
+
+**下一步**：请负责人核准{preview}中的换源与标题建议，并决定是否解除 4 题复核标记。原题库未改。按统一题单推进四平台采集与双人独立标注。
+"""
+    return {OUT: "\n".join(lines)+"\n", BRIEF: brief}
+
+
+def build(root):
+    return reports(root)[OUT]
 
 
 if __name__ == "__main__":
-    if OUT.is_symlink() or (OUT.exists() and (linked(OUT) or OUT.stat().st_nlink != 1)):
-        raise SystemExit("拒绝写入链接")
-    content = build(ROOT).encode("utf8")
-    OUT.write_bytes(content)
-    if OUT.read_bytes() != content:
-        raise IOError("回读不一致")
-    print(OUT, len(content), content.decode().splitlines()[0])
+    outputs = reports(ROOT)
+    for p in outputs:
+        if p.is_symlink() or (p.exists() and (linked(p) or p.stat().st_nlink != 1)):
+            raise SystemExit("拒绝写入链接")
+    for p, content in outputs.items():
+        p.write_bytes(content.encode("utf8"))
+        data = p.read_bytes()
+        if data != content.encode("utf8"):
+            raise IOError("回读不一致")
+        print(p, len(data), data.decode().splitlines()[0])

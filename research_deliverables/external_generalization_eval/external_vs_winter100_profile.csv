@@ -1,0 +1,10 @@
+﻿dataset,domain,task_type,n,unique_queries,mean_chars,p25,p50,p75,p90,native_difficulty,proxy_0,proxy_1,proxy_2plus
+FinEval,金融,选择题,1321,1299,113.29,71,98,138,188,NA,730,448,143
+PolicyBench,政务,政策问答,150,150,55.97,39,51,67,87,china/level_3 (split only),34,81,35
+cMedQA2,医疗,仅问题,100,100,23.41,16,23,30,35,NA,96,3,1
+InsQABench,消费,保险合同权益,100,100,27.94,20,25,32,41,NA,59,36,5
+Winter100,All,短答问答,100,100,53.86,48,54,59,62,NA,68,27,5
+Winter100,finance_payment,短答问答,25,25,55.16,49,58,59,62,NA,19,4,2
+Winter100,medical_health,短答问答,25,25,50.2,47,50,55,58,NA,22,3,0
+Winter100,gov_consumer,短答问答,25,25,54.32,51,54,58,62,NA,19,6,0
+Winter100,travel_tech,短答问答,25,25,55.76,50,54,59,71,NA,8,14,3
