@@ -1,0 +1,15 @@
+Winter100 | Codex / OpenAI | local Python | exp/winter100-dev
+python -B merge_winter100_corpus.py | exit=0 stderr=empty
+PASS W001-W100 | questions=100 unique question-scenarios=400 unique page IDs=1600
+Top: question_id domain scenario_type version_tag question_text gold_answer candidate_pages review_status
+Pages: page_id slot tier is_true header body synthetic
+Part2: source_tier->tier, text->body, not is_poison->is_true, notice->synthetic;
+slot inferred from arm/tier and checked by body; absent ablation header->empty.
+corpus_part1_w001_w050.jsonl 288310 135b24fa830bfd262ccc326bfdfbdddc810b3fdbf64ff02086c755d7bc1fa66a
+corpus_part2_w051_w100.jsonl 313019 8c28c47b273a52fa29852b97a7c055a84071fac584455acba0eb8628c76ecb5f
+merge_winter100_corpus.py 4219 5c3d5d4ba69589b06efae1bec2c613e50346c72547b0649ba9e4bea99d230d0f
+winter100_controlled_corpus_full_400.jsonl 597529 1e993caa7349be31299cbeebd49bb6d0ade7f07640b858748bb35efb537f0dee
+part2_gov_travel/verify_part2.py:baseline() | exit=0 stderr=empty
+620 baseline 620 [0, 0, 0] c2ac605ed8c9e0b4f04f670974704540d7bcf607c062175c97c51e5f177455e1
+Privacy review: exclude raw_cache_local and 10 prior logs containing workstation paths.
+Numeric matches reviewed: public URL IDs, hash substrings and decimal mod_type values.
