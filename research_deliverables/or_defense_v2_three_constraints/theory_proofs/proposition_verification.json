@@ -1,0 +1,70 @@
+{
+  "excluded": "Pareto flags",
+  "max_absolute_errors": {
+    "B_required": 8.881784197001252e-16,
+    "L_required": 8.881784197001252e-16,
+    "change_from_lower_B": 0.0,
+    "clean": 2.220446049250313e-16,
+    "drift_pp": 4.440892098500626e-16,
+    "dynamic_H": 5.551115123125783e-17,
+    "dynamic_L": 5.551115123125783e-17,
+    "dynamic_calls": 8.881784197001252e-16,
+    "dynamic_clean": 0.0,
+    "dynamic_error": 5.551115123125783e-17,
+    "dynamic_risk": 1.1102230246251565e-16,
+    "dynamic_rounds": 4.440892098500626e-16,
+    "error_feasible": 0.0,
+    "joint_feasible": 0.0,
+    "lower": 1.1102230246251565e-16,
+    "nominal": 1.1102230246251565e-16,
+    "policy.K": 0.0,
+    "policy.P": 4.615197113366776e-13,
+    "policy.T": 4.615752224879088e-13,
+    "policy.W": 1.0527689831008047e-13,
+    "relative_error_limit": 6.869504964868156e-16,
+    "rho_max": 1.3877787807814457e-15,
+    "risk_min": 2.220446049250313e-16,
+    "static_H": 8.326672684688674e-17,
+    "static_L": 1.1102230246251565e-16,
+    "static_calls": 4.440892098500626e-16,
+    "static_clean": 2.220446049250313e-16,
+    "static_error": 1.1102230246251565e-16,
+    "static_minus_dynamic_pp": 1.6653345369377348e-14,
+    "static_policy.K": 0.0,
+    "static_policy.P": 4.615197113366776e-13,
+    "static_policy.T": 4.615752224879088e-13,
+    "static_policy.W": 1.0527689831008047e-13,
+    "static_risk": 2.220446049250313e-16,
+    "static_rounds": 8.881784197001252e-16,
+    "traffic_feasible": 0.0,
+    "upper": 1.1102230246251565e-16
+  },
+  "mismatches": [],
+  "predicted_winners": {
+    "dynamic": 1138,
+    "neither": 1470,
+    "static": 878,
+    "tie": 414
+  },
+  "sha256": {
+    "robust_bounds.csv": "3d4c194b3cd77121a375a1e5fd8a3f3eb08e9a949ac55a4a1156e8efd10611e6",
+    "robust_check.py": "24edd5eb99c63334107c3f4a1f73747259ec91cd7434aead78f99043f75c5a5b",
+    "sensitivity_frontier.py": "fc6c88280bcbd6ca3bcffe5416648a0980c645a29747aae8551a5d59753c475f",
+    "sensitivity_grid.csv": "4a04fc5f7adcb2d4b16ecbe62be17d0aff17da5b9df1d511def3f6e90c1a72c9",
+    "solve_three_constraints_or.py": "bb52a91ccb9203ca228d9804626111a87f1d8520971e6d917a2cdc0846f03824"
+  },
+  "socket_events": [],
+  "summary": {
+    "grid": {
+      "matched": 3900,
+      "rate": 1.0,
+      "rows": 3900
+    },
+    "stress": {
+      "matched": 4860,
+      "rate": 1.0,
+      "rows": 4860
+    }
+  },
+  "tolerance": 1e-09
+}
