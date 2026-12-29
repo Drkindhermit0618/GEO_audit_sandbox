@@ -35,6 +35,23 @@ def table(files, i):
 
 
 class Pipeline(unittest.TestCase):
+    def test_government_suffix(self):
+        for host in ("gov.cn", "www.GoV.CN.", "a.b.gov.cn"):
+            self.assertEqual(a.lookup("https://" + host, {"cn": "C"}), "A")
+        for host in ("notgov.cn", "gov.cn.example.net"):
+            self.assertEqual(a.lookup("https://" + host, {}), "U")
+
+    def test_wrapper_redirect_rate(self):
+        hosts = ["VT.QUARK.CN.:443/a", "page.sm.cn", "page.sm.cn.example.org",
+                 "example.org/?next=vt.quark.cn"]
+        rows = [row(rank=i, host=h) for i, h in enumerate(hosts, 1)]
+        stats = a.analyze(rows + [rows[0], row(q="2", rank=0)],
+                          {**DOMAINS, "sm.cn": "C"})["platforms"]
+        self.assertEqual(stats["doubao"]["wrapper_redirect_rate"], 0.5)
+        self.assertEqual(stats["doubao"]["shares"],
+                         dict(A=0.5, B=0, C=0.25, D=0, U=0.25))
+        self.assertIsNone(stats["deepseek"]["wrapper_redirect_rate"])
+
     def test_cli_in_memory(self):
         outputs = {}
 

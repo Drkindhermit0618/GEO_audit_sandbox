@@ -15,6 +15,7 @@ BATCH = HERE.parent / "daily_data_collection/batches"
 MAP = HERE.parents[1] / "pilot/domain_map.csv"
 PLAT = dict(doubao="豆包", deepseek="DeepSeek", yuanbao="腾讯元宝", qianwen="千问")
 GRADES = "ABCD"
+WRAPPER_HOSTS = frozenset({"vt.quark.cn", "page.sm.cn"})
 FLAGS = "commercial original_hint retained traceable wrong".split()
 LABELS = FLAGS + ["page_grade", "adoption"]
 
@@ -32,11 +33,18 @@ def scan(folder=BATCH):
         yield from read_csv(path)
 
 
-def lookup(url, domains):
+def citation_host(url):
     u = urlsplit(url)
     if u.scheme not in ("http", "https") or not u.hostname or re.search(r"\s", url):
         raise ValueError("引用链接格式异常")
-    parts = u.hostname.rstrip(".").lower().split(".")
+    return u.hostname.rstrip(".").lower()
+
+
+def lookup(url, domains):
+    host = citation_host(url)
+    if host == "gov.cn" or host.endswith(".gov.cn"):
+        return "A"
+    parts = host.split(".")
     for i in range(len(parts)):
         key = ".".join(parts[i:])
         if key in domains:
@@ -151,6 +159,7 @@ def summarize(questions):
         questions=len(questions), citations=len(refs), ab=ab, eligible=len(rates),
         pending_ab=pending, pending_u=matrix["U", "?"],
         shares={g: rate(counts[g], len(refs)) for g in "ABCDU"},
+        wrapper_redirect_rate=rate(sum(r["wrapper"] for r in refs), len(refs)),
         matrix={g: {h: matrix[g, h] for h in "ABCD?"} for g in "ABCDU"},
         commercial_n=len(commercial), commercial_share=rate(sum(commercial), len(commercial)),
         hint_n=len(hints), hint_share=rate(sum(hints), len(hints)),
@@ -196,6 +205,7 @@ def analyze(rows, domains):
         if group and (bool(rank) != bool(group[0]["rank"]) or row["date"] != group[0]["date"]):
             raise ValueError(f"{q}: 场次或引用状态冲突")
         group.append(dict(rank=rank, date=row["date"], site=lookup(url, domains) if url else None,
+                          wrapper=bool(url) and citation_host(url) in WRAPPER_HOSTS,
                           hint=row.get("commercial_or_ad_hint", ""), **labels(row)))
     stats, answers = {}, {}
     for p in PLAT:
