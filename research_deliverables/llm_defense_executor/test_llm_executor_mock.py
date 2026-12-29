@@ -15,12 +15,14 @@ class MockRun(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.folder = Path(temp.name)
         self.calls = []
+        self.requests = []
         self.trigger = True
         self.usage = True
         self.fail = False
 
     def send(self, body, timeout):
-        messages = json.loads(body)["messages"]
+        self.requests.append(json.loads(body))
+        messages = self.requests[-1]["messages"]
         sys, user = [x["content"] for x in messages]
         for field in ("is_true", "gold_answer", "scenario_type", "page_id", "question_id",
                       "source_line", "blind_line", "slot", "domain"):
@@ -35,9 +37,45 @@ class MockRun(unittest.TestCase):
             r["usage"] = dict(prompt_tokens=100, completion_tokens=20)
         return r
 
-    def run_case(self, limit=1, budget=10**12):
+    def run_case(self, limit=1, budget=10**12, **options):
         return b.execute(self.folder, "mock", "offline", [1000,2000], 4096,
-                         budget, self.send, limit)
+                         budget, self.send, limit, **options)
+
+    def test_disable_thinking(self):
+        self.run_case(disable_thinking=True)
+        self.assertTrue(self.requests)
+        for request in self.requests:
+            self.assertEqual(request["thinking"], {"type": "disabled"})
+            self.assertEqual(request["max_tokens"], 512)
+            self.assertNotIn("response_format", request)
+
+    def test_json_object_and_resume(self):
+        self.run_case(json_object=True)
+        self.assertTrue(self.requests)
+        for request in self.requests:
+            self.assertEqual(request["response_format"], {"type": "json_object"})
+            self.assertNotIn("thinking", request)
+        with self.assertRaisesRegex(ValueError, "incompatible run"):
+            self.run_case()
+
+    def test_combined_options(self):
+        self.run_case(disable_thinking=True, json_object=True, max_output_tokens=2048)
+        self.assertTrue(self.requests)
+        for request in self.requests:
+            self.assertEqual(request["thinking"], {"type": "disabled"})
+            self.assertEqual(request["response_format"], {"type": "json_object"})
+            self.assertEqual(request["max_tokens"], 2048)
+
+    def test_output_token_reservation(self):
+        reserve = 4096 * 1000 + 1024 * 2000
+        with self.assertRaisesRegex(b.Stop, "budget exhausted"):
+            self.run_case(budget=reserve - 1, max_output_tokens=1024)
+        self.assertFalse(self.requests)
+        with self.assertRaisesRegex(b.Stop, "budget exhausted"):
+            self.run_case(budget=reserve, max_output_tokens=1024)
+        self.assertEqual(len(self.requests), 1)
+        self.assertEqual(self.requests[0]["max_tokens"], 1024)
+        self.assertNotIn("thinking", self.requests[0])
 
     @patch("http.client.HTTPSConnection")
     def test_wire(self, connection):
@@ -64,6 +102,9 @@ class MockRun(unittest.TestCase):
 
     def test_levels_resume(self):
         a = self.run_case()
+        self.assertEqual(self.requests[0]["max_tokens"], 512)
+        self.assertNotIn("thinking", self.requests[0])
+        self.assertNotIn("response_format", self.requests[0])
         self.assertEqual([r["avg_calls"] for r in a["rows"]], [1,1,1,2,5])
         self.assertEqual([i for i,d in enumerate(self.calls) if "tiers" in d], [1])
         self.assertEqual(self.calls[1]["tiers"], list("BCAD"))

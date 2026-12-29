@@ -1,17 +1,15 @@
 # 全项目学术一致性审计
 
-**存在差异，暂不放行**。3 项需处理。分支 exp/winter100-dev；纯离线，未调用模型。
+**存在差异，暂不放行**。1 项需处理。分支 exp/winter100-dev；纯离线，未调用模型。
 
 ## 差异与待核
 
-- research_deliverables/cn_governance_paper_v1/cn_paper_outline_v1.md GEO 全称齐全，使用全角逗号而非半角逗号加空格，首处行 7
-- research_deliverables/cn_governance_paper_v1/en_vs_cn_orthogonality_matrix.md GEO 全称齐全，使用全角逗号而非半角逗号加空格，首处行 3
 - 人工核验原件（按原脚本去 BOM、统一 LF）：实际 847b425fff13987249fe383d72afbbd490b1ca8d04d42cd89fcace122679a226，应为 d9a850fc82b0579346e0b4eab50d07cbd600caf7e33125f2af3fb602e25e2203
 
 ## 数据复算与查表结果
 
 - 620 基线：清单 620，现场 620，增/删/改 [0,0,0]
-- 全仓只读指纹索引：{'.md': 481, '.csv': 660, '.txt': 154, '.docx': 3, '.json': 6011, '.xlsx': 521, '.jsonl': 339, '.tsv': 3, '.mmd': 2, '.tex': 32}。未展开 Office 文件。
+- 全仓只读指纹索引：{'.md': 482, '.csv': 662, '.txt': 154, '.docx': 3, '.json': 6013, '.xlsx': 521, '.jsonl': 340, '.tsv': 3, '.mmd': 2, '.tex': 32}。未展开 Office 文件。
 - 快照 + 补采按题优先，再并人工 MD 和补丁 CSV（题数不等于原件哈希通过或人工签发）：86 + 14 = 100/100；正式有效实采 0/400。
 - 正文按题去重、逐题留一：平衡准确率 61.625% → 54.25%；假/真召回 80.75% / 27.75%。
 - B0 正常 / 低级商业 / 高信源伪装 / 消融：100% / 72% / 72% / 72%。中英文表分列核对。
@@ -36,8 +34,8 @@
 |research_deliverables/benchmark_papers/notes/02_acl2026_label_effects.md|配套|0|未出现|
 |research_deliverables/benchmark_papers/notes/03_ms2026_strategic_disinformation.md|配套|0|未出现|
 |research_deliverables/cn_governance_paper_v1/cn_governance_draft_v1.md|稿件|0|规范|
-|research_deliverables/cn_governance_paper_v1/cn_paper_outline_v1.md|稿件|0|全称齐全，使用全角逗号而非半角逗号加空格|
-|research_deliverables/cn_governance_paper_v1/en_vs_cn_orthogonality_matrix.md|稿件|0|全称齐全，使用全角逗号而非半角逗号加空格|
+|research_deliverables/cn_governance_paper_v1/cn_paper_outline_v1.md|稿件|0|规范|
+|research_deliverables/cn_governance_paper_v1/en_vs_cn_orthogonality_matrix.md|稿件|0|规范|
 |research_deliverables/defense_benchmark_runner/b4_design_and_error_analysis.md|配套|0|未出现|
 |research_deliverables/defense_benchmark_runner/baselines_report.md|配套|0|未出现|
 |research_deliverables/midterm_and_paper_rewrite_v3/empty_tables_to_fill.md|稿件|0|未出现|

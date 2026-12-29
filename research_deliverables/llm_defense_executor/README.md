@@ -9,7 +9,7 @@ py -3 -B test_llm_executor_mock.py
 
 ## 人工授权后在沙箱外运行
 
-先在当前进程安全注入 API_KEY，不把密钥写进脚本或命令历史。API_BASE 是到版本号为止的兼容接口根地址，程序追加 /chat/completions。设置 MODEL 为该端点可用的非推理或可在 512 输出 token 内返回 JSON 的模型。远端只接受 HTTPS；本机可用 http://127.0.0.1:11434/v1 和非空占位密钥。使用前确认允许发送题干、正文和 L1 评级。
+先在当前进程安全注入 API_KEY，不把密钥写进脚本或命令历史。API_BASE 是到版本号为止的兼容接口根地址，程序追加 /chat/completions。设置 MODEL 为该端点可用的能在指定输出上限内返回 JSON 的模型。远端只接受 HTTPS；本机可用 http://127.0.0.1:11434/v1 和非空占位密钥。使用前确认允许发送题干、正文和 L1 评级。
 
 将下列占位符换成已核实的值，价格为人民币/百万 token，最多三位小数。INPUT_CAP 是供应方保证的单请求计费输入上界（不确定时使用整个上下文上限），不是自动截断。以下在上面的目录执行：
 
@@ -26,8 +26,11 @@ py -3 -B run_llm_benchmark.py @common --limit 2 --max-cost-rmb 1
 py -3 -B run_llm_benchmark.py @common --limit 400 --max-cost-rmb 20; if ($LASTEXITCODE -eq 0) { py -3 -B export_to_or_inputs.py --run winter --B 4 --L 3 --ac 0.87 --ar 0.54 }
 ```
 
-- 每次发送（含重试）前将 INPUT_CAP × 输入价 + 512 × 输出价除以百万，以整数纳元预留，超预算不发送，退出 2。返回 usage 后按实际数量结算；超时、缺 usage 或中断保留满额，超出声明上界则停机核账。仅本地免费服务可填双零。硬限针对本账本和声明的计费合同；价格填低、额外收费或供应方不遵守上界无法由客户端兜底，应另设服务端配额。
-- run_winter/events.jsonl 每步落盘。重跑原命令复用成功步骤；只允许扩大或保持行数，预算是整个 run 累计值。切换模型、价格、代码或端点须换 --run，预算不跨目录。超时、连接错误、408/429/5xx 指数退避。异常 JSON 不猜答案，停止后可续跑。断电后先确认无活跃进程、核账，再处理残留 writer.lock；破损尾行拒绝继续，勿删除账本重置费用。未确认请求可能重复收费。
+- DeepSeek-V4.1-Flash：默认不发送 `thinking`，沿用服务端模式。需要关闭思考时，在原命令末尾追加 `--disable-thinking`，请求体增加 `"thinking": {"type": "disabled"}`。不支持此字段的接口请省略该参数。
+- `--json-object` 在请求体顶层增加 `"response_format": {"type": "json_object"}`，默认不发送。可与其他选项合用，例如 `--disable-thinking --json-object --max-output-tokens 2048`。
+- `--max-output-tokens` 指定每次请求的 `max_tokens`（正整数，默认 512），同时用于预算预留和返回用量上界检查。三个选项可独立使用，例如保留默认思考模式时只追加 `--max-output-tokens 2048`。
+- 每次发送（含重试）前将 INPUT_CAP × 输入价 + MAX_OUTPUT_TOKENS × 输出价除以百万，以整数纳元预留，超预算不发送，退出 2。返回 usage 后按实际数量结算；超时、缺 usage 或中断保留满额，超出声明上界则停机核账。仅本地免费服务可填双零。硬限针对本账本和声明的计费合同；价格填低、额外收费或供应方不遵守上界无法由客户端兜底，应另设服务端配额。
+- run_winter/events.jsonl 每步落盘。重跑原命令复用成功步骤；只允许扩大或保持行数，预算是整个 run 累计值。更改思考模式、JSON 模式、输出上限、模型、价格、代码或端点须换 --run，预算不跨目录。超时、连接错误、408/429/5xx 指数退避。异常 JSON 不猜答案，停止后可续跑。断电后先确认无活跃进程、核账，再处理残留 writer.lock；破损尾行拒绝继续，勿删除账本重置费用。未确认请求可能重复收费。
 - summary.csv / summary.json 在完成或熔断时更新。按已完成行算平均调用和串行轮次，所有步骤串行，重试也计一轮；attempts 和费用含未完成行。调用数按发送前持久化的尝试计，崩溃窗口可能高估，不能证明服务端收到。Token 列仅含有 usage 的请求，unknown_usage 单列。运行目录不提交。
 
 ## 评测与求解口径
