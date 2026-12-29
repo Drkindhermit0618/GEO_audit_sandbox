@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Winter100 · 人工审核台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#183044;background:#f2f5f7;font:16px/1.75 system-ui}
+header{background:#102c40;color:white;padding:22px 5%;display:flex;justify-content:space-between}
+main{width:min(1150px,94%);margin:auto}nav,footer,.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:22px 0}
+button,select,input{font:inherit;background:white;border:1px solid #c8d4da;padding:8px 16px;border-radius:8px;color:inherit;max-width:100%}
+button{cursor:pointer}button:hover,button.active{background:#146d68;color:white}button.chosen{box-shadow:0 0 0 3px #e7a32a}
+input,select{flex:1;min-width:160px}section{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+article{background:white;border:1px solid #dde5eb;border-radius:12px;padding:24px;overflow-wrap:anywhere;min-width:0;white-space:pre-wrap}
+h3{font-size:14px;color:#48667c;margin:20px 0 4px}h3:first-child{margin-top:0}
+a{color:#126d8a}.warn,option.warn{background:#ffe6cf;color:#973700;font-weight:bold}
+#alerts button{padding:4px 12px;margin-right:8px}del{background:#ffd6d6}ins{background:#c8f3df}
+#status{color:#10665d}#status.bad{color:#ad3013}progress{accent-color:#146d68}
+@media(max-width:720px){section{grid-template-columns:1fr}article{padding:16px}}
+</style>
+<header><b>WINTER100　/　人工审核台</b><span>本机 · 独立保存</span></header>
+<main><nav></nav><div id="alerts"></div>
+<div class="bar"><button id="prev">←</button><select aria-label="审核记录"></select><button id="next">→</button>
+<progress></progress><span id="count"></span></div>
+<section><article></article><article></article></section>
+<footer></footer><p role="status" id="status">正在读取本地资料…</p></main>
+<script>
+const $=s=>document.querySelector(s), [left,right]=document.querySelectorAll('article')
+const labels={questions:'题目复核',domains:'域名拍板',changes:'改写抽检'}
+const names={pass:'通过',replace:'替换 URL',stable:'事实真伪无翻转',rework:'需返工'}
+let rows,saved,tab='questions',busy=false,pos={}
+const list=()=>rows[tab], current=()=>list()[pos[tab]]
+function add(parent,tag,text,cls=''){
+ const el=document.createElement(tag);el.textContent=text;el.className=cls;parent.append(el);return el
+}
+function button(parent,label,fn,cls=''){
+ const b=add(parent,'button',label,cls);b.onclick=()=>{if(!busy)fn()};return b
+}
+function field(p,title,value){add(p,'h3',title);add(p,'div',value||'—')}
+function go(i){if(!busy && i>=0 && i<list().length){pos[tab]=i;render()}}
+$('#prev').onclick=()=>go(pos[tab]-1)
+$('#next').onclick=()=>go(pos[tab]+1)
+$('select').onchange=e=>go(e.target.selectedIndex)
+function note(msg,bad=false){$('#status').textContent=msg;$('#status').className=bad?'bad':''}
+function render(){
+ const nav=$('nav'),alerts=$('#alerts'),sel=$('select'),foot=$('footer')
+ for(const p of [nav,alerts,sel,left,right,foot])p.replaceChildren()
+ for(const [k,title] of Object.entries(labels))
+  button(nav,title+' · '+rows[k].filter(x=>!x.extra).length,()=>{tab=k;render()},tab===k?'active':'')
+ const x=current(),done=saved[tab],old=done[x.id],main=list().filter(r=>!r.extra)
+ const n=main.filter(r=>done[r.id]).length
+ $('progress').max=main.length;$('progress').value=n;$('#count').textContent=n+' / '+main.length+' 已审'
+ list().forEach((r,i)=>{
+  const title=r.qid?r.qid+' · '+r.parts.map(p=>p[1]).join('').slice(0,20):r.id
+  add(sel,'option',(done[r.id]?'✓ ':'○ ')+(i+1)+'　'+title+(r.extra?'（补充）':''),r.alert?'warn':'')
+  if(r.alert)button(alerts,r.id+(done[r.id]?' ✓':''),()=>go(i),'warn')
+ })
+ sel.selectedIndex=pos[tab]
+ const decide=(k,fn=()=>save(k))=>button(foot,names[k]||k,fn,old?.choice===k?'chosen':'')
+ if(tab==='questions'){
+  alerts.append('民航局 404 · W086、W087 为补充项，不计入 22 题')
+  const s=x.snap
+  if(x.alert)add(left,'b',x.id+'　民航局 404 · 请核对替换地址','warn')
+  field(left,'题干',x.question_text);field(left,'当前标准答案',x.official_answer)
+  field(left,'风险点',x.common_misconception_or_risk)
+  add(right,'h3','官方出处 · 点击将在新窗口联网打开')
+  const a=add(right,'a',x.official_source_url)
+  if(/^https?:\/\//i.test(a.textContent)){a.href=a.textContent;a.target='_blank';a.rel='noopener noreferrer'}
+  field(right,'本地快照 · HTTP '+(s.http_status||'未知'),s.page_title||s.error_note)
+  field(right,'正文摘要',s.excerpt_300chars||'暂无可用正文')
+  decide('pass')
+  const input=add(foot,'input','');input.placeholder='新的官方出处 https://…';input.value=old?.url||''
+  decide('replace',()=>save('replace',input.value.trim()))
+ }else if(tab==='domains'){
+  field(left,x.domain,x.org_name);field(left,x.domain_category+' · 建议 '+x.suggested_tier,x.basis_under_tcapt026)
+  field(left,'核验线索',x.verification_note)
+  const p=x.probe
+  if(p){
+   field(right,'HTTP '+(p.http_status||'未知')+' · '+(p.fetched_at||''),p.page_title||p.error_note)
+   field(right,'最终地址',p.final_url);field(right,'TLS 证书主体',p.tls_subject)
+   field(right,'异常 / DNS',[p.error_note,p.dns_error].filter(Boolean).join(' · '))
+  }else field(right,'HTTP / TLS','暂无该域名的 v2 探测记录，未联网。')
+  for(const k of 'ABCDX')decide(k)
+  foot.append('按对应字母保存并跳至下一条')
+ }else{
+  add(left,'h3',x.qid+' · 改写前');add(right,'h3','改写后 · 原标签：'+(x.truth?'真':'假'))
+  for(const [op,a,b] of x.parts){
+   if(a)add(left,op==='equal'?'span':'del',a)
+   if(b)add(right,op==='equal'?'span':'ins',b)
+  }
+  decide('stable');decide('rework');foot.append('关联 '+x.pages.length+' 页次')
+ }
+ note(old?'已保存：'+(names[old.choice]||old.choice)+(old.url?' · '+old.url:''):'待审核')
+}
+async function save(choice,url){
+ if(busy)return
+ busy=true
+ const id=current().id
+ try{
+  const res=await fetch('/save',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({module:tab,id,choice,url})})
+  const value=await res.json()
+  if(!res.ok)throw Error(value.error||'保存失败')
+  saved[tab][id]=value
+  if(pos[tab]+1<list().length)pos[tab]++
+  render();note(id.slice(0,35)+' 已保存：'+(names[choice]||choice)+'　｜　'+$('#status').textContent)
+ }catch(e){note('未确认保存：'+e.message,true)}
+ finally{busy=false;$('select').selectedIndex=pos[tab]}
+}
+document.addEventListener('keydown',e=>{
+ if(!rows||busy||tab!=='domains'||e.ctrlKey||e.altKey||e.metaKey||e.isComposing||!/^[abcdx]$/i.test(e.key))return
+ e.preventDefault();if(!e.repeat)save(e.key.toUpperCase())
+})
+fetch('/data').then(r=>r.json()).then(data=>{
+ rows=data.rows;saved=data.saved
+ for(const k in labels)pos[k]=Math.max(0,rows[k].findIndex(x=>!saved[k][x.id]))
+ render()
+}).catch(e=>note('加载失败：'+e.message,true))
+</script></html>

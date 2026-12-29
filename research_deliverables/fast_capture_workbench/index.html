@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>极速采数台 · Winter 100</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#192f44;font:15px/1.55 system-ui,sans-serif}
+body,header,.row,footer,nav{display:flex;gap:12px;align-items:center}body{align-items:start}
+aside{position:sticky;top:0;background:#10293d;color:#edf6ff;padding:24px;width:260px;height:100vh;overflow:auto;flex-shrink:0}
+h1{font-size:21px;margin:3px 0 20px}small{color:#5e7389}aside small{color:#8fdace;letter-spacing:2px}
+main{max-width:960px;min-width:0;margin:auto;padding:24px;align-self:flex-start;margin-top:0;flex:1}
+article,section,footer{border:1px solid #dce4ed;border-radius:14px;background:white;padding:20px;margin:14px 0}
+header,footer{justify-content:space-between}h2{font-size:20px;line-height:1.6;margin:14px 0}
+input,button,textarea,select,a{font:inherit;border:1px solid #ccd8e2;border-radius:8px;background:white;color:inherit;padding:8px 12px}
+button,a,select{cursor:pointer}button:hover,a:hover{border-color:#007e78;color:#007e78}
+input,textarea,select,progress{width:100%;accent-color:#13b39e}textarea{resize:vertical;margin:8px 0}
+input[type=checkbox]{width:auto}aside select{color:#19354a}aside button{display:block;width:100%;background:transparent;border:0;color:#c7d8e6;text-align:left}
+aside button.active,aside button:hover{background:#28516a;color:white}aside p{margin-bottom:0}
+#warning{color:#ffca80;font-size:14px;margin:10px 0;overflow-wrap:anywhere}
+.primary,.active,button.on{background:#00756e;color:white;border-color:#00756e}a{text-decoration:none}
+.row,nav,footer,header{flex-wrap:wrap}.row{margin:8px 0}.row span{min-width:115px}.row button{padding:4px 13px}
+footer{position:sticky;bottom:8px;box-shadow:0 4px 18px #18334715}#msg{flex:1;overflow-wrap:anywhere;color:#85511a}
+b{overflow-wrap:anywhere}b[data-g]{padding:4px 10px;border-radius:6px;color:white;background:#627187}
+b[data-g=A]{background:#08765d}b[data-g=B]{background:#275cb4}b[data-g=C]{background:#985700}b[data-g=D]{background:#b23040}
+#rank{width:90px}.title{flex:1;min-width:160px}button:disabled{opacity:.55}
+@media(max-width:760px){body{display:block}aside{position:static;width:auto;height:auto;padding:14px}#queue{display:flex;overflow:auto}aside button{white-space:nowrap;width:auto}main{padding:12px}}
+</style>
+<aside><small>WINTER / 100</small><h1>极速采数台</h1><select id="batch" aria-label="批次"></select>
+<p id="count"></p><progress id="bar"></progress><div id="warning"></div><div id="queue"></div></aside>
+<main><header><strong id="meta"></strong><button id="copy">复制题干</button></header>
+<h2 id="question"></h2><nav id="links"></nav>
+<article><strong id="platform"></strong> · 回答原话
+<textarea id="answer" rows="4" placeholder="粘贴回答片段"></textarea>
+<div id="shared"></div><label><input type="checkbox" id="empty"> 确认无引用</label></article>
+<div id="refs"></div><button id="add">＋ 添加引用</button>
+<footer><span id="msg" role="status"></span><button id="save">保存</button><button class="primary" id="next">保存并下一项 →</button></footer>
+<small>本机工作副本 · 网站评级不代替页面裁定，引用不等于采纳。选中项再点一次可撤销。</small></main>
+<script>
+const $=id=>document.getElementById(id), names={doubao:'豆包',deepseek:'DeepSeek',yuanbao:'腾讯元宝',qianwen:'千问'},
+sites={doubao:'www.doubao.com/chat/',deepseek:'chat.deepseek.com/',yuanbao:'yuanbao.tencent.com/',qianwen:'www.qianwen.com/'}
+let state,i,form,dirty=false,busy=false
+const msg=t=>$('msg').textContent=t
+async function api(route,d){
+ const r=await fetch('/'+route,{method:'POST',headers:{'X-Local':'1','Content-Type':'application/json'},body:JSON.stringify(d)})
+ if(!r.ok)throw Error('本机服务异常 '+r.status)
+ const v=await r.json();if(v.error)throw Error(v.error);return v
+}
+function el(parent,tag,t='',cls=''){
+ const e=document.createElement(tag);e.textContent=t;e.className=cls;parent.append(e);return e
+}
+function missing(f,labels=false){
+ let m=[]
+ if(!f.answer.trim())m.push('回答')
+ if(labels)for(let k of ['wrong','traceable'])if(!f[k])m.push(k==='wrong'?'误采':'可追溯')
+ if(!f.empty)f.refs.forEach((r,j)=>{
+  const add=t=>m.push('#'+(j+1)+t)
+  if(!/^[1-9]\d*$/.test(r.rank)||f.refs.some(x=>x!==r&&x.rank===r.rank))add('序号')
+  if(!/^https?:\/\/[^\s/?#]+(?:[/?#]\S*)?$/i.test(r.url.trim())||r.invalid)add('链接')
+  if(!r.title.trim())add('标题')
+  if(labels)for(let [k,t] of Object.entries({page_grade:'页面',commercial:'商业',original_hint:'原提示',adoption:'采纳'}))if(!r[k])add(t)
+  if(labels&&r.original_hint==='是'&&!r.retained)add('提示保留')
+ })
+ return m
+}
+function progress(){
+ let n=0
+ $('queue').replaceChildren()
+ state.items.forEach((x,j)=>{
+  let ok=!missing(x).length;n+=Number(ok)
+  const b=el($('queue'),'button',(j===i&&dirty?'●':ok?'✓':'○')+'  '+x.q+' · '+names[x.platform],j===i?'active':'')
+  b.onclick=()=>{if(j!==i&&leave())show(j)}
+ })
+ $('count').textContent=n+' / '+state.items.length+' 已采集（已保存）'
+ $('bar').max=state.items.length;$('bar').value=n
+ let m=missing(form,true)
+ $('warning').textContent=m.length?'当前待补：'+m.join('、'):'当前项已完整'
+}
+function edit(){dirty=true;msg('尚未保存');progress()}
+function leave(){return !busy&&(!dirty||confirm('放弃未保存的修改？'))}
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}}
+function choice(parent,obj,k,label,values=['是','否']){
+ const row=el(parent,'div','','row');el(row,'span',label)
+ for(const v of values){
+  const b=el(row,'button',v,obj[k]===v?'on':'')
+  b.onclick=()=>{obj[k]=obj[k]===v?'':v;for(let a of row.querySelectorAll('button'))a.className=a.textContent===obj[k]?'on':'';edit()}
+ }
+}
+function refs(){
+ $('refs').replaceChildren();$('add').hidden=form.empty
+ if(form.empty)return
+ form.refs.forEach((r,j)=>{
+  const box=el($('refs'),'section'),head=el(box,'header')
+  el(head,'strong','引用 '+(j+1))
+  const badge=el(head,'b')
+  if(form.refs.length>1)el(head,'button','移除').onclick=()=>{if(confirm('移除此引用？')){form.refs.splice(j,1);refs();edit()}}
+  function field(p,k,t){
+   let a=el(p,'input');a.placeholder=t;a.value=r[k];a.setAttribute('aria-label',t)
+   a.oninput=()=>{r[k]=a.value;edit()};return a
+  }
+  let link=field(box,'url','粘贴完整 http(s) 引用链接')
+  async function check(){
+   const url=r.url;badge.textContent='';delete badge.dataset.g;r.invalid=false
+   if(!url)return
+   try{let v=await api('grade',{url});if(url!==r.url)return
+    badge.textContent=v.host+'  ·  '+v.grade;badge.dataset.g=v.grade
+   }catch(e){if(url!==r.url)return;r.invalid=true;badge.textContent=e.message}
+   if(box.isConnected)progress()
+  }
+  link.oninput=()=>{r.url=link.value;check();edit()};check()
+  const row=el(box,'div','','row')
+  field(row,'rank','序号').style.width='90px';field(row,'title','引用标题（未显示可填“未显示”）').className='title'
+  choice(box,r,'hint','商业或广告提示')
+  choice(box,r,'page_grade','页面裁定',['A','B','C','D'])
+  choice(box,r,'adoption','回答采纳',['照用','反驳','无法判断'])
+  choice(box,r,'commercial','商业内容')
+  choice(box,r,'original_hint','原文有提示')
+  choice(box,r,'retained','提示保留')
+ })
+}
+function show(j){
+ i=j;dirty=false;msg('');form=structuredClone(state.items[i])
+ $('meta').textContent=form.q+'   /   '+form.date+'   /   '+names[form.platform]
+ $('question').textContent=form.text;$('platform').textContent=names[form.platform]
+ $('links').replaceChildren()
+ for(let k in names){
+  let a=el($('links'),'a',names[k]+' ↗',form.platform===k?'active':'')
+  a.href='https://'+sites[k];a.target='_blank';a.rel='noopener noreferrer'
+ }
+ $('answer').value=form.answer;$('empty').checked=form.empty;$('shared').replaceChildren()
+ choice($('shared'),form,'wrong','误采标记');choice($('shared'),form,'traceable','来源可追溯')
+ form.refs.forEach((r,j)=>r.rank||=String(j+1))
+ refs();progress();window.scrollTo(0,0)
+}
+$('answer').oninput=e=>{form.answer=e.target.value;edit()}
+$('empty').onchange=e=>{
+ if(e.target.checked&&(form.refs.length>1||form.refs[0].url||form.refs[0].title)&&!confirm('保存后将清除引用信息，继续？')){e.target.checked=false;return}
+ form.empty=e.target.checked;refs();edit()
+}
+$('add').onclick=()=>{form.refs.push({rank:String(1+Math.max(...form.refs.map(r=>Number(r.rank)||0))),url:'',title:'',hint:''});refs();edit();$('refs').lastChild.querySelector('input').focus()}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(form.text);msg('题干已复制')}catch{msg('剪贴板不可用，请选中题干复制')}}
+async function run(action){
+ if(busy)return
+ busy=true;document.querySelector('main').inert=true;$('batch').disabled=true
+ try{await action()}catch(e){msg(e.message);if(state)$('batch').value=state.batch}
+ finally{busy=false;document.querySelector('main').inert=false;$('batch').disabled=false}
+}
+function load(batch){run(async()=>{
+ state=await api('load',{batch});$('batch').replaceChildren()
+ for(let b of state.batches)$('batch').add(new Option('Batch '+b,b))
+ $('batch').value=state.batch;show(Math.max(0,state.items.findIndex(x=>missing(x).length)))
+})}
+$('batch').onchange=e=>{if(leave())load(e.target.value);else e.target.value=state.batch}
+function save(next){
+ if(missing(form).length)return msg('请补齐：'+missing(form).join('、'))
+ run(async()=>{
+ const data=structuredClone(form);if(data.empty)data.refs=data.refs.slice(0,1)
+ state=await api('save',{batch:state.batch,version:state.version,index:i,form:data})
+ show(Math.min(i+Number(next),state.items.length-1));msg('已备份并保存')
+ })
+}
+$('save').onclick=()=>save(false);$('next').onclick=()=>save(true)
+load()
+</script></html>
