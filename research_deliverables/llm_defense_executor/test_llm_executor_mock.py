@@ -187,18 +187,22 @@ class MockRun(unittest.TestCase):
         self.assertEqual(self.run_case(400)["rows"], report["rows"])
         self.assertEqual(len(self.calls), 3600)
 
-    def test_live_v2_readonly_replay(self):
-        live = b.HERE / "run_winter_qwen_plus_v2" / "events.jsonl"
-        if not live.exists():
-            self.skipTest("run_winter_qwen_plus_v2/events.jsonl not present")
+    @patch("run_llm_benchmark.os.fsync")
+    def test_live_v2_readonly_replay(self, sync):
+        # Build a private breakpoint: 269 complete sets, then three cached levels.
+        report = self.run_case(limit=269)
+        config = report["config"]
+        live = self.folder / "events.jsonl"
+        views, lines, source = b.inputs()
+        j = b.Journal(live, config, 10**12, self.send, 0, 1)
+        for level in ("L0", "L1", "L2"):
+            b.predict(j, 270, level, views[269])
         sha_before = hashlib.sha256(live.read_bytes()).hexdigest()
-        header = json.loads(live.open("rb").readline())
 
         def forbid_send(body, timeout):
             raise AssertionError("network/send attempted during cached read-only replay")
 
-        # 1) Direct read-only open of the real journal: replay cached predictions only.
-        config = dict(header, code=b.digest(Path(b.__file__)))
+        # 1) Reopen the synthetic journal: replay cached predictions only.
         j = b.Journal(live, config, 10**12, forbid_send, 0, 1)
         views, lines, source = b.inputs()
         choices = {}
@@ -213,7 +217,7 @@ class MockRun(unittest.TestCase):
         self.assertTrue((out_dir / "summary.csv").exists())
         self.assertEqual(hashlib.sha256(live.read_bytes()).hexdigest(), sha_before)
 
-        # 2) Temp copy of the real journal: verify resume reaches 270/L3/screen and
+        # 2) Private copy of the breakpoint: verify resume reaches 270/L3/screen and
         #    a {"pick": 12, "trigger": false} reply returns 12 with exactly one new send.
         copy_dir = self.folder / "resume_copy"
         copy_dir.mkdir()
