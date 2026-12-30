@@ -28,7 +28,7 @@ def convert(report, mode="live"):
         if not all(0 <= x <= 1 for x in rates):
             raise ValueError("invalid rates")
         c, d = r["avg_calls"], r["serial_rounds"]
-        if not (1 <= d <= c < math.inf and c*400 == r["attempts"]):
+        if not (1 <= d <= c < math.inf and math.isclose(c*400, r["attempts"], rel_tol=0.0, abs_tol=1e-9)):
             raise ValueError("inconsistent attempts")
         out[r["strategy"]] = [c, d, r["clean"], r["risk"],
                               *[r["domain_errors"][k] for k in domains]]

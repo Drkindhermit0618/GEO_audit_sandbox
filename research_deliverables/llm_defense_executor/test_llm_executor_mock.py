@@ -147,6 +147,17 @@ class MockRun(unittest.TestCase):
             self.run_case(budget=5120000)
         self.assertEqual(len(self.calls),1)
 
+    def test_attempts_rounding(self):
+        row = dict(n=400, clean=1, risk=1, domain_errors=dict.fromkeys("abcd", 0),
+                   avg_calls=402/400, serial_rounds=402/400, attempts=402)
+        report = dict(config=dict(mode="mock", blind=b.BLIND, source=b.SOURCE),
+                      rows=[dict(row, strategy=k) for k in b.LEVELS])
+        self.assertNotEqual(row["avg_calls"]*400, 402)
+        self.assertEqual(bridge.convert(report, "mock")["data"]["L0"][0], 402/400)
+        report["rows"][0]["avg_calls"] += 1e-10
+        with self.assertRaisesRegex(ValueError, "inconsistent attempts"):
+            bridge.convert(report, "mock")
+
     @patch("os.fsync")
     def test_full_bridge(self, sync):
         report = self.run_case(400)
