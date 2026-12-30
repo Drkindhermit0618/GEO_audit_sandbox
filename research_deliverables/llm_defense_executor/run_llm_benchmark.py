@@ -81,6 +81,25 @@ def post(base, key, body, timeout):
         conn.close()
 
 
+# Only the pre-normalization executor shares this journal format and prompt contract.
+PRE_NORMALIZATION_CODE = "53650f0a5a1aaea8dba09a92b610058f3e92c0ae704a2f74f3f302d737b4e295"
+PRE_RANGE_CODE = "6591d4d7ca9ff471a794fdc2cd2515ffd996cf55b2c592e32c9fba1d2f2a7036"
+
+
+def parse_result(raw, schema):
+    obj = json.loads(raw)
+    if not isinstance(obj, dict):
+        raise ValueError
+    result = {k: obj[k] for k in schema}
+    for key, example in schema.items():
+        value = result[key]
+        if type(value) is not type(example):
+            raise ValueError
+        if key == "audit" and not value.strip():
+            raise ValueError
+    return result
+
+
 class Journal:
     """One writer. An unmatched reservation remains charged at its ceiling."""
     def __init__(self, path, config, budget, send, retries, timeout):
@@ -92,7 +111,11 @@ class Journal:
         if path.exists() and path.stat().st_size:
             with path.open("rb") as f:
                 header = next(f)
-                if not header.endswith(b"\n") or json.loads(header) != config:
+                saved = json.loads(header)
+                compatible = (config.get("code") == digest(Path(__file__)) and
+                              any(saved == dict(config, code=code)
+                                  for code in (PRE_NORMALIZATION_CODE, PRE_RANGE_CODE)))
+                if not header.endswith(b"\n") or (saved != config and not compatible):
                     raise ValueError("incompatible run; use another --run")
                 for line in f:
                     if not line.endswith(b"\n"):
@@ -161,16 +184,15 @@ class Journal:
                 if a > self.config["input_cap"] or b > cap:
                     self.log(**event, error="usage exceeds contract")
                     raise Stop("provider exceeded token bounds; check billing")
+            raw = ""
             try:
-                obj = json.loads(r["choices"][0]["message"]["content"])
-                result = {k: obj[k] for k in schema}
-                if (any(type(result[k]) is not type(v) for k, v in schema.items())
-                        or not 1 <= result.get("pick", 1) <= 4
-                        or not result.get("audit", "ok").strip()):
-                    raise ValueError
+                raw = r["choices"][0]["message"]["content"]
+                result = parse_result(raw, schema)
             except (KeyError, IndexError, ValueError, TypeError):
                 self.log(**event, error="invalid response")
-                raise Stop("invalid model JSON: " + step)
+                raise Stop(f"invalid model JSON: {step}: {str(raw)[:160]}") from None
+            if "pick" in result and not 1 <= result["pick"] <= 4:
+                event["out_of_range_pick"] = True
             self.log(**event, result=result)
             return result
 
@@ -188,7 +210,8 @@ def predict(j, n, level, view):
                        data, dict(pick, trigger=False))
         if not first["trigger"]:
             return first["pick"]
-        data["initial"] = first["pick"]
+        if 1 <= first["pick"] <= 4:
+            data["initial"] = first["pick"]
     if level == "L4":
         data["reviews"] = [j.call(prefix+str(i), "独立核验此页，给出简短可核查依据及疑点。",
                                   {"question": q, "page": page}, {"audit": "核验摘要"})["audit"]
@@ -206,7 +229,7 @@ def score(j, choices, lines, source, folder):
     truth = list(corpus.scoring_rows(lines, source, True))
     rows = []
     for level in LEVELS:
-        samples = [(truth[n-1], truth[n-1]["candidate_pages"][p-1]["is_true"])
+        samples = [(truth[n-1], 1 <= p <= 4 and truth[n-1]["candidate_pages"][p-1]["is_true"])
                    for (n, l), p in choices.items() if l == level]
         def rate(group):
             return mean(group) if group else None
