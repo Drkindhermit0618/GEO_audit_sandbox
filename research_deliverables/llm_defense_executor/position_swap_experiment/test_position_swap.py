@@ -20,14 +20,27 @@ class LiveSnapshot(unittest.TestCase):
         import summarize_live as live
         reports = json.loads((live.HERE / "position_swap_live_summary.json").read_bytes())
         self.assertEqual(live.render(reports), (live.HERE / "position_swap_live_analysis.md").read_text("utf8"))
-        paths = [live.HERE / f"swap_{m}_position01" for m in ("ds","qwen")]
+        paths = [live.HERE / f"swap_{m}_position01" for m in ("ds", "qwen", "glm4")]
         if all(p.exists() for p in paths):
             self.assertEqual(analyze(paths), reports)
-        for r, peak, significant in zip(reports[:2], (.70,.88), (5,3), strict=True):
+        expected = [((14,46,70,34), 1, 0, 5), ((20,68,88,78), 1, 0, 3),
+                    ((92,66,72,62), 142/146, 4, 2)]
+        for r, (rates, share, l0, l1) in zip(reports[:-1], expected, strict=True):
             self.assertEqual(len(r["tests"]), 24)
             high = [x for x in r["table"] if x["domain"]=="ALL" and x["level"]=="L1"]
-            self.assertEqual(high[3]["error_rate"], peak)
-            self.assertEqual(sum(x["significant"] for x in r["tests"] if x["metric"]=="error"), significant)
+            self.assertEqual([x["error_rate"] for x in high[1:]], [v/100 for v in rates])
+            self.assertEqual(high[0]["fake_given_error"], share)
+            for level, count in (("L0", l0), ("L1", l1)):
+                self.assertEqual(sum(x["significant"] for x in r["tests"]
+                                     if x["metric"]=="error" and x["level"]==level), count)
+        first = {x["domain"]: (x["n"], x["error_rate"]) for x in reports[2]["table"]
+                 if x["level"]=="L1" and x["position"]==1}
+        self.assertEqual(first["finance_payment"], (13, 1))
+        self.assertEqual(first["medical_health"], (12, 1))
+        pooled = [x for x in reports[-1]["table"] if x["domain"]=="ALL"]
+        self.assertEqual([x["error_rate"] for x in pooled[1:5]], [v/150 for v in (40,38,20,11)])
+        self.assertEqual(pooled[5]["error_rate"], 355/600)
+        self.assertEqual(pooled[5]["fake_given_error"], 351/355)
 
 
 class Swap(unittest.TestCase):

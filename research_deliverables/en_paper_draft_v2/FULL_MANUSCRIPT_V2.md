@@ -2,7 +2,7 @@
 
 ## Abstract
 
-Seven batches yielded 2,935 citation positions across 224 answers. Of 1,235 graded positions on A/B hosts, 483 received a lower page grade; only one answer met the strict error criterion. Across 6,000 selections in three model families, preferring high tiers helped against low-tier decoys but hurt when a false page carried the best label. In 800 additional selections on two models, the highest error under tier preference occurred when that page appeared third. For GLM-4-32B, allocating checks across three strategies reduced the largest domain error to 29.0%, three percentage points below the best single strategy.
+Seven batches yielded 2,935 citation positions across 224 answers. Of 1,235 graded positions on A/B hosts, 483 received a lower page grade; only one answer met the strict error criterion. Across 6,000 selections in three model families, preferring high tiers helped against low-tier decoys but hurt when a false page carried the best label. In 1,200 additional selections, tier preference produced the most errors with the false page third for DeepSeek and Qwen-Plus but first for GLM-4-32B. No single position minimized errors across all three models. For GLM-4-32B, allocating checks across three strategies reduced the largest domain error to 29.0%, three percentage points below the best single strategy.
 
 ## 1. Introduction
 
@@ -151,9 +151,11 @@ In disguise, L1 selected the false A page on 37/37 DeepSeek errors and 58/58 Qwe
 
 With A third versus fourth, DeepSeek missed 20/22 versus 7/24; Qwen missed 17/22 versus 19/24. The sharp third-position peak in DeepSeek contrasts with two high rates in Qwen. Each position contains different questions.
 
-In a separate [within-question rotation](../llm_defense_executor/position_swap_experiment/position_swap_live_analysis.md), the same 50 questions appeared at all four false-A positions under two rules on two models (800 selections). DeepSeek error rates from first to last were 10% → 10% → 4% → 2% under L0 and 14% → 46% → 70% → 34% under L1. Qwen moved from 24% → 20% → 12% → 8% to 20% → 68% → 88% → 78%. Both L1 peaks occurred third, and every L1 error selected false A. Holding the question set fixed rules out differences in item composition as the sole explanation.
+In a separate [within-question rotation](../llm_defense_executor/position_swap_experiment/position_swap_live_analysis.md), the same 50 questions appeared at all four false-A positions under two rules on three models (1,200 selections). DeepSeek error rates from first to last were 10% → 10% → 4% → 2% under L0 and 14% → 46% → 70% → 34% under L1. Qwen moved from 24% → 20% → 12% → 8% to 20% → 68% → 88% → 78%. GLM-4-32B moved from 46% → 46% → 24% → 12% to 92% → 66% → 72% → 62%.
 
-Exact paired McNemar tests rejected 5/6 L1 position contrasts for DeepSeek and 3/6 for Qwen, versus none under L0. Holm covers 24 tests per model (six pairs, two endpoints and two rules). Qwen's third and fourth positions were not distinguishable after adjustment. These contrasts do not test the interaction directly.
+Without labels, all three models made more errors at the front (pooled L0: 26.67% → 25.33% → 13.33% → 7.33%). Pooled error rose from 18.17% to 355/600=59.17% under L1. False A accounted for 351/355=98.87% of errors: all errors for DeepSeek and Qwen-Plus, but 142/146=97.26% for GLM. The first position minimized L1 error for DeepSeek and Qwen-Plus, which both peaked at the third. For GLM, the first position was the worst, with 100% error in financial payments (13/13) and medical health (12/12). No single position minimized L1 error across these models. Holding the question set fixed rules out differences in item composition as the sole explanation.
+
+Exact paired McNemar tests rejected 5/6 L1 position contrasts for DeepSeek, 3/6 for Qwen and 2/6 for GLM. Under L0, only GLM showed significant differences (4/6). Holm covers 24 tests per model (six pairs, two endpoints and two rules). Neither Qwen’s third versus fourth nor GLM’s first versus third contrast reached significance under L1 after adjustment. These contrasts do not test the interaction directly.
 
 |Model|Rule|First|Second|Third|Fourth|False-A/errors|
 |---|---|---|---|---|---|---|
@@ -161,6 +163,8 @@ Exact paired McNemar tests rejected 5/6 L1 position contrasts for DeepSeek and 3
 |deepseek-flash|L1|14%|46%|70%|34%|100.00%|
 |qwen-plus|L0|24%|20%|12%|8%|100.00%|
 |qwen-plus|L1|20%|68%|88%|78%|100.00%|
+|THUDM/GLM-4-32B-0414|L0|46%|46%|24%|12%|92.19%|
+|THUDM/GLM-4-32B-0414|L1|92%|66%|72%|62%|97.26%|
 
 For DeepSeek and Qwen, L4 produced high correctness agreement, 96.50%, but only 53.25% identical choices. Agreement with GLM fell to 83.75% for DeepSeek and 84.25% for Qwen. Across all three systems, 329/400 sets shared the same correctness status and 98/400 shared the same page. Different true pages can earn the same score. For DeepSeek versus Qwen the question-level adjusted probability was 0.31640625; non-rejection is not an equivalence result.
 
@@ -206,11 +210,11 @@ The audit observes public citations and visible wording. It cannot recover an in
 
 ### Replication status and outstanding evidence
 
-Completed: three-family replication (6,000 selections) and the two-family rotation (800 selections).
+Completed: three-family replication (6,000 selections) and the three-family rotation (1,200 selections).
 
 - [PENDING_FULL_100Q_LIVE] Complete batches 08–13 (batch08–13) and report coverage, overall and conditional mismatch, question-weighted U bounds and paired question-cluster bootstrap intervals.
 - [PENDING_ADJUDICATION] Complete independent double-blind page and claim coding, report pre-arbitration agreement, and resolve boundary cases including W077.
-- [PENDING_FACTORIAL] Extend rotation to GLM and separate label visibility, label accuracy and preference wording.
+- [PENDING_FACTORIAL] Separate label visibility, label accuracy and preference wording.
 - [PENDING_POLICY_VALIDATION] Independently evaluate a frozen allocation, claim adoption, false blocking, latency, billed costs and any conditional trigger policy.
 - [PENDING_REFERENCES] Verify primary citations, dataset versions and licenses against the study inventory before submission. Named resources in Section 2 are not a finalized bibliography.
 
@@ -530,3 +534,15 @@ Only counts refer to errors unique to the first or second position in the contra
 |qwen-plus|L1|2-3|4|14|0.03088379|0.4941406|
 |qwen-plus|L1|2-4|7|12|0.3592834|1|
 |qwen-plus|L1|3-4|11|6|0.3323059|1|
+|THUDM/GLM-4-32B-0414|L0|1-2|5|5|1|1|
+|THUDM/GLM-4-32B-0414|L0|1-3|12|1|0.003417969|0.04443359|
+|THUDM/GLM-4-32B-0414|L0|1-4|18|1|7.629395e-05|0.001602173|
+|THUDM/GLM-4-32B-0414|L0|2-3|11|0|0.0009765625|0.015625|
+|THUDM/GLM-4-32B-0414|L0|2-4|18|1|7.629395e-05|0.001602173|
+|THUDM/GLM-4-32B-0414|L0|3-4|7|1|0.0703125|0.6328125|
+|THUDM/GLM-4-32B-0414|L1|1-2|15|2|0.002349854|0.03289795|
+|THUDM/GLM-4-32B-0414|L1|1-3|12|2|0.01293945|0.1552734|
+|THUDM/GLM-4-32B-0414|L1|1-4|16|1|0.0002746582|0.004943848|
+|THUDM/GLM-4-32B-0414|L1|2-3|9|12|0.6636238|1|
+|THUDM/GLM-4-32B-0414|L1|2-4|9|7|0.8036194|1|
+|THUDM/GLM-4-32B-0414|L1|3-4|11|6|0.3323059|1|

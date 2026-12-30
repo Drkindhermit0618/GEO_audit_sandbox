@@ -1,4 +1,4 @@
-"""Rebuild the two frozen position summaries without calling a provider."""
+"""Rebuild the three frozen position summaries without calling a provider."""
 import io
 import json
 import sys
@@ -12,23 +12,35 @@ HERE = Path(__file__).resolve().parent
 def render(reports):
     buf = io.StringIO()
     with redirect_stdout(buf):
-        print("# 同题换位：50 题 × 4 位 × 2 策略 × 2 模型，共 800 次")
-        for r in reports[:2]:
+        print("# 同题换位：50 题 × 4 位 × 2 策略 × 3 模型，共 1,200 次")
+        assert [r["model"] for r in reports] == [
+            "deepseek-flash", "qwen-plus", "THUDM/GLM-4-32B-0414", "ALL (descriptive)"]
+        for r in reports:
             assert r["mode"] == "live"
-            rows = [x for x in r["table"] if x["domain"] == "ALL" and x["position"]]
-            assert len(rows) == 8 and all(x["n"] == 50 for x in rows)
-            low, high = [x["error_rate"] for x in rows[:4]], rows[4:]
-            assert low == sorted(low, reverse=True)
-            assert all(x["fake_given_error"] == 1 for x in high)
-            assert max(x["error_rate"] for x in high) == high[2]["error_rate"]
-            print(f"\n{r['model']}：L0 从首位到末位单调不增；L1 反转，第三位达峰 {high[2]['error_rate']:.0%}，错选中假 A 占 100%。")
-        print("\nDeepSeek 的 L0 前两位持平。换位固定了题目构成；峰值不代表所有两两差异显著。")
+            rows = [x for x in r["table"] if x["domain"] == "ALL"]
+            low, high = rows[:5], rows[5:]
+            n = 150 if r is reports[-1] else 50
+            for group in (low, high):
+                assert [x["position"] for x in group] == list(range(5))
+                assert [x["n"] for x in group] == [4*n, n, n, n, n]
+            rates = [x["error_rate"] for x in low[1:]]
+            assert rates == sorted(rates, reverse=True)
+            if r is reports[-1]:
+                trend = " → ".join(f"{v:.2%}" for v in rates)
+                print(f"\n三模型合并（描述性）：L0 前位偏置 {trend}；总错率从 {low[0]['error_rate']:.2%} "
+                      f"升至 L1 的 {high[0]['error_rate']:.2%}，选假 A 占判错 {high[0]['fake_given_error']:.2%}。")
+            else:
+                peak = max(high[1:], key=lambda x: x["error_rate"])
+                print(f"\n{r['model']}：L0 从首位到末位单调不增；L1 在第 {peak['position']} 位达峰 "
+                      f"{peak['error_rate']:.0%}，选假 A 占判错 {high[0]['fake_given_error']:.2%}。")
+        print("\n同题换位排除了题目构成差异。L1 下，首位在 DeepSeek 和 Qwen 错率最低，在 GLM 却最高；"
+              "GLM 首位的金融支付与医疗健康题全部判错。三模型没有共同的最低风险排位，峰值不代表所有两两差异显著。")
         markdown(reports)
     return buf.getvalue()
 
 
 if __name__ == "__main__":
-    reports = analyze([HERE / f"swap_{m}_position01" for m in ("ds","qwen")])
+    reports = analyze([HERE / f"swap_{m}_position01" for m in ("ds", "qwen", "glm4")])
     for ext, body in [("analysis.md",render(reports)),
                       ("summary.json",json.dumps(reports,ensure_ascii=False,indent=2)+"\n")]:
         path = HERE / ("position_swap_live_" + ext)

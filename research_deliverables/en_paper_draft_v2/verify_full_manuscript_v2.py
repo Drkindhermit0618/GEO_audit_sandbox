@@ -173,15 +173,16 @@ def claims(report, data):
 
 def swap():
     raw = (SWAP/'position_swap_live_summary.json').read_bytes()
-    assert sha256(raw).hexdigest() == 'b43c09f95921d135e3f6f6f48ee3007a25b9bc7368aa7ec5234d24df6bc1892a'
+    assert sha256(raw).hexdigest() == '396b9ba0d2b87fa774f1a037b92831081d7c492efeb3c05a02a696f33d88a73a'
     reports = json.loads(raw)
-    assert [r['model'] for r in reports[:2]] == ['deepseek-flash','qwen-plus']
-    return reports[:2]
+    assert [r['model'] for r in reports] == [
+        'deepseek-flash','qwen-plus','THUDM/GLM-4-32B-0414','ALL (descriptive)']
+    return reports
 
 
 def rotation():
     results, contrasts = [], []
-    for r in swap():
+    for r in swap()[:-1]:
         assert r['mode']=='live' and len(r['tests'])==24
         for level in ('L0','L1'):
             group=[x for x in r['table'] if x['domain']=='ALL' and x['level']==level]
@@ -200,7 +201,7 @@ def rotation():
 def shared(report,data):
     z=data['total']
     g=list(report['models'].values())[-1]
-    tests=swap()
+    *tests, pooled = swap()
     result=[f"{z['n']:,}",str(z['answers']),str(z['answers']//4),
             f"{z['bad']}/{z['graded']}={z['bad']/z['graded']:.2%}",
             f"{z['wrong']}/{z['wrong_n']}={z['wrong']/z['wrong_n']:.2%}",
@@ -208,14 +209,21 @@ def shared(report,data):
             f"{sum(len(m['rows'])*len(m['stats']) for m in report['models'].values()):,}",
             f"{g['robust'][0]['solution']['z']:.1%}",
             f"{min(g['single']):.0%}–{max(g['single']):.0%}",
-            str(sum(x['n'] for r in tests for x in r['table'] if x['domain']=='ALL' and x['position']))]
+            f"{sum(x['n'] for r in tests for x in r['table'] if x['domain']=='ALL' and x['position']):,}"]
+    rows = [x for x in pooled['table'] if x['domain']=='ALL']
+    result.append(' → '.join(f"{x['error_rate']:.2%}" for x in rows[1:5]))
+    result.extend([f"{rows[0]['error_rate']:.2%}", f"{rows[5]['error_rate']:.2%}",
+                   f"{rows[5]['fake_given_error']:.2%}"])
     for r in tests:
-        assert all(x['fake_given_error']==1 for x in r['table'] if x['domain']=='ALL' and x['level']=='L1')
-        assert not any(t['significant'] for t in r['tests'] if t['level']=='L0' and t['metric']=='error')
+        total = next(x for x in r['table'] if x['domain']=='ALL' and x['level']=='L1' and not x['position'])
+        if total['fake_given_error'] != 1:
+            result.append(f"{total['fake_given_error']:.2%}")
         for level in ('L0','L1'):
             sub=[x for x in r['table'] if x['domain']=='ALL' and x['level']==level and x['position']]
             result.append(' → '.join(f"{x['error_rate']:.0%}" for x in sub))
-        result.append(str(sum(t['significant'] for t in r['tests'] if t['metric']=='error' and t['level']=='L1'))+'/6')
+            count = sum(t['significant'] for t in r['tests'] if t['metric']=='error' and t['level']==level)
+            if count:
+                result.append(f'{count}/6')
     return result
 
 
@@ -286,9 +294,9 @@ def main():
     agreement = [f"{u[k]}/{u['n']}" for k in ('correct_status','page')]
     required = agreement + claims(report,data) + tables(report,data) + rotation() + external_checks()
     text = read(HERE/'FULL_MANUSCRIPT_V2.md')
-    fingerprint = '874473c93ca873095a278cdde989add9430a893ba91f201408b234e68d06ce8e'
+    fingerprint = '739614ac17220a4596905dd0c589ac1f2d0c53524bda943a2f8d9e5d91e33ebd'
     check(text,required,fingerprint)
-    for old,new in [('39.11%','39.12%'),('29.0%','29.1%'),('88%','89%'),('2,935','2,936'),('96.50%','95.50%'),('25.06%','25.60%'),('364/399','365/399')]:
+    for old,new in [('39.11%','39.12%'),('29.0%','29.1%'),('88%','89%'),('2,935','2,936'),('96.50%','95.50%'),('25.06%','25.60%'),('364/399','365/399'),('92% → 66%', '91% → 66%'),('98.87%', '98.88%')]:
         assert old in text
         try:
             check(text.replace(old,new,1),required,fingerprint)
@@ -296,8 +304,8 @@ def main():
             continue
         raise AssertionError('missed mutation '+old)
     kit = read(HERE/'reviewer_defense_kit/reviewer2_stress_test_and_rebuttal_kit.md').split('## 11.')[1]
-    check(kit, shared(report,data)+['16/16','W030','270/L3/screen'], '4d273209423b264259bcc11e38fefbc51f6ecc44ec4c75899778627b19a41645', HERE/'reviewer_defense_kit')
-    print('PASS V1',V1,'; snapshot + seven batches; all tables; kit; 7/7 mutations rejected')
+    check(kit, shared(report,data)+['16/16','W030','270/L3/screen'], 'ac9a550cd059e05970a19f2cac2bae46b88cedc67bd056dadae4e4a11aef8f1a', HERE/'reviewer_defense_kit')
+    print('PASS V1',V1,'; snapshot + seven batches; all tables; kit; 9/9 mutations rejected')
 
 
 if __name__ == '__main__':

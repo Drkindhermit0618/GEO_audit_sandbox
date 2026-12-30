@@ -16,7 +16,7 @@ assert not style.check(body), style.check(body)
 print('V5 PASS check_midterm_style.py: 0 违规；GEO 全称、双图位置与文件')
 report, live = paper.rebuild(), paper.live()
 paper.check(body, paper.claims(report,live)+['256/256','W016','独立盲标','正式参考文献'],
-            'fb479651c3eab0d8e0d7838192a7ffb9c54b16a59ee63d20bf5e943689293159', C)
+            'c6a872eea1de5be1d56ef3231f01172da90a0a011c6cab68ce8723d81c5c872a', C)
 h = R/'human_audit_studio'
 j = h/'audit_decisions/final_human_decisions_part1.json'
 u = h/'live_16q_url_verification.md'
