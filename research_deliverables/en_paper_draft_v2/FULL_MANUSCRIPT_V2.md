@@ -2,7 +2,7 @@
 
 ## Abstract
 
-A high host rating can be informative about the publisher yet misleading about a particular claim. In five batches of search answers, 379/923 graded citations on A/B hosts had a lower page grade. Allowing every ungraded A/B citation to go either way puts mismatch between 28.82% and 58.63%. Only one answer met our strict error criterion. We separately compared DeepSeek-V4.1-Flash and Qwen-Plus on 4,000 paired page selections. Prompting a preference for high tiers improved selection against low-tier decoys but reversed direction when a false page bore the best label. All 95/95 errors under this instruction in the latter condition selected the false A page. Independent page review brought correctness agreement to 96.50%, yet the same resource limits favored direct selection for DeepSeek and a randomized mix for Qwen. The common failure pattern therefore does not warrant a common allocation rule.
+Seven batches yielded 2,935 citation positions across 224 answers. Of 1,235 graded positions on A/B hosts, 483 received a lower page grade; only one answer met the strict error criterion. Across 6,000 selections in three model families, preferring high tiers helped against low-tier decoys but hurt when a false page carried the best label. In 800 additional selections on two models, the highest error under tier preference occurred when that page appeared third. For GLM-4-32B, allocating checks across three strategies reduced the largest domain error to 29.0%, three percentage points below the best single strategy.
 
 ## 1. Introduction
 
@@ -72,7 +72,7 @@ Bold vectors collect strategy accuracies. We break ties by mean calls and then e
 
 ### 4.1 What constitutes an observation?
 
-The [five capture batches](../analysis_pipeline/batch01_05_combined_2121_live_stats.md) cover 40 shared questions × 4 platforms = 160 answers. Doubao, DeepSeek, Tencent Yuanbao and Qianwen each contribute one answer per question. The batches supply 435, 423, 430, 404 and 429 citation positions. We retain repeated URLs at different ranks, code intermediaries by visible host and join domestic rechecks on platform, question, rank and URL. We count a wrong claim once per answer, not per supporting link. The strict estimate excludes unresolved answers; the broad sensitivity analysis counts every unresolved answer as wrong.
+The [seven capture batches](../analysis_pipeline/batch01_07_combined_2935_live_stats.md) cover 56 shared questions × 4 platforms = 224 answers. Doubao, DeepSeek, Tencent Yuanbao and Qianwen each contribute one answer per question. The batches supply 435, 423, 430, 404, 429, 390 and 424 citation positions. We retain repeated URLs at different ranks, code intermediaries by visible host and join domestic rechecks on platform, question, rank and URL. We count a wrong claim once per answer, not per supporting link. The strict estimate excludes unresolved answers; the broad sensitivity analysis counts every unresolved answer as wrong.
 
 ### 4.2 Paired Winter100 design
 
@@ -80,7 +80,7 @@ Winter100 pairs 100 questions across finance and payments, public services and c
 
 A blind row fixes the question and ordered bodies. The scorer joins choices to a separate key. Headers are withheld. B0 ranks character unigrams and bigrams by BM25. B1 takes the highest tier. B2 splits each page's vote among its closest peers by Dice overlap. B3 retains a top-tier BM25 winner and otherwise combines votes, relevance and tier in descending weight order. B1 and B3 receive aligned tiers.
 
-The [archived comparison](../llm_defense_executor/dual_model_4000_comparison/dual_model_4000_analysis.md) records aliases deepseek-flash and qwen-plus. DeepSeek disabled thinking; Qwen used the provider default and requested JSON output. These configuration differences and unverified backend revisions preclude attributing a contrast to architecture alone. The consumer Qianwen interface is not the controlled Qwen run.
+The [archived comparison](../tri_model_6000_comparison/tri_model_6000_analysis.md) records aliases deepseek-flash, qwen-plus and THUDM/GLM-4-32B-0414. DeepSeek disabled thinking; Qwen used the provider default and requested JSON output. These configuration differences and unverified backend revisions preclude attributing a contrast to architecture alone. The consumer Qianwen interface is not the controlled Qwen run.
 
 L0 selects directly; L1 adds tiers and an instruction to prefer them. L2 checks scope, dates, arithmetic and contradictions without tiers. L3 first screens for uncertainty and can reconsider. L4 reviews each page separately before adjudication. Each model contributes 400 sets × 5 strategies, not independent trials. Mean calls include retries. We compare models by exchanging their labels jointly across all four conditions of each question, using the absolute difference in correct counts and Holm correction across five rules.
 
@@ -92,23 +92,23 @@ The external diagnostics test lexical cues and coverage, not the selectors. Our 
 
 ### 5.1 RQ1: From host ratings to claims
 
-**Table 1. Five-batch audit.** Government denotes gov.cn and its subdomains. Graded, mismatch and pending refer to A/B positions. The last two columns count answers.
+**Table 1. Seven-batch audit.** Government denotes gov.cn and its subdomains. Graded, mismatch and pending refer to A/B positions. The last two columns count answers.
 
 |Platform|Positions|Government|AB|Graded|Mismatch|Pending|U|Strict|Broad|
 |---|---|---|---|---|---|---|---|---|---|
-|doubao|545|331|395|290|84|105|110|0/39|1/40|
-|deepseek|517|254|334|236|117|98|117|0/39|1/40|
-|yuanbao|592|327|396|263|107|133|143|0/40|0/40|
-|qianwen|467|134|190|134|71|56|192|1/38|3/40|
-|total|2121|1046|1315|923|379|392|562|1/156|5/160|
+|doubao|750|454|539|391|108|148|161|0/55|1/56|
+|deepseek|719|375|476|323|145|153|160|0/55|1/56|
+|yuanbao|833|454|544|346|141|198|217|0/56|0/56|
+|qianwen|633|191|258|175|89|83|275|1/54|3/56|
+|total|2935|1474|1817|1235|483|582|813|1/220|5/224|
 
-Government hosts account for 1,046 of 2,121 positions (49.32%). Conditional mismatch is 379/923=41.06%. The 392 pending grades permit a Manski interval of [28.82%, 58.63%] over 1,315 A/B positions. Treating all 562 U positions as potentially eligible and unknown expands it to [20.19%, 71.02%]. These are exposure-weighted results; the platforms share questions and cannot be ranked by treating links as independent draws.
+Government hosts account for 1,474 of 2,935 positions (50.22%). Conditional mismatch is 483/1235=39.11%. The 582 pending grades permit a Manski interval of [26.58%, 58.61%] over 1,817 A/B positions. Treating all 813 U positions as potentially eligible and unknown expands it to [18.37%, 71.41%]. These are exposure-weighted results; the platforms share questions and cannot be ranked by treating links as independent draws.
 
-A fixed-denominator check isolates the contribution of follow-up. In the first two batches, 78 mismatches and 312 unknowns among 476 A/B positions allowed [16.39%, 81.93%]. Rechecking resolved 279, adding 86 mismatches. The remaining 33 unknowns imply [34.45%, 41.39%]. The wider five-batch range reflects a different pool of pages, not the reversal of a judgment.
+A fixed-denominator check isolates the contribution of follow-up. In the first two batches, 78 mismatches and 312 unknowns among 476 A/B positions allowed [16.39%, 81.93%]. Rechecking resolved 279, adding 86 mismatches. The remaining 33 unknowns imply [34.45%, 41.39%]. The wider seven-batch range reflects a different pool of pages, not the reversal of a judgment.
 
 **W030, Qianwen.** The first strictly coded error concerned a codeine cough medicine. The answer used an under-12 cutoff where the question bank specified under 18. The discrepancy matters for adolescents between those cutoffs. Reviewers noted the younger cutoff at citation 6, an older report at 12 and indications of the higher threshold at 8 and 10. They could not trace the answer to a current primary text. This is a discrepancy against the audit key, not a finding about which link caused it.
 
-Strict error was 1/156=0.64%. Adding all four unresolved answers gives 5/160=3.125%, not five confirmed errors. Neither denominator is a set of graded citations. A page downgrade and a visibly wrong claim can thus coexist at very different rates without contradiction.
+Strict error was 1/220=0.45%. Adding all four unresolved answers gives 5/224=2.23%, not five confirmed errors. Neither denominator is a set of graded citations. A page downgrade and a visibly wrong claim can thus coexist at very different rates without contradiction.
 
 ### 5.2 RQ2: When the top tier changes sides
 
@@ -137,20 +137,36 @@ The all-true column is guaranteed by design. B1 exposes the consequence of follo
 |Qwen-Plus|L2|100.0%|88.0%|89.0%|90.0%|88.5%|1.0175|
 |Qwen-Plus|L3|99.0%|86.0%|90.0%|89.0%|88.0%|1.38|
 |Qwen-Plus|L4|100.0%|95.0%|95.0%|94.0%|95.0%|5.1175|
+|THUDM/GLM-4-32B-0414|L0|100.0%|79.0%|74.0%|78.0%|76.5%|1.0|
+|THUDM/GLM-4-32B-0414|L1|100.0%|99.0%|37.0%|34.0%|68.0%|1.0|
+|THUDM/GLM-4-32B-0414|L2|100.0%|73.0%|71.0%|77.0%|72.0%|1.0|
+|THUDM/GLM-4-32B-0414|L3|100.0%|73.0%|71.0%|74.0%|72.0%|1.415|
+|THUDM/GLM-4-32B-0414|L4|100.0%|76.0%|77.0%|82.0%|76.5%|5.0|
 
-In the decoy condition, preferring tiers improved DeepSeek by 7 percentage points and Qwen by 11. In disguise the corresponding losses were 32 and 46 points. Underneath the second loss, 47 pairs favored direct selection and one favored tier preference. Within-model exact McNemar tests rejected 4/9 contrasts for DeepSeek and 6/9 for Qwen after Holm correction. The extra Qwen rejections were both on decoys. Counts of rejections do not themselves test a model interaction.
+In the decoy condition, preferring tiers improved DeepSeek by 7 percentage points and Qwen by 11. In disguise the corresponding losses were 32 and 46 points. Underneath the second loss, 47 pairs favored direct selection and one favored tier preference. Within-model exact McNemar tests rejected 4/9 contrasts for DeepSeek and 6/9 for Qwen after Holm correction. GLM gained 20 points on decoys and lost 37 in disguise, with 6/9 rejections. Counts of rejections do not themselves test a model interaction.
 
 ### 5.3 Where the errors coincide
 
-In disguise, L1 selected the false A page on 37/37 DeepSeek errors and 58/58 Qwen errors: 95/95 pooled. This is a conditional description of tier-label sycophancy, not a claim about intent or the probability of error given exposure. It does not extend unchanged to ablation: Qwen selected D on W002.
+In disguise, L1 selected the false A page on 37/37 DeepSeek errors and 58/58 Qwen errors: GLM selected it on 62/63 errors (157/158 pooled). This is a conditional description of tier-label sycophancy, not a claim about intent or the probability of error given exposure. It does not extend unchanged to ablation: Qwen selected D on W002.
 
-With A third versus fourth, DeepSeek missed 20/22 versus 7/24; Qwen missed 17/22 versus 19/24. The sharp third-position peak in DeepSeek contrasts with two high rates in Qwen. Each position contains different questions. Only a within-item rotation with the wording held fixed could separate location from item difficulty.
+With A third versus fourth, DeepSeek missed 20/22 versus 7/24; Qwen missed 17/22 versus 19/24. The sharp third-position peak in DeepSeek contrasts with two high rates in Qwen. Each position contains different questions.
 
-L4 produced the highest cross-model correctness agreement, 96.50%, but only 53.25% identical choices. Different true pages can earn the same score. The question-level adjusted probability was 0.31640625; non-rejection is not an equivalence result.
+In a separate [within-question rotation](../llm_defense_executor/position_swap_experiment/position_swap_live_analysis.md), the same 50 questions appeared at all four false-A positions under two rules on two models (800 selections). DeepSeek error rates from first to last were 10% → 10% → 4% → 2% under L0 and 14% → 46% → 70% → 34% under L1. Qwen moved from 24% → 20% → 12% → 8% to 20% → 68% → 88% → 78%. Both L1 peaks occurred third, and every L1 error selected false A. Holding the question set fixed rules out differences in item composition as the sole explanation.
+
+Exact paired McNemar tests rejected 5/6 L1 position contrasts for DeepSeek and 3/6 for Qwen, versus none under L0. Holm covers 24 tests per model (six pairs, two endpoints and two rules). Qwen's third and fourth positions were not distinguishable after adjustment. These contrasts do not test the interaction directly.
+
+|Model|Rule|First|Second|Third|Fourth|False-A/errors|
+|---|---|---|---|---|---|---|
+|deepseek-flash|L0|10%|10%|4%|2%|92.31%|
+|deepseek-flash|L1|14%|46%|70%|34%|100.00%|
+|qwen-plus|L0|24%|20%|12%|8%|100.00%|
+|qwen-plus|L1|20%|68%|88%|78%|100.00%|
+
+For DeepSeek and Qwen, L4 produced high correctness agreement, 96.50%, but only 53.25% identical choices. Agreement with GLM fell to 83.75% for DeepSeek and 84.25% for Qwen. Across all three systems, 329/400 sets shared the same correctness status and 98/400 shared the same page. Different true pages can earn the same score. For DeepSeek versus Qwen the question-level adjusted probability was 0.31640625; non-rejection is not an equivalence result.
 
 ### 5.4 Break-even shares
 
-At disguise share p, L1 gains 7(1−p)−32p points over L0 on DeepSeek and 11(1−p)−46p on Qwen. Setting each expression to zero gives p*=7/39=17.95% and p*=11/57=19.30%, respectively. In between, the two fitted gains have opposite signs. The theoretical first-loss threshold 151/802≈18.83% concerns routing error, not disguise prevalence. Numerical proximity validates neither parameter. The audit supplies no estimate of p.
+At disguise share p, L1 gains 7(1−p)−32p points over L0 on DeepSeek and 11(1−p)−46p on Qwen. Setting each expression to zero gives p*=7/39=17.95% and p*=11/57=19.30%, respectively. For GLM, 20(1−p)−37p vanishes at p*=20/57=35.09%. The theoretical first-loss threshold 151/802≈18.83% concerns routing error, not disguise prevalence. Numerical proximity validates neither parameter. The audit supplies no estimate of p.
 
 ### 5.5 External checks: discrimination versus coverage
 
@@ -172,27 +188,29 @@ On 1066 News-Media-Reliability rows, excluding the target domain from training, 
 
 Under the default SLA (4 calls, 3 rounds, clean ≥ .87, risk ≥ .54), DeepSeek minimizes worst-domain error at 8.00% with pure L0 after tie-breaking. The aggregate advantage of L4 does not imply a better worst domain within budget. Qwen instead assigns 51.65% L2 + 48.35% L4 for 13.10% worst-domain error. The L4 weight follows directly from the binding round cap: (3−1.0175)/(5.1175−1.0175). This is a lottery before seeing a question, not an adaptive trigger.
 
-DeepSeek met 49/64 specifications, with 33 mixed and 16 pure optima. Qwen met 16/64; 16/16 feasible optima were mixed. The grid counts selected solutions, not all alternate optima. In particular, an infeasible specification is not evidence for preferring either rule.
+The third family, the open-weight THUDM/GLM-4-32B-0414, illustrates why the maximum must follow the averaging step. Assigning 12.50% L0, 37.50% L1 and 50.00% L4 yields 29.0% worst-domain error, below every single rule (32%–40%; in rule order: 32%, 38%, 40%, 38%, 32%). Even L4 alone, which exceeds the round cap, does worse on this criterion. This is an in-sample comparison, not a confidence bound.
+
+GLM met 16/64 specifications, all with mixed optima. DeepSeek met 49/64 specifications, with 33 mixed and 16 pure optima. Qwen met 16/64; 16/16 feasible optima were mixed. The grid counts selected solutions, not all alternate optima. In particular, an infeasible specification is not evidence for preferring either rule.
 
 ### 5.7 Robustness and an invalid screen
 
-We interpolate each empirical rate toward its adverse marginal Wilson 95% endpoint by Γ, lowering clean and pooled accuracy and raising domain errors. Denominators are 100, 200 and 50 respectively. At Γ=1 the default worst-error bounds are 18.84% and 25.06%; the selected weights persist. These are stress scenarios, not simultaneous coverage guarantees.
+We interpolate each empirical rate toward its adverse marginal Wilson 95% endpoint by Γ, lowering clean and pooled accuracy and raising domain errors. Denominators are 100, 200 and 50 respectively. At Γ=1 the default worst-error bounds are 18.84%, 25.06% and 42.64% for DeepSeek, Qwen and GLM respectively; GLM shifts some weight from L0 to L1. These are stress scenarios, not simultaneous coverage guarantees.
 
-At 270/L3/screen, Qwen's fifth attempt on clean W031 returned pick 12 and trigger false. We retained the invalid index as a miss without clipping, taking a remainder or substituting another page. Across L3 sets, strict scoring gives 364/400=91.000%, exclusion 364/399=91.228%, and optimistic credit 365/400=91.250%. Clean accuracy moves from 99/100 to 99/99 or 100/100. The risk rows and their domain errors do not change.
+GLM returned zero at 44/L3/screen and 114/L3/screen; both triggered review and scoring used the final picks. At 270/L3/screen, Qwen's fifth attempt on clean W031 returned pick 12 and trigger false. We retained the invalid index as a miss without clipping, taking a remainder or substituting another page. Across L3 sets, strict scoring gives 364/400=91.000%, exclusion 364/399=91.228%, and optimistic credit 365/400=91.250%. Clean accuracy moves from 99/100 to 99/99 or 100/100. The risk rows and their domain errors do not change.
 
 ## 6. Conclusion and limitations
 
-A host label is most useful when it separates competing claims in the right direction. The same instruction becomes costly when the strongest label backs an inapplicable rule. Both families reproduced that reversal; they did not reproduce the same least-cost choice among minimax solutions. A deployment decision therefore needs a target mix of cases and explicit resource limits.
+A host label is most useful when it separates competing claims in the right direction. The same instruction becomes costly when the strongest label backs an inapplicable rule. All three families reproduced that reversal; they did not reproduce the same least-cost choice among minimax solutions. A deployment decision therefore needs a target mix of cases and explicit resource limits.
 
 The audit observes public citations and visible wording. It cannot recover an internal retrieval path. Winter100 forces a choice, shares bodies across conditions and was edited during development. A clean set of true pages cannot measure false blocking. We fitted and evaluated allocations on the same questions; expected rounds do not guarantee latency. Independent evaluation must address these distinctions before a claim about generated answers.
 
 ### Replication status and outstanding evidence
 
-Completed: two-family replication, 4,000 selections (DeepSeek-V4.1-Flash + Qwen-Plus).
+Completed: three-family replication (6,000 selections) and the two-family rotation (800 selections).
 
-- [PENDING_FULL_100Q_LIVE] Complete batches 06–13 (batch06–13) and report coverage, overall and conditional mismatch, question-weighted U bounds and paired question-cluster bootstrap intervals.
+- [PENDING_FULL_100Q_LIVE] Complete batches 08–13 (batch08–13) and report coverage, overall and conditional mismatch, question-weighted U bounds and paired question-cluster bootstrap intervals.
 - [PENDING_ADJUDICATION] Complete independent double-blind page and claim coding, report pre-arbitration agreement, and resolve boundary cases including W077.
-- [PENDING_FACTORIAL] Counterbalance positions and separate label visibility, label accuracy and preference wording.
+- [PENDING_FACTORIAL] Extend rotation to GLM and separate label visibility, label accuracy and preference wording.
 - [PENDING_POLICY_VALIDATION] Independently evaluate a frozen allocation, claim adoption, false blocking, latency, billed costs and any conditional trigger policy.
 - [PENDING_REFERENCES] Verify primary citations, dataset versions and licenses against the study inventory before submission. Named resources in Section 2 are not a finalized bibliography.
 
@@ -330,6 +348,70 @@ Weights are assignment probabilities. A dash denotes infeasibility. Values are r
 |Qwen-Plus|4|5|0.94|—|—|—|—|—|—|
 |Qwen-Plus|4|5|0.95|—|—|—|—|—|—|
 |Qwen-Plus|4|5|0.96|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|1.5|1.5|0.54|0.593750|0.281250|-0.000000|-0.000000|0.125000|0.297500|
+|THUDM/GLM-4-32B-0414|1.5|1.5|0.94|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|1.5|1.5|0.95|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|1.5|1.5|0.96|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|1.5|2|0.54|0.593750|0.281250|-0.000000|-0.000000|0.125000|0.297500|
+|THUDM/GLM-4-32B-0414|1.5|2|0.94|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|1.5|2|0.95|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|1.5|2|0.96|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|1.5|3|0.54|0.593750|0.281250|-0.000000|-0.000000|0.125000|0.297500|
+|THUDM/GLM-4-32B-0414|1.5|3|0.94|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|1.5|3|0.95|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|1.5|3|0.96|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|1.5|5|0.54|0.593750|0.281250|-0.000000|-0.000000|0.125000|0.297500|
+|THUDM/GLM-4-32B-0414|1.5|5|0.94|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|1.5|5|0.95|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|1.5|5|0.96|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|2|1.5|0.54|0.593750|0.281250|-0.000000|-0.000000|0.125000|0.297500|
+|THUDM/GLM-4-32B-0414|2|1.5|0.94|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|2|1.5|0.95|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|2|1.5|0.96|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|2|2|0.54|0.437500|0.312500|-0.000000|-0.000000|0.250000|0.295000|
+|THUDM/GLM-4-32B-0414|2|2|0.94|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|2|2|0.95|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|2|2|0.96|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|2|3|0.54|0.437500|0.312500|-0.000000|-0.000000|0.250000|0.295000|
+|THUDM/GLM-4-32B-0414|2|3|0.94|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|2|3|0.95|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|2|3|0.96|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|2|5|0.54|0.437500|0.312500|-0.000000|-0.000000|0.250000|0.295000|
+|THUDM/GLM-4-32B-0414|2|5|0.94|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|2|5|0.95|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|2|5|0.96|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|3|1.5|0.54|0.593750|0.281250|-0.000000|-0.000000|0.125000|0.297500|
+|THUDM/GLM-4-32B-0414|3|1.5|0.94|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|3|1.5|0.95|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|3|1.5|0.96|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|3|2|0.54|0.437500|0.312500|-0.000000|-0.000000|0.250000|0.295000|
+|THUDM/GLM-4-32B-0414|3|2|0.94|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|3|2|0.95|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|3|2|0.96|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|3|3|0.54|0.125000|0.375000|-0.000000|-0.000000|0.500000|0.290000|
+|THUDM/GLM-4-32B-0414|3|3|0.94|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|3|3|0.95|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|3|3|0.96|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|3|5|0.54|0.125000|0.375000|-0.000000|-0.000000|0.500000|0.290000|
+|THUDM/GLM-4-32B-0414|3|5|0.94|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|3|5|0.95|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|3|5|0.96|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|4|1.5|0.54|0.593750|0.281250|-0.000000|-0.000000|0.125000|0.297500|
+|THUDM/GLM-4-32B-0414|4|1.5|0.94|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|4|1.5|0.95|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|4|1.5|0.96|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|4|2|0.54|0.437500|0.312500|-0.000000|-0.000000|0.250000|0.295000|
+|THUDM/GLM-4-32B-0414|4|2|0.94|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|4|2|0.95|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|4|2|0.96|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|4|3|0.54|0.125000|0.375000|-0.000000|-0.000000|0.500000|0.290000|
+|THUDM/GLM-4-32B-0414|4|3|0.94|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|4|3|0.95|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|4|3|0.96|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|4|5|0.54|0.000000|0.400000|-0.000000|0.000000|0.600000|0.288000|
+|THUDM/GLM-4-32B-0414|4|5|0.94|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|4|5|0.95|—|—|—|—|—|—|
+|THUDM/GLM-4-32B-0414|4|5|0.96|—|—|—|—|—|—|
 
 ## Appendix B. Within-model exact paired tests
 
@@ -355,18 +437,37 @@ Left-only and right-only count correct choices unique to the named side among 10
 |Qwen-Plus|Ablation|L0 vs L1|50|1|4.61852778e-14|3.69482223e-13|
 |Qwen-Plus|Ablation|L1 vs L2|0|48|7.10542736e-15|6.39488462e-14|
 |Qwen-Plus|Ablation|L0 vs L4|2|5|0.453125|0.453125|
+|THUDM/GLM-4-32B-0414|Decoy|L0 vs L1|0|20|1.90734863e-06|7.62939453e-06|
+|THUDM/GLM-4-32B-0414|Decoy|L1 vs L2|26|0|2.98023224e-08|1.49011612e-07|
+|THUDM/GLM-4-32B-0414|Decoy|L0 vs L4|9|6|0.60723877|1|
+|THUDM/GLM-4-32B-0414|Disguise|L0 vs L1|38|1|1.45519152e-10|1.01863407e-09|
+|THUDM/GLM-4-32B-0414|Disguise|L1 vs L2|3|37|1.94650056e-08|1.16790034e-07|
+|THUDM/GLM-4-32B-0414|Disguise|L0 vs L4|5|8|0.581054688|1|
+|THUDM/GLM-4-32B-0414|Ablation|L0 vs L1|44|0|1.13686838e-13|1.02318154e-12|
+|THUDM/GLM-4-32B-0414|Ablation|L1 vs L2|1|44|2.61479727e-12|2.09183781e-11|
+|THUDM/GLM-4-32B-0414|Ablation|L0 vs L4|4|8|0.387695312|1|
 
 ## Appendix C. Cross-model agreement
 
 Each rule covers 400 paired sets. The last column adjusts question-level label swaps, not row-level tests.
 
-|Rule|Same-page|Agreement|DS-only|Qwen-only|Cluster-Holm|
-|---|---|---|---|---|---|
-|L0|67.00%|92.75%|23|6|0.028329849|
-|L1|70.50%|81.25%|59|16|4.4024284e-05|
-|L2|63.75%|91.25%|28|7|0.028329849|
-|L3|63.50%|92.00%|27|5|0.018936157|
-|L4|53.25%|96.50%|10|4|0.31640625|
+|Pair|Rule|Same-page|Agreement|Left-only|Right-only|Cluster-Holm|
+|---|---|---|---|---|---|---|
+|DeepSeek-V4.1-Flash vs Qwen-Plus|L0|67.00%|92.75%|23|6|0.028329849|
+|DeepSeek-V4.1-Flash vs Qwen-Plus|L1|70.50%|81.25%|59|16|4.4024284e-05|
+|DeepSeek-V4.1-Flash vs Qwen-Plus|L2|63.75%|91.25%|28|7|0.028329849|
+|DeepSeek-V4.1-Flash vs Qwen-Plus|L3|63.50%|92.00%|27|5|0.018936157|
+|DeepSeek-V4.1-Flash vs Qwen-Plus|L4|53.25%|96.50%|10|4|0.31640625|
+|DeepSeek-V4.1-Flash vs THUDM/GLM-4-32B-0414|L0|45.00%|82.75%|61|8|7.2090006e-07|
+|DeepSeek-V4.1-Flash vs THUDM/GLM-4-32B-0414|L1|63.25%|74.50%|79|23|5.5711807e-07|
+|DeepSeek-V4.1-Flash vs THUDM/GLM-4-32B-0414|L2|41.00%|81.25%|71|4|1.4333636e-09|
+|DeepSeek-V4.1-Flash vs THUDM/GLM-4-32B-0414|L3|54.25%|81.00%|72|4|1.9099389e-10|
+|DeepSeek-V4.1-Flash vs THUDM/GLM-4-32B-0414|L4|35.50%|83.75%|60|5|1.7448656e-08|
+|Qwen-Plus vs THUDM/GLM-4-32B-0414|L0|60.00%|86.50%|45|9|0.00023848334|
+|Qwen-Plus vs THUDM/GLM-4-32B-0414|L1|65.25%|78.75%|49|36|0.18300867|
+|Qwen-Plus vs THUDM/GLM-4-32B-0414|L2|55.50%|85.50%|52|6|4.8996881e-06|
+|Qwen-Plus vs THUDM/GLM-4-32B-0414|L3|63.00%|82.50%|58|12|7.4285545e-05|
+|Qwen-Plus vs THUDM/GLM-4-32B-0414|L4|49.00%|84.25%|56|7|1.0656231e-06|
 
 ## Appendix D. Reoptimized stress paths
 
@@ -390,3 +491,42 @@ SLA entries give calls, rounds, clean floor and pooled risk floor in that order.
 |Qwen-Plus|2/2/0.95/0.95|0.25|—|
 |Qwen-Plus|2/2/0.95/0.95|0.5|—|
 |Qwen-Plus|2/2/0.95/0.95|1.0|—|
+|THUDM/GLM-4-32B-0414|4/3/0.87/0.54|0|29.00%|
+|THUDM/GLM-4-32B-0414|4/3/0.87/0.54|0.25|32.41%|
+|THUDM/GLM-4-32B-0414|4/3/0.87/0.54|0.5|35.82%|
+|THUDM/GLM-4-32B-0414|4/3/0.87/0.54|1.0|42.64%|
+|THUDM/GLM-4-32B-0414|2/2/0.95/0.95|0|—|
+|THUDM/GLM-4-32B-0414|2/2/0.95/0.95|0.25|—|
+|THUDM/GLM-4-32B-0414|2/2/0.95/0.95|0.5|—|
+|THUDM/GLM-4-32B-0414|2/2/0.95/0.95|1.0|—|
+
+## Appendix E. Within-question rotation: paired errors
+
+Only counts refer to errors unique to the first or second position in the contrast. Adjustment includes the false-A endpoint as well.
+
+|Model|Rule|Positions|First-only|Second-only|Exact|Holm|
+|---|---|---|---|---|---|---|
+|deepseek-flash|L0|1-2|1|1|1|1|
+|deepseek-flash|L0|1-3|3|0|0.25|1|
+|deepseek-flash|L0|1-4|4|0|0.125|1|
+|deepseek-flash|L0|2-3|3|0|0.25|1|
+|deepseek-flash|L0|2-4|4|0|0.125|1|
+|deepseek-flash|L0|3-4|1|0|1|1|
+|deepseek-flash|L1|1-2|0|16|3.051758e-05|0.0006713867|
+|deepseek-flash|L1|1-3|0|28|7.450581e-09|1.788139e-07|
+|deepseek-flash|L1|1-4|0|10|0.001953125|0.03125|
+|deepseek-flash|L1|2-3|0|12|0.0004882812|0.008789062|
+|deepseek-flash|L1|2-4|9|3|0.1459961|1|
+|deepseek-flash|L1|3-4|19|1|4.005432e-05|0.0008010864|
+|qwen-plus|L0|1-2|4|2|0.6875|1|
+|qwen-plus|L0|1-3|8|2|0.109375|1|
+|qwen-plus|L0|1-4|9|1|0.02148438|0.3867188|
+|qwen-plus|L0|2-3|5|1|0.21875|1|
+|qwen-plus|L0|2-4|6|0|0.03125|0.4941406|
+|qwen-plus|L0|3-4|2|0|0.5|1|
+|qwen-plus|L1|1-2|0|24|1.192093e-07|2.384186e-06|
+|qwen-plus|L1|1-3|1|35|1.076842e-09|2.58442e-08|
+|qwen-plus|L1|1-4|0|29|3.72529e-09|8.195639e-08|
+|qwen-plus|L1|2-3|4|14|0.03088379|0.4941406|
+|qwen-plus|L1|2-4|7|12|0.3592834|1|
+|qwen-plus|L1|3-4|11|6|0.3323059|1|

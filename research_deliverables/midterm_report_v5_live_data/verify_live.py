@@ -1,4 +1,4 @@
-"""Check the V5 report against the five-batch and two-model snapshots."""
+"""Check the V5 report against the seven-batch, rotation and three-model snapshots."""
 from pathlib import Path
 from collections import Counter
 import sys, re, json
@@ -16,7 +16,7 @@ assert not style.check(body), style.check(body)
 print('V5 PASS check_midterm_style.py: 0 违规；GEO 全称、双图位置与文件')
 report, live = paper.rebuild(), paper.live()
 paper.check(body, paper.claims(report,live)+['256/256','W016','独立盲标','正式参考文献'],
-            '6d4514583c601b0a44c785192daca5205bba2c98a9338ff024180a41c1a6023f', C)
+            'fb479651c3eab0d8e0d7838192a7ffb9c54b16a59ee63d20bf5e943689293159', C)
 h = R/'human_audit_studio'
 j = h/'audit_decisions/final_human_decisions_part1.json'
 u = h/'live_16q_url_verification.md'
@@ -36,4 +36,4 @@ assert sum(x['choice']=='pass' for x in d['questions'].values())==8
 final=read(u).split('### W016 复核判定与闭环结论')[1]
 assert '判定结果**：`verified`' in final and '`verified` 16/16' in final
 print('PASS 120+112+8+16=256/256; W016 verified on domestic recheck')
-print('PASS verify_live.py: five batches, W030, paired choices, SLA and sensitivity')
+print('PASS verify_live.py: seven batches, W030, paired choices, SLA and sensitivity')

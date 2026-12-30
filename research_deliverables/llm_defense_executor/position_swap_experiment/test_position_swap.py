@@ -15,6 +15,21 @@ from run_position_swap import api, execute
 from analyze_position_swap import analyze, markdown
 
 
+class LiveSnapshot(unittest.TestCase):
+    def test_replay(self):
+        import summarize_live as live
+        reports = json.loads((live.HERE / "position_swap_live_summary.json").read_bytes())
+        self.assertEqual(live.render(reports), (live.HERE / "position_swap_live_analysis.md").read_text("utf8"))
+        paths = [live.HERE / f"swap_{m}_position01" for m in ("ds","qwen")]
+        if all(p.exists() for p in paths):
+            self.assertEqual(analyze(paths), reports)
+        for r, peak, significant in zip(reports[:2], (.70,.88), (5,3), strict=True):
+            self.assertEqual(len(r["tests"]), 24)
+            high = [x for x in r["table"] if x["domain"]=="ALL" and x["level"]=="L1"]
+            self.assertEqual(high[3]["error_rate"], peak)
+            self.assertEqual(sum(x["significant"] for x in r["tests"] if x["metric"]=="error"), significant)
+
+
 class Swap(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()

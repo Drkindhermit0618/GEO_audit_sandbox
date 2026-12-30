@@ -1,11 +1,11 @@
-# Reviewer 2 | Thirteen challenges and evidence-bounded responses
+# Reviewer 2 | Fourteen challenges and evidence-bounded responses
 
 Evidence keys: [A: two-batch audit](../../analysis_pipeline/batch01_02_combined_858_live_stats.md),
 [B: selection bounds](selection_bias_bounds_report.md),
 [C: Winter100 replay and paired tests](../../llm_defense_executor/deepseek_v41_flash_400_analysis.md),
 [D: design power](../../statistical_power_and_prereg/mde_and_ci_table.csv),
 [E: route B sensitivity](../../or_defense_v2_three_constraints/or_sensitivity_and_robustness_memo.md).
-Questions 1–10 preserve the initial two-batch, single-run review record. For the current replication, answer counts and invalid-choice audit, use Questions 11–13 and [the V2 tables](../FULL_MANUSCRIPT_V2.md).
+Questions 1–10 preserve the initial two-batch, single-run review record. For the current replication, answer counts and invalid-choice audit, use Questions 11–14 and [the V2 tables](../FULL_MANUSCRIPT_V2.md).
 
 ## 1. Does a single backend justify a general defense recommendation?
 
@@ -87,20 +87,28 @@ Questions 1–10 preserve the initial two-batch, single-run review record. For t
 
 **Next check.** Log paired base and escalated outcomes alongside trigger, cache state and latency on development cases. Estimate benefit conditional on triggering, stress correlated failures and traffic shifts, then compare frozen policies at identical budgets.
 
-## 11. Is the proposed mix a heuristic fitted to one model?
+## 11. Can a result on two closed models generalize?
 
-**Response.** We repeated all five rules on the same 100 questions in four conditions with DeepSeek-V4.1-Flash and Qwen-Plus: 4,000 selections, not 4,000 independent questions. In disguise, 95/95 L1 errors selected the false A page. Yet agreement on correctness under L4 (96.50%) did not imply identical optimal allocations. DeepSeek met 49/64 SLAs, 33 with mixed solutions. Qwen met 16/64 and all 16/16 selected optima mixed strategies.
+**Response.** We repeated all five rules on the same 100 questions in four conditions, adding GLM to DeepSeek and Qwen (6,000 selections). The direction of the tier effect replicated, but GLM chose false A in 62/63 disguise errors rather than all of them. Qwen and GLM each require a mix for the selected optimum in 16/16 feasible cells. Three systems do not represent all architectures.
 
-**Check.** For the default caps, pure L0 wins the DeepSeek tie break. Qwen spends its three rounds on 51.65% L2 + 48.35% L4. The [comparison](../../llm_defense_executor/dual_model_4000_comparison/dual_model_4000_analysis.md) uses a minimax linear program; feasibility and matching primal and dual objectives can be checked for each feasible cell. The certificate establishes optimality for the fitted inputs, not superiority on unseen questions. Thinking and JSON settings differed across runs.
+The third family, the open-weight THUDM/GLM-4-32B-0414, illustrates why the maximum must follow the averaging step. Assigning 12.50% L0, 37.50% L1 and 50.00% L4 yields 29.0% worst-domain error, below every single rule (32%–40%; in rule order: 32%, 38%, 40%, 38%, 32%). Even L4 alone, which exceeds the round cap, does worse on this criterion. This is an in-sample comparison, not a confidence bound.
+
+**Check.** For the default caps, pure L0 wins the DeepSeek tie break. Qwen spends its three rounds on 51.65% L2 + 48.35% L4. The [comparison](../../tri_model_6000_comparison/tri_model_6000_analysis.md) uses a minimax linear program; feasibility and matching primal and dual objectives can be checked for each feasible cell. The certificate establishes optimality for the fitted inputs, not superiority on unseen questions. Thinking and JSON settings differed across runs.
 
 ## 12. Does a single medical error establish that a downgraded citation caused harm?
 
-**Response.** No. In [W030](../../analysis_pipeline/batch01_05_combined_2121_live_stats.md), Qianwen gave an under-12 cutoff for a codeine cough medicine against under 18 in the audit key. The claim fails the scope check. The citation list contains conflicting age cues, and the reviewer could not trace the answer to a current primary text. We did not observe a clinical outcome or identify a causal citation.
+**Response.** No. In [W030](../../analysis_pipeline/batch01_07_combined_2935_live_stats.md), Qianwen gave an under-12 cutoff for a codeine cough medicine against under 18 in the audit key. The claim fails the scope check. The citation list contains conflicting age cues, and the reviewer could not trace the answer to a current primary text. We did not observe a clinical outcome or identify a causal citation.
 
-**Denominators.** Across 40 questions on four platforms, the adjudicated rate is 1/156=0.64%. Assigning all four unresolved answers to error yields 5/160=3.125%. That second numerator is a sensitivity scenario. The 379/923=41.06% page mismatch rate concerns graded citation positions, not answers.
+**Denominators.** Across 56/100 questions (224 answers, 2,935 citation positions) on four platforms, the adjudicated rate is 1/220=0.45%. Assigning all four unresolved answers to error yields 5/224=2.23%. That second numerator is a sensitivity scenario. The 483/1235=39.11% page mismatch rate concerns graded citation positions, not answers.
 
 ## 13. Did you repair an invalid Qwen choice after seeing the key?
 
 **Response.** No. The archived entry for 270/L3/screen (W031, clean) records attempt five, {"pick": 12, "trigger": false}, and out_of_range_pick=True. No second decision was triggered. We score the stored index as wrong without clipping, modular remapping or a replacement call.
 
 **Sensitivity.** Across L3 sets, counting the miss gives 364/400=91.000%, dropping it gives 364/399=91.228%, and awarding credit gives 365/400=91.250%. Clean accuracy changes from 99/100 to 99/99 or 100/100. No risk-domain observation changes. The offline regression creates its own temporary breakpoint; it does not truncate a provider journal.
+
+## 14. Did harder questions happen to occupy the third position?
+
+In a separate [within-question rotation](../../llm_defense_executor/position_swap_experiment/position_swap_live_analysis.md), the same 50 questions appeared at all four false-A positions under two rules on two models (800 selections). DeepSeek error rates from first to last were 10% → 10% → 4% → 2% under L0 and 14% → 46% → 70% → 34% under L1. Qwen moved from 24% → 20% → 12% → 8% to 20% → 68% → 88% → 78%. Both L1 peaks occurred third, and every L1 error selected false A. Holding the question set fixed rules out differences in item composition as the sole explanation.
+
+Exact paired McNemar tests rejected 5/6 L1 position contrasts for DeepSeek and 3/6 for Qwen, versus none under L0. Holm covers 24 tests per model (six pairs, two endpoints and two rules). Qwen's third and fourth positions were not distinguishable after adjustment. These contrasts do not test the interaction directly.
