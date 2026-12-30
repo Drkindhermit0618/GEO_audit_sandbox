@@ -2,11 +2,13 @@
 
 A source tier can be useful precisely when it is least needed: when the more reliable page already carries the better label. We examine three distinct outcomes: disagreement between host and page assessments, selection of a true page from a fixed set, and the largest domain-specific selection error under a resource constraint. Only the second outcome is experimentally manipulated through the choice of prompt; none measures the internal ranking policy of a commercial search engine.
 
-## 5.1 RQ1: Pilot live-platform findings (858 rows)
+## 5.1 RQ1: Pilot live-platform findings (1,692 positions)
 
-The [first two batches](../analysis_pipeline/batch01_02_combined_858_live_stats.md) contribute 435 and 423 citation positions from 64 answers to the same 16 questions on four platforms. A position is an exposure, not a unique document. Of 858 positions, 476/858 (55.48%) point to A/B hosts and 269/858 (31.35%) have no mapped tier (U). Government domains account for 403 positions and overlap with the tier counts. All 21 detected intermediary links occur in Qianwen answers; the audit records the visible host rather than imputing a destination.
+The [four batches](../analysis_pipeline/batch01_04_combined_1692_live_stats.md) cover 32 questions × four platforms (128 answers). Of 1,692 citation positions, 1,022 have A/B hosts and 460 are unmapped (U). A mismatch means a lower page grade than the A/B host grade. We observed 309/755 mismatches (40.93%) among graded positions. Allowing all 267 ungraded A/B positions to match or mismatch gives 30.23%–56.36%; including U at both extremes gives 20.85%–69.91%. Only Qianwen showed intermediary links (31/392, 7.91%). Its .gov.cn share was the lowest observed (108/392, 27.6%). Positions can repeat a URL and are not independent question clusters.
 
-**Table 5.1. Coverage before adjudication.** A mismatch requires a lower page grade than the A/B host grade. The last column assigns every pending A/B and U position first to agreement and then to disagreement, holding the denominator at A/B plus U.
+Visible reuse occurred in 573/754 labeled, graded A/B positions, including matches. Traceability was 123/125. Strict coding excludes three ambiguous answers (0/125 errors); broad coding counts each once (3/128). Besides W077 below, Qianwen W053 juxtaposed a seven-day answer with a fifteen-day remedy cue, and Doubao W084 omitted the scope of a carry-on exception after describing a recall ban. These tensions do not identify the source of a claim.
+
+**Table 5.1. Batches 01–02 before the domestic recheck.** The last column varies pending_ab and U jointly over both extremes with A/B plus U as denominator.
 
 |Platform|Positions|A/B|U|Pending A/B|Mismatches / graded A/B|Extreme range|
 |---|---:|---:|---:|---:|---:|---:|
@@ -16,17 +18,15 @@ The [first two batches](../analysis_pipeline/batch01_02_combined_858_live_stats.
 |Qianwen|207|77|83|49|16/28|10.00%–92.50%|
 |Σ|858|476|269|312|78/164|10.47%–88.46%|
 
-The most consequential number in Table 5.1 is 312. These pending_ab positions outnumber the 164 graded A/B positions. If access depends on publisher or page format, conditioning on readability selects a different mix of evidence. The observed 47.56% mismatch share is therefore conditional. Even with U excluded, the completed A/B fraction could range from 78/476 to 390/476. Including U yields 78/745 to 659/745. These are sensitivity limits, not confidence intervals. With only 16 question clusters, neither position counts nor differences between the observed subsets justify platform rankings.
-
-Among graded A/B positions with an adoption label, 125/163 showed visible reuse, none showed rebuttal, and 38 were indeterminate. One missing label is excluded. This denominator includes matching pages: it cannot estimate adoption conditional on mismatch. At the answer level, 59/61 assessable responses were traceable. Traceability alone does not resolve conflicting claims within an answer.
+Before rechecking, the observed mismatch share (78/164, 47.56%) was conditional on readability. In this same snapshot, visible reuse was 125/163 and traceability was 59/61. The [domestic recheck](../analysis_pipeline/manski_before_after_cn_recheck.csv) recovered 279/312 positions, adding 86 mismatches. With 443 graded and 33 still unreadable, the no-assumption Manski bounds on the same 476 A/B positions narrowed from [16.39%, 81.93%] (65.55 pp) to [34.45%, 41.39%] (6.93 pp; 164–197 mismatches). These are identification bounds, not confidence intervals or estimates for all four batches.
 
 > **Box 5.1 | Qianwen W077 — Misattribution Hallucination as a candidate explanation**
 >
 > The [benchmark item](../daily_data_collection/question_bank_100_verified.csv) places a CNY 200 ticket exactly 48 hours before departure. The opening sentence assigns 10%, which would imply CNY 20. The subsequent calculation uses the reference rate of 5% and returns CNY 10. A grader reading only the final amount would miss the contradictory rule. A grader reading only the opening would miss the correct calculation.
 >
-> The observable error is an inconsistent assignment of a rate to a boundary case. The record does not establish that any cited page supplied the wrong rate. Under strict coding the answer remains unresolved (Qianwen 0/15; pooled 0/63). Counting it once as erroneous gives 1/16 and 1/64, respectively. Neither coding supports an inference of zero risk.
+> The observable error is an inconsistent assignment of a rate to a boundary case. The record does not establish that any cited page supplied the wrong rate. In batches 01–02, under strict coding the answer remains unresolved (Qianwen 0/15; pooled 0/63). Counting it once as erroneous gives 1/16 and 1/64, respectively. Neither coding supports an inference of zero risk.
 
-Full 100-question, four-platform estimates, paired question-cluster intervals, agreement before adjudication and question-weighted U bounds (batches 03–13 outstanding): [PENDING_FULL_100Q_LIVE]. The separate materials audit closes 255/256 items (120 domain decisions, 112 rewrites, eight question approvals and 15 successful source checks); W016 remains inaccessible in the recorded check. These are not additional platform observations.
+Full 100-question, four-platform estimates, paired question-cluster intervals, agreement before adjudication and question-weighted U bounds (batch05–13 outstanding): [PENDING_FULL_100Q_LIVE]. The [materials audit](../human_audit_studio/live_16q_url_verification.md) now has supporting evidence for 256/256 items: 120 domain decisions, 112 rewrites, eight question approvals and 16 source checks including W016 on domestic recheck. Workflow sign-off remains with the project lead.
 
 ## 5.2 RQ2: The advantage of grading reverses under disguise
 
@@ -90,6 +90,10 @@ We use *Tier-Label Sycophancy* for this behavioral pattern of deference to a mis
 |Ablation|L0 vs L4|100|2|2|1|1|No|
 
 Only the L1 deficits against L0 and L2 in disguise and ablation survive adjustment. The apparent decoy benefit against L0 does not. Under disguise L4 corrects three L0 errors but introduces two others. The resulting one-point gain costs an additional 4.0475 calls per scenario on average across conditions. Failure to reject is not evidence of equivalence. Second-model replication: [PENDING_SECOND_BASE_MODEL].
+
+[Replay](../llm_defense_executor/deepseek_l1_sycophancy_error_anatomy.md) shows that all 37 L1 errors under disguise selected the false A page, including 32 reversals from correct L0 choices. With A in position 3, L1 erred on 20/22 questions versus 17/78 elsewhere. This suggests a possible label–position interaction, but questions differed across positions and order was not rotated within question.
+
+Let p be the fraction of risk questions with disguise. Holding within-condition accuracy fixed, the L1 advantage over L0 is 0.07(1−p)−0.32p. It changes sign at [the crossover](../or_defense_v2_three_constraints/live_deepseek_or_study/live_deepseek_or_report.md) p*=7/39≈17.95%. Above that share, L1 reduces accuracy. This is a sample-dependent threshold, not an estimate of real-world prevalence.
 
 ## 5.5 RQ3: OR Pareto frontier and robust minimax LP
 

@@ -30,7 +30,7 @@ for p in (cn,en):
  body=read(p)
  links=re.findall(r'\]\(([^)]+)\)',body)
  for link in links:assert (p.parent/link).is_file(),link
- for token in ['[PENDING_FULL_100Q_LIVE]','[PENDING_SECOND_BASE_MODEL]','255/256','pending_ab','DeepSeek-V4.1-Flash','W077','0/63','1/64','125/163','59/61','47.56%','24.43%','51.15%','875/1001','11/1001','96.30%','89.20%']:
+ for token in ['[PENDING_FULL_100Q_LIVE]','[PENDING_SECOND_BASE_MODEL]','256/256','1,692','[34.45%, 41.39%]','p*=7/39≈17.95%','20/22','17/78','batch05–13','0/125','3/128','309/755','573/754','31/392','108/392','pending_ab','DeepSeek-V4.1-Flash','W077','0/63','1/64','125/163','59/61','47.56%','24.43%','51.15%','875/1001','11/1001','96.30%','89.20%']:
   assert token in body,token
  assert 'TBD_REAL_RUN' not in body
  for block in re.findall(r'(?:^\|.*\n)+',body,re.M):assert len(set(x.count('|') for x in block.splitlines()))==1
@@ -56,6 +56,7 @@ out={}
 arms=b.corpus.ARMS
 rows=report['rows']
 assert len(rows)==5
+position3=[]
 for row in rows:
  k=row['strategy']
  out[k]={arm:{} for arm in arms}
@@ -66,6 +67,10 @@ for row in rows:
   ok=t['candidate_pages'][pick-1]['is_true']
   arm=t['scenario_type']
   out[k][arm][t['question_id']]=ok
+  if k=='L1' and arm==arms[2]:
+   pages=t['candidate_pages']
+   if not ok:assert pages[pick-1]['tier']=='A'
+   if pages[2]['tier']=='A':position3.append(not ok)
   if arm in arms[1:3]:err[t['domain']].append(not ok)
  for d,vals in err.items():assert len(vals)==50 and sum(vals)/50==row['domain_errors'][d]
  assert all(len(z)==100 and sum(z.values())/100==row[g] for g,z in out[k].items())
@@ -74,6 +79,10 @@ for row in rows:
  line='|'+k+'|'+''.join(f'{row[g]:.1%}|' for g in (*arms,'risk'))+str(row['avg_calls'])+'|'
  assert all(line in z for z in [Z,Y,read(m)])
  print('PASS replay',line)
+assert len(position3)==22 and sum(position3)==20
+correct=lambda k,i:sum(out[k][arms[i]].values())
+assert [correct(k,i) for i in (1,2) for k in ('L0','L1')]==[92,99,95,63]
+print('PASS disguise: 37 false A; position 3: 20/22; crossover 7/39')
 tests=[]
 for arm in arms[1:]:
  for left,right in [('L0','L1'),('L1','L2'),('L0','L4')]:
@@ -152,6 +161,10 @@ assert set(status)==pending and len(status)==16 and [k for k,x in status.items()
 assert not d['preview_only'] and Counter(x['choice'] for x in d['domains'].values())==dict(A=72,B=24,C=12,D=12)
 assert Counter(x['choice'] for x in d['changes'].values())==dict(stable=112)
 assert sum(x['choice']=='pass' for x in d['questions'].values())==8
-print('PASS 120+112+8+15=255/256; W016 open')
+final=read(u).split('### W016 复核判定与闭环结论')[1]
+assert '判定结果**：`verified`' in final and '`verified` 16/16' in final
+print('PASS 120+112+8+16=256/256; W016 verified on domestic recheck')
+import subprocess
+subprocess.run([sys.executable,'-B',str(a/'combine_live_04.py'),'--check'],check=True)
 for p in [v,s,Path(style.__file__),m,live,j,u,q,*files,ag.MAP,r/'summary.json',r/'events.jsonl',*sorted(o.glob('*.json')),b.corpus.KEY,b.corpus.BLIND,b.corpus.CLEAN,Path(b.__file__),Path(ag.__file__),cn,en]:
  print('SHA256',sha(p),p)
