@@ -38,7 +38,7 @@
         <mxCell id="11" value="四平台实采与双人盲审" style="rectangle;rounded=0;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeWidth=2;shadow=0;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=29;fontColor=#24527A;fontStyle=1;dashed=0;" parent="1" vertex="1">
           <mxGeometry x="119" y="282" width="562" height="47" as="geometry" />
         </mxCell>
-        <mxCell id="12" value="对照网站评级与页面判定" style="rectangle;rounded=0;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeWidth=2;shadow=0;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=24;fontColor=#334155;fontStyle=0;dashed=0;" parent="1" vertex="1">
+        <mxCell id="12" value="100 题、400 组、5,164 个引用位次" style="rectangle;rounded=0;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeWidth=2;shadow=0;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=24;fontColor=#334155;fontStyle=0;dashed=0;" parent="1" vertex="1">
           <mxGeometry x="115" y="337" width="570" height="44" as="geometry" />
         </mxCell>
         <mxCell id="13" value="Manski 区间" style="rectangle;rounded=0;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeWidth=2;shadow=0;fillColor=#F1F5F9;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=25;fontColor=#334155;fontStyle=1;dashed=0;" parent="1" vertex="1">

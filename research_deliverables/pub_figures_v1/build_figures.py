@@ -40,16 +40,16 @@ def load(p, figs):
 def eq(a,b):
     np.testing.assert_allclose(a,b,atol=1e-11,rtol=0)
 A = R/'analysis_pipeline'
-live = load(A/'batch01_07_platform_summary.csv','2')
+live = load(A/'batch01_13_platform_summary.csv','2')
 total = live.pop()
 assert total['platform']=='total' and len(live)==4
-for k,v in zip(('n','gov','wrapper','answers'),(2935,1474,56,224)):
+for k,v in zip(('n','gov','wrapper','answers'),(5164,2700,128,400)):
     assert sum(int(r[k]) for r in live)==int(total[k])==v
 live.sort(key=lambda r:-float(r['gov_rate']))
 shares = []
 for r in live:
     n,g,w = (int(r[k]) for k in ('n','gov','wrapper'))
-    assert int(r['answers'])==56 and (w>0)==(r['platform']=='qianwen')
+    assert int(r['answers'])==100 and (w>0)==(r['platform']=='qianwen')
     eq([g/n,w/n],[float(r[k+'_rate']) for k in ('gov','wrapper')])
     shares.append(np.array([g,n-g-w,w])*100/n)
 bounds = load(A/'manski_before_after_cn_recheck.csv','2')
@@ -186,7 +186,18 @@ def save(i,caption,checks):
     name = figs[i-2]
     for ext in ('png','svg'):
         p = D/(name+'.'+ext)
-        fig.savefig(p,dpi=300,metadata={'Date':None} if ext=='svg' else {})
+        buf = io.BytesIO()
+        fig.savefig(buf,format=ext,dpi=300,metadata={'Date':None} if ext=='svg' else {})
+        data = buf.getvalue()
+        if i == 2 and ext == 'svg':
+            data = b'\n'.join(line.rstrip() for line in data.splitlines())+b'\n'
+        if i == 2 or not p.exists():
+            p.write_bytes(data)
+        else:
+            existing = p.read_bytes()
+            if ext == 'svg':
+                existing = existing.replace(b'\r\n', b'\n')
+            assert existing == data, f'Protected figure differs: {p}'
         if ext=='svg':
             xml = ET.parse(p)
             assert not xml.findall('.//{*}image') and abs(float(xml.getroot().get('width')[:-2])*25.4/72-183)<.01
@@ -198,14 +209,23 @@ def save(i,caption,checks):
     manifest.extend(['## '+name,'',f'**Figure {i}.** '+caption,'','**Verified values**','']+
         ['- '+x for x in checks]+['','**Sources** (relative to research_deliverables; SHA-256)','']+
         [f'- `{p.relative_to(R).as_posix()}` · `{h}`' for p,(ids,h) in sources.items() if str(i) in ids]+[''])
+    if i == 2:
+        manifest.extend([f"- {name}.{ext} SHA-256: {sha(D/(name+'.'+ext))}" for ext in ('png','svg')]+[''])
     print(name,'PNG + vector SVG OK')
 
 start('Citation composition (%)','Manski bounds on A/B mismatch',
-      f"Batches 01–07   /   56 questions   /   {int(total['n']):,} citations",
+      f"Batches 01–13   /   100 questions   /   400 answers   /   {int(total['n']):,} citations",
       'Batches 01–02 only   /   same 476 A/B citations',74)
 ax = axis([.147,.25,.333,.51],(0,100),range(0,101,25),(-.55,3.55))
 labels = {'doubao':'Doubao','deepseek':'DeepSeek','yuanbao':'Yuanbao','qianwen':'Qianwen'}
 checks = []
+for r in [*live,total]:
+    for den,suffix in [('trace_n',''),('answers','_all')]:
+        n = int(r[den])
+        for key in ('trace','strict'):
+            k = int(r[key])
+            eq(k/n,float(r[key+suffix+'_rate']))
+            checks.append(f"{r['platform']} {key} ({den}): {k}/{n} = {k/n:.2%}")
 for i,(r,parts) in enumerate(zip(live,shares)):
     y = 3-i
     ax.text(-4,y,labels[r['platform']]+'  '+r['n'],ha='right',va='center',size=6.6)
@@ -218,7 +238,7 @@ for i,(r,parts) in enumerate(zip(live,shares)):
     eq(x,100)
     ax.text(parts[0]/2,y,f'{parts[0]:.2f}%',ha='center',va='center',color='white',weight='bold',size=6.5)
     if parts[2]:
-        ax.text(89,y,f"{r['wrapper']}  ({parts[2]:.2f}%)",ha='right',va='center',size=6.5)
+        ax.text(86,y,f"{r['wrapper']}  ({parts[2]:.2f}%)",ha='right',va='center',size=6.5)
     checks.append(f"{r['platform']}: n={r['n']}; gov={r['gov']}, other={int(r['n'])-int(r['gov'])-int(r['wrapper'])}, wrapper={r['wrapper']}; shares "+' / '.join(f'{v:.2f}%' for v in parts))
 ax.legend(handles=[Patch(fc=c,label=l,hatch=h,ec='white') for c,l,h in
     [(blue,'.gov.cn',''),(grey,'Other',''),(red,'Wrapper','///')]],loc='upper center',
@@ -236,7 +256,7 @@ for i,r in enumerate(bounds):
     ax.text((u+v)/2,y-.29,r['width_pp']+' pp',ha='center',color=c)
     checks.append(str(r))
 note(.61,'Mismatch (%)   /   No assumptions about unresolved pages')
-save(2,'Citation sources and partial identification of rating mismatch. (a) Shares of all citations by platform in the 56-question interim audit. '
+save(2,'Citation sources and partial identification of rating mismatch. (a) Shares of all citations by platform in the 100-question audit. '
      '(b) Before and after supplementary review of the fixed first-two-batch subset, unresolved pages are assigned either no mismatches or all mismatches. '
      'The ranges are identification bounds, not confidence intervals. Citation does not imply adoption.',checks)
 

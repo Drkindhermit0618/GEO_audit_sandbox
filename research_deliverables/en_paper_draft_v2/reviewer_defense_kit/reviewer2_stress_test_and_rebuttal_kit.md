@@ -97,9 +97,20 @@ The third family, the open-weight THUDM/GLM-4-32B-0414, illustrates why the maxi
 
 ## 12. Does a single medical error establish that a downgraded citation caused harm?
 
-**Response.** No. In [W030](../../analysis_pipeline/batch01_07_combined_2935_live_stats.md), Qianwen gave an under-12 cutoff for a codeine cough medicine against under 18 in the audit key. The claim fails the scope check. The citation list contains conflicting age cues, and the reviewer could not trace the answer to a current primary text. We did not observe a clinical outcome or identify a causal citation.
+**Response.** No. In [W030](../../analysis_pipeline/batch01_13_combined_5164_live_stats.md), Qianwen gave an under-12 cutoff for a codeine cough medicine against under 18 in the audit key. The claim fails the scope check. The citation list contains conflicting age cues, and the reviewer could not trace the answer to a current primary text. We did not observe a clinical outcome or identify a causal citation.
 
-**Denominators.** Across 56/100 questions (224 answers, 2,935 citation positions) on four platforms, the adjudicated rate is 1/220=0.45%. Assigning all four unresolved answers to error yields 5/224=2.23%. That second numerator is a sensitivity scenario. The 483/1235=39.11% page mismatch rate concerns graded citation positions, not answers.
+**Denominators.** Across 100 questions in 13 batches (400 answers, 5,164 citation positions) on four platforms, the adjudicated rate is 1/396=0.25%. Assigning all four unresolved answers to error yields 5/400=1.25%. That second numerator is a sensitivity scenario. The 733/2052=35.72% page mismatch rate concerns graded citation positions, not answers.
+
+**Traceability.** Original vs. strict wrapper-free labels give 375/396 (94.70%) vs. 366/396 (92.42%) among judged answers and 375/400 (93.75%) vs. 366/400 (91.50%) with unknowns counted as failures. All 128 wrapper positions occur on Qianwen (128/1,141, 11.22%); rejecting any wrapper changes nine answers (80/100 to 71/100). We do not infer destinations.
+
+|Platform|Positions|Mismatch among graded A/B|Original / wrapper-free (judged)|Original / wrapper-free (all)|
+|---|---:|---:|---:|---:|
+|Doubao|1289|166/646 (25.70%)|98/98 / 98/98|98/100 / 98/100|
+|DeepSeek|1293|219/537 (40.78%)|98/98 / 98/98|98/100 / 98/100|
+|Yuanbao|1441|203/577 (35.18%)|99/100 / 99/100|99/100 / 99/100|
+|Qianwen|1141|145/292 (49.66%)|80/100 / 71/100|80/100 / 71/100|
+
+**Identification.** With 1,169 unresolved among 3,221 A/B positions, the bounds are 22.76–59.05%; including 1,396 U positions as unknown gives 15.88–71.43%. Separately, on the same 476 A/B positions in batches 01–02, reviewing 279 of 312 unresolved positions raised known mismatches from 78 to 164 and left 33 unresolved. Bounds narrowed from 16.39–81.93% to 34.45–41.39%. This is not a time trend.
 
 ## 13. Did you repair an invalid Qwen choice after seeing the key?
 

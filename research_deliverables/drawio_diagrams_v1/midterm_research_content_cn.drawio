@@ -17,7 +17,7 @@
         <mxCell id="5" value="四平台高风险实采与信源错配测量" style="rectangle;rounded=0;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeWidth=2;shadow=0;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=26;fontColor=#24527A;fontStyle=1;dashed=0;" parent="1" vertex="1">
           <mxGeometry x="16" y="162" width="472" height="48" as="geometry" />
         </mxCell>
-        <mxCell id="6" value="采集高风险问题的可见引用页" style="rectangle;rounded=0;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeWidth=2;shadow=0;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=24;fontColor=#334155;fontStyle=0;dashed=0;" parent="1" vertex="1">
+        <mxCell id="6" value="100 题、400 组、5,164 个引用位次" style="rectangle;rounded=0;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeWidth=2;shadow=0;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=24;fontColor=#334155;fontStyle=0;dashed=0;" parent="1" vertex="1">
           <mxGeometry x="16" y="216" width="472" height="36" as="geometry" />
         </mxCell>
         <mxCell id="7" value="对照网站代理评级与页面判定" style="rectangle;rounded=0;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeWidth=2;shadow=0;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=24;fontColor=#334155;fontStyle=0;dashed=0;" parent="1" vertex="1">

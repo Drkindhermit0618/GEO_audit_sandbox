@@ -1,24 +1,47 @@
 # Publication figures | offline verification
 
-Run `python -B research_deliverables/pub_figures_v1/build_figures.py` from the repository root. Python 3.11+, Matplotlib 3.11.2, NumPy 2.3.5, Pillow. All comparisons precede display rounding. No model calls. CSV/JSONL supply observations; the accepted JSON tables provide independent aggregate checks and optimizer weights.
+Run `python -B research_deliverables/pub_figures_v1/build_figures.py` from the repository root. Python 3.11+, Matplotlib 3.11.2, NumPy 2.5.5, Pillow. All comparisons precede display rounding. No model calls. CSV/JSONL supply observations; the accepted JSON tables provide independent aggregate checks and optimizer weights.
 
 ## fig2_live_audit_and_manski
 
-**Figure 2.** Citation sources and partial identification of rating mismatch. (a) Shares of all citations by platform in the 56-question interim audit. (b) Before and after supplementary review of the fixed first-two-batch subset, unresolved pages are assigned either no mismatches or all mismatches. The ranges are identification bounds, not confidence intervals. Citation does not imply adoption.
+**Figure 2.** Citation sources and partial identification of rating mismatch. (a) Shares of all citations by platform in the 100-question audit. (b) Before and after supplementary review of the fixed first-two-batch subset, unresolved pages are assigned either no mismatches or all mismatches. The ranges are identification bounds, not confidence intervals. Citation does not imply adoption.
 
 **Verified values**
 
-- doubao: n=750; gov=454, other=296, wrapper=0; shares 60.53% / 39.47% / 0.00%
-- yuanbao: n=833; gov=454, other=379, wrapper=0; shares 54.50% / 45.50% / 0.00%
-- deepseek: n=719; gov=375, other=344, wrapper=0; shares 52.16% / 47.84% / 0.00%
-- qianwen: n=633; gov=191, other=386, wrapper=56; shares 30.17% / 60.98% / 8.85%
+- doubao trace (trace_n): 98/98 = 100.00%
+- doubao strict (trace_n): 98/98 = 100.00%
+- doubao trace (answers): 98/100 = 98.00%
+- doubao strict (answers): 98/100 = 98.00%
+- yuanbao trace (trace_n): 99/100 = 99.00%
+- yuanbao strict (trace_n): 99/100 = 99.00%
+- yuanbao trace (answers): 99/100 = 99.00%
+- yuanbao strict (answers): 99/100 = 99.00%
+- deepseek trace (trace_n): 98/98 = 100.00%
+- deepseek strict (trace_n): 98/98 = 100.00%
+- deepseek trace (answers): 98/100 = 98.00%
+- deepseek strict (answers): 98/100 = 98.00%
+- qianwen trace (trace_n): 80/100 = 80.00%
+- qianwen strict (trace_n): 71/100 = 71.00%
+- qianwen trace (answers): 80/100 = 80.00%
+- qianwen strict (answers): 71/100 = 71.00%
+- total trace (trace_n): 375/396 = 94.70%
+- total strict (trace_n): 366/396 = 92.42%
+- total trace (answers): 375/400 = 93.75%
+- total strict (answers): 366/400 = 91.50%
+- doubao: n=1289; gov=816, other=473, wrapper=0; shares 63.30% / 36.70% / 0.00%
+- yuanbao: n=1441; gov=836, other=605, wrapper=0; shares 58.02% / 41.98% / 0.00%
+- deepseek: n=1293; gov=709, other=584, wrapper=0; shares 54.83% / 45.17% / 0.00%
+- qianwen: n=1141; gov=339, other=674, wrapper=128; shares 29.71% / 59.07% / 11.22%
 - {'stage': 'before', 'ab': '476', 'graded': '164', 'pending_ab': '312', 'mismatches': '78', 'lower_pct': '16.39', 'upper_pct': '81.93', 'width_pp': '65.55'}
 - {'stage': 'after', 'ab': '476', 'graded': '443', 'pending_ab': '33', 'mismatches': '164', 'lower_pct': '34.45', 'upper_pct': '41.39', 'width_pp': '6.93'}
 
 **Sources** (relative to research_deliverables; SHA-256)
 
-- `analysis_pipeline/batch01_07_platform_summary.csv` · `f30992962f10d4b1e1b680fd67c83da62d7d79fa2e9397ca79ec5a9af7010875`
+- `analysis_pipeline/batch01_13_platform_summary.csv` · `765487bae04a12796cc5f1f21b21876054edefc74d6044a43f31a6f2da6a7b4f`
 - `analysis_pipeline/manski_before_after_cn_recheck.csv` · `6975b9c05b69b3497fd2f272834eeffccc049f77baeb0515aaefdb7513aefb03`
+
+- fig2_live_audit_and_manski.png SHA-256: f32fa61ae67ab905ef5ed2e0c6d0fc2ef144529dbb1f294924ab5291a03e1a94
+- fig2_live_audit_and_manski.svg SHA-256: a51a0ce767b9dee962047b8fccab90837847048de009bfe6d193f2938e157ead
 
 ## fig3_label_backfire_and_threshold
 
