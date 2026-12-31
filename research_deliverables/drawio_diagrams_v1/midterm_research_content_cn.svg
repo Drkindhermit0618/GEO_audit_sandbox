@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="150mm" height="115.2000mm" viewBox="0 0 1000 768">
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+  <rect x="10" y="10" width="980" height="66" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="500.0" y="55.24" fill="#24527A" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="34" font-weight="bold">生成式引擎优化（GEO）中的信源错配与防御决策</text>
+  <rect x="16" y="90" width="472" height="318" fill="#F1F5F9" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="16" y="90" width="472" height="60" fill="#24527A" stroke="#24527A" stroke-width="2" stroke-dasharray="none" />
+  <text x="252.0" y="129.72" fill="#FFFFFF" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="27" font-weight="bold">研究内容一</text>
+  <rect x="16" y="162" width="472" height="48" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="252.0" y="195.36" fill="#24527A" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="bold">四平台高风险实采与信源错配测量</text>
+  <rect x="16" y="216" width="472" height="36" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="252.0" y="242.64" fill="#334155" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="normal">采集高风险问题的可见引用页</text>
+  <rect x="16" y="256" width="472" height="36" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="252.0" y="282.64" fill="#334155" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="normal">对照网站代理评级与页面判定</text>
+  <rect x="512" y="90" width="472" height="318" fill="#F1F5F9" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="512" y="90" width="472" height="60" fill="#24527A" stroke="#24527A" stroke-width="2" stroke-dasharray="none" />
+  <text x="748.0" y="129.72" fill="#FFFFFF" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="27" font-weight="bold">研究内容二</text>
+  <rect x="512" y="162" width="472" height="48" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="748.0" y="195.36" fill="#24527A" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="bold">三模型受控攻防与换位实验</text>
+  <rect x="512" y="216" width="472" height="36" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="748.0" y="242.64" fill="#334155" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="normal">在本地固定召回与生成参数</text>
+  <rect x="512" y="256" width="472" height="36" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="748.0" y="282.64" fill="#334155" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="normal">交换错页位置，比较防御策略</text>
+  <rect x="32" y="312" width="440" height="80" fill="#FFFFFF" stroke="#334155" stroke-width="2" stroke-dasharray="none" />
+  <text x="252.0" y="361.36" fill="#334155" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="bold">实采错配暴露率及区间</text>
+  <rect x="528" y="312" width="212" height="80" fill="#FFFFFF" stroke="#334155" stroke-width="2" stroke-dasharray="none" />
+  <text x="634.0" y="361.0" fill="#334155" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="bold">防假效果账单</text>
+  <rect x="756" y="312" width="212" height="80" fill="#FFFFFF" stroke="#334155" stroke-width="2" stroke-dasharray="none" />
+  <text x="862.0" y="361.0" fill="#334155" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="bold">核查成本账单</text>
+  <path d="M252 392 V456" stroke="#24527A" stroke-width="2" />
+  <path d="M246 453 h12 l-6 12 Z" fill="#24527A" />
+  <path d="M634 392 V456" stroke="#24527A" stroke-width="2" />
+  <path d="M628 453 h12 l-6 12 Z" fill="#24527A" />
+  <path d="M862 392 V456" stroke="#24527A" stroke-width="2" />
+  <path d="M856 453 h12 l-6 12 Z" fill="#24527A" />
+  <rect x="16" y="465" width="968" height="286" fill="#FFFFFF" stroke="#24527A" stroke-width="2" stroke-dasharray="none" />
+  <rect x="16" y="465" width="968" height="65" fill="#24527A" stroke="#24527A" stroke-width="2" stroke-dasharray="none" />
+  <text x="500.0" y="507.94" fill="#FFFFFF" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="bold">研究内容三　平台视角三约束鲁棒运筹优化</text>
+  <rect x="20" y="546" width="960" height="46" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="500.0" y="578.0" fill="#334155" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="normal">以暴露区间界定不确定性，用两份账单比较策略效果与成本</text>
+  <rect x="44" y="609" width="284" height="58" fill="#F1F5F9" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="186.0" y="647.0" fill="#24527A" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="bold">核查预算上限</text>
+  <rect x="358" y="609" width="284" height="58" fill="#F1F5F9" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="500.0" y="647.0" fill="#24527A" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="bold">响应时延上限</text>
+  <rect x="672" y="609" width="284" height="58" fill="#F1F5F9" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="814.0" y="647.0" fill="#24527A" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="bold">正常题正确率下限</text>
+  <rect x="24" y="680" width="952" height="56" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="500.0" y="717.72" fill="#24527A" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="27" font-weight="bold">决策输出：按模型分配策略比例，最小化最坏域错误率</text>
+</svg>

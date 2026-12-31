@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="midterm_research_content_cn" name="研究内容">
+    <mxGraphModel grid="0" page="1" pageScale="1" pageWidth="1000" pageHeight="768" background="#FFFFFF" shadow="0" math="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="生成式引擎优化（GEO）中的信源错配与防御决策" style="rectangle;rounded=0;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeWidth=2;shadow=0;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=34;fontColor=#24527A;fontStyle=1;dashed=0;" parent="1" vertex="1">
+          <mxGeometry x="10" y="10" width="980" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="" style="rectangle;rounded=0;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeWidth=2;shadow=0;fillColor=#F1F5F9;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#24527A;fontStyle=1;dashed=0;" parent="1" vertex="1">
+          <mxGeometry x="16" y="90" width="472" height="318" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="研究内容一" style="rectangle;rounded=0;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeWidth=2;shadow=0;fillColor=#24527A;strokeColor=#24527A;fontFamily=Microsoft YaHei;fontSize=27;fontColor=#FFFFFF;fontStyle=1;dashed=0;" parent="1" vertex="1">
+          <mxGeometry x="16" y="90" width="472" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="四平台高风险实采与信源错配测量" style="rectangle;rounded=0;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeWidth=2;shadow=0;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=26;fontColor=#24527A;fontStyle=1;dashed=0;" parent="1" vertex="1">
+          <mxGeometry x="16" y="162" width="472" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="采集高风险问题的可见引用页" style="rectangle;rounded=0;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeWidth=2;shadow=0;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=24;fontColor=#334155;fontStyle=0;dashed=0;" parent="1" vertex="1">
+          <mxGeometry x="16" y="216" width="472" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="对照网站代理评级与页面判定" style="rectangle;rounded=0;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeWidth=2;shadow=0;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=24;fontColor=#334155;fontStyle=0;dashed=0;" parent="1" vertex="1">
+          <mxGeometry x="16" y="256" width="472" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="" style="rectangle;rounded=0;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeWidth=2;shadow=0;fillColor=#F1F5F9;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#24527A;fontStyle=1;dashed=0;" parent="1" vertex="1">
+          <mxGeometry x="512" y="90" width="472" height="318" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="研究内容二" style="rectangle;rounded=0;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeWidth=2;shadow=0;fillColor=#24527A;strokeColor=#24527A;fontFamily=Microsoft YaHei;fontSize=27;fontColor=#FFFFFF;fontStyle=1;dashed=0;" parent="1" vertex="1">
+          <mxGeometry x="512" y="90" width="472" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="三模型受控攻防与换位实验" style="rectangle;rounded=0;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeWidth=2;shadow=0;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=26;fontColor=#24527A;fontStyle=1;dashed=0;" parent="1" vertex="1">
+          <mxGeometry x="512" y="162" width="472" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="在本地固定召回与生成参数" style="rectangle;rounded=0;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeWidth=2;shadow=0;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=24;fontColor=#334155;fontStyle=0;dashed=0;" parent="1" vertex="1">
+          <mxGeometry x="512" y="216" width="472" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="交换错页位置，比较防御策略" style="rectangle;rounded=0;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeWidth=2;shadow=0;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=24;fontColor=#334155;fontStyle=0;dashed=0;" parent="1" vertex="1">
+          <mxGeometry x="512" y="256" width="472" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="实采错配暴露率及区间" style="rectangle;rounded=0;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeWidth=2;shadow=0;fillColor=#FFFFFF;strokeColor=#334155;fontFamily=Microsoft YaHei;fontSize=26;fontColor=#334155;fontStyle=1;dashed=0;" parent="1" vertex="1">
+          <mxGeometry x="32" y="312" width="440" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="防假效果账单" style="rectangle;rounded=0;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeWidth=2;shadow=0;fillColor=#FFFFFF;strokeColor=#334155;fontFamily=Microsoft YaHei;fontSize=25;fontColor=#334155;fontStyle=1;dashed=0;" parent="1" vertex="1">
+          <mxGeometry x="528" y="312" width="212" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="核查成本账单" style="rectangle;rounded=0;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeWidth=2;shadow=0;fillColor=#FFFFFF;strokeColor=#334155;fontFamily=Microsoft YaHei;fontSize=25;fontColor=#334155;fontStyle=1;dashed=0;" parent="1" vertex="1">
+          <mxGeometry x="756" y="312" width="212" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="1" edge="1" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;endSize=8;strokeWidth=2;strokeColor=#24527A;html=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="252" y="392" as="sourcePoint" />
+            <mxPoint x="252" y="465" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="17" parent="1" edge="1" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;endSize=8;strokeWidth=2;strokeColor=#24527A;html=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="634" y="392" as="sourcePoint" />
+            <mxPoint x="634" y="465" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="18" parent="1" edge="1" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;endSize=8;strokeWidth=2;strokeColor=#24527A;html=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="862" y="392" as="sourcePoint" />
+            <mxPoint x="862" y="465" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="19" value="" style="rectangle;rounded=0;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeWidth=2;shadow=0;fillColor=#FFFFFF;strokeColor=#24527A;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#24527A;fontStyle=1;dashed=0;" parent="1" vertex="1">
+          <mxGeometry x="16" y="465" width="968" height="286" as="geometry" />
+        </mxCell>
+        <mxCell id="20" value="研究内容三　平台视角三约束鲁棒运筹优化" style="rectangle;rounded=0;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeWidth=2;shadow=0;fillColor=#24527A;strokeColor=#24527A;fontFamily=Microsoft YaHei;fontSize=29;fontColor=#FFFFFF;fontStyle=1;dashed=0;" parent="1" vertex="1">
+          <mxGeometry x="16" y="465" width="968" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="21" value="以暴露区间界定不确定性，用两份账单比较策略效果与成本" style="rectangle;rounded=0;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeWidth=2;shadow=0;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=25;fontColor=#334155;fontStyle=0;dashed=0;" parent="1" vertex="1">
+          <mxGeometry x="20" y="546" width="960" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="22" value="核查预算上限" style="rectangle;rounded=0;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeWidth=2;shadow=0;fillColor=#F1F5F9;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=25;fontColor=#24527A;fontStyle=1;dashed=0;" parent="1" vertex="1">
+          <mxGeometry x="44" y="609" width="284" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="23" value="响应时延上限" style="rectangle;rounded=0;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeWidth=2;shadow=0;fillColor=#F1F5F9;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=25;fontColor=#24527A;fontStyle=1;dashed=0;" parent="1" vertex="1">
+          <mxGeometry x="358" y="609" width="284" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="24" value="正常题正确率下限" style="rectangle;rounded=0;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeWidth=2;shadow=0;fillColor=#F1F5F9;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=25;fontColor=#24527A;fontStyle=1;dashed=0;" parent="1" vertex="1">
+          <mxGeometry x="672" y="609" width="284" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="25" value="决策输出：按模型分配策略比例，最小化最坏域错误率" style="rectangle;rounded=0;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeWidth=2;shadow=0;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=27;fontColor=#24527A;fontStyle=1;dashed=0;" parent="1" vertex="1">
+          <mxGeometry x="24" y="680" width="952" height="56" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

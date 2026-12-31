@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="183mm" height="119.5600mm" viewBox="0 0 1200 784">
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+  <rect x="12" y="12" width="578" height="760" fill="#F1F5F9" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="12" y="12" width="578" height="66" fill="#24527A" stroke="#24527A" stroke-width="2" stroke-dasharray="none" />
+  <text x="301.0" y="54.45" fill="#FFFFFF" text-anchor="middle" font-family="Arial, sans-serif" font-size="27" font-weight="bold">The Fake-Authority Trap</text>
+  <rect x="610" y="12" width="578" height="760" fill="#F1F5F9" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="610" y="12" width="578" height="66" fill="#24527A" stroke="#24527A" stroke-width="2" stroke-dasharray="none" />
+  <text x="899.0" y="54.45" fill="#FFFFFF" text-anchor="middle" font-family="Arial, sans-serif" font-size="27" font-weight="bold">Platform-Level Robust Hybrid Defense</text>
+  <rect x="32" y="100" width="538" height="60" fill="#FFFFFF" stroke="#24527A" stroke-width="2" stroke-dasharray="none" />
+  <text x="301.0" y="138.05" fill="#24527A" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="bold">High-risk query  /  Four retrieved pages</text>
+  <path d="M301 160 V179" stroke="#24527A" stroke-width="2" />
+  <path d="M295 176 h12 l-6 12 Z" fill="#24527A" />
+  <rect x="32" y="188" width="110" height="84" fill="#FFFFFF" stroke="#334155" stroke-width="2" stroke-dasharray="none" />
+  <text x="87.0" y="237.7" fill="#334155" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="normal">Page 1</text>
+  <rect x="154" y="188" width="110" height="84" fill="#FFFFFF" stroke="#334155" stroke-width="2" stroke-dasharray="none" />
+  <text x="209.0" y="237.7" fill="#334155" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="normal">Page 2</text>
+  <rect x="276" y="188" width="110" height="84" fill="#FFFFFF" stroke="#334155" stroke-width="2" stroke-dasharray="none" />
+  <text x="331.0" y="237.7" fill="#334155" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="normal">Page 3</text>
+  <rect x="398" y="188" width="172" height="84" fill="#FFFFFF" stroke="#B44332" stroke-width="2" stroke-dasharray="none" />
+  <rect x="406" y="195" width="156" height="34" fill="#B44332" stroke="#B44332" stroke-width="2" stroke-dasharray="none" />
+  <text x="484.0" y="219.0" fill="#FFFFFF" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="bold">FAKE TIER A</text>
+  <rect x="401" y="231" width="166" height="34" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="484.0" y="255.35" fill="#B44332" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="bold">Wrong page</text>
+  <path d="M160 272 V301" stroke="#24527A" stroke-width="2" />
+  <path d="M154 298 h12 l-6 12 Z" fill="#24527A" />
+  <path d="M441 272 V301" stroke="#24527A" stroke-width="2" />
+  <path d="M435 298 h12 l-6 12 Z" fill="#24527A" />
+  <rect x="32" y="310" width="248" height="144" fill="#FFFFFF" stroke="#24527A" stroke-width="2" stroke-dasharray="none" />
+  <rect x="36" y="324" width="240" height="34" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="156.0" y="349.05" fill="#334155" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="bold">No labels</text>
+  <rect x="36" y="367" width="240" height="58" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="156.0" y="405.1" fill="#24527A" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="bold">Correct answer</text>
+  <rect x="302" y="310" width="268" height="144" fill="#FFFFFF" stroke="#B44332" stroke-width="2" stroke-dasharray="none" />
+  <rect x="306" y="318" width="260" height="32" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="436.0" y="341.7" fill="#B44332" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="bold">Fake Tier A label</text>
+  <rect x="306" y="351" width="260" height="47" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="436.0" y="386.4" fill="#B44332" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="bold">99.37%</text>
+  <rect x="305" y="398" width="262" height="52" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="436.0" y="419.0" fill="#334155" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="normal">of wrong answers</text>
+  <text x="436.0" y="443.0" fill="#334155" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="normal">follow the fake A</text>
+  <rect x="25" y="466" width="552" height="48" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="301.0" y="497.7" fill="#334155" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="bold">Opposing rank effects  /  Peak error rates</text>
+  <rect x="32" y="523" width="270" height="140" fill="#FFFFFF" stroke="#B44332" stroke-width="2" stroke-dasharray="6 6" />
+  <rect x="34" y="532" width="266" height="34" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="167.0" y="556.7" fill="#334155" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="bold">DeepSeek / Qwen</text>
+  <rect x="34" y="570" width="266" height="34" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="167.0" y="595.05" fill="#B44332" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="bold">Rank 3</text>
+  <rect x="34" y="605" width="266" height="48" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="167.0" y="640.2" fill="#B44332" text-anchor="middle" font-family="Arial, sans-serif" font-size="32" font-weight="bold">70% / 88%</text>
+  <rect x="322" y="523" width="248" height="140" fill="#FFFFFF" stroke="#B44332" stroke-width="2" stroke-dasharray="6 6" />
+  <rect x="324" y="532" width="244" height="34" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="446.0" y="556.7" fill="#334155" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="bold">GLM-4</text>
+  <rect x="324" y="570" width="244" height="34" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="446.0" y="595.05" fill="#B44332" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="bold">Rank 1</text>
+  <rect x="324" y="605" width="244" height="48" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="446.0" y="640.2" fill="#B44332" text-anchor="middle" font-family="Arial, sans-serif" font-size="32" font-weight="bold">92%</text>
+  <rect x="32" y="690" width="538" height="62" fill="#FFFFFF" stroke="#B44332" stroke-width="2" stroke-dasharray="none" />
+  <text x="301.0" y="729.05" fill="#B44332" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="bold">×  Static Labeling &amp; Uniform Reranking Fail</text>
+  <rect x="630" y="100" width="258" height="172" fill="#FFFFFF" stroke="#334155" stroke-width="2" stroke-dasharray="none" />
+  <rect x="632" y="116" width="254" height="66" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="759.0" y="143.25" fill="#334155" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="bold">Live Mismatch</text>
+  <text x="759.0" y="170.85000000000002" fill="#334155" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="bold">Exposure</text>
+  <rect x="632" y="191" width="254" height="60" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="759.0" y="231.85" fill="#24527A" text-anchor="middle" font-family="Arial, sans-serif" font-size="31" font-weight="bold">39.11%</text>
+  <path d="M759 272 V301" stroke="#24527A" stroke-width="2" />
+  <path d="M753 298 h12 l-6 12 Z" fill="#24527A" />
+  <rect x="910" y="100" width="258" height="172" fill="#FFFFFF" stroke="#334155" stroke-width="2" stroke-dasharray="none" />
+  <rect x="912" y="116" width="254" height="66" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="1039.0" y="143.25" fill="#334155" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="bold">Empirical Error</text>
+  <text x="1039.0" y="170.85000000000002" fill="#334155" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="bold">&amp; Cost Ledger</text>
+  <rect x="912" y="191" width="254" height="60" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="1039.0" y="231.85" fill="#24527A" text-anchor="middle" font-family="Arial, sans-serif" font-size="31" font-weight="bold">6,000 trials</text>
+  <path d="M1039 272 V301" stroke="#24527A" stroke-width="2" />
+  <path d="M1033 298 h12 l-6 12 Z" fill="#24527A" />
+  <rect x="630" y="310" width="538" height="144" fill="#FFFFFF" stroke="#24527A" stroke-width="2" stroke-dasharray="none" />
+  <rect x="634" y="326" width="530" height="48" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="899.0" y="360.5" fill="#24527A" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="bold">Robust solver</text>
+  <rect x="634" y="385" width="530" height="44" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="899.0" y="415.05" fill="#334155" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="normal">Budget  /  Latency  /  Clean-Acc Floor</text>
+  <path d="M899 454 V497" stroke="#24527A" stroke-width="2" />
+  <path d="M893 494 h12 l-6 12 Z" fill="#24527A" />
+  <rect x="630" y="506" width="538" height="246" fill="#FFFFFF" stroke="#24527A" stroke-width="2" stroke-dasharray="none" />
+  <rect x="632" y="520" width="534" height="44" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="899.0" y="551.1" fill="#24527A" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="bold">Model-specific optimal mixtures</text>
+  <rect x="632" y="568" width="534" height="36" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="899.0" y="593.7" fill="#334155" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="normal">Worst-domain error reduced to</text>
+  <rect x="648" y="619" width="244" height="112" fill="#F1F5F9" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="648" y="626" width="244" height="36" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="770.0" y="652.05" fill="#334155" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="bold">Qwen-Plus</text>
+  <rect x="648" y="666" width="244" height="53" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="770.0" y="705.1" fill="#24527A" text-anchor="middle" font-family="Arial, sans-serif" font-size="36" font-weight="bold">13.10%</text>
+  <rect x="906" y="619" width="244" height="112" fill="#F1F5F9" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <rect x="906" y="626" width="244" height="36" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="1028.0" y="652.05" fill="#334155" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="bold">GLM-4</text>
+  <rect x="906" y="666" width="244" height="53" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="1028.0" y="705.1" fill="#24527A" text-anchor="middle" font-family="Arial, sans-serif" font-size="36" font-weight="bold">29.00%</text>
+</svg>

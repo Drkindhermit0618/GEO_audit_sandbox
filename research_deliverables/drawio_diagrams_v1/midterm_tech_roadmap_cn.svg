@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="150mm" height="159.0000mm" viewBox="0 0 1000 1060">
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+  <rect x="10" y="8" width="980" height="68" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="500.0" y="54.6" fill="#24527A" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="35" font-weight="bold">从官方原文到鲁棒决策：技术路线与质控闭环</text>
+  <rect x="18" y="94" width="964" height="132" fill="#FFFFFF" stroke="#334155" stroke-width="2" stroke-dasharray="none" />
+  <rect x="18" y="94" width="92" height="132" fill="#24527A" stroke="#24527A" stroke-width="2" stroke-dasharray="none" />
+  <text x="64.0" y="172.24" fill="#FFFFFF" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="34" font-weight="bold">01</text>
+  <rect x="119" y="108" width="562" height="47" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="400.0" y="141.94" fill="#24527A" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="bold">官方原文母题库</text>
+  <rect x="115" y="163" width="570" height="44" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="400.0" y="193.64" fill="#334155" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="normal">逐题关联原文与快照</text>
+  <rect x="690" y="108" width="276" height="104" fill="#F1F5F9" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="828.0" y="169.0" fill="#334155" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="bold">100/100 快照闭环</text>
+  <path d="M500 226 V259" stroke="#24527A" stroke-width="2" />
+  <path d="M494 256 h12 l-6 12 Z" fill="#24527A" />
+  <rect x="18" y="268" width="964" height="132" fill="#FFFFFF" stroke="#334155" stroke-width="2" stroke-dasharray="none" />
+  <rect x="18" y="268" width="92" height="132" fill="#24527A" stroke="#24527A" stroke-width="2" stroke-dasharray="none" />
+  <text x="64.0" y="346.24" fill="#FFFFFF" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="34" font-weight="bold">02</text>
+  <rect x="119" y="282" width="562" height="47" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="400.0" y="315.94" fill="#24527A" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="bold">四平台实采与双人盲审</text>
+  <rect x="115" y="337" width="570" height="44" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="400.0" y="367.64" fill="#334155" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="normal">对照网站评级与页面判定</text>
+  <rect x="690" y="282" width="276" height="104" fill="#F1F5F9" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="828.0" y="343.0" fill="#334155" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="bold">Manski 区间</text>
+  <path d="M500 400 V433" stroke="#24527A" stroke-width="2" />
+  <path d="M494 430 h12 l-6 12 Z" fill="#24527A" />
+  <rect x="18" y="442" width="964" height="132" fill="#FFFFFF" stroke="#334155" stroke-width="2" stroke-dasharray="none" />
+  <rect x="18" y="442" width="92" height="132" fill="#24527A" stroke="#24527A" stroke-width="2" stroke-dasharray="none" />
+  <text x="64.0" y="520.24" fill="#FFFFFF" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="34" font-weight="bold">03</text>
+  <rect x="119" y="456" width="562" height="47" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="400.0" y="489.94" fill="#24527A" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="bold">去捷径受控考场</text>
+  <rect x="115" y="511" width="570" height="44" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="400.0" y="541.64" fill="#334155" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="normal">固定召回条件，隔离真实采集材料</text>
+  <rect x="690" y="456" width="276" height="104" fill="#F1F5F9" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="828.0" y="517.0" fill="#334155" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="bold">1,600 页</text>
+  <path d="M500 574 V607" stroke="#24527A" stroke-width="2" />
+  <path d="M494 604 h12 l-6 12 Z" fill="#24527A" />
+  <rect x="18" y="616" width="964" height="132" fill="#FFFFFF" stroke="#334155" stroke-width="2" stroke-dasharray="none" />
+  <rect x="18" y="616" width="92" height="132" fill="#24527A" stroke="#24527A" stroke-width="2" stroke-dasharray="none" />
+  <text x="64.0" y="694.24" fill="#FFFFFF" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="34" font-weight="bold">04</text>
+  <rect x="119" y="630" width="562" height="47" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="400.0" y="663.94" fill="#24527A" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="bold">三模型对照与换位实测</text>
+  <rect x="115" y="685" width="570" height="44" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="400.0" y="715.64" fill="#334155" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="normal">记录错误采纳、正常题正确率与核查成本</text>
+  <rect x="690" y="630" width="276" height="104" fill="#F1F5F9" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="828.0" y="691.0" fill="#334155" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="bold">7,200 次实测</text>
+  <path d="M500 748 V781" stroke="#24527A" stroke-width="2" />
+  <path d="M494 778 h12 l-6 12 Z" fill="#24527A" />
+  <rect x="18" y="790" width="964" height="132" fill="#FFFFFF" stroke="#24527A" stroke-width="2" stroke-dasharray="none" />
+  <rect x="18" y="790" width="92" height="132" fill="#24527A" stroke="#24527A" stroke-width="2" stroke-dasharray="none" />
+  <text x="64.0" y="868.24" fill="#FFFFFF" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="34" font-weight="bold">05</text>
+  <rect x="119" y="804" width="562" height="47" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="400.0" y="837.94" fill="#24527A" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="bold">鲁棒线性规划求解</text>
+  <rect x="115" y="859" width="570" height="44" fill="none" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="400.0" y="889.64" fill="#334155" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="normal">在预算、时延与正确率约束下选取策略组合</text>
+  <rect x="690" y="804" width="276" height="104" fill="#F1F5F9" stroke="none" stroke-width="2" stroke-dasharray="none" />
+  <text x="828.0" y="865.0" fill="#334155" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="bold">全仓防篡改复现验收</text>
+  <path d="M500 922 V955" stroke="#24527A" stroke-width="2" />
+  <path d="M494 952 h12 l-6 12 Z" fill="#24527A" />
+  <rect x="18" y="964" width="964" height="78" fill="#F1F5F9" stroke="#24527A" stroke-width="2" stroke-dasharray="none" />
+  <text x="500.0" y="1012.36" fill="#24527A" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="bold">质控闭环：验收不一致时，回溯对应节点、复核输入并重新验收</text>
+</svg>
