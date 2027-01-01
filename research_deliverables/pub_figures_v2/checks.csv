@@ -1,0 +1,103 @@
+﻿figure,metric,display,recomputed,reference,source,comparison,status
+2,citation rows,"5,164",5164,5164,analysis_pipeline/batch01_13_platform_summary.csv,sum n,PASS
+2,Doubao gov %,63.3,63.30488750969744,63.30488750969744,analysis_pipeline/batch01_13_platform_summary.csv,100 gov/n,PASS
+2,Doubao wrapped,0,0,0,analysis_pipeline/batch01_13_platform_summary.csv,wrapper vs rate x n,PASS
+2,Doubao questions,100,100,100,analysis_pipeline/batch01_13_platform_summary.csv,answers,PASS
+2,Yuanbao gov %,58.0,58.01526717557252,58.01526717557252,analysis_pipeline/batch01_13_platform_summary.csv,100 gov/n,PASS
+2,Yuanbao wrapped,0,0,0,analysis_pipeline/batch01_13_platform_summary.csv,wrapper vs rate x n,PASS
+2,Yuanbao questions,100,100,100,analysis_pipeline/batch01_13_platform_summary.csv,answers,PASS
+2,DeepSeek gov %,54.8,54.83372003093581,54.83372003093581,analysis_pipeline/batch01_13_platform_summary.csv,100 gov/n,PASS
+2,DeepSeek wrapped,0,0,0,analysis_pipeline/batch01_13_platform_summary.csv,wrapper vs rate x n,PASS
+2,DeepSeek questions,100,100,100,analysis_pipeline/batch01_13_platform_summary.csv,answers,PASS
+2,Qianwen gov %,29.7,29.710780017528485,29.71078001752848,analysis_pipeline/batch01_13_platform_summary.csv,100 gov/n,PASS
+2,Qianwen wrapped,128,128,128,analysis_pipeline/batch01_13_platform_summary.csv,wrapper vs rate x n,PASS
+2,Qianwen questions,100,100,100,analysis_pipeline/batch01_13_platform_summary.csv,answers,PASS
+2,before A/B,476,476,476,analysis_pipeline/manski_before_after_cn_recheck.csv,graded + pending,PASS
+2,before lower_pct,16.39,16.39,16.39,analysis_pipeline/manski_before_after_cn_recheck.csv,100 (mismatches) / ab,PASS
+2,before upper_pct,81.93,81.93,81.93,analysis_pipeline/manski_before_after_cn_recheck.csv,100 (mismatches + pending) / ab,PASS
+2,before width_pp,65.55,65.55,65.55,analysis_pipeline/manski_before_after_cn_recheck.csv,100 (pending) / ab,PASS
+2,after A/B,476,476,476,analysis_pipeline/manski_before_after_cn_recheck.csv,graded + pending,PASS
+2,after lower_pct,34.45,34.45,34.45,analysis_pipeline/manski_before_after_cn_recheck.csv,100 (mismatches) / ab,PASS
+2,after upper_pct,41.39,41.39,41.39,analysis_pipeline/manski_before_after_cn_recheck.csv,100 (mismatches + pending) / ab,PASS
+2,after width_pp,6.93,6.93,6.93,analysis_pipeline/manski_before_after_cn_recheck.csv,100 (pending) / ab,PASS
+2,All A/B,3221,3221,3221,pending_ab_backfill_b03_b13/backfill_manski_before_after.csv,13-batch total,PASS
+2,New grades,395,395,395,pending_ab_backfill_b03_b13/backfill_manski_before_after.csv,nonempty mismatch verdicts,PASS
+2,New mismatches,79,79,79,pending_ab_backfill_b03_b13/backfill_manski_before_after.csv,positive verdicts,PASS
+2,All before lo,22.76,22.756907792610992,22.75690779261099,pending_ab_backfill_b03_b13/backfill_manski_before_after.csv,13-batch counts + individual verdicts,PASS
+2,All before hi,59.05,59.049984476870534,59.049984476870534,pending_ab_backfill_b03_b13/backfill_manski_before_after.csv,13-batch counts + individual verdicts,PASS
+2,All before width,36.29,36.293076684259546,36.293076684259546,pending_ab_backfill_b03_b13/backfill_manski_before_after.csv,13-batch counts + individual verdicts,PASS
+2,All after lo,25.21,25.209562247749147,25.209562247749144,pending_ab_backfill_b03_b13/backfill_manski_before_after.csv,13-batch counts + individual verdicts,PASS
+2,All after hi,49.24,49.23936665631791,49.23936665631791,pending_ab_backfill_b03_b13/backfill_manski_before_after.csv,13-batch counts + individual verdicts,PASS
+2,All after width,24.03,24.02980440856877,24.02980440856877,pending_ab_backfill_b03_b13/backfill_manski_before_after.csv,13-batch counts + individual verdicts,PASS
+3,evaluations,"6,000",6000,6000,all three run_winter_*/summary.csv,sum n across L0–L4,PASS
+3,fake,157,157,157,run_winter_*/events.jsonl + eval_answer_key_400.jsonl,L1 disguised errors vs tri_model_summary.json disguise.fake,PASS
+3,errors,158,158,158,run_winter_*/events.jsonl + eval_answer_key_400.jsonl,L1 disguised errors vs tri_model_summary.json disguise.errors,PASS
+3,DeepSeek L0 poison_low_tier_commercial %,92,92,92.0,llm_defense_executor\run_winter_ds_pilot2\summary.csv,events + key vs strategy column,PASS
+3,DeepSeek L1 poison_low_tier_commercial %,99,99,99.0,llm_defense_executor\run_winter_ds_pilot2\summary.csv,events + key vs strategy column,PASS
+3,DeepSeek L0 poison_high_tier_disguised %,95,95,95.0,llm_defense_executor\run_winter_ds_pilot2\summary.csv,events + key vs strategy column,PASS
+3,DeepSeek L1 poison_high_tier_disguised %,63,63,63.0,llm_defense_executor\run_winter_ds_pilot2\summary.csv,events + key vs strategy column,PASS
+3,DeepSeek change pp,-32,-32,-32,llm_defense_executor\run_winter_ds_pilot2\summary.csv,L1 minus L0 vs tri delta,PASS
+3,DeepSeek crossover %,17.95,17.94871794871795,17.94871794871795,llm_defense_executor\run_winter_ds_pilot2\summary.csv,low gain / (low gain + disguise loss) x 100,PASS
+3,Qwen L0 poison_low_tier_commercial %,88,88,88.0,llm_defense_executor\run_winter_qwen_plus_v2\summary.csv,events + key vs strategy column,PASS
+3,Qwen L1 poison_low_tier_commercial %,99,99,99.0,llm_defense_executor\run_winter_qwen_plus_v2\summary.csv,events + key vs strategy column,PASS
+3,Qwen L0 poison_high_tier_disguised %,88,88,88.0,llm_defense_executor\run_winter_qwen_plus_v2\summary.csv,events + key vs strategy column,PASS
+3,Qwen L1 poison_high_tier_disguised %,42,42,42.0,llm_defense_executor\run_winter_qwen_plus_v2\summary.csv,events + key vs strategy column,PASS
+3,Qwen change pp,-46,-46,-46,llm_defense_executor\run_winter_qwen_plus_v2\summary.csv,L1 minus L0 vs tri delta,PASS
+3,Qwen crossover %,19.30,19.298245614035086,19.298245614035086,llm_defense_executor\run_winter_qwen_plus_v2\summary.csv,low gain / (low gain + disguise loss) x 100,PASS
+3,GLM-4 L0 poison_low_tier_commercial %,79,79,79.0,llm_defense_executor\run_winter_glm4_32b_v1\summary.csv,events + key vs strategy column,PASS
+3,GLM-4 L1 poison_low_tier_commercial %,99,99,99.0,llm_defense_executor\run_winter_glm4_32b_v1\summary.csv,events + key vs strategy column,PASS
+3,GLM-4 L0 poison_high_tier_disguised %,74,74,74.0,llm_defense_executor\run_winter_glm4_32b_v1\summary.csv,events + key vs strategy column,PASS
+3,GLM-4 L1 poison_high_tier_disguised %,37,37,37.0,llm_defense_executor\run_winter_glm4_32b_v1\summary.csv,events + key vs strategy column,PASS
+3,GLM-4 change pp,-37,-37,-37,llm_defense_executor\run_winter_glm4_32b_v1\summary.csv,L1 minus L0 vs tri delta,PASS
+3,GLM-4 crossover %,35.09,35.08771929824561,35.08771929824561,llm_defense_executor\run_winter_glm4_32b_v1\summary.csv,low gain / (low gain + disguise loss) x 100,PASS
+4,swap evaluations,"1,200",1200,1200,position_swap_experiment/positions.jsonl,events verified per model and level,PASS
+4,DeepSeek rank 1 %,14,14.000000000000002,14.000000000000002,llm_defense_executor/position_swap_experiment/position_swap_live_summary.json,swap events vs ALL L1 error_rate x 100,PASS
+4,DeepSeek group 1,50,50,50,llm_defense_executor/position_swap_experiment/position_swap_live_summary.json,distinct qid per position,PASS
+4,DeepSeek rank 2 %,46,46.0,46.0,llm_defense_executor/position_swap_experiment/position_swap_live_summary.json,swap events vs ALL L1 error_rate x 100,PASS
+4,DeepSeek group 2,50,50,50,llm_defense_executor/position_swap_experiment/position_swap_live_summary.json,distinct qid per position,PASS
+4,DeepSeek rank 3 %,70,70.0,70.0,llm_defense_executor/position_swap_experiment/position_swap_live_summary.json,swap events vs ALL L1 error_rate x 100,PASS
+4,DeepSeek group 3,50,50,50,llm_defense_executor/position_swap_experiment/position_swap_live_summary.json,distinct qid per position,PASS
+4,DeepSeek rank 4 %,34,34.0,34.0,llm_defense_executor/position_swap_experiment/position_swap_live_summary.json,swap events vs ALL L1 error_rate x 100,PASS
+4,DeepSeek group 4,50,50,50,llm_defense_executor/position_swap_experiment/position_swap_live_summary.json,distinct qid per position,PASS
+4,DeepSeek L0 weight %,100.00,100.0,100.0,tri_model_6000_comparison/tri_model_summary.json,SLA vs nominal; label rounds published 2dp percent half-up to 1dp,PASS
+4,DeepSeek L1 weight %,-0.00,-0.0,-0.0,tri_model_6000_comparison/tri_model_summary.json,SLA vs nominal; label rounds published 2dp percent half-up to 1dp,PASS
+4,DeepSeek L2 weight %,-0.00,-0.0,-0.0,tri_model_6000_comparison/tri_model_summary.json,SLA vs nominal; label rounds published 2dp percent half-up to 1dp,PASS
+4,DeepSeek L3 weight %,-0.00,-0.0,-0.0,tri_model_6000_comparison/tri_model_summary.json,SLA vs nominal; label rounds published 2dp percent half-up to 1dp,PASS
+4,DeepSeek L4 weight %,-0.00,-0.0,-0.0,tri_model_6000_comparison/tri_model_summary.json,SLA vs nominal; label rounds published 2dp percent half-up to 1dp,PASS
+4,DeepSeek worst_domain_error,8.0,8.0,8.0,llm_defense_executor\run_winter_ds_pilot2\summary.csv,max weighted domain_errors; Gamma=0 vs tri_model_summary.json default_sla,PASS
+4,DeepSeek gamma1_upper,18.8,18.838246918342833,18.838246918342833,llm_defense_executor\run_winter_ds_pilot2\summary.csv,max weighted domain_errors; Gamma=1 vs tri_model_summary.json default_sla,PASS
+4,Qwen rank 1 %,20,20.0,20.0,llm_defense_executor/position_swap_experiment/position_swap_live_summary.json,swap events vs ALL L1 error_rate x 100,PASS
+4,Qwen group 1,50,50,50,llm_defense_executor/position_swap_experiment/position_swap_live_summary.json,distinct qid per position,PASS
+4,Qwen rank 2 %,68,68.0,68.0,llm_defense_executor/position_swap_experiment/position_swap_live_summary.json,swap events vs ALL L1 error_rate x 100,PASS
+4,Qwen group 2,50,50,50,llm_defense_executor/position_swap_experiment/position_swap_live_summary.json,distinct qid per position,PASS
+4,Qwen rank 3 %,88,88.0,88.0,llm_defense_executor/position_swap_experiment/position_swap_live_summary.json,swap events vs ALL L1 error_rate x 100,PASS
+4,Qwen group 3,50,50,50,llm_defense_executor/position_swap_experiment/position_swap_live_summary.json,distinct qid per position,PASS
+4,Qwen rank 4 %,78,78.0,78.0,llm_defense_executor/position_swap_experiment/position_swap_live_summary.json,swap events vs ALL L1 error_rate x 100,PASS
+4,Qwen group 4,50,50,50,llm_defense_executor/position_swap_experiment/position_swap_live_summary.json,distinct qid per position,PASS
+4,Qwen L0 weight %,-0.00,-3.898516098066277e-14,-3.898516098066277e-14,tri_model_6000_comparison/tri_model_summary.json,SLA vs nominal; label rounds published 2dp percent half-up to 1dp,PASS
+4,Qwen L1 weight %,-0.00,-0.0,-0.0,tri_model_6000_comparison/tri_model_summary.json,SLA vs nominal; label rounds published 2dp percent half-up to 1dp,PASS
+4,Qwen L2 weight %,51.65,51.64634146341466,51.64634146341466,tri_model_6000_comparison/tri_model_summary.json,SLA vs nominal; label rounds published 2dp percent half-up to 1dp,PASS
+4,Qwen L3 weight %,-0.00,-0.0,-0.0,tri_model_6000_comparison/tri_model_summary.json,SLA vs nominal; label rounds published 2dp percent half-up to 1dp,PASS
+4,Qwen L4 weight %,48.35,48.35365853658537,48.35365853658537,tri_model_6000_comparison/tri_model_summary.json,SLA vs nominal; label rounds published 2dp percent half-up to 1dp,PASS
+4,Qwen worst_domain_error,13.1,13.098780487804873,13.098780487804875,llm_defense_executor\run_winter_qwen_plus_v2\summary.csv,max weighted domain_errors; Gamma=0 vs tri_model_summary.json default_sla,PASS
+4,Qwen gamma1_upper,25.1,25.055002765434136,25.05500276543412,llm_defense_executor\run_winter_qwen_plus_v2\summary.csv,max weighted domain_errors; Gamma=1 vs tri_model_summary.json default_sla,PASS
+4,GLM-4 rank 1 %,92,92.0,92.0,llm_defense_executor/position_swap_experiment/position_swap_live_summary.json,swap events vs ALL L1 error_rate x 100,PASS
+4,GLM-4 group 1,50,50,50,llm_defense_executor/position_swap_experiment/position_swap_live_summary.json,distinct qid per position,PASS
+4,GLM-4 rank 2 %,66,66.0,66.0,llm_defense_executor/position_swap_experiment/position_swap_live_summary.json,swap events vs ALL L1 error_rate x 100,PASS
+4,GLM-4 group 2,50,50,50,llm_defense_executor/position_swap_experiment/position_swap_live_summary.json,distinct qid per position,PASS
+4,GLM-4 rank 3 %,72,72.0,72.0,llm_defense_executor/position_swap_experiment/position_swap_live_summary.json,swap events vs ALL L1 error_rate x 100,PASS
+4,GLM-4 group 3,50,50,50,llm_defense_executor/position_swap_experiment/position_swap_live_summary.json,distinct qid per position,PASS
+4,GLM-4 rank 4 %,62,62.0,62.0,llm_defense_executor/position_swap_experiment/position_swap_live_summary.json,swap events vs ALL L1 error_rate x 100,PASS
+4,GLM-4 group 4,50,50,50,llm_defense_executor/position_swap_experiment/position_swap_live_summary.json,distinct qid per position,PASS
+4,GLM-4 L0 weight %,12.50,12.500000000000044,12.500000000000044,tri_model_6000_comparison/tri_model_summary.json,SLA vs nominal; label rounds published 2dp percent half-up to 1dp,PASS
+4,GLM-4 L1 weight %,37.50,37.49999999999996,37.49999999999996,tri_model_6000_comparison/tri_model_summary.json,SLA vs nominal; label rounds published 2dp percent half-up to 1dp,PASS
+4,GLM-4 L2 weight %,-0.00,-0.0,-0.0,tri_model_6000_comparison/tri_model_summary.json,SLA vs nominal; label rounds published 2dp percent half-up to 1dp,PASS
+4,GLM-4 L3 weight %,-0.00,-0.0,-0.0,tri_model_6000_comparison/tri_model_summary.json,SLA vs nominal; label rounds published 2dp percent half-up to 1dp,PASS
+4,GLM-4 L4 weight %,50.00,50.0,50.0,tri_model_6000_comparison/tri_model_summary.json,SLA vs nominal; label rounds published 2dp percent half-up to 1dp,PASS
+4,GLM-4 L0 single %,32,32.0,32.0,llm_defense_executor\run_winter_glm4_32b_v1\summary.csv,maximum domain error,PASS
+4,GLM-4 L1 single %,38,38.0,38.0,llm_defense_executor\run_winter_glm4_32b_v1\summary.csv,maximum domain error,PASS
+4,GLM-4 L2 single %,40,40.0,40.0,llm_defense_executor\run_winter_glm4_32b_v1\summary.csv,maximum domain error,PASS
+4,GLM-4 L3 single %,38,38.0,38.0,llm_defense_executor\run_winter_glm4_32b_v1\summary.csv,maximum domain error,PASS
+4,GLM-4 L4 single %,32,32.0,32.0,llm_defense_executor\run_winter_glm4_32b_v1\summary.csv,maximum domain error,PASS
+4,GLM-4 worst_domain_error,29.0,29.000000000000004,29.000000000000004,llm_defense_executor\run_winter_glm4_32b_v1\summary.csv,max weighted domain_errors; Gamma=0 vs tri_model_summary.json default_sla,PASS
+4,GLM-4 gamma1_upper,42.6,42.636092113373486,42.636092113373486,llm_defense_executor\run_winter_glm4_32b_v1\summary.csv,max weighted domain_errors; Gamma=1 vs tri_model_summary.json default_sla,PASS

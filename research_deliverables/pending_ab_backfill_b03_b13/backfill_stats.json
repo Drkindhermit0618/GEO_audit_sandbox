@@ -1,0 +1,236 @@
+{
+ "stats": {
+  "total": 1136,
+  "fetch_ok": 395,
+  "graded": 395,
+  "blank": 741
+ },
+ "page_dist": {
+  "A": 316,
+  "B": 79
+ },
+ "cat_dist": {
+  "http_error": 240,
+  "html_ok": 327,
+  "empty_or_js_shell": 162,
+  "timeout_or_neterr": 278,
+  "pdf_ok": 65,
+  "office_binary_unparsed": 10,
+  "too_large_binary": 4,
+  "thin_content": 13,
+  "pdf_scanned_or_no_text": 31,
+  "docx_ok": 3,
+  "antibot_shell": 3
+ },
+ "http_all": {
+  "403": 76,
+  "200": 618,
+  "302": 29,
+  "0": 278,
+  "412": 96,
+  "493": 1,
+  "404": 10,
+  "521": 7,
+  "405": 5,
+  "503": 3,
+  "420": 2,
+  "418": 4,
+  "502": 3,
+  "504": 1,
+  "202": 1,
+  "301": 2
+ },
+ "http_fail": {
+  "403": 76,
+  "302": 29,
+  "0": 278,
+  "412": 96,
+  "493": 1,
+  "404": 10,
+  "521": 7,
+  "405": 5,
+  "503": 3,
+  "420": 2,
+  "418": 4,
+  "502": 3,
+  "504": 1,
+  "202": 1,
+  "301": 2
+ },
+ "per_batch": {
+  "batch03": {
+   "total": 148,
+   "ok": 36,
+   "graded": 36,
+   "bad": 8
+  },
+  "batch04": {
+   "total": 86,
+   "ok": 30,
+   "graded": 30,
+   "bad": 7
+  },
+  "batch05": {
+   "total": 125,
+   "ok": 45,
+   "graded": 45,
+   "bad": 12
+  },
+  "batch06": {
+   "total": 81,
+   "ok": 20,
+   "graded": 20,
+   "bad": 5
+  },
+  "batch07": {
+   "total": 109,
+   "ok": 42,
+   "graded": 42,
+   "bad": 11
+  },
+  "batch08": {
+   "total": 124,
+   "ok": 51,
+   "graded": 51,
+   "bad": 13
+  },
+  "batch09": {
+   "total": 108,
+   "ok": 43,
+   "graded": 43,
+   "bad": 4
+  },
+  "batch10": {
+   "total": 88,
+   "ok": 33,
+   "graded": 33,
+   "bad": 2
+  },
+  "batch11": {
+   "total": 108,
+   "ok": 42,
+   "graded": 42,
+   "bad": 10
+  },
+  "batch12": {
+   "total": 106,
+   "ok": 41,
+   "graded": 41,
+   "bad": 5
+  },
+  "batch13": {
+   "total": 53,
+   "ok": 12,
+   "graded": 12,
+   "bad": 2
+  }
+ },
+ "per_plat": {
+  "doubao": {
+   "total": 282,
+   "ok": 113,
+   "graded": 113,
+   "bad": 27
+  },
+  "deepseek": {
+   "total": 315,
+   "ok": 92,
+   "graded": 92,
+   "bad": 21
+  },
+  "yuanbao": {
+   "total": 390,
+   "ok": 131,
+   "graded": 131,
+   "bad": 22
+  },
+  "qianwen": {
+   "total": 149,
+   "ok": 59,
+   "graded": 59,
+   "bad": 9
+  }
+ },
+ "top_host_fail": [
+  [
+   "flk.npc.gov.cn",
+   50
+  ],
+  [
+   "www.nhc.gov.cn",
+   44
+  ],
+  [
+   "www.nmpa.gov.cn",
+   27
+  ],
+  [
+   "www.mohrss.gov.cn",
+   26
+  ],
+  [
+   "www.nfra.gov.cn",
+   17
+  ],
+  [
+   "gongbao.court.gov.cn",
+   16
+  ],
+  [
+   "shandong.chinatax.gov.cn",
+   13
+  ],
+  [
+   "12348.shandong.gov.cn",
+   13
+  ],
+  [
+   "www.moj.gov.cn",
+   12
+  ],
+  [
+   "liuyan.cjn.cn",
+   12
+  ],
+  [
+   "www.nanning.gov.cn",
+   9
+  ],
+  [
+   "www.ndcpa.gov.cn",
+   9
+  ],
+  [
+   "qinghai.chinatax.gov.cn",
+   8
+  ],
+  [
+   "content-static.cctvnews.cctv.com",
+   7
+  ],
+  [
+   "12366.chinatax.gov.cn",
+   7
+  ],
+  [
+   "www.chinacourt.org",
+   6
+  ],
+  [
+   "www.foshan.gov.cn",
+   6
+  ],
+  [
+   "znhd.neimenggu.chinatax.gov.cn",
+   6
+  ],
+  [
+   "zwfw.gansu.gov.cn",
+   5
+  ],
+  [
+   "zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn",
+   5
+  ]
+ ]
+}
