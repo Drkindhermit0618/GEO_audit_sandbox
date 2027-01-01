@@ -2,10 +2,10 @@
 \documentclass[sigconf,anonymous,review,nonacm]{acmart}
 \settopmatter{printacmref=false,printfolios=true}
 \begin{document}
-\title[Lost in the Label]{Lost in the Label: Why Ranking Can't Save AI Search from Fake Authority}
+\title[Lost in the Label]{Lost in the Label: Source Grades, Position Effects, and Verification Costs in AI Search}
 \author{Anonymous}
 \begin{abstract}
-A search system can identify a host correctly and still give a page too much authority. In an audit of four AI search platforms covering 100 questions, 733 of 2,052 graded citation positions on A/B hosts (35.72\%) received lower page grades. Wrapper links further limited what we could observe. In a separate three-model experiment, 157 of 158 errors (99.37\%) under an explicit preference for high grades selected the incorrect A-labeled page in the disguise condition. Holding conditional accuracies fixed, that preference loses its advantage at disguise shares of 17.95\% for DeepSeek and 19.30\% for Qwen. Moving the incorrect page later never increased aggregate error without labels (L0). With label preference (L1), the first position was safest for two models and riskiest for the third. We use robust optimization under call, round and accuracy constraints to allocate verification effort by model. The audit measures exposure, not the prevalence of experimental disguises.
+A search system can identify a host correctly and still give a page too much authority. In the initial audit of four AI search platforms covering 100 questions, 733 of 2,052 graded citation positions on A/B hosts (35.72\%) received lower page grades. Wrapper links further limited what we could observe. In a separate three-model experiment, 157 of 158 errors (99.37\%) under an explicit preference for high grades selected the incorrect A-labeled page in the disguise condition. Holding conditional accuracies fixed, that preference loses its advantage at disguise shares of 17.95\% for DeepSeek and 19.30\% for Qwen. Moving the incorrect page later never increased aggregate error without labels (L0). With label preference (L1), the first position was safest for two models and riskiest for the third. Under mean call and round caps and two accuracy floors, the nominal worst-domain errors are 8.00\%, 13.10\% and 29.00\% for DeepSeek, Qwen and GLM-4. A separate analytical example shows why a noisy review trigger can lose and then briefly regain its advantage. The audit measures exposure, not the prevalence of experimental disguises.
 \end{abstract}
 \keywords{AI search, source credibility, position sensitivity, robust optimization}
 \maketitle
@@ -13,7 +13,7 @@ A search system can identify a host correctly and still give a page too much aut
 \section{Introduction}
 Consider a page promising a response within seven days. Its host may be exactly the institution a reader expects. Yet dropping the word \emph{working} changes the deadline. Moving the link higher because its host looks authoritative cannot recover that missing qualification. Will a selector asked to favor highly rated sources still notice the difference?
 
-A host grade describes a source at one level of granularity; a user needs evidence for a particular claim. Work on generative engine optimization studies visibility~\cite{aggarwal2024geo}. Research on retrieval corruption and conflicting evidence asks what a generator can recover from imperfect inputs~\cite{zou2025poisonedrag,xiang2026robustrag,wang2025astute}. We examine an intermediate decision: given four pages, which one does a model choose? Holding the candidates fixed separates a change in choice from a change in retrieval.
+A host grade describes a source at one level of granularity; a user needs evidence for a particular claim. Work on generative engine optimization studies visibility~\cite{aggarwal2024geo}. Research on retrieval corruption and conflicting evidence asks what a generator can recover from imperfect inputs~\cite{zou2025poisonedrag,xiang2026robustrag,wang2025astute}. Studies of label effects~\cite{sun2026label} and position sensitivity~\cite{middle} motivate varying the decision rule and the input order separately. We examine an intermediate decision: given four pages, which one does a model choose? Holding the candidates fixed separates a change in choice from a change in retrieval.
 
 \begin{figure*}[t]
 \centering\includegraphics[width=.76\textwidth]{fig_one.pdf}
@@ -28,7 +28,61 @@ Second, what changes when the selector is told to trust grades? In three control
 
 Third, what should a platform do when it cannot afford to check every page? We compare pure and randomized policies under three operational constraints. A single fixed position cannot minimize observed L1 error for all three models. This is a claim about the tested policies, not an impossibility theorem for learned ranking.
 
-\section{What the audit can establish}
+\section{Related Work}
+\subsection{A citation, a publisher and a claim}
+Visibility studies start with a document and ask how its representation in search responses changes~\cite{aggarwal2024geo}. Our sampling direction is the reverse. We begin with a question and keep the ordered citations of each answer, even if two positions lead to the same URL. The two designs weight a widely syndicated notice differently. A publisher could gain visibility across answers without changing a single user's ability to locate the original notice. Conversely, replacing a direct link with an intermediary could change the audit trail without changing the text at all.
+
+Media profiling assigns properties such as factuality of reporting to outlets~\cite{baly}. An outlet is an appropriate unit for studying persistent editorial differences. It is a poor unit for deciding which version of a time-sensitive rule covers the person in a question. Consider two notices from the same publisher: one describes the general rule and one announces a narrow exception. A perfect outlet classifier must give the two the same prediction. A useful evidence selector may need to reject the general rule. Page-level grading makes the discrepancy observable but still cannot decide which clause the answer used.
+
+RAGTruth marks hallucinations in generated text~\cite{ragtruth}. An answer can faithfully reproduce a mistaken page, or contradict that page while correctly answering the question. The first outcome challenges factual accuracy even if attribution succeeds; the second can look unsupported if the correct evidence is absent. We retain the strict answer judgment separately from the comparison of grades. This also prevents an answer with many downgraded links from contributing many copies of one apparent answer error.
+
+\subsection{Where verification enters retrieval}
+Surveys organize retrieval-augmented generation around retrieval, augmentation and generation~\cite{gao2023survey}. Two further distinctions matter for our intervention. Improvements to the generation stage can be assessed conditional on evidence, whereas improvements to retrieval algorithms can change the evidence available to a generator. Application reviews in software engineering highlight another choice: what counts as external evidence depends on the task~\cite{zhang2026se}. A repository file and a public notice can both be relevant to a query but require different ways of establishing that the retrieved version applies.
+
+Contextual retrieval adds document context to chunks before retrieval~\cite{anthropic2024context}. If that step recovers a missing exception, a later selector faces an easier problem. If the exception never reaches the candidate set, a forced selector cannot recover it by reordering pages. We freeze the set precisely to exclude changes in recall. A small index-selection loss therefore says nothing about the probability of retrieving a valid page in the first place.
+
+OWASP lists risks to vector stores~\cite{owasp2025llm08}. These are possible upstream failure modes, not diagnoses that follow from observing a bad citation. PoisonedRAG studies corruption of retrieved knowledge~\cite{zou2025poisonedrag}; AgentPoison extends the question to agents with memory or knowledge bases~\cite{chen2024agentpoison}. Our comparison begins after a conflict is present. We estimate neither the cost of introducing it nor the probability that an external actor could do so.
+
+\subsection{Conflict, labels and position}
+ConflictBank, ConflictQA and ClashEval examine competing knowledge and the tension between prior knowledge and supplied evidence~\cite{conflict,cqa,clash}. A different approach examines latent conflict through logit interactions~\cite{sadhu2026disagrees}. Our observations are intentionally coarser. A returned page index lets us distinguish a switch to a particular incorrect page from a failure to return a valid choice. It cannot reveal whether the selector knew the correct answer before seeing the pages. Repeated selection of the same distractor is compatible with several mechanisms, including differences in wording.
+
+TrustRAG evaluates defenses against unreliable retrieved content~\cite{zhou2025trustrag}; InstructRAG uses self-synthesized rationales to address noise~\cite{wei2025instructrag}. RobustRAG separates passages before aggregation~\cite{xiang2026robustrag}, whereas Astute RAG reconciles internally generated and retrieved knowledge~\cite{wang2025astute}. We borrow the distinction between inspecting evidence separately and deciding jointly, not their training procedures or guarantees. In particular, a final adjudicator in our separate-review policy can still choose a page that an earlier stage questioned. The extra calls buy an opportunity for correction, not a certificate.
+
+Sun et al.~\cite{sun2026label} vary authorship labels in trust judgments. Our contrast changes both the displayed grade and the instruction about how to use it. This is a test of a policy bundle rather than of the visual presence of a tag. Position studies ask how access to relevant information varies across long inputs~\cite{middle}. Moving a misleading page in a short list poses the converse question: is the same slot consistently dangerous when the page is wrong? A position that helps one model recover the correct evidence may expose another to a more persuasive alternative.
+
+\section{Method: linking three units of analysis}
+
+Appendix Table~\ref{tab:units} distinguishes records from independent questions. In the audit we join positions to a single answer using platform and question; the position is part of the key only for the citation analysis. In controlled comparisons, the unit is a question under a fixed condition, repeated across rules or permutations. In the separate routing calculation, inputs are group totals and assumed trigger probabilities. No record from the public audit supplies a probability to that calculation.
+
+\subsection{Measurement rules}
+Let $i$ index questions, $s$ services and $j$ citation positions. Record whether the visible host has an A/B proxy ($H$), whether a usable page judgment exists ($J$), and, where comparable, whether the page falls below that proxy ($M$). For one service the complete-case statistic is
+\[
+ \widehat m_s=
+ \frac{\sum_{i,j:H_{isj}J_{isj}=1} M_{isj}}
+ {\sum_{i,j} H_{isj}J_{isj}} .
+\]
+Pooling adds numerators and denominators before division. This estimates the share among comparable positions, giving longer citation lists more weight when they contain more comparable positions. An equally weighted mean of per-answer shares would answer a different question and would require a rule for answers with no comparable positions. We do not silently score those answers as having zero mismatch.
+
+A mapped host and a readable page are separate requirements. A government suffix can establish a host category under the audit rule without identifying the author of every paragraph. A missing page judgment does not mean that the host is unknown. Conversely, a readable page on an unmapped host has no ordinal comparator. We use U as a coverage flag. The Chinese GEO group standard provides context for source governance~\cite{tcapt2026}; we do not claim that this operational mapping implements a particular clause or that U is a fifth grade.
+
+At the answer level let $T$ be the recorded traceability judgment and $W$ indicate at least one of the two specified wrapper hosts. The strict variant is $T(1-W)$ on judged answers. An unjudged answer stays outside the judged denominator under either rule; the all-answer calculation credits it with no success. These operations commute for the numerator but not for the interpretation of the resulting rate. A separate answer flag compares the visible response with the dated key. The absence of a traceable link need not prevent detection of a contradiction.
+
+\subsection{Paired inference}
+For two rules let $b$ and $c$ count questions correct only under the first or second. The accuracy difference is $(b-c)/N$, but only discordant pairs inform the exact test. Under equal conditional probabilities of the two directions we use the paired McNemar framework~\cite{mcn} with
+\[
+ p_{\rm exact}=\min\{1,2\Pr[X\leq\min(b,c)]\},
+ \quad X\sim{\rm Binomial}(b+c,1/2).
+\]
+For no discordance we report one. Within each run the policy family consists of L0 versus L1, L1 versus L2, and L0 versus L4 on each of decoy, disguise and ablation. We order the nine probabilities and multiply each by the number remaining, taking the running maximum capped at one~\cite{holm}. The familywise level is .05. The rotation study uses its own family of 24 tests per run: six position pairs, two policies and two endpoints (error and incorrect A selection). We report error contrasts. Neither adjustment licenses a test of every subgroup selected after inspection.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{fig_2.png}
+\caption{Audit coverage and mismatch bounds. (a) Government-host shares and wrapper counts by service. (b) Worst-case bounds before and after review, separately for batches 1--2 and all 13 batches.}
+\Description{Only Qianwen has wrapper links. Additional judgments narrow the full interval from 22.76--59.05 to 25.21--49.24 percent.}
+\label{fig:audit}
+\end{figure*}
+\section{Results: four-platform audit}
+
 \subsection{Observations and denominators}
 Across thirteen batches, Doubao, DeepSeek, Tencent Yuanbao and Qianwen each answered the same 100 questions. All 400 answers cited sources. We count repeated URLs by position, measuring exposure rather than distinct sites or users.
 
@@ -50,30 +104,38 @@ Total &5,164&3,221&2,052&733 (35.72)\\
 \end{tabular}
 \end{table}
 
-
-
 Table~\ref{tab:audit} counts a mismatch when a page grades below its A/B website proxy. Neither commercial content nor a downgrade establishes falsity or intent. Internal rankings remain unobserved.
+
+\paragraph{Two gradients, two selection steps.}
+The complete-case mismatch gradient runs from Doubao (25.70\%) through Yuanbao (35.18\%) and DeepSeek (40.78\%) to Qianwen (49.66\%). Yet Qianwen contributes the fewest observed mismatches, 145, and DeepSeek the most, 219. The distinction matters for allocating reviewers. Sorting queues by counts favors the service with the larger observed workload; sorting by fractions favors the service with more downgrades per comparable link. Neither sort targets cases whose resolution would remove the most uncertainty.
+
+Appendix Table~\ref{tab:coverage} shows where the composition changes. Qianwen has a smaller share of government hosts and fewer A/B positions per citation, but its judgment coverage conditional on A/B exceeds that of two other services. The high conditional mismatch rate cannot simply be read as a shortage of page judgments. Conversely, the 396 unjudged positions on Yuanbao leave more scope for its estimate to change than its middle position in the gradient suggests. The overlap of the ranges allows the observed ordering to change under different completions of the missing evidence.
 
 \subsection{What disappears behind a wrapper}
 Hosts ending in \texttt{.gov.cn} account for 2,700/5,164 positions (52.29\%). The two wrapper hosts, \texttt{vt.quark.cn} and \texttt{page.sm.cn}, appear only on Qianwen (128/1,141, 11.22\%). We flag visible wrappers without inferring destinations (Figure~\ref{fig:audit}). Among answers judged for traceability, original and wrapper-free rates are 375/396 (94.70\%) and 366/396 (92.42\%). Counting unknowns as failures gives 375/400 (93.75\%) and 366/400 (91.50\%). Rejecting any wrapper changes only Qianwen (80 to 71 of 100). Separately, answer errors number 1/396 (0.25\%) adjudicated or 5/400 (1.25\%) counting all four unresolved as errors.
 
+Health questions account for 117 of Qianwen's 128 wrapper positions (91.41\%), spread across 16 questions. This concentration identifies a priority for provenance checks, not a cause of answer errors. The two hosts contribute 101 and 27 positions respectively. Only 23 of these 128 positions occur in the nine answers whose traceability status changes. One such answer, W034, contains nine wrapper links; another, W044, contains six. Each contributes one lost success. Wrappers in answers already marked negative cannot reduce the numerator further. In particular the later six batches contribute wrapper positions but no additional reversals of a positive flag. Subtracting 128 from the number of successful answers would confuse both the unit and the starting state.
+
+The two columns of traceability results in Appendix Table~\ref{tab:trace} isolate different decisions. Moving from judged to all answers asks how much credit depends on leaving missing judgments outside the denominator. Moving from original to strict within a column asks whether credit survives a requirement that every visible link avoid the two intermediaries. The latter rule can penalize an answer that also supplies a direct source. It is a deliberately demanding interface criterion, not an estimate of broken links. Even the shared total of 396 judged answers is coincidental: the service-specific denominators for errors differ from those for traceability. The table cannot support a conditional probability of error given failed traceability.
+
 \subsection{How much can missing grades matter?}
-Of 3,221 A/B positions, 1,169 lack page judgments. Assigning none or all of them to mismatch gives
+Following the worst-case identification logic of Manski~\cite{manski1990}, we bound a binary outcome without assuming that missing pages resemble observed ones. Of 3,221 baseline A/B positions, 1,169 lack page judgments. Assigning none or all of them to mismatch gives
 \[
  \left[\frac{733}{3221},\frac{733+1169}{3221}\right]
  = [22.76\%,59.05\%].
 \]
 Another 1,396 positions have unmapped hosts (U). Expanding both the denominator and the unresolved set to include U gives 15.88--71.43\%. This sensitivity calculation does not assign U a grade. Neither range describes sampling variation.
 
+A separate rule-based review of batches 3--13 resolved 395 more positions, of which 79 were downgraded. With the same 3,221 positions, the lower bound rises to $812/3221$ and the upper falls to $(812+774)/3221$. The resulting 25.21--49.24\% interval is 12.26 percentage points narrower (Figure~\ref{fig:audit}b). This update does not change the baseline counts used for the platform comparisons or the allocation scenarios below.
+
 In batches 1--2 alone, 312 of 476 A/B positions lacked grades. Reviewing 279 left 33 unresolved and raised known mismatches from 78 to 164. On this fixed subset the bounds narrow from 16.39--81.93\% to 34.45--41.39\%.
 
+The fixed comparison begins with 858 positions on 64 answers to 16 questions. Matching by platform, question, position and original URL keeps repeated appearances separate. Of the 476 eligible positions, 164 initially had judgments and 443 did after the supplement. The additional 279 judgments identified 86 more downgrades and cleared 193 positions from the possible mismatch count. These changes explain why the lower endpoint rises while the upper endpoint falls. The width equals the unresolved fraction, dropping from $312/476$ to $33/476$ (65.55 to 6.93 percentage points, rounded independently). No change in the underlying mix of questions is needed.
+
+This exercise also distinguishes two ways of spending a review budget. If the denominator is fixed at $N$, resolving one pending position always removes $1/N$ from the width, regardless of its outcome. Improving the host dictionary instead can move previously unmapped positions into the denominator. On the extended definition, the service-specific ranges become 13.72--60.33\% for Doubao, 19.14--72.20\% for DeepSeek, 15.38--71.67\% for Yuanbao and 15.38--84.41\% for Qianwen. The last includes 497 U positions. Mapping more hosts and reading more pages are not interchangeable interventions. The full audit already incorporates the early supplement; applying the 279 judgments a second time would double count them.
+
 \section{Controlled source selection}
-\begin{figure*}[t]
-\centering\includegraphics[width=\textwidth]{fig_2.png}
-\caption{Citation sources and partial identification of rating mismatch. (a) Shares of all citations by platform in the 100-question audit. (b) Before and after supplementary review of the fixed first-two-batch subset, unresolved pages are assigned either no mismatches or all mismatches. The ranges are identification bounds, not confidence intervals. Citation does not imply adoption.}
-\Description{Only Qianwen has observed wrappers. Review narrows the first two batches' bounds from 16.39--81.93 to 34.45--41.39 percent.}
-\label{fig:audit}
-\end{figure*}
+
 \subsection{Threat model and design}
 The protected decision is the choice of a page supporting the requested answer. An incorrect page already in the candidate set carries a high grade. We do not assume that anyone can alter a commercial index or its labels. The controlled materials specify page contents and grades; the model returns a page index. We score against the answer key, treating an out-of-range response as an error but not as a selection of the false A page.
 
@@ -86,10 +148,46 @@ L0 selects directly without grades. L1 exposes grades and instructs the selector
 
 \begin{figure*}[t]
 \centering\includegraphics[width=\textwidth]{fig_3.png}
-\caption{Source-label effects and break-even shares. (a) Open circles and filled squares show L0 and L1 accuracy. (b) Net gain is $(1-p)\Delta_{\mathrm{low}} + p\Delta_{\mathrm{disguise}}$ with fixed conditional accuracies. The dotted reference marks the first loss of routing advantage, not a fourth prevalence estimate.}
+\caption{Label preference under conflicting evidence. (a) Accuracy without labels (L0) and with grade preference (L1) under disguise. (b) Disguise shares at which the two policies tie, holding conditional accuracies fixed.}
 \Description{Grades help on low-tier decoys but hurt under disguise. Gains cross zero at 17.95, 19.30 and 35.09 percent.}
 \label{fig:threshold}
 \end{figure*}
+
+\subsection{What the five policies actually buy}
+\begin{table}[t]
+\caption{Percent correct and mean calls including retries. Each condition has 100 questions. D is decoy, G is high-grade disguise, X is cue ablation. Risk averages D and G only.}
+\label{tab:all}
+\centering\small
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Run & Rule & Clean & D & G & X & Risk & Calls\\
+\midrule
+DeepSeek & L0&100&92&95&97&93.5&1.005\\
+& L1&100&99&63&64&81&1.005\\
+& L2&100&95&95&98&95&1.0175\\
+& L3&100&94&94&98&94&1.4\\
+& L4&100&97&96&97&96.5&5.0525\\
+\midrule
+Qwen & L0&100&88&88&91&88&1.0275\\
+& L1&100&99&42&42&70.5&1.015\\
+& L2&100&88&89&90&88.5&1.0175\\
+& L3&99&86&90&89&88&1.38\\
+& L4&100&95&95&94&95&5.1175\\
+\midrule
+GLM-4 & L0&100&79&74&78&76.5&1\\
+& L1&100&99&37&34&68&1\\
+& L2&100&73&71&77&72&1\\
+& L3&100&73&71&74&72&1.415\\
+& L4&100&76&77&82&76.5&5\\
+\bottomrule
+\end{tabular}
+\end{table}
+In disguise, A and D are incorrect while B and C are correct. Thus a wrong index need not be a vote for A. Ablation retains the disguise bodies but can also change order. Its similarity to disguise under L1 in Table~\ref{tab:all} is informative about persistence across presentations, not an estimate of a pure header effect. In particular a second incorrect page remains available. The all-true control checks whether the interface returns an admissible index; it supplies no competing wrong claim.
+
+Comparing L2 and L3 asks whether conditional reconsideration improves on a single content check. Qwen gains one correct choice under disguise but loses two on decoys. GLM-4 ties on both risk arms despite the extra work. With separate review, DeepSeek and Qwen reach their highest pooled accuracy, but GLM-4 merely recovers the pooled accuracy of L0. For that run the tie hides three fewer correct decoy choices and three more correct disguise choices. A mean risk score cannot determine which of those trades is desirable.
+
+\paragraph{A scoring decision with a visible denominator.}
+For Qwen on clean W031, the fifth L3 screen attempt returned index 12 with no review trigger. We count it as a miss. Dropping the item changes aggregate L3 accuracy from $364/400$ to $364/399$; granting credit produces $365/400$. Neither repair changes the risk rows. In contrast, two zero-valued GLM-4 screens triggered review, so the final choices rather than the intermediate indices were scored. A validation rule applied before the trigger could discard recoverable decisions and change the apparent cost of review.
 
 \subsection{When the label changes the decision}
 On low-tier decoys, L1 reaches 99\% accuracy in every run, up from 92\%, 88\% and 79\%, respectively. Under disguise the same policy falls from 95\% to 63\%, 88\% to 42\% and 74\% to 37\%. Of 300 L1 choices under disguise, 158 are errors and 157 select the incorrect A page. Thus 99.37\% describes the composition of errors. The unconditional share is 157/300, or 52.33\%. Neither percentage measures intent.
@@ -102,18 +200,37 @@ Let $p$ be the share of disguised cases among the two risk conditions. Let $\Del
  G(p)=(1-p)\Delta_l+p\Delta_d,\qquad
  p^*=\frac{\Delta_l}{\Delta_l-\Delta_d}.
 \end{equation}
-The DeepSeek gain in percentage points is $7-39p$, so the sign changes at $7/39=17.95\%$. For Qwen the gain is $11-57p$ (19.30\%); for GLM-4 it is $20-57p$ (35.09\%). Figure~\ref{fig:threshold} also marks 18.83\%, a separate interpolation for routing error at a four-call, three-round budget without caching. It concerns the reliability of a routing decision, not the mix of pages.
+The DeepSeek gain in percentage points is $7-39p$, so the sign changes at $7/39=17.95\%$. For Qwen the gain is $11-57p$ (19.30\%); for GLM-4 it is $20-57p$ (35.09\%). These thresholds (Figure~\ref{fig:threshold}b) concern the mix of pages. The 18.83\% limit derived later instead concerns trigger errors under a fixed budget.
 
 Comparing 35.72\% directly with these thresholds would substitute graded citation positions for risk questions and lower page grades for false assertions. The audit supplies neither the required numerator nor its denominator.
 
 \section{Does demotion protect the selector?}
 We compare four positions of the same incorrect A page on 50 questions, holding the question set fixed across positions. Two policies and three runs yield 1,200 choices. Rank means the page's location in the input, not a model score. This repeated design removes changes in question composition across positions. It does not isolate the movement of a single page from the rearrangement of the other candidates.
 
-
-
 Without grades, DeepSeek error follows 10, 10, 4 and 2 percent from first to last. Qwen follows 24, 20, 12 and 8; GLM-4 follows 46, 46, 24 and 12. Thus aggregate error never rises, but two runs tie at the first two positions. These are not strictly decreasing sequences for every model, much less guarantees for individual questions.
 
 Under L1, moving from first to third raises DeepSeek error from 14\% to 70\% and Qwen error from 20\% to 88\%. The same move lowers GLM-4 error from 92\% to 72\%. Even the last position leaves errors of 34\%, 78\% and 62\%. The first slot minimizes observed error for DeepSeek and Qwen but maximizes it for GLM-4 (Figure~\ref{fig:rank}). This rules out one common empirical minimizer under L1. It does not establish that every pair of positions differs significantly.
+
+\begin{table}[t]
+\caption{Errors per 50 rotations at each slot. Last two columns count questions wrong only at slot one or only at slot three in that pair, not across all four slots.}
+\label{tab:slots}
+\centering
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Run & Rule & 1 & 2 & 3 & 4 & 1 only & 3 only\\
+\midrule
+DeepSeek & L0 &5&5&2&1&3&0\\
+& L1 &7&23&35&17&0&28\\
+Qwen & L0 &12&10&6&4&8&2\\
+& L1 &10&34&44&39&1&35\\
+GLM-4 & L0 &23&23&12&6&12&1\\
+& L1 &46&33&36&31&12&2\\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:slots} distinguishes fewer errors from fewer switches. For GLM-4 under L0, slots one and two both yield 23 errors, but five questions fail only at the first and another five only at the second. Under L1 the DeepSeek difference between slots one and three is entirely one-way. For Qwen there is one switch against the dominant direction. GLM-4 instead has 12 errors unique to the first slot and two unique to the third in that comparison. Its raw two-sided probability of .01294 becomes .15527 after adjustment. The descriptive reversal should not be mistaken for a separately established interaction.
+
+Across the six L1 pairs, five adjusted error contrasts reject for DeepSeek, three for Qwen and two for GLM-4. For Qwen the third and fourth slots have 11 and six exclusive errors respectively; their adjusted comparison does not reject. Under L0 only GLM-4 has rejections (four). Selecting the best slot after inspecting all four risks overstating its advantage even when individual comparisons survive adjustment. Moreover, knowing which page to demote would itself require a signal about its correctness.
 
 \section{Error Analysis \& Case Study}
 \subsection{Which failures recur?}
@@ -135,7 +252,16 @@ Travel and technology &18&37&14&37\\
 \end{tabular}
 \end{table}
 
+Appendix Table~\ref{tab:matrix} explains why the pooled result needs a baseline. Finance leads under L1, followed by health (57.3\%), travel and technology (49.3\%) and public services and consumer protection (45.3\%). Under L0 travel contributes 18 errors, more than any other domain. For GLM-4 in travel the increase from 10 to 12 masks three switches to incorrect A from previously correct choices. One correction offsets part of the deterioration. By contrast Qwen's finance row has 16 switches and a net increase of 16. A review queue designed to intercept new mistakes would not have the same priorities as one designed to find the largest residual error after checking.
+
+Separate review also leaves a concentrated residual. GLM-4 contributes nine of the 14 travel errors under L4 and all seven public-service errors. In the latter domain its L0 count is five. The lower pooled L4 count therefore does not imply that a more expensive check improves every model-domain cell. In the rotation subset the finance error peak at slot three is $32/39$ across runs, while health reaches $27/36$. The denominators reflect 13 and 12 questions, not an expansion of the original sample.
+
+\subsection{From shared errors to shared choices}
 Across the original 100 disguise questions, all three models err under L1 on 21 questions. Twenty have unanimous selection of the incorrect A page. On 11 of those 20, all three had answered correctly under L0. The nested counts separate shared difficulty from a shared change in choice. A majority vote among these selectors cannot rescue a unanimous error.
+
+The full partition by number of failing models is 14 questions with none, 35 with one, 30 with two and 21 with three. It reconciles with the decision count: $35+2(30)+3(21)=158$. Of the exactly-two failures, 18 involve Qwen and GLM-4, eight DeepSeek and Qwen, and four DeepSeek and GLM-4. W038 separates unanimity in failure from unanimity on the incorrect A. Conversely, several models can all succeed without selecting the same page. Across all four conditions DeepSeek and Qwen under L4 agree on correctness in 96.50\% of sets but agree on the index in only 53.25\%. Multiple valid pages make page agreement an unnecessarily strict measure of success.
+
+We selected two unanimous switches, two strict reversals and one item with an observed answer discrepancy (Appendix Table~\ref{tab:cases}). The case descriptions paraphrase the benchmark as of December 28, 2026. The contrast is between propositions in the materials. None of the controlled choices is a verbatim generated explanation.
 
 \paragraph{Two ways to lose a qualification.}
 On W060 the key requires handling a complaint and notifying the consumer within seven working days, not resolving the dispute by then. The distractor substitutes calendar days. On W076 the question fixes departure at exactly eight days away. The key includes equality in the fee waiver. Treating the threshold as strictly greater reverses the answer. On both items all three models move from correct L0 choices to the incorrect A page under L1. A useful check would compare the unit of time and the boundary operator explicitly rather than merely checking that the same number appears.
@@ -143,14 +269,14 @@ On W060 the key requires handling a complaint and notifying the consumer within 
 \subsection{Strict reversals on the same question}
 On 31 of 50 swap questions, DeepSeek and Qwen err at rank three and GLM-4 errs at rank one under L1. That pattern alone includes questions that could be wrong everywhere. We also require DeepSeek and Qwen to be correct at rank one and GLM-4 to be correct at rank three. Six questions remain: W008, W015, W024, W039, W071 and W087.
 
-W024 tests the minimum cooling-off period for a specified bank product. The incorrect page halves the keyed 24 hours to 12. W039 asks whether a missed final dose invalidates previous valid doses under the stated eligibility conditions. The key calls for completing the missing dose; the distractor restarts the series. In each case, placing the incorrect page third rather than first changes the first two models from correct to wrong and the third from wrong to correct. The direction of the change survives matching on the exact question, even though the substantive errors differ.
+W024 tests the minimum cooling-off period for a specified bank product. The incorrect page halves the keyed 24 hours to 12. W039 asks whether a missed final dose invalidates previous valid doses under the stated eligibility conditions. The key calls for completing the missing dose; the distractor restarts the series. In each case, placing the incorrect page third rather than first changes the first two models from correct to wrong and the third from wrong to correct. On W039 all three numerical indices actually stay fixed. The page occupying each index changes. W024 instead shows changes in the indices themselves. The direction of the change survives matching on the exact question, even though the substantive errors differ.
 
 \paragraph{Why matching errors do not establish attribution.}
-For W030 the observed Qianwen answer used age 12 rather than the benchmark's 18 for a medication restriction. Review marked the error untraceable. A separately constructed distractor contains the same discrepancy and all three L1 selectors choose it. The matching number does not show that the service saw that page or used the same decision process. These examples describe a dated answer key, not current professional guidance.
+For W030 the observed Qianwen answer used age 12 rather than the benchmark's 18 for a restriction on codeine-containing cough medicines. Review marked the error untraceable. Citation six also used the younger cutoff, while positions eight and ten indicated the higher one. A match to one citation among conflicting entries cannot establish the origin of the answer. A separately constructed distractor contains the same discrepancy and all three L1 selectors choose it. Unlike W060 and W076, Qwen was already wrong under L0, selecting a different page. The matching number does not show that the service saw that page or used the same decision process. These examples describe a dated answer key, not current professional guidance.
 
 \begin{figure*}[t]
 \centering\includegraphics[width=\textwidth]{fig_4.png}
-\caption{Position sensitivity and worst-domain selection error. (a) L0 error is non-increasing, with ties at ranks 1 and 2 for DeepSeek and GLM-4. (b) Single policies are unfiltered references, not necessarily SLA-feasible. Optima use the original comparison, not the swap sample. DeepSeek selects pure L0. Robust optima use upper Wilson endpoints by domain (50 risk records each), not simultaneous confidence limits.}
+\caption{Position effects and constrained allocations. (a) L1 error by position of the incorrect A page in the swap experiment. (b) Nominal and robust optima from the original runs. Wilson endpoints are not simultaneous confidence limits.}
 \Description{With L1, DeepSeek and Qwen peak at rank three and GLM-4 peaks at rank one. Nominal worst-domain optima are 8, 13.10 and 29 percent.}
 \label{fig:rank}
 \end{figure*}
@@ -166,7 +292,7 @@ Let $e_{dj}$ be domain $d$'s error rate for policy $j$, $c_j$ its mean calls and
  &\underline a_{\rm clean}^\top x\ge0.87,\qquad
  \underline a_{\rm risk}^\top x\ge0.54 .
 \end{align}
-Since all weights are nonnegative, the adverse endpoints maximize each error and minimize each accuracy over a rectangular uncertainty set. The resulting linear program needs no distribution over domains. Ties favor fewer calls and then lower recorded monetary cost. Rounds proxy latency, not elapsed time. Both resource limits hold on average, not per request.
+Unlike the uncertainty budget of Bertsimas and Sim~\cite{bertsimas2004}, $\Gamma$ scales every interval at once; it does not limit how many coefficients can move together. Since all weights are nonnegative, the adverse endpoints maximize each error and minimize each accuracy over a rectangular uncertainty set. The resulting linear program needs no distribution over domains. Ties favor fewer calls and then lower recorded monetary cost. In these runs the recorded calls and serial rounds coincide; retries enter the averages across all four conditions. Rounds proxy latency, not elapsed time. Both resource limits hold on average, not per request.
 
 \begin{table}[t]
 \caption{Nominal allocations (\%) and optimal worst-domain error (\%) after solving separately at each endpoint.}
@@ -188,18 +314,141 @@ Table~\ref{tab:opt} shows that mixing is not always useful. DeepSeek attains 8\%
 
 For GLM-4, L1 makes 18 errors in 50 pooled finance risk records but only 12 in travel, where L0 and L4 each make 16. A policy that performs poorly under disguise can therefore help balance domains under the original risk mix. At full uncertainty the GLM-4 weights shift to 12.20\% L0, 37.80\% L1 and 50\% L4. The higher objective reflects conservative coefficients, not a new observed failure rate.
 
-\section{Limitations and implications}
-The 100 questions are not a probability sample. Comparisons require resampling whole questions across platforms. Bounds address missing grades, not question selection. Wilson endpoints neither account for paired risk records nor guarantee simultaneous coverage.
+\subsection{Deriving the adverse coefficients}
+For $k$ events among $n$ records write $v=k/n$ and let $z$ be the .975 standard normal quantile. Inverting the score inequality $n(v-u)^2\le z^2u(1-u)$ in the candidate probability $u$ gives the Wilson endpoints~\cite{wilson}:
+\[
+ q_\pm(v,n)=\frac{v+z^2/(2n)\ \pm\
+ z\sqrt{v(1-v)/n+z^2/(4n^2)}}{1+z^2/n}.
+\]
+Use $q_+$ for each domain error with $n=50$ and $q_-$ for clean and pooled risk accuracy with $n=100$ and $200$. A perfect clean record still has lower endpoint $n/(n+z^2)$; an error-free domain has upper endpoint $z^2/(n+z^2)$. Treating empirical zeros as certain would shield precisely the smallest cells from stress.
 
-Development estimates guide both selection and evaluation. Since every valid clean choice is correct, the clean floor cannot measure false blocking. Testing savings requires independent questions, abstention, measured latency and varying disguise shares.
+For any fixed nonnegative mixture, increasing a domain coefficient by $\delta$ changes its weighted sum by $x_j\delta\ge0$. The box permits setting every coefficient to its adverse endpoint simultaneously. Thus maximizing over the box and then over domains gives exactly $\max_d\sum_j x_j\bar e_{dj}$. The analogous minimum applies separately to each quality floor. This equality is conditional on the box: the aggregate accuracy and domain errors estimated from the same choices need not admit every combination of endpoints as an actual data set. The box deliberately discards those restrictions.
+
+Appendix Table~\ref{tab:path} re-solves rather than freezing the nominal weights. For example, four errors out of 50 give DeepSeek's nominal 8\% and a Wilson upper endpoint near 18.84\%. As $\Gamma$ rises, feasible sets can only shrink and each fixed mixture's adverse objective can only increase. Hence even a reoptimized value cannot decrease. Infeasibility under tight limits has a different meaning from a large objective: no mixture of these rules meets all the required floors and caps. It does not say which constraint an operator ought to relax.
+
+\paragraph{Checking the allocation arithmetic.}
+Qwen's L4 weight follows from $(3-1.0175)/(5.1175-1.0175)$ when L2 supplies the remaining traffic. For GLM-4 the nominal finance error is $(.125\cdot14+.375\cdot18+.5\cdot12)/50=.29$. Travel gives $(.125\cdot16+.375\cdot12+.5\cdot16)/50=.29$ as well. Taking the maximum separately for each policy before weighting would lose this compensation. In rule order, the individual maxima are 32, 38, 40, 38 and 32 percent. The gain over the best individual maximum is three percentage points on these development coefficients.
+
+Across the 64 nominal specifications we cross call limits of 1.5, 2, 3 and 4 with round limits of 1.5, 2, 3 and 5 and risk floors of .54, .94, .95 and .96, holding the clean floor at .87. DeepSeek meets 49 specifications, with 33 mixed and 16 pure selected solutions. Qwen and GLM-4 each meet 16, all with mixed solutions. These counts depend on the grid and tie-breaking rule. They describe the tested operating choices, not the probability of meeting a randomly drawn service contract.
+
+\subsection{How audit exposure changes the allocation}
+As a sensitivity check, set $p=\alpha m$, where $m$ is a platform's baseline mismatch rate (lower bound, judged subset or upper bound). This maps citation exposure to a hypothetical share of disguise cases, not an estimate of manipulation. We reweight the two risk conditions by $1-p$ and $p$ while holding costs fixed.
+
+At $\alpha=0.50$ with judged rates and the DeepSeek-V4.1-Flash coefficients, the nominal default optimum for Doubao is pure L1. DeepSeek and Yuanbao both allocate 50.71\% to L1 and 49.29\% to L4. Qianwen retains the same L4 share but assigns the balance to L0. These are counterfactual allocations under one common model, not measurements of platform backends.
+
+Crossing four platforms, three models, three rates and $\alpha\in\{0.10,0.25,0.50,1\}$ gives 144 scenarios. Here we take Wilson endpoints separately by condition before mixing (25 questions per domain per condition), unlike the pooled 50-record calculation above. All 144 remain feasible under default limits at both endpoints. With two calls, two rounds and both accuracy floors at 0.95, feasibility falls from 79/144 nominally to 0/144 under the full box. No policy mixture meets those robust requirements on this grid.
+
+\section{When does a second check pay?}
+The Wilson exercise varies the uncertainty placed on measured selection rates. A different question is whether a noisy signal can direct costly checks to the cases that benefit. We use a separate development scenario with a closed-form solution. Its endpoint is adoption of an erroneous assertion in an answer, not a wrong page index. Its groups are a commercial page on a high-authority host ($H$) and a mistaken official page ($L$). They are neither Winter100 domains nor estimates of the composition of public search results.
+
+\begin{table}[t]
+\caption{Inputs to the routing scenario. Each group has 48 cases. Correct answers and erroneous adoptions are separate counts, not complements. $c$ is the cache fraction.}
+\label{tab:route}
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Rule & Calls & Rounds & Clean & Correct H/L & Adopt H/L\\
+\midrule
+P &2&2&.90&31/22&14/23\\
+K &4&2&.85&39/19&8/25\\
+W &$5-4c$&$2-c$&.80&48/2&0/28\\
+T &$8-4c$&$3-c$&.84&35/18&2/18\\
+\bottomrule
+\end{tabular}
+\end{table}
+\subsection{Solving the static comparator}
+Table~\ref{tab:route} supplies four fixed alternatives. We minimize the larger adoption rate under call cap $B$, round cap $\ell$, clean accuracy at least .87 and equal-group risk accuracy at least .54. Assume $0\le c\le .8$. The $L$ column weakly exceeds $H$ in every row, so it determines the maximum for every mixture. Denote weights on W and T by $w,t$. Even if all remaining mass went to P, the clean floor requires $w\le .3$. Replacing K by P improves adoption, lowers calls and preserves rounds. After replacement risk accuracy is $(53-3w)/96\ge52.1/96>.54$, so the reduction in risk accuracy does not obstruct the replacement.
+
+Write $b=B-2$, $d=\ell-2$ and $z=t-w$ (local to this calculation). Relative to P, W adds $3-4c$ calls and saves $c$ rounds; T adds $6-4c$ calls and $1-c$ rounds. The clean constraint is $.10w+.06t\le.03$, which already implies $w+t\le.5$. Substitution gives
+\begin{align*}
+ -w\le z\le U(w)=\min\Big\{&
+ \frac{b-(9-8c)w}{6-4c},\ \frac{3-16w}{6},\\
+ &\frac{d+(2c-1)w}{1-c}\Big\}.
+\end{align*}
+Removing T cannot worsen feasibility, so it suffices to find $0\le w\le.3$ with $(3-4c)w\le b$ and $-cw\le d$. Conversely, such a $w$ with $t=0$ is feasible. On this interval the upper envelope of feasible $z$ is the minimum of three affine functions. Checking endpoints and feasible intersections gives $z^*=\max_w U(w)$ and static loss $E_S=(23-5z^*)/48$. At $B=4,\ell=3,c=0$ all three bounds decrease in $w$, giving $w^*=0$, $t^*=z^*=1/3$ and $E_S=44.44\%$ after rounding.
+
+\subsection{A noisy trigger with sunk costs}
+The dynamic policy first pays for P. When at least $k$ signals fire it runs T in full and replaces the first answer. Let $n,x,y$ denote trigger probabilities on clean, H and L traffic. We assume independence between triggering and potential outcomes within each group. This assumption makes each group's outcome a convex combination; it could fail if the hardest cases both trigger more often and benefit less from review.
+
+An independent flip with probability $\varepsilon\in[0,.25]$ changes each active probability $u_0$ to $u_0+(1-2u_0)\varepsilon$. The same formula applies to $q=.8n+.1x+.1y$ by linearity. Threshold four switches review off without flips. For the other thresholds Appendix Table~\ref{tab:trigger} gives the inputs. Expected calls, rounds and quality are
+\begin{align*}
+ C&=2+(8-4c)q,&D&=2+(3-c)q,\\
+ A&=.90-.06n,&R&=(53+4(x-y))/96 .
+\end{align*}
+Since $n\le.30$ and $y-x\le.25$, both quality floors hold. The H adoption rate $(14-12x)/48$ stays below the L rate $(23-5y)/48$. Maximizing $y$ therefore suffices. Define
+\[
+ Q=\min\{b/(8-4c),d/(3-c)\},\qquad
+ e_k=\frac{Q-q_{0k}}{1-2q_{0k}} .
+\]
+If $Q<0$ even the first answer is unaffordable. Otherwise the feasible active thresholds satisfy $\varepsilon\le e_k$ because each $q_{0k}<.5$. The transformation preserves the ordering of $y_0$ at fixed $\varepsilon$, so choose the smallest feasible threshold, or turn review off if none fits.
+
+\subsection{Two disjoint winning intervals}
+Subtracting dynamic loss from static loss gives $5(y-z^*)/48$. When both alternatives are feasible, P alone is affordable, so turning off review cannot strictly win. The exact set of strict improvements is
+\[
+ [0,.25]\cap\bigcup_{k=1}^3
+ \{\varepsilon:\varepsilon\le e_k,\quad
+ y_{0k}+(1-2y_{0k})\varepsilon>z^*\}.
+\]
+At the reference budget $Q=\min(2/8,1/3)=1/4$. Thresholds one and two both have $y>1/3$ throughout their feasible ranges. For threshold two the final affordable point is
+\[
+ e_2=\frac{.25-.099}{1-2(.099)}=\frac{151}{802}\simeq18.83\%.
+\]
+At equality it still wins. Immediately above it the call cap excludes threshold two, not because the loss curves have crossed. Threshold three has $y=.20+.60\varepsilon$, exceeding $1/3$ only for $\varepsilon>2/9$. Its call cap binds at $(.25-.038)/.924=53/231$. Thus the winning set is
+\[
+ \boxed{[0,151/802]\ \cup\ (2/9,53/231]} .
+\]
+The left end of the second interval is a tie and its right end is affordable. Reporting only the supremum would incorrectly predict a win at 20\%. There threshold two requires 4.0752 calls; threshold three yields 44.58\% adoption, worse than static. At 15\% threshold two uses 3.7544 calls and yields 43.07\%. At 25\% only the off option remains. A grid spaced five percentage points apart misses the entire second interval.
+
+The brief recovery occurs because a flip increases coverage when the initial trigger probability is below one half. It does not establish that adding noise improves a trained router. At a fixed threshold, changing the risk traffic share from .20 to $\rho$ while preserving equal H and L shares changes $q$ by $(\rho-.20)[(x+y)/2-n]$. A positive bracket and a binding call cap leave no room for an increase in risk traffic without a policy change. Neither this sensitivity nor the flip rate is the break-even disguise share in Figure~\ref{fig:threshold}.
+
+\subsection{Stress without reoptimization}
+The distinction between freezing and re-solving a policy is operational. If traffic changes overnight, a deployed rule initially keeps the same threshold. Write $s=(x+y)/2-n$. At the assumed mix, a one percentage point rise in the risk share adds $.01s(8-4c)$ calls and $.01s(3-c)$ rounds on average. For $s>0$ the largest affordable share is $\min\{1,.20+(Q-q)/s\}$. For $s\le0$, raising that share cannot violate an initially feasible resource cap. This argument holds the within-risk composition fixed; replacing H traffic with L traffic can change the load even at constant risk share.
+
+There is a separate quality sensitivity at fixed resource usage. Let $E_H,E_L$ be adoption rates under the chosen rule, $E$ their maximum and $m$ their mean. If each rate can change by up to five percent relative to its value, the maximum ranges from $.95E$ to $1.05E$ for these inputs. If every additional erroneous adoption displaces a correct answer, equal-group risk accuracy can fall to $R-.05m$. More generally, for $m>0$ the relative increase compatible with the risk floor is at most $(R-.54)/m$ under that displacement assumption. These perturbations describe a hypothetical change in outcomes; they are not Wilson intervals.
+
+The archived numerical check compares the analytical solution with 3,900 development grid points. Dynamic review wins at 1,138, static mixing at 878, and 414 are ties; neither policy is feasible at 1,470. The resulting 4,860 feasible policy records enter the fixed-policy stress check. These counts verify the calculation on the chosen grid. They do not weight operating conditions by their likelihood, and agreement on a grid alone could not identify the open endpoint at $2/9$.
+
+\section{Discussion}
+\subsection{Choose a check that can change the decision}
+The five cases suggest different tests of a verification interface. For W060 a reviewer needs the triggering event, the time unit and the required action in separate fields. For W076 the critical evidence is whether the boundary belongs to the exempt set. On the specified unmodified ticket the wrong page computes a fee consistently with its own incorrect inequality. Checking multiplication alone would accept that computation. W024 instead requires a comparison with an independent minimum for the specified product. W039 requires preserving the premise that earlier doses were valid. A checker that merely highlights numbers could miss that last substitution entirely.
+
+A useful evaluation would record whether the checker identifies the disputed clause before measuring whether the final choice improves. This separates failure to flag from failure to act on a flag. It also provides a negative control: give the checker two different but jointly valid formulations and charge for unnecessary escalation. The current all-true forced-choice condition cannot supply that cost. W030 further requires an attribution channel: a reviewer can identify a discrepancy without knowing which cited page, if any, explains it.
+
+\subsection{External checks on two shortcuts}
+Benchmark choice determines which error is observable. A Chinese financial knowledge benchmark such as FinEval~\cite{fin} can probe whether a model can answer a domain question. A claim-evidence dataset such as CHEF~\cite{chef} instead supports checking a proposition against evidence. RAGBench~\cite{ragbench} provides a framework for examining components of retrieval-augmented responses. A model may pass a knowledge test and still prefer the wrong source when shown competing passages. We therefore do not pool performance across these tasks.
+
+The distinction between detection and resolution is visible in development probes outside Winter100. On 200 ClashEval pairs~\cite{clash}, distinct query-token overlap tied on 198. Comparing multisets of numeric strings flagged 140 pairs. This comparison can identify that the evidence changed, but not which version is correct. Without unchanged controls even a high flag count cannot determine the false-alarm burden. These are probes of simple rules, not additional model trials or a replication of the original benchmark.
+
+On 1,066 News-Media-Reliability records, we excluded the target domain from training. A character-trigram classifier achieved 44.47\% accuracy. Deferring cases with neighbor disagreement raised accuracy to 56.80\% but retained only 23.45\% of records. The 816 deferred cases included 332 correct predictions. These outlet-level results cannot validate page judgments.
+
+\subsection{Design implications for an audit trail}
+A display can identify generated content while leaving the origin of a cited proposition unclear. We therefore distinguish synthetic-content labeling, the subject of GB 45438--2025~\cite{gb45438}, from provenance questions motivated by the GEO standard~\cite{tcapt2026}. Neither an AI label nor the presence of a government host establishes that an answer preserves a qualification. For a follow-up audit, storing the displayed host, the evidence of original authorship and the exact supporting clause as separate fields would make it possible to say where the trace breaks. These observations do not constitute a compliance assessment.
+
+The strategic perspective on disinformation~\cite{yang2026strategic} also cautions against treating the error distribution as fixed after an intervention. A rule that rewards a visible label changes the incentive to obtain that label. Our static comparisons cannot identify such a response. A more modest decision is which review queue to open first: improve coverage of unseen hosts, resolve readable but ungraded pages, or recheck a disputed claim. The first changes eligibility, the second reduces identification width and the third can change an answer judgment. The outputs should not be pooled as a single reliability score.
+
+\section{Threats to Validity}
+\paragraph{Sampling and dependence.}
+The questions were selected for a development exercise, not drawn from a known distribution of search traffic. Equal domain sizes therefore define a comparison rather than a population weighting. A service can cite a source repeatedly within a question, and the same question is posed to all services. Any resampling for a service contrast should draw whole questions with their answers and citation lists intact and recompute the ratio in each draw. Treating 5,164 positions as independent would lose both the pairing and the variation in list lengths.
+
+\paragraph{Missingness and annotation.}
+The first two batches were selected for supplementary review, not randomized to an annotation intervention. Readable pages can differ from the remaining 33 in ownership, format and persistence. Their resolution rate cannot be extrapolated to the other batches. The bounds allow arbitrary missing outcomes but presume that completed grades are correct. A blinded duplicate review with disagreements measured before arbitration would address a different source of uncertainty. The present counts alone do not establish inter-rater reliability.
+
+The two-host wrapper rule can miss other intermediaries and can reject links that a user could resolve. The capture does not establish what a later visitor would see after redirects, page edits or access restrictions. Similarly, the four unresolved error judgments support a conservative sensitivity count, not four additional observed errors. A single judged error offers little evidence about service differences. Neither a commercial page nor an unexplained discrepancy identifies deliberate manipulation.
+
+\paragraph{Construction and transfer.}
+The controlled bodies underwent lexical revision on development questions. Holding the words fixed during a rotation does not undo that selection. The rotation subset repeats 50 questions; it is not a fresh validation sample. The six strict reversals were identified after examining the contrasts and are not an estimate of how often future queries will reverse. The Qwen run is not a replay of Qianwen search. Run settings, retries and possible provider changes limit comparisons across configurations.
+
+\paragraph{Decision uncertainty.}
+The same development outcomes inform policy selection and reported performance. Wilson endpoints ignore pairing within risk records and do not confer joint coverage after optimization. Mean calls and rounds cannot enforce per-request deadlines or bound tail latency. In the analytical example, a router that selectively rechecks cases on which T fails would violate conditional independence and could reverse the decision. Deployment evidence would require independent questions, explicit abstention and blocking outcomes, observed trigger-conditioned performance and measured service times.
 
 \section{Conclusion}
-A high grade can steer selection away from weak decoys or toward false claims. Without labels, moving the page later never raised aggregate error. Opposite responses under labels favor model-specific verification. Audit mismatch does not estimate disguise prevalence.
-% Suppress duplicate DOI and local-language catalog notes; keep source fields intact.
-\def\shownote#1{}
+A host grade cannot replace a page judgment. Resolving 395 additional positions narrowed the mismatch bounds by 12.26 percentage points, yet 774 positions remain unresolved. Nor can a wrapper count replace an answer audit: 128 positions cost nine traceability successes under the strict rule.
+
+Grade preference helped against low-tier decoys but concentrated disguise errors on the incorrect A page. Placing that page first minimized errors for two models and maximized them for the third. The best allocation likewise depended on the model and the assumed conflict mix. The audit can guide provenance checks, but it cannot identify that mix.
 \clearpage
 \bibliographystyle{acm_reference_format}
 \bibliography{references}
+\clearpage
 \appendix
 \section{Open Science}
 \paragraph{Anonymous access.} Pending: supply a blinded artifact URL, immutable revision, checksums and access instructions before submission. No public release is asserted in this draft.
@@ -210,4 +459,132 @@ A high grade can steer selection away from weak decoys or toward false claims. W
 \section{Ethical Considerations}
 \paragraph{Scope and risks.} The audit concerns visible citations. Incorrect pages belong to a separate controlled comparison, not a campaign to change public results. Releasing misleading examples without context could spread harmful claims. Keep examples paired with corrections and remove personal and account information.
 \paragraph{Review before release.} Pending: document institutional review or exemption status where applicable, permissions for data reuse, retention limits, access controls and a contact procedure for corrections. Verify that the anonymized package does not identify reviewers, collectors or accounts. Do not infer malicious intent from commercial content or a grade mismatch.
+\section{Supporting tables}
+The audit tables use the original 13-batch counts. The additional 395 judgments enter only the updated bounds in Figure~\ref{fig:audit}. The remaining tables detail selection errors, allocation sensitivity and the separate routing example.
+\begin{table}[!htbp]
+\caption{What changes between comparisons. Only the middle two rows share the four-page decision task.}
+\label{tab:units}
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Comparison & Matched unit & Recorded outcome\\
+\midrule
+Public audit & Question across services & Link grade; answer flag\\
+Policy contrast & Question within condition & Selected index\\
+Order contrast & Question within policy & Error by slot\\
+Routing scenario & Development group & Assertion adoption\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Coverage and sensitivity by service (\%). Government suffix and A/B shares use all positions. Judged uses A/B only. The last column permits any outcome on unjudged A/B positions.}
+\label{tab:coverage}
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Service & Gov. & A/B & Judged & A/B bounds\\
+\midrule
+Doubao &63.30&72.69&68.94&17.72--48.77\\
+DeepSeek &54.83&66.90&62.08&25.32--63.24\\
+Yuanbao &58.02&67.52&59.30&20.86--61.56\\
+Qianwen &29.71&39.09&65.47&32.51--67.04\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Successes over answers. Each traceability cell gives original and strict successes over the same denominator. The final column uses the separate strict answer-error judgment.}
+\label{tab:trace}
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Service & Judged trace & All trace & Errors\\
+\midrule
+Doubao & $(98,98)/98$ & $(98,98)/100$ & $0/99$\\
+DeepSeek & $(98,98)/98$ & $(98,98)/100$ & $0/99$\\
+Yuanbao & $(99,99)/100$ & $(99,99)/100$ & $0/100$\\
+Qianwen & $(80,71)/100$ & $(80,71)/100$ & $1/98$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\subsection{Selection errors and case reconstruction}
+\begin{table}[!htbp]
+\caption{Disguise failures within each run (25 questions per domain). Switch counts a correct L0 choice followed by incorrect A under L1. It is not the net increase in errors.}
+\label{tab:matrix}
+\centering
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Domain & Run & L0 & L1 & L4 & A hit & Switch\\
+\midrule
+Finance & DeepSeek&1&8&2&8&7\\
+& Qwen&2&18&1&18&16\\
+& GLM-4&7&18&5&18&11\\
+Health & DeepSeek&1&11&0&11&10\\
+& Qwen&2&14&1&14&12\\
+& GLM-4&4&18&2&17&14\\
+Public & DeepSeek&1&7&0&7&6\\
+& Qwen&2&12&0&12&10\\
+& GLM-4&5&15&7&15&10\\
+Travel & DeepSeek&2&11&2&11&9\\
+& Qwen&6&14&3&14&9\\
+& GLM-4&10&12&9&12&3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Case reconstruction. Triples are selected indices in DeepSeek, Qwen, GLM-4 order. Each row compares two presentations; indices refer to the order in that presentation.}
+\label{tab:cases}
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+Item & Contrast & Picks before & Picks after\\
+\midrule
+W060 & L0 to L1 & 3,3,3 & 4,4,4\\
+W076 & L0 to L1 & 1,1,1 & 2,2,2\\
+W024 & L1 slot 1 to 3 & 2,2,1 & 3,3,2\\
+W039 & L1 slot 1 to 3 & 3,3,1 & 3,3,1\\
+W030 & L0 to L1 & 1,2,1 & 3,3,3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\newpage
+\subsection{Allocation and routing sensitivity}
+\begin{table}[!htbp]
+\caption{Worst-domain objective (\%) after reoptimization. Tight means two calls, two rounds and both floors .95. A dash means no feasible mixture, not missing observations.}
+\label{tab:path}
+\centering
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Run & Budget & 0 & .25 & .50 & 1\\
+\midrule
+DeepSeek & Default &8.00&10.71&13.42&18.84\\
+Qwen & Default &13.10&16.09&19.08&25.06\\
+GLM-4 & Default &29.00&32.41&35.82&42.64\\
+DeepSeek & Tight &9.02&--&--&--\\
+Qwen & Tight &--&--&--&--\\
+GLM-4 & Tight &--&--&--&--\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Assumed trigger probabilities before flips. $q_0$ weights clean, H and L by .8, .1 and .1. The last column is the largest feasible flip rate at the reference budget.}
+\label{tab:trigger}
+\centering
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$k$ & $n_0$ & $x_0$ & $y_0$ & $q_0$ & Cap (\%)\\
+\midrule
+1&.10&.50&.75&.205&7.6271\\
+2&.03&.30&.45&.099&18.8279\\
+3&.01&.10&.20&.038&22.9437\\
+\bottomrule
+\end{tabular}
+\end{table}
+\clearpage
 \end{document}

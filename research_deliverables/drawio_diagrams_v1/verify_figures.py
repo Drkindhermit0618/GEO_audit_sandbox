@@ -80,7 +80,7 @@ for x,w,m,r,p in [(32,270,'DeepSeek / Qwen','Rank 3','70% / 88%'),(322,248,'GLM-
  txt(x+2,570,w-4,34,r,23,R)
  txt(x+2,605,w-4,48,p,32,R)
 box(32,690,538,62,'×  Static Labeling & Uniform Reranking Fail',23,R,W,1,R)
-for x,t,v in [(630,'Live Mismatch\nExposure','39.11%'),(910,'Empirical Error\n& Cost Ledger','6,000 trials')]:
+for x,t,v in [(630,'Live Mismatch\nExposure','35.72%'),(910,'Empirical Error\n& Cost Ledger','6,000 trials')]:
  box(x,100,258,172,'',k=G)
  txt(x+2,116,254,66,t,23)
  txt(x+2,191,254,60,v,31,B)
